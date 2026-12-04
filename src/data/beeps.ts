@@ -21,6 +21,7 @@ export const headsUps = [
   { code: 'H4', pattern: 'SSSS L', what: 'Load cell not responding', does: 'No readings from the load cell board during a shot. No weight stop for this shot.', fix: 'Check the load cell board wiring.' },
   { code: 'H5', pattern: 'SSSSS L', what: 'Settings backup used', does: 'config.json could not be read. The last good copy was used.', fix: 'Check your settings on the Config page and save them once.' },
   { code: 'H6', pattern: 'SSSSSS L', what: 'Settings reset to defaults', does: 'There is no readable settings file on the card.', fix: 'Copy your config.json back onto the card, or enter your settings again.' },
+  { code: 'H7', pattern: 'SSSSSSS L', what: 'Memory low', does: 'The machine is running short of memory. It carries on as normal; this is an early warning.', fix: 'Screenshot the bottom of the Defaults page and send it to the developer.' },
 ];
 
 export const goodNews = [
