@@ -162,3 +162,27 @@ pre code { background: none; padding: 0; color: inherit; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 0.3rem; }
 .footer-note { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+
+/* Parts list (Hardware page) */
+.parts-group { margin: 0 0 1.6rem; }
+.parts-group h3 { margin: 0 0 0.4rem; }
+table.parts td { vertical-align: middle; }
+table.parts td.photo { width: 72px; padding-right: 0.3rem; }
+table.parts td.photo img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 10px; border: 1px solid var(--rule); display: block; }
+table.parts .detail { display: block; color: var(--dim); font-size: 0.88rem; margin-top: 0.15rem; }
+table.parts td.qty { white-space: nowrap; color: var(--dim); }
+table.parts .num { text-align: right; white-space: nowrap; }
+.parts-total { text-align: right; font-size: 1.05rem; margin: -0.6rem 0 1.8rem; }
+.pins-figure { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem; margin: 0 0 2rem; display: flex; flex-direction: column; align-items: center; }
+.pins-figure img { height: auto; max-width: 100%; }
+table.parts { table-layout: fixed; }
+table.parts th:nth-child(1) { width: 80px; }
+table.parts th:nth-child(3) { width: 90px; }
+table.parts th:nth-child(4) { width: 110px; }
+@media (max-width: 600px) {
+  table.parts th:nth-child(1) { width: 60px; }
+  table.parts th:nth-child(3) { width: 52px; }
+  table.parts th:nth-child(4) { width: 70px; }
+  table.parts td.photo img { width: 48px; height: 48px; }
+  table.parts td, table.parts th { padding-left: 0.4rem; padding-right: 0.4rem; }
+}

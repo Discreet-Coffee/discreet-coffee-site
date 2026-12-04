@@ -1,0 +1,114 @@
+// The complete parts list for one Discreet build, from the owner's parts spreadsheet
+// (Google Sheet "Discreet parts", 4 Dec 2026). Prices are guide prices in US dollars.
+// Change the list here; the Hardware page builds its tables from it.
+
+import type { ImageMetadata } from 'astro';
+import esp32 from '../assets/parts/esp32.png';
+import max6675 from '../assets/parts/max6675.png';
+import ssr from '../assets/parts/ssr.png';
+import dimmer from '../assets/parts/dimmer.png';
+import pressureSensor from '../assets/parts/pressure_sensor.png';
+import sdModule from '../assets/parts/sd_module.png';
+import sdCard from '../assets/parts/sd_card.png';
+import loadCell from '../assets/parts/load_cell.png';
+import relay from '../assets/parts/relay.png';
+import buzzer from '../assets/parts/buzzer.png';
+import transistor from '../assets/parts/transistor.png';
+import resistor from '../assets/parts/resistor.png';
+import capacitor from '../assets/parts/capacitor.png';
+import ledDriver from '../assets/parts/led_driver.png';
+import buck from '../assets/parts/buck.png';
+import screen from '../assets/parts/screen.png';
+import braidedHose from '../assets/parts/braided_hose.jpg';
+import barbFitting from '../assets/parts/barb_fitting.png';
+import tee from '../assets/parts/tee.jpg';
+import hoseClamps from '../assets/parts/hose_clamps.png';
+import femaleHeaders from '../assets/parts/female_headers.png';
+import maleHeaders from '../assets/parts/male_headers.png';
+import terminal2 from '../assets/parts/terminal_2pin.png';
+import terminal3 from '../assets/parts/terminal_3pin.png';
+import piggyback from '../assets/parts/piggyback_spades.png';
+import forkTerminals from '../assets/parts/fork_terminals.png';
+import spadeTerminals from '../assets/parts/spade_terminals.png';
+import siliconeWire from '../assets/parts/silicone_wire.png';
+import thermalPaste from '../assets/parts/thermal_paste.png';
+import clampPliers from '../assets/parts/clamp_pliers.png';
+
+export interface Part {
+  name: string;
+  detail?: string;    // the variant to buy, or a note
+  qty?: string;       // blank where the sheet gives none
+  priceUsd: number;   // guide price
+  photo: ImageMetadata;
+}
+
+export interface PartGroup {
+  title: string;
+  parts: Part[];
+}
+
+export const partGroups: PartGroup[] = [
+  {
+    title: 'Controller electronics',
+    parts: [
+      { name: 'ESP32 DevKit (ESP-WROOM-32)', detail: 'The version with EN and VIN at one end and D23 and 3V3 at the other. Match the pin layout shown below.', qty: '1', priceUsd: 8.02, photo: esp32 },
+      { name: 'MAX6675 module and K-type thermocouple', detail: 'M4 thread for the Gaggia Classic Pro', qty: '1', priceUsd: 1.93, photo: max6675 },
+      { name: 'Solid state relay', detail: 'SSR-40DA', qty: '1', priceUsd: 4.02, photo: ssr },
+      { name: 'AC dimmer module, 1 channel', detail: '4 A, 400 V', qty: '1', priceUsd: 4.97, photo: dimmer },
+      { name: 'Pressure sensor (transmitter)', detail: '1/8" NPT, 0 to 1.2 MPa (12 bar), 0 to 3.3 V output', qty: '1', priceUsd: 11.12, photo: pressureSensor },
+      { name: 'SD card module', detail: '"TF card" module', qty: '1', priceUsd: 1.0, photo: sdModule },
+      { name: 'SD card', detail: '32 GB or smaller', priceUsd: 3.0, photo: sdCard },
+      { name: '1 kg load cell and HX711 board', qty: '1', priceUsd: 1.0, photo: loadCell },
+      { name: '3 V relay module', priceUsd: 2.0, photo: relay },
+      { name: '3 V active buzzer', qty: '1', priceUsd: 1.5, photo: buzzer },
+      { name: 'Transistor', detail: 'PN2222', qty: '1', priceUsd: 1.1, photo: transistor },
+      { name: '1 kΩ resistor', qty: '1', priceUsd: 1.0, photo: resistor },
+      { name: '10 µF capacitor', qty: '1', priceUsd: 1.5, photo: capacitor },
+    ],
+  },
+  {
+    title: 'Power',
+    parts: [
+      { name: 'LED driver, 240 V to 12 V', qty: '1', priceUsd: 1.0, photo: ledDriver },
+      { name: 'SY8205 buck converter', detail: '12 V to 5 V', qty: '1', priceUsd: 2.47, photo: buck },
+    ],
+  },
+  {
+    title: 'Touchscreen',
+    parts: [
+      { name: 'Waveshare ESP32-S3 Touch LCD 7B', detail: '7 inch, 1024 x 600, the version with 2 USB ports', priceUsd: 55.0, photo: screen },
+    ],
+  },
+  {
+    title: 'Plumbing',
+    parts: [
+      { name: 'Braided hose to fit your machine', detail: 'Must handle 12 bar. The Gaggia Classic Pro uses 6 mm.', priceUsd: 12.03, photo: braidedHose },
+      { name: '1/8" NPT female hose barb fitting', detail: 'Barb size to match your hose (1/8" NPT female x 1/4" male shown)', priceUsd: 1.51, photo: barbFitting },
+      { name: 'Tee piece to fit your machine', detail: 'For the Gaggia Classic Pro with 6 mm hose, a 6 mm tee', priceUsd: 1.9, photo: tee },
+      { name: '304 stainless single-ear hose clamps', detail: '8.3 to 10 mm, pack of 10', qty: '1', priceUsd: 3.83, photo: hoseClamps },
+    ],
+  },
+  {
+    title: 'Connectors and wire',
+    parts: [
+      { name: 'Female pin headers, 2.54 mm', detail: '1 x 4, 1 x 5, 1 x 6, 1 x 7 and 1 x 15 pin, packs of 10', qty: '1 of each', priceUsd: 5.0, photo: femaleHeaders },
+      { name: 'Male pin header strip, 2.54 mm', priceUsd: 1.0, photo: maleHeaders },
+      { name: 'Plug-in screw terminals, 5.08 mm, 2 pin', detail: '5 pairs. The shop photo may not show the right pin orientation.', qty: '1', priceUsd: 2.27, photo: terminal2 },
+      { name: 'Plug-in screw terminals, 5.08 mm, 3 pin', detail: '5 pairs. The shop photo may not show the right pin orientation.', qty: '1', priceUsd: 2.81, photo: terminal3 },
+      { name: 'Piggyback female spade connectors', detail: 'Pack of 20', priceUsd: 0.86, photo: piggyback },
+      { name: 'Fork crimp terminals', detail: 'SV1.25-4S, pack of 50', qty: '1', priceUsd: 1.16, photo: forkTerminals },
+      { name: '6.3 mm spade terminals, male and female', detail: '25 pairs', qty: '1', priceUsd: 1.25, photo: spadeTerminals },
+      { name: 'Heat-resistant silicone wire, 22 AWG', detail: '5 m', qty: '1', priceUsd: 2.31, photo: siliconeWire },
+      { name: 'Heat-resistant silicone wire, 18 AWG', detail: '1 m', qty: '1', priceUsd: 1.86, photo: siliconeWire },
+    ],
+  },
+  {
+    title: 'Tools and supplies',
+    parts: [
+      { name: 'Thermal paste', detail: 'Any CPU paste works', qty: '1', priceUsd: 0.87, photo: thermalPaste },
+      { name: 'Single-ear hose clamp pliers', detail: '7 to 21 mm', priceUsd: 3.85, photo: clampPliers },
+    ],
+  },
+];
+
+export const totalUsd = partGroups.reduce((sum, g) => sum + g.parts.reduce((s, p) => s + p.priceUsd, 0), 0);

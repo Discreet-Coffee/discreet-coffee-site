@@ -1,21 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { Image } from 'astro:assets';
 import { links } from '../data/site';
-
-const parts = [
-  { part: 'ESP32 DevKit (ESP-WROOM-32)', job: 'Runs everything: heater, pump, scale, web page', need: 'Required' },
-  { part: 'K-type thermocouple and MAX6675 board', job: 'Reads the boiler temperature', need: 'Required' },
-  { part: 'Solid state relay (SSR)', job: 'Switches the heater for PID control', need: 'Required' },
-  { part: 'Pump dimmer with zero-cross output', job: 'Controls pump power for pressure profiling, and reads the brew switch', need: 'Required' },
-  { part: 'Pressure sensor, 0 to 12 bar, 0 to 3.3 V output', job: 'Closes the pressure loop', need: 'Required' },
-  { part: 'SD card module and card (FAT32, 32 GB or smaller)', job: 'Holds the web page, settings and profiles', need: 'Required' },
-  { part: 'Buzzer', job: 'Beep codes', need: 'Required' },
-  { part: 'HX711 board and load cell', job: 'Brew by weight with no phone or scale needed', need: 'Optional' },
-  { part: 'Bluetooth scale (KP2048B protocol)', job: 'Brew by weight; used first when connected', need: 'Optional' },
-  { part: 'Relay module and solenoid valve', job: 'Releases the pressure at the stop weight', need: 'Optional' },
-  { part: 'Waveshare ESP32-S3 Touch LCD 7B', job: 'The 7 inch touchscreen', need: 'Optional' },
-];
+import { partGroups, totalUsd } from '../data/parts';
+import esp32Pins from '../assets/parts/esp32_pins.png';
 
 const gpio = [
   ['SD card CS / MOSI / MISO / SCK', '32 / 25 / 26 / 33'],
@@ -30,12 +19,12 @@ const gpio = [
 ---
 <Base
   title="Hardware and wiring"
-  description="The parts you need to build a Discreet controller for a Gaggia Classic: ESP32, MAX6675 thermocouple, SSR, pump dimmer, pressure sensor, SD card, and optional load cell, Bluetooth scale and touchscreen. Full GPIO pin map."
+  description="The complete parts list for a Discreet build on a Gaggia Classic: ESP32, thermocouple, SSR, dimmer, pressure sensor, touchscreen and plumbing, with guide prices."
 >
   <PageHead
     eyebrow="Hardware"
     title="What you need to build one"
-    lede="Discreet was designed on a Gaggia Classic Pro and suits most single boiler machines. Here are the parts and where each one connects."
+    lede="Discreet was designed on a Gaggia Classic Pro and suits most single boiler machines. Here is everything you need to buy, and where each part connects."
   />
 
   <div class="narrow">
@@ -44,23 +33,38 @@ const gpio = [
     </div>
 
     <article class="prose">
-      <h2>Parts</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Part</th><th>What it does</th><th></th></tr></thead>
-          <tbody>
-            {parts.map((p) => (
-              <tr>
-                <td><strong>{p.part}</strong></td>
-                <td>{p.job}</td>
-                <td><span class={`tag ${p.need === 'Required' ? 'tag-blue' : 'tag-green'}`}>{p.need}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="muted small">For brew by weight you need either the load cell or the Bluetooth scale. The machine uses the Bluetooth scale when it's connected, and the load cell otherwise.</p>
+      <h2>Parts list</h2>
+      <p>Everything for one complete build: the controller, the touchscreen, the plumbing and the wiring. Prices are a guide, in US dollars. About <strong>${Math.round(totalUsd)}</strong> in total.</p>
+    </article>
 
+    {partGroups.map((g) => (
+      <section class="parts-group">
+        <h3>{g.title}</h3>
+        <div class="table-wrap">
+          <table class="parts">
+            <thead><tr><th></th><th>Part</th><th>Qty</th><th class="num">Price</th></tr></thead>
+            <tbody>
+              {g.parts.map((p) => (
+                <tr>
+                  <td class="photo"><Image src={p.photo} alt="" width={64} height={64} densities={[1, 2]} /></td>
+                  <td><strong>{p.name}</strong>{p.detail && <span class="detail">{p.detail}</span>}</td>
+                  <td class="qty">{p.qty ?? ''}</td>
+                  <td class="num">${p.priceUsd.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+    <p class="parts-total">Total, guide price: <strong>${totalUsd.toFixed(2)}</strong></p>
+
+    <figure class="pins-figure">
+      <Image src={esp32Pins} alt="ESP32 DevKit pin layout: EN, VP, VN, D34, D35, D32, D33, D25, D26, D27, D14, D12, D13, GND, VIN down one side; D23, D22, TX0, RX0, D21, G19, D18, D5, TX2, RTX, D4, D2, D15, GND, 3V3 down the other" width={220} />
+      <figcaption>The ESP32 board to buy: EN and VIN at one end, D23 and 3V3 at the other.</figcaption>
+    </figure>
+
+    <article class="prose">
       <h2>Pin map</h2>
       <p>Every pin is set in one file, <code>pins.h</code>, so if a wire moves, that's the only thing to change.</p>
       <div class="table-wrap">
