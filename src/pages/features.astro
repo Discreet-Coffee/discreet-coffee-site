@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+---
+<Base
+  title="Features"
+  description="Everything Discreet adds to a Gaggia Classic: PID temperature control, closed-loop pressure profiling, pre-infusion and bloom, brew by weight with a Bluetooth scale or load cell, a web UI, safety cut-offs and beep codes."
+>
+  <PageHead
+    eyebrow="Features"
+    title="What Discreet does"
+    lede="One ESP32 inside the machine runs the heater, the pump, the scale and the web page. Here's everything it handles."
+  />
+
+  <div class="narrow">
+    <article class="prose">
+      <h2>Temperature</h2>
+      <ul>
+        <li><strong>PID temperature control</strong> through a solid state relay, read from a K-type thermocouple on a MAX6675 board.</li>
+        <li><strong>Separate brew and steam targets</strong>, plus a temperature offset and PID tuning on the Defaults page.</li>
+        <li><strong>Each pressure profile can set its own brew temperature.</strong></li>
+      </ul>
+
+      <h2>Pressure</h2>
+      <ul>
+        <li><strong>Closed-loop pump control</strong> through a dimmer, using a 0 to 12 bar pressure sensor.</li>
+        <li><strong>Pre-infusion and bloom</strong>, each with its own time and pressure.</li>
+        <li><strong>Pressure profiles</strong> of up to 20 steps, stored as files on the SD card. <a href="/pressure-profiles">More on profiles</a>.</li>
+        <li><strong>Flush mode</strong>: the brew switch just runs the pump, with no scale, profile or shot checks, for cleaning the group.</li>
+      </ul>
+
+      <h2>Weight</h2>
+      <ul>
+        <li><strong>Brew by weight</strong> with a Bluetooth scale or an HX711 load cell. If a Bluetooth scale is connected, it is used first.</li>
+        <li><strong>A pressure release relay</strong> dumps the pressure when the target weight is reached. Or a profile can ramp the pressure down instead.</li>
+        <li><strong>Scale checks before every shot.</strong> The scale is tared and checked for a steady zero before the pump starts. During the shot, a weight that climbs implausibly fast turns the weight stop off for that shot, so a knocked cup can't end it early.</li>
+        <li><strong>Load cell calibration from the screen</strong>: tare the empty scale, put exactly 400 g on (a mug of water), then calibrate.</li>
+      </ul>
+
+      <h2>Screens and control</h2>
+      <ul>
+        <li><strong>A web page served from the SD card</strong> at <code>http://discreet.local</code>, with a live shot graph, settings, themes, a file manager and calibration.</li>
+        <li><strong>An optional 7 inch touchscreen</strong> (Waveshare ESP32-S3 Touch LCD 7B) with the same pages. <a href="/touchscreen">See the touchscreen</a>.</li>
+        <li><strong>Dark mode</strong>, and a phone layout that switches automatically.</li>
+        <li><strong>Limits come from the machine</strong>, so the screen never offers a value the machine would refuse.</li>
+      </ul>
+
+      <h2>Safety</h2>
+      <ul>
+        <li><strong>Over-temperature lock</strong>: the heater locks off above 170 °C until the machine is switched off.</li>
+        <li><strong>Heater-not-heating check</strong>: if the heater runs flat out for 5 minutes with under 5 °C rise, it locks off.</li>
+        <li><strong>Pump cut on overpressure</strong>, and a <strong>90 second shot limit</strong>.</li>
+        <li><strong>Heater and pump off during updates.</strong></li>
+        <li><strong>Beep codes</strong> for errors, heads-ups and good news, so you know what's wrong without a screen. <a href="/beep-codes">Full list</a>.</li>
+      </ul>
+
+      <h2>Updates and settings</h2>
+      <ul>
+        <li><strong>Browser install</strong>: flash the first time from Chrome or Edge, no Arduino IDE needed. <a href="/install">Install guide</a>.</li>
+        <li><strong>Updates over Wi-Fi</strong> after that.</li>
+        <li><strong>Safe settings save</strong>: settings go to a temporary file first, with a backup, so a power cut mid-save can't lose them.</li>
+        <li><strong>Themes</strong> for the web page are plain colour files you can copy and edit.</li>
+      </ul>
+
+      <h2>Open source</h2>
+      <p>The firmware and touchscreen code are on <a href={links.github} rel="noopener">GitHub</a> under GPL v3. You're free to use, modify and share them, and any derivative work must be released under GPL v3 too.</p>
+    </article>
+  </div>
+</Base>

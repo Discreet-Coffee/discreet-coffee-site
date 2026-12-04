@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+
+// Plain-text answers are used for the FAQ structured data; html is what the page shows.
+const faqs = [
+  {
+    q: 'Which espresso machines does Discreet work with?',
+    a: 'Discreet was designed on a Gaggia Classic Pro and suits most single boiler machines.',
+    html: 'Discreet was designed on a <strong>Gaggia Classic Pro</strong> and suits most single boiler machines.',
+  },
+  {
+    q: 'Is Discreet free?',
+    a: 'Yes. The firmware and touchscreen code are open source under GPL v3. You are free to use, modify and share them, and any derivative work must also be released under GPL v3. You buy your own parts.',
+    html: `Yes. The firmware and touchscreen code are open source under GPL v3, on <a href="${links.github}" rel="noopener">GitHub</a>. You're free to use, modify and share them, and any derivative work must also be released under GPL v3. You buy your own parts.`,
+  },
+  {
+    q: 'Do I need the Arduino IDE to install it?',
+    a: 'No. You can flash the ready-made firmware file from Chrome or Edge with esptool-js, then copy the web files to an SD card. After that, updates go over Wi-Fi.',
+    html: 'No. You can flash the ready-made firmware file from Chrome or Edge, then copy the web files to an SD card. See the <a href="/install">install guide</a>. After that, updates go over Wi-Fi.',
+  },
+  {
+    q: 'Do I need the touchscreen?',
+    a: 'No. The machine serves its own web page at http://discreet.local with the same Brew, Controls, Defaults and Profiles pages. The 7 inch touchscreen is optional.',
+    html: 'No. The machine serves its own web page at <code>http://discreet.local</code> with the same Brew, Controls, Defaults and Profiles pages, laid out for phones. The <a href="/touchscreen">7 inch touchscreen</a> is optional.',
+  },
+  {
+    q: 'Can it stop the shot by weight?',
+    a: 'Yes, with a Bluetooth scale using the KP2048B protocol, or an HX711 load cell. The Bluetooth scale is used when it is connected. A relay can release the pressure when the target weight is reached.',
+    html: 'Yes, with a Bluetooth scale using the KP2048B protocol, or an HX711 load cell. The Bluetooth scale is used when it’s connected. A relay can release the pressure when the target weight is reached.',
+  },
+  {
+    q: 'Does it do pressure profiling?',
+    a: 'Yes. The pump is controlled through a dimmer with closed-loop pressure feedback. Profiles have up to 20 steps that jump or ramp to a pressure, or pause the pump, and can end early on pressure or weight.',
+    html: 'Yes. The pump is controlled through a dimmer with closed-loop pressure feedback. Profiles have up to 20 steps that jump or ramp to a pressure, or pause the pump, and can end early on pressure or weight. More on the <a href="/pressure-profiles">profiles page</a>.',
+  },
+  {
+    q: 'What safety features does it have?',
+    a: 'The heater locks off above 170 °C and if it stops heating, the pump cuts on overpressure, shots stop at 90 seconds, and the heater and pump switch off during updates. Faults sound as beep codes. Keep the machine’s own thermal fuse and steam thermostat in place.',
+    html: 'The heater locks off above 170 °C and if it stops heating, the pump cuts on overpressure, shots stop at 90 seconds, and the heater and pump switch off during updates. Faults sound as <a href="/beep-codes">beep codes</a>. Keep the machine’s own thermal fuse and steam thermostat in place.',
+  },
+  {
+    q: 'My machine beeps two long beeps at start-up. What does that mean?',
+    a: 'Two long beeps followed by short beeps is an error. Count the short beeps: 4 is no Wi-Fi and 5 is no SD card, which are the most common at start-up.',
+    html: 'Two long beeps followed by short beeps is an error. Count the short beeps: 4 is no Wi-Fi and 5 is no SD card, which are the most common at start-up. The <a href="/beep-codes">beep code list</a> has every code.',
+  },
+  {
+    q: 'Where can I get help?',
+    a: 'On the Discreet Coffee Discord, where the library packs for building the firmware and touchscreen are also shared.',
+    html: `On the <a href="${links.discord}" rel="noopener">Discreet Coffee Discord</a>, where the library packs for building the firmware and touchscreen are also shared.`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Base
+  title="FAQ"
+  description="Common questions about Discreet, the open-source ESP32 controller for the Gaggia Classic: compatible machines, cost, installing, brew by weight, pressure profiling and safety."
+  jsonLd={jsonLd}
+>
+  <PageHead eyebrow="FAQ" title="Questions" />
+  <div class="narrow faq">
+    {faqs.map((f, i) => (
+      <details open={i === 0}>
+        <summary>{f.q}</summary>
+        <p style="margin:0" set:html={f.html} />
+      </details>
+    ))}
+  </div>
+</Base>

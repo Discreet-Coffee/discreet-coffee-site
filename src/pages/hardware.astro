@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+
+const parts = [
+  { part: 'ESP32 DevKit (ESP-WROOM-32)', job: 'Runs everything: heater, pump, scale, web page', need: 'Required' },
+  { part: 'K-type thermocouple and MAX6675 board', job: 'Reads the boiler temperature', need: 'Required' },
+  { part: 'Solid state relay (SSR)', job: 'Switches the heater for PID control', need: 'Required' },
+  { part: 'Pump dimmer with zero-cross output', job: 'Controls pump power for pressure profiling, and reads the brew switch', need: 'Required' },
+  { part: 'Pressure sensor, 0 to 12 bar, 0 to 3.3 V output', job: 'Closes the pressure loop', need: 'Required' },
+  { part: 'SD card module and card (FAT32, 32 GB or smaller)', job: 'Holds the web page, settings and profiles', need: 'Required' },
+  { part: 'Buzzer', job: 'Beep codes', need: 'Required' },
+  { part: 'HX711 board and load cell', job: 'Brew by weight with no phone or scale needed', need: 'Optional' },
+  { part: 'Bluetooth scale (KP2048B protocol)', job: 'Brew by weight; used first when connected', need: 'Optional' },
+  { part: 'Relay module and solenoid valve', job: 'Releases the pressure at the stop weight', need: 'Optional' },
+  { part: 'Waveshare ESP32-S3 Touch LCD 7B', job: 'The 7 inch touchscreen', need: 'Optional' },
+];
+
+const gpio = [
+  ['SD card CS / MOSI / MISO / SCK', '32 / 25 / 26 / 33'],
+  ['Heater SSR', '13'],
+  ['Dimmer zero-cross (also reads the brew switch) / output', '19 / 18'],
+  ['Thermocouple (MAX6675) CS / CLK / DO', '22 / 23 / 21'],
+  ['Pressure sensor (0 to 12 bar, 0 to 3.3 V)', '34'],
+  ['Buzzer', '4'],
+  ['Load cell (HX711) DT / SCK', '16 / 17'],
+  ['Pressure release relay (active low)', '27'],
+];
+---
+<Base
+  title="Hardware and wiring"
+  description="The parts you need to build a Discreet controller for a Gaggia Classic: ESP32, MAX6675 thermocouple, SSR, pump dimmer, pressure sensor, SD card, and optional load cell, Bluetooth scale and touchscreen. Full GPIO pin map."
+>
+  <PageHead
+    eyebrow="Hardware"
+    title="What you need to build one"
+    lede="Discreet was designed on a Gaggia Classic Pro and suits most single boiler machines. Here are the parts and where each one connects."
+  />
+
+  <div class="narrow">
+    <div class="notice notice-red">
+      <strong>Mains voltage.</strong> An espresso machine runs on mains power and has a boiler under pressure. Only wire one up if you're confident working with both, and always unplug the machine first. The machine's own thermal fuse and steam thermostat should stay in place.
+    </div>
+
+    <article class="prose">
+      <h2>Parts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part</th><th>What it does</th><th></th></tr></thead>
+          <tbody>
+            {parts.map((p) => (
+              <tr>
+                <td><strong>{p.part}</strong></td>
+                <td>{p.job}</td>
+                <td><span class={`tag ${p.need === 'Required' ? 'tag-blue' : 'tag-green'}`}>{p.need}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">For brew by weight you need either the load cell or the Bluetooth scale. The machine uses the Bluetooth scale when it's connected, and the load cell otherwise.</p>
+
+      <h2>Pin map</h2>
+      <p>Every pin is set in one file, <code>pins.h</code>, so if a wire moves, that's the only thing to change.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Function</th><th>GPIO</th></tr></thead>
+          <tbody>
+            {gpio.map(([f, g]) => <tr><td>{f}</td><td><code>{g}</code></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Spare pins: 14 is free for output. 35, 36 and 39 are input only. Avoid the boot pins 0, 2, 5, 12 and 15.</p>
+
+      <h2>Software versions</h2>
+      <p>If you build the firmware yourself in the Arduino IDE, match these versions. The ready-made firmware file skips all of this: see the <a href="/install">install guide</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Version</th></tr></thead>
+          <tbody>
+            <tr><td>ESP32 board package (Espressif)</td><td><strong>2.0.17</strong> (the dimmer library doesn't work with 3.x)</td></tr>
+            <tr><td>Partition scheme</td><td>Default 4MB with spiffs</td></tr>
+            <tr><td>ArduinoJson</td><td>7.4.3</td></tr>
+            <tr><td>Dimmable Light for Arduino</td><td>1.6.0</td></tr>
+            <tr><td>MAX6675 library (Adafruit)</td><td>1.1.2</td></tr>
+            <tr><td>PID (Brett Beauregard)</td><td>1.2.0</td></tr>
+            <tr><td>NimBLE-Arduino</td><td>2.6.0</td></tr>
+            <tr><td>HX711 Arduino Library (Bogdan Necula)</td><td>0.7.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The exact library set is shared as a zip on the <a href={links.discord} rel="noopener">Discord</a>. The source is in the <a href={links.firmware} rel="noopener">Discreet_v2.0 repository</a>.</p>
+    </article>
+  </div>
+</Base>

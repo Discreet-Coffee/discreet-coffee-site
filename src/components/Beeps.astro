@@ -1,0 +1,22 @@
+---
+// Draws a beep pattern: "LL SSS" = two long, a gap, three short.
+interface Props { pattern: string }
+const { pattern } = Astro.props;
+const parts = [...pattern];
+const spoken = (() => {
+  const groups = pattern.split(' ');
+  return groups
+    .map((g) => {
+      const longs = (g.match(/L/g) ?? []).length;
+      const shorts = (g.match(/S/g) ?? []).length;
+      const out: string[] = [];
+      if (longs) out.push(`${longs} long`);
+      if (shorts) out.push(`${shorts} short`);
+      return out.join(' ');
+    })
+    .join(', then ');
+})();
+---
+<span class="beeps" role="img" aria-label={spoken}>
+  {parts.map((p) => <span class={p === 'L' ? 'l' : p === 'S' ? 's' : 'gap'} />)}
+</span>

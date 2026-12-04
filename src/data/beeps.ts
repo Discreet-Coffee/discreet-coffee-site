@@ -1,0 +1,31 @@
+// Beep codes, copied from docs/beep_cheat_sheet.html in Discreet_v2.0.
+// L = long beep, S = short beep, space = pause.
+
+export const errors = [
+  { code: 'E1', pattern: 'LL S', what: 'No pressure', does: 'The pump ran 4 s with almost no pressure. The shot stops.', fix: 'Check the water tank and that the portafilter is locked in. Normal if you flush the group with no portafilter. Clears when the brew switch goes off.' },
+  { code: 'E2', pattern: 'LL SS', what: 'Pressure sensor fault', does: 'During a shot, the pressure is still about 12 bar after 2 s. The shot stops.', fix: 'Check that the brew solenoid opens, and check the pressure sensor plug and wiring. Clears when the brew switch goes off. (12 bar between shots is normal.)' },
+  { code: 'E3', pattern: 'LL SSS', what: 'No temperature reading', does: 'The thermocouple is not reading. The heater is off.', fix: 'Check the thermocouple and its board. Clears after 5 s of good readings.' },
+  { code: 'E4', pattern: 'LL SSSS', what: 'No Wi-Fi', does: 'Could not connect at start-up (20 s). The machine works, but there is no web page. Sounds once.', fix: 'Check the Wi-Fi name and password in config.json, and the router. Restart the machine.' },
+  { code: 'E5', pattern: 'LL SSSSS', what: 'No SD card', does: 'The built-in settings are used. Sounds once.', fix: 'Reseat the card (FAT32). Usually comes with E4, because the Wi-Fi details are on the card.' },
+  { code: 'E6', pattern: 'LL SSSSSS', what: 'Over-temperature', does: 'Above 170 °C. The heater is locked off until the machine is switched off.', fix: 'Switch off and let it cool. Check for a stuck-on heater relay (SSR) or a loose thermocouple before using it again.' },
+  { code: 'E7', pattern: 'LL SSSSSSS', what: 'Heater not heating', does: 'The heater was full on for 5 minutes with under 5 °C rise. It is locked off until the machine is switched off.', fix: 'Check the heater relay (SSR), its wiring, and the boiler thermostat or thermal fuse. Switch off and on to retry.' },
+  { code: 'E8', pattern: 'LL SSSSSSSS', what: 'Shot too long', does: '90 s reached. The shot stops and the pressure is released.', fix: 'Turn the brew switch off. If it happens on a normal shot, check the grind, dose and scale.' },
+  { code: 'E9', pattern: 'LL SSSSSSSSS', what: 'Update failed', does: 'A Wi-Fi update did not finish. The old firmware keeps running. Sounds once.', fix: 'Try the update again, with the machine close to the router.' },
+  { code: 'E10', pattern: 'LL SSSSSSSSSS', what: 'Problem with the scale', does: 'The scale would not settle at zero before the shot, or stopped answering. The pump waits.', fix: 'Turn the brew switch off and check the scale (nothing touching it, cup still, wiring). Or tap Continue with shot on the screen: the shot runs with no weight stop.' },
+];
+
+export const headsUps = [
+  { code: 'H1', pattern: 'S L', what: 'Bluetooth scale lost', does: 'No weight stop until it reconnects.', fix: 'Check the scale is on and charged. You hear good news 3 when it reconnects.' },
+  { code: 'H2', pattern: 'SS L', what: 'Scale failed the zero check', does: 'No longer used: since 3 Dec 2026 this is error E10.', fix: 'Keep hands and cup still at the start of the shot. Check nothing touches the scale.' },
+  { code: 'H3', pattern: 'SSS L', what: 'Brew by weight disabled', does: 'Unexpected weight on the scale: it climbed faster than 8 g a second, or dropped. No weight stop for the rest of this shot; the shot carries on.', fix: 'Check the cup is not being knocked and the load cell is not touching anything.' },
+  { code: 'H4', pattern: 'SSSS L', what: 'Load cell not responding', does: 'No readings from the load cell board during a shot. No weight stop for this shot.', fix: 'Check the load cell board wiring.' },
+  { code: 'H5', pattern: 'SSSSS L', what: 'Settings backup used', does: 'config.json could not be read. The last good copy was used.', fix: 'Check your settings on the Config page and save them once.' },
+  { code: 'H6', pattern: 'SSSSSS L', what: 'Settings reset to defaults', does: 'There is no readable settings file on the card.', fix: 'Copy your config.json back onto the card, or enter your settings again.' },
+];
+
+export const goodNews = [
+  { code: '1', pattern: 'S', what: 'SD card found', when: 'At start-up.' },
+  { code: '2', pattern: 'SS', what: 'Wi-Fi connected', when: 'At start-up.' },
+  { code: '3', pattern: 'SSS', what: 'Bluetooth scale connected', when: 'When the scale pairs.' },
+  { code: '4', pattern: 'SSSS', what: 'Steam ready', when: 'Steam temperature reached.' },
+];

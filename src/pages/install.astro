@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links, status } from '../data/site';
+
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Install the Discreet firmware on an ESP32 espresso controller',
+  step: [
+    { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 921600, connect, and program Discreet_V2_full_flash_at_0x0.bin at address 0x0.' },
+    { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32, copy the sdcard_ready files to it, and put your Wi-Fi name and password in config.json.' },
+    { '@type': 'HowToStep', name: 'Start the machine', text: 'Listen for 2 short beeps (Wi-Fi) then 1 short beep (SD card), then open http://discreet.local.' },
+  ],
+};
+---
+<Base
+  title="Install"
+  description="Install Discreet on an ESP32 in three steps, from your browser with no Arduino IDE: flash the firmware with esptool-js, prepare the SD card, and open discreet.local."
+  jsonLd={howTo}
+>
+  <PageHead
+    eyebrow="Install"
+    title="Install in three steps"
+    lede="No Arduino IDE needed. You flash the firmware from your browser once, and updates go over Wi-Fi after that."
+  />
+
+  <div class="narrow">
+    {status && (
+      <div class="notice">
+        <strong>Testing status.</strong> {status} <a href={links.provenTag} rel="noopener">View the tag</a>.
+      </div>
+    )}
+
+    <ol class="steps">
+      <li>
+        <h3>Flash the firmware</h3>
+        <p>Plug the ESP32 in by USB. In <strong>Chrome or Edge</strong>, open <a href={links.esptool} rel="noopener">esptool-js</a> and set the baud rate to <strong>921600</strong>. Click <strong>Connect</strong> and pick the port. If it won't connect, hold the BOOT button while connecting.</p>
+        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>.</p>
+      </li>
+      <li>
+        <h3>Prepare the SD card</h3>
+        <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Copy everything in <a href={links.sdcard} rel="noopener"><code>builds/sdcard_ready</code></a> to the root of the card.</p>
+        <p>Open <code>config.json</code> on the card in a text editor and put in your Wi-Fi name and password:</p>
+        <pre><code>"wifiSsid": "YOUR_WIFI_NAME",
+"wifiPassword": "YOUR_WIFI_PASSWORD",</code></pre>
+        <p>The other values are the defaults, and you can change them later from the web page. A version 1 <code>config.json</code> also works as it is.</p>
+        <p class="muted small"><strong>When you update the web pages later, don't copy <code>config.json</code> again.</strong> It would replace your Wi-Fi details with the placeholders.</p>
+      </li>
+      <li>
+        <h3>Start the machine</h3>
+        <p>A normal start sounds <strong>2 short beeps</strong> (Wi-Fi connected), then <strong>1 short beep</strong> (SD card found). Open <a href="http://discreet.local" rel="nofollow"><code>http://discreet.local</code></a> on a phone or computer on the same Wi-Fi. If that doesn't load, use the IP address shown on the serial monitor (115200 baud).</p>
+        <p>Hear two long beeps instead? That's an error code. Look it up in the <a href="/beep-codes">beep code list</a>.</p>
+      </li>
+    </ol>
+
+    <article class="prose" style="margin-top:1.4rem">
+      <h2>Updates</h2>
+      <p>Later firmware updates go over Wi-Fi using <code>Discreet_V2_app.bin</code>, with the hostname <code>Discreet</code> and the password <code>discreet</code>. The heater and pump switch off while an update runs.</p>
+
+      <h2>Upgrading from version 1</h2>
+      <p>Version 2 changed the machine's web addresses. Update the touchscreen and the SD card pages at the same time as the machine, or they won't connect. Your version 1 <code>config.json</code> still works.</p>
+      <p>Version 1 is still available at <a href={links.firmwareV1} rel="noopener">Discreet-Coffee/Discreet</a>.</p>
+
+      <h2>Stuck?</h2>
+      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Say which board you're using and what the machine beeps at start-up.</p>
+    </article>
+  </div>
+</Base>

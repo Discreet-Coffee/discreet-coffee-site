@@ -1,0 +1,30 @@
+# discreetcoffee.co.uk
+
+The website for Discreet, the open-source ESP32 espresso machine controller.
+Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` deploys it.
+
+## Commands
+
+- `npm install` once, then `npm run dev` for a local preview at http://localhost:4321
+- `npm run build` must pass before any push (Cloudflare runs the same build)
+
+## Where things are
+
+- `src/data/site.ts`: the site name, description, every outside link (Discord, GitHub,
+  firmware downloads), the testing-status banner, and the navigation. Change links here only.
+- `src/data/beeps.ts`: the beep code table. Copied from `docs/beep_cheat_sheet.html` in
+  Discreet-Coffee/Discreet_v2.0; keep the two in step.
+- `src/pages/`: one file per page. The file name is the URL.
+- `src/layouts/Base.astro`: the head (title, description, canonical, Open Graph, JSON-LD),
+  header and footer used by every page.
+- `src/styles/global.css`: all styles. Colours match the machine's touchscreen UI.
+- `src/assets/`: screenshots (Astro resizes them and makes WebP versions at build time).
+- `public/`: copied as is. `_redirects` holds the short links (`/discord`, `/github`).
+
+## Rules
+
+- Content must match the firmware and screen repositories (Discreet_v2.0, Screen_Discreet).
+  Do not invent features, part numbers or specifications. If unsure, ask.
+- Every page needs a unique `title` and a `description` (about 150 to 160 characters) for SEO.
+- Keep the writing plain, British English, short sentences.
+- The owner prefers targeted edits over rewrites, and to talk a design through before building it.

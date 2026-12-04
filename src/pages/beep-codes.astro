@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Beeps from '../components/Beeps.astro';
+import { errors, headsUps, goodNews } from '../data/beeps';
+import { links } from '../data/site';
+---
+<Base
+  title="Beep codes and errors"
+  description="Every Discreet beep code explained: errors E1 to E10 (no pressure, no temperature, no Wi-Fi, no SD card, over-temperature, scale problems), heads-ups H1 to H6, and good news beeps, with what to do for each."
+>
+  <PageHead
+    eyebrow="Beep codes"
+    title="What your machine is telling you"
+    lede="Discreet reports problems with beeps, so you know what's wrong even without a screen. A long beep is a bar, a short beep is a dot."
+  />
+
+  <section class="wrap">
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="tag tag-red">Error</span>
+        <h3 style="margin-top:0.7rem"><Beeps pattern="LL S" /> &nbsp;2 long, then shorts</h3>
+        <p class="muted">Count the short beeps after the two long ones. Sounds once. The screen keeps showing the error while the problem is there.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-amber">Heads-up</span>
+        <h3 style="margin-top:0.7rem"><Beeps pattern="SS L" /> &nbsp;Shorts, then 1 long</h3>
+        <p class="muted">Count the short beeps before the long one. Sounds once. The machine carries on.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-green">Good news</span>
+        <h3 style="margin-top:0.7rem"><Beeps pattern="SSS" /> &nbsp;Shorts only</h3>
+        <p class="muted">Count the short beeps. A normal start-up is 2 (Wi-Fi), then 1 (SD card).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight wrap">
+    <article class="prose">
+      <h2 id="errors" style="margin-top:0">Errors</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Beeps</th><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
+          <tbody>
+            {errors.map((e) => (
+              <tr id={e.code.toLowerCase()}>
+                <td><Beeps pattern={e.pattern} /></td>
+                <td class="code">{e.code}</td>
+                <td><strong>{e.what}</strong><br /><span class="muted">{e.does}</span></td>
+                <td>{e.fix}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="heads-ups">Heads-ups</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Beeps</th><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
+          <tbody>
+            {headsUps.map((h) => (
+              <tr id={h.code.toLowerCase()}>
+                <td><Beeps pattern={h.pattern} /></td>
+                <td class="code">{h.code}</td>
+                <td><strong>{h.what}</strong><br /><span class="muted">{h.does}</span></td>
+                <td>{h.fix}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="good-news">Good news</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Beeps</th><th>No.</th><th>Meaning</th><th>When</th></tr></thead>
+          <tbody>
+            {goodNews.map((g) => (
+              <tr>
+                <td><Beeps pattern={g.pattern} /></td>
+                <td class="code">{g.code}</td>
+                <td><strong>{g.what}</strong></td>
+                <td>{g.when}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">This list is for firmware version 2. A printable A4 version is in the <a href={`${links.firmware}/blob/main/docs/beep_cheat_sheet.html`} rel="noopener">firmware repository</a>.</p>
+    </article>
+  </section>
+</Base>

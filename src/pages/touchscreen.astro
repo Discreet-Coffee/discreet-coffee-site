@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+import brew from '../assets/brew.png';
+import controls from '../assets/controls.png';
+import defaults from '../assets/defaults.png';
+import tuning from '../assets/tuning.png';
+import profiles from '../assets/profiles.png';
+import dark from '../assets/brew_dark.png';
+
+const shots = [
+  {
+    img: brew, title: 'Brew',
+    alt: 'Brew page with pressure, brew weight and temperature gauges, a live shot graph, the shot timer and Profiles, Brew, Steam, Tare and Flush buttons.',
+    text: 'Temperature, pressure, weight and the live shot graph, with the shot timer and pump power. Buttons for Profiles, Brew, Steam, Tare and Flush. During a profile shot, the card shows which step is running.',
+  },
+  {
+    img: controls, title: 'Controls',
+    alt: 'Controls page with the Classic shot settings.',
+    text: 'The Classic shot settings: brew temperature, pressure, pre-infusion time and pressure, bloom and brew weight. With a profile in use, everything except brew temperature is greyed out, because the profile sets it.',
+  },
+  {
+    img: defaults, title: 'Defaults',
+    alt: 'Defaults page with saved temperatures, brew weight, tuning and scale calibration.',
+    text: 'The saved brew temperature, steam temperature and brew weight. Links to Tuning and Scale calibration. Dark mode, Wi-Fi and the SD card files live here too.',
+  },
+  {
+    img: tuning, title: 'Tuning',
+    alt: 'Tuning page with the heater PID values, temperature offset and weight offset.',
+    text: "The heater's PID values, the temperature offset and the weight offset.",
+  },
+  {
+    img: profiles, title: 'Profiles',
+    alt: 'Profiles page listing saved pressure profiles with a graph of the selected one.',
+    text: 'Pressure profiles stored on the machine. Pick one to see its graph, then use, edit, copy or delete it, or start a new one from a template.',
+  },
+  {
+    img: dark, title: 'Dark mode',
+    alt: 'The brew page in dark mode.',
+    text: 'One switch on the Defaults page. Each browser remembers its own choice.',
+  },
+];
+---
+<Base
+  title="The touchscreen"
+  description="Discreet's 7 inch touchscreen for the Gaggia Classic: live pressure, weight and temperature, a shot graph, settings and a pressure profile editor. The same pages work in any browser."
+>
+  <PageHead
+    eyebrow="Touchscreen"
+    title="A 7 inch screen for your machine"
+    lede="The touchscreen runs on a Waveshare ESP32-S3 Touch LCD 7B and talks to the machine over Wi-Fi. You don't need it: the machine's own web page has the same pages."
+  />
+
+  <section class="wrap">
+    <div class="grid grid-2">
+      {shots.map((s) => (
+        <figure class="card">
+          <Image src={s.img} alt={s.alt} widths={[560, 900]} sizes="(min-width: 700px) 540px, 100vw" class="shot" />
+          <h3 style="margin-top:1rem">{s.title}</h3>
+          <p class="muted" style="margin:0">{s.text}</p>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section narrow">
+    <article class="prose">
+      <h2>What you need</h2>
+      <ul>
+        <li>A Waveshare ESP32-S3 Touch LCD 7B (7 inch, 1024 x 600).</li>
+        <li>A machine running Discreet version 2, on the same Wi-Fi network.</li>
+        <li>The Arduino IDE with Waveshare's ESP32 XIP board package, version 3.1.1.</li>
+        <li>The screen libraries (LVGL 8.4.0 with its settings file, ArduinoJson 7.4.3 and the Waveshare drivers), shared as a zip on the <a href={links.discord} rel="noopener">Discord</a>.</li>
+      </ul>
+      <p>Machine still on version 1? Use the screen's <code>v1-compatible</code> tag. It has everything except the alert pop-ups.</p>
+      <p>Build steps and board settings are in the <a href={links.screen} rel="noopener">Screen_Discreet repository</a>. After the first upload over USB, the screen updates over Wi-Fi as <code>discreet-screen</code>.</p>
+    </article>
+  </section>
+</Base>

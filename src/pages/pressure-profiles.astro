@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import profiles from '../assets/profiles.png';
+import editor from '../assets/editor.png';
+import step from '../assets/step.png';
+
+const example = `{
+  "name": "Bloom 10 to 7",
+  "temperatureC": 93,
+  "stopAtWeightG": 30,
+  "atWeight": "rampDown",
+  "steps": [
+    {"name": "Pre-infusion", "pressureBar": 3, "seconds": 8, "untilPressureBar": 3},
+    {"name": "Bloom", "pump": "off", "seconds": 5},
+    {"pressureBar": 10, "seconds": 5, "transition": "ramp"},
+    {"pressureBar": 7, "seconds": 5, "transition": "ramp", "untilWeightG": 25}
+  ]
+}`;
+---
+<Base
+  title="Pressure profiles"
+  description="How pressure profiling works on Discreet for the Gaggia Classic: up to 20 steps that jump or ramp to a pressure, pause the pump, and end early on pressure or weight. Blooming, lever, turbo and simple templates included."
+>
+  <PageHead
+    eyebrow="Pressure profiles"
+    title="Shape every shot"
+    lede="A profile is a list of steps the pump follows. Build one on the touchscreen or your phone, or start from a template, and the machine runs it with all its safety checks still on."
+  />
+
+  <section class="wrap">
+    <div class="grid grid-3">
+      <figure class="card">
+        <Image src={profiles} alt="The Profiles page, listing saved profiles with a graph of the selected one." widths={[480, 800]} sizes="(min-width: 960px) 350px, 100vw" class="shot" />
+        <figcaption>Pick a profile to see its graph.</figcaption>
+      </figure>
+      <figure class="card">
+        <Image src={editor} alt="The profile editor, with the profile's name, temperature, stop weight and its list of steps." widths={[480, 800]} sizes="(min-width: 960px) 350px, 100vw" class="shot" />
+        <figcaption>The editor: name, temperature, stop weight and steps.</figcaption>
+      </figure>
+      <figure class="card">
+        <Image src={step} alt="The step panel, setting one step's pressure, time and early-end conditions." widths={[480, 800]} sizes="(min-width: 960px) 350px, 100vw" class="shot" />
+        <figcaption>Editing a single step.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section narrow">
+    <article class="prose">
+      <h2>How a profile works</h2>
+      <ul>
+        <li><strong>Up to 20 steps.</strong> Each step either aims for a pressure or turns the pump off (a bloom), for a set time.</li>
+        <li><strong>Jump or ramp.</strong> A step can jump straight to its pressure, or ramp to it in a straight line from the step before.</li>
+        <li><strong>End early.</strong> A step can finish as soon as the pressure, or the weight in the cup, reaches a value.</li>
+        <li><strong>Its own temperature and stop weight.</strong> Each profile sets its brew temperature and the weight to stop at.</li>
+        <li><strong>Dump or ramp down.</strong> At the stop weight, the pump stops and the release valve opens. Or the pressure ramps down instead.</li>
+        <li><strong>Holds the last step</strong> until the weight stop or the 90 second limit.</li>
+      </ul>
+      <p>The machine checks every profile before it uses it. If one is refused, the screen says why, for example "step 3: pressure must be 1 to 12 bar". Overpressure, the no-pressure check and the 90 second limit stay on, whatever the profile says.</p>
+
+      <h2>Templates</h2>
+      <p>New profiles can start from four templates:</p>
+      <ul>
+        <li><strong>Blooming</strong>: a bloom, then 10 bar declining to 7.</li>
+        <li><strong>Lever</strong>: 9 bar, declining to 6, like a lever machine.</li>
+        <li><strong>Turbo</strong>: 6 bar for a fast shot with a long ratio.</li>
+        <li><strong>Simple</strong>: pre-infusion, then 9 bar.</li>
+      </ul>
+      <p><strong>Classic</strong> is always there too. It uses the pre-infusion, bloom and pressure settings from the Controls page.</p>
+
+      <h2>The file format</h2>
+      <p>Profiles are plain JSON files in the <code>profiles</code> folder on the SD card, named after the profile. You can write them by hand or share them with other people:</p>
+      <pre><code>{example}</code></pre>
+    </article>
+  </section>
+</Base>

@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { site, links, nav } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, ogImage, jsonLd } = Astro.props;
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const image = new URL(ogImage ?? '/og.png', site.url).toString();
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  logo: new URL('/favicon.png', site.url).toString(),
+  sameAs: [links.github, links.discord],
+};
+const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#eef0f3" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          <Image src={logo} alt="" width={40} height={40} class="pixel" loading="eager" />
+          <span>Discreet Coffee</span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <a class="nav-cta" href={links.discord} rel="noopener">Discord</a>
+        </nav>
+      </div>
+    </header>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const navEl = document.getElementById('site-nav');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        navEl?.classList.toggle('open', open);
+      });
+    </script>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-brand">Discreet Coffee</p>
+          <p class="muted">An open-source espresso machine controller, built on a Gaggia Classic Pro. Free to use, modify and share under GPL v3.</p>
+        </div>
+        <div>
+          <p class="footer-head">The project</p>
+          <ul>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/install">Install</a></li>
+            <li><a href="/beep-codes">Beep codes</a></li>
+            <li><a href="/faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head">Code and community</p>
+          <ul>
+            <li><a href={links.firmware} rel="noopener">Machine firmware (GitHub)</a></li>
+            <li><a href={links.screen} rel="noopener">Touchscreen (GitHub)</a></li>
+            <li><a href={links.discord} rel="noopener">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap muted small footer-note">
+        Not affiliated with Gaggia. Modifying a mains-powered espresso machine is at your own risk.
+      </div>
+    </footer>
+  </body>
+</html>
