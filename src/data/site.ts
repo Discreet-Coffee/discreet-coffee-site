@@ -4,7 +4,7 @@ export const site = {
   name: 'Discreet Coffee',
   tagline: 'Open-source ESP32 espresso controller for the Gaggia Classic',
   description:
-    'Discreet is an open-source ESP32 controller for the Gaggia Classic and most single boiler espresso machines: PID temperature control, pressure profiling, pre-infusion, bloom, brew by weight and a 7 inch touchscreen.',
+    'Discreet is a free, open-source Gaggia Classic mod: an ESP32 controller adding PID, pressure profiling, pre-infusion, bloom, brew by weight and a touchscreen.',
   url: 'https://discreetcoffee.co.uk',
 };
 

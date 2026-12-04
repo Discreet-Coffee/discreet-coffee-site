@@ -12,10 +12,11 @@ interface Props {
 }
 
 const { title, description, ogImage, jsonLd } = Astro.props;
-const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${site.name}`;
-const canonical = new URL(Astro.url.pathname, site.url).toString();
+// The address as visitors see it: Cloudflare serves /faq for faq.html, and / for index.html
+const path = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+const fullTitle = path === '/' ? title : `${title} | ${site.name}`;
+const canonical = new URL(path, site.url).toString();
 const image = new URL(ogImage ?? '/og.png', site.url).toString();
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const orgLd = {
   '@context': 'https://schema.org',

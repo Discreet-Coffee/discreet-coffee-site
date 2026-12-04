@@ -6,6 +6,11 @@ import { links } from '../data/site';
 // Plain-text answers are used for the FAQ structured data; html is what the page shows.
 const faqs = [
   {
+    q: 'What is Discreet?',
+    a: 'Discreet is a free, open-source mod for the Gaggia Classic and Gaggia Classic Pro. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
+    html: 'Discreet is a free, open-source mod for the <strong>Gaggia Classic</strong> and <strong>Gaggia Classic Pro</strong>. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
+  },
+  {
     q: 'Which espresso machines does Discreet work with?',
     a: 'Discreet was designed on a Gaggia Classic Pro and suits most single boiler machines.',
     html: 'Discreet was designed on a <strong>Gaggia Classic Pro</strong> and suits most single boiler machines.',
@@ -63,8 +68,8 @@ const jsonLd = {
 };
 ---
 <Base
-  title="FAQ"
-  description="Common questions about Discreet, the open-source ESP32 controller for the Gaggia Classic: compatible machines, cost, installing, brew by weight, pressure profiling and safety."
+  title="Gaggia Classic mod FAQ"
+  description="Questions about Discreet, the open-source Gaggia Classic mod: which machines it suits, cost, installing, brew by weight, pressure profiling and safety."
   jsonLd={jsonLd}
 >
   <PageHead title="Frequently asked questions" />
