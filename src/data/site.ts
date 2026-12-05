@@ -14,16 +14,17 @@ export const links = {
   firmware: 'https://github.com/Discreet-Coffee/Discreet_v2.0',
   firmwareV1: 'https://github.com/Discreet-Coffee/Discreet',
   screen: 'https://github.com/Discreet-Coffee/Screen_Discreet',
+  // The current release. When a new one comes out, change these three (the file names include the version)
+  release: 'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/tag/v2.1.2',
   fullFlash:
-    'https://github.com/Discreet-Coffee/Discreet_v2.0/raw/main/builds/Discreet_V2_full_flash_at_0x0.bin',
-  sdcard: 'https://github.com/Discreet-Coffee/Discreet_v2.0/tree/main/builds/sdcard_ready',
+    'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.1.2/Discreet_V2.1.2_full_flash_at_0x0.bin',
+  sdcard: 'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.1.2/Discreet_V2.1.2_sdcard.zip',
   esptool: 'https://espressif.github.io/esptool-js/',
-  provenTag: 'https://github.com/Discreet-Coffee/Discreet_v2.0/tree/v2.0-first-good-shot',
 };
 
 // Shown in a banner at the top of the Install page. Set to '' to hide it.
 export const status =
-  'Version 2 is in testing. The newest changes are on the author’s machine but not fully tested yet. For the last version proven on a machine, use the v2.0-first-good-shot tag.';
+  'Version 2.1.2 is the stable release, tested over many shots on the author’s machine. Edge cases may still turn up: if you find one, tell us on the Discord.';
 
 export const nav = [
   { href: '/features', label: 'Features' },

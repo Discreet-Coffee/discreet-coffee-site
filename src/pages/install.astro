@@ -9,7 +9,7 @@ const howTo = {
   name: 'Install the Discreet firmware on an ESP32 espresso controller',
   step: [
     { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 921600, connect, and program Discreet_V2_full_flash_at_0x0.bin at address 0x0.' },
-    { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32, copy the sdcard_ready files to it, and put your Wi-Fi name and password in config.json.' },
+    { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32, unzip the SD card files onto it, and put your Wi-Fi name and password in config.json.' },
     { '@type': 'HowToStep', name: 'Start the machine', text: 'Listen for 2 short beeps (Wi-Fi) then 1 short beep (SD card), then open http://discreet.local.' },
   ],
 };
@@ -27,7 +27,7 @@ const howTo = {
   <div class="narrow">
     {status && (
       <div class="notice">
-        <strong>Testing status.</strong> {status} <a href={links.provenTag} rel="noopener">View the tag</a>.
+        <strong>Current release.</strong> {status} <a href={links.release} rel="noopener">Release notes and downloads</a>.
       </div>
     )}
 
@@ -35,11 +35,11 @@ const howTo = {
       <li>
         <h3>Flash the firmware</h3>
         <p>Plug the ESP32 in by USB. In <strong>Chrome or Edge</strong>, open <a href={links.esptool} rel="noopener">esptool-js</a> and set the baud rate to <strong>921600</strong>. Click <strong>Connect</strong> and pick the port. If it won't connect, hold the BOOT button while connecting.</p>
-        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>.</p>
+        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.1.2_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>.</p>
       </li>
       <li>
         <h3>Prepare the SD card</h3>
-        <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Copy everything in <a href={links.sdcard} rel="noopener"><code>builds/sdcard_ready</code></a> to the root of the card.</p>
+        <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Unzip <a href={links.sdcard} rel="noopener"><code>Discreet_V2.1.2_sdcard.zip</code></a> onto the root of the card.</p>
         <p>Open <code>config.json</code> on the card in a text editor and put in your Wi-Fi name and password:</p>
         <pre><code>"wifiSsid": "YOUR_WIFI_NAME",
 "wifiPassword": "YOUR_WIFI_PASSWORD",</code></pre>
@@ -55,7 +55,7 @@ const howTo = {
 
     <article class="prose" style="margin-top:1.4rem">
       <h2>Updates</h2>
-      <p>Later firmware updates go over Wi-Fi using <code>Discreet_V2_app.bin</code>, with the hostname <code>Discreet</code> and the password <code>discreet</code>. The heater and pump switch off while an update runs.</p>
+      <p>Later firmware updates go over Wi-Fi using the <code>_app.bin</code> file from the <a href={links.release} rel="noopener">latest release</a>, with the hostname <code>Discreet</code> and the password <code>discreet</code>. The heater and pump switch off while an update runs.</p>
 
       <h2>Upgrading from version 1</h2>
       <p>Version 2 changed the machine's web addresses. Update the touchscreen and the SD card pages at the same time as the machine, or they won't connect. Your version 1 <code>config.json</code> still works.</p>

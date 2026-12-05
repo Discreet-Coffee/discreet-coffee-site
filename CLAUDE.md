@@ -11,7 +11,9 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 ## Where things are
 
 - `src/data/site.ts`: the site name, description, every outside link (Discord, GitHub,
-  firmware downloads), the testing-status banner, and the navigation. Change links here only.
+  firmware downloads: these point at the current GitHub Release, so update them, and the file
+  names on the Install page, when a new release is published),
+  the release banner on the Install page, and the navigation. Change links here only.
 - `src/data/beeps.ts`: the beep code table. Copied from `docs/beep_cheat_sheet.html` in
   Discreet-Coffee/Discreet_v2.0; keep the two in step.
 - `src/pages/`: one file per page. The file name is the URL.
