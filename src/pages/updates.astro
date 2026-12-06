@@ -11,12 +11,12 @@ import thumbBluetooth from '../assets/updates/reddit_bluetooth.jpg';
 // Newest first. Video headings are our own (the YouTube titles name other projects).
 const updates = [
   {
-    kind: 'reddit', title: 'The new touchscreen and a load cell in the drip tray', length: '3 min', thumb: thumbScreen,
+    kind: 'reddit', title: 'The new touchscreen and a load cell in the drip tray', length: '3 min', thumb: thumbScreen, pos: '35%',
     url: 'https://www.reddit.com/r/gaggiaclassic/comments/1y57wj2/not_so_discreet_mod_project_update/',
     text: 'The new touchscreen, and a load cell built into the drip tray. Discreet now knows the weight of what is in the cup by itself, so you get brew by weight without a scale sitting on the tray.',
   },
   {
-    kind: 'reddit', title: 'Brew by weight with a Bluetooth scale', length: '2 min', thumb: thumbBluetooth,
+    kind: 'reddit', title: 'Brew by weight with a Bluetooth scale', length: '2 min', thumb: thumbBluetooth, pos: '8%',
     url: 'https://www.reddit.com/r/gaggiaclassic/comments/1xe8xjp/discreet_mod_project_update/',
     text: 'Discreet now connects to a Bluetooth scale and stops the shot when the cup reaches your target weight.',
   },
@@ -54,7 +54,7 @@ const updates = [
         )}
         {u.kind === 'reddit' && (
           <a class="yt" href={u.url} rel="noopener" aria-label={`Watch on Reddit: ${u.title}`}>
-            <Image src={u.thumb} alt="" widths={[480, 760]} sizes="(max-width: 800px) 100vw, 760px" />
+            <Image src={u.thumb} alt="" widths={[480, 760]} sizes="(max-width: 800px) 100vw, 760px" style={`object-position: ${u.pos} center`} />
             <span class="yt-play" aria-hidden="true"></span>
           </a>
         )}

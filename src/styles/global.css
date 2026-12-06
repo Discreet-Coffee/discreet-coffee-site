@@ -55,6 +55,17 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--chip); padd
 .site-nav .nav-cta { background: var(--green); color: #fff; }
 .site-nav .nav-cta:hover { background: #358a3a; color: #fff; }
 .menu-btn { display: none; }
+/* Drop-down (Wiki): opens on hover or keyboard focus; tapping "Wiki" opens the Wiki page */
+.nav-drop { position: relative; }
+.drop-arrow { display: inline-block; margin-left: 0.4em; border: solid currentColor; border-width: 0 2px 2px 0; padding: 2.5px; transform: translateY(-2px) rotate(45deg); }
+.site-nav a.in-section { background: var(--chip); }
+.drop-menu {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 11rem; padding: 0.4rem; margin-top: 0.15rem;
+  background: var(--card); border-radius: var(--radius-sm); box-shadow: 0 6px 24px rgba(20, 30, 40, 0.14); z-index: 6;
+}
+.drop-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -0.5rem; height: 0.5rem; }
+.drop-menu a { display: block; border-radius: 10px; }
+.nav-drop:hover .drop-menu, .nav-drop:focus-within .drop-menu { display: block; }
 
 @media (max-width: 900px) {
   .js .menu-btn {
@@ -64,6 +75,13 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--chip); padd
   .js .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 0.8rem; }
   .js .site-nav.open { display: flex; }
   .site-nav a { padding: 0.65rem 1rem; }
+  /* In the phone menu the Wiki pages are always listed, indented under Wiki */
+  .drop-arrow { display: none; }
+  .site-nav .drop-top { display: block; }
+  .drop-menu, .nav-drop:hover .drop-menu, .nav-drop:focus-within .drop-menu {
+    display: block; position: static; box-shadow: none; padding: 0 0 0 1rem; margin: 0; background: none; min-width: 0;
+  }
+  .drop-menu::before { display: none; }
 }
 
 /* Buttons */
@@ -192,9 +210,15 @@ table.parts th:nth-child(4) { width: 110px; }
 .update h2 { font-size: 1.35rem; margin: 0 0 0.6em; }
 .update-meta { color: var(--dim); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.3em; }
 .yt, .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-sm); margin: 0 0 1em; }
-a.yt { aspect-ratio: auto; }
+/* Reddit stills are wider than 16:9: each card sets object-position to keep the machine in the frame */
 .yt { position: relative; padding: 0; overflow: hidden; cursor: pointer; background: #000; }
 .yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .yt-play { position: absolute; inset: 50% auto auto 50%; width: 72px; height: 50px; transform: translate(-50%, -50%); background: var(--red); border-radius: 12px; transition: transform 0.15s; }
 .yt-play::after { content: ''; position: absolute; left: 29px; top: 15px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { transform: translate(-50%, -50%) scale(1.08); }
+
+/* Wiki page */
+.wiki { display: grid; gap: 1.1rem; }
+.wiki-link { display: block; color: var(--ink); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+.wiki-link h2 { font-size: 1.35rem; margin: 0 0 0.35em; color: var(--blue-dark); }
+.wiki-link:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(20, 30, 40, 0.12); }

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+
+const pages = [
+  {
+    href: '/hardware', title: 'Hardware',
+    text: 'The complete parts list with prices and pictures, and where each part connects on the ESP32.',
+  },
+  {
+    href: '/install', title: 'Install',
+    text: 'Flash the firmware from your browser in three steps, prepare the SD card, and update over Wi-Fi after that.',
+  },
+  {
+    href: '/beep-codes', title: 'Beep codes',
+    text: 'What every beep means: the errors, the heads-ups and the good news, with what to do for each one.',
+  },
+];
+---
+<Base
+  title="Gaggia Classic mod wiki: parts, install and beep codes"
+  description="The Discreet Gaggia Classic mod wiki: the complete parts list and wiring, how to install the firmware from your browser, and what every beep code means."
+>
+  <PageHead
+    title="Wiki"
+    lede="Everything you need to build, install and run Discreet."
+  />
+
+  <div class="narrow wiki">
+    {pages.map((p) => (
+      <a class="card wiki-link" href={p.href}>
+        <h2>{p.title}</h2>
+        <p>{p.text}</p>
+      </a>
+    ))}
+    <p class="muted small">Stuck? Ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
+  </div>
+</Base>

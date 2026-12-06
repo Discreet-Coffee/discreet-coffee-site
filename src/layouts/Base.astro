@@ -62,7 +62,17 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
         </a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav id="site-nav" class="site-nav" aria-label="Main">
-          {nav.map((n) => (
+          {nav.map((n) => n.children ? (
+            <div class="nav-drop">
+              <a href={n.href} class:list={['drop-top', { 'in-section': n.children.some((c) => c.href === path) }]}
+                aria-current={path === n.href ? 'page' : undefined}>{n.label}<span class="drop-arrow" aria-hidden="true"></span></a>
+              <div class="drop-menu">
+                {n.children.map((c) => (
+                  <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a>
+                ))}
+              </div>
+            </div>
+          ) : (
             <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
           ))}
           <a class="nav-cta" href={links.discord} rel="noopener">Discord</a>
@@ -93,6 +103,7 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
           <p class="footer-head">The project</p>
           <ul>
             <li><a href="/features">Features</a></li>
+            <li><a href="/wiki">Wiki</a></li>
             <li><a href="/install">Install</a></li>
             <li><a href="/beep-codes">Beep codes</a></li>
             <li><a href="/updates">Update videos</a></li>

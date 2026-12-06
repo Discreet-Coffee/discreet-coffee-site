@@ -26,13 +26,20 @@ export const links = {
 export const status =
   'Version 2.1.2 is the stable release, tested over many shots on the author’s machine. Edge cases may still turn up: if you find one, tell us on the Discord.';
 
-export const nav = [
+// The top menu. An item with children shows them in a drop-down (and on its own page).
+export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
+export const nav: NavItem[] = [
   { href: '/features', label: 'Features' },
   { href: '/touchscreen', label: 'Touchscreen' },
   { href: '/pressure-profiles', label: 'Profiles' },
-  { href: '/hardware', label: 'Hardware' },
-  { href: '/install', label: 'Install' },
-  { href: '/beep-codes', label: 'Beep codes' },
+  {
+    href: '/wiki', label: 'Wiki',
+    children: [
+      { href: '/hardware', label: 'Hardware' },
+      { href: '/install', label: 'Install' },
+      { href: '/beep-codes', label: 'Beep codes' },
+    ],
+  },
   { href: '/updates', label: 'Updates' },
   { href: '/faq', label: 'FAQ' },
 ];
