@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
+import pcbPhoto from '../assets/pcb.jpg';
 
 // Plain-text answers are used for the FAQ structured data; html is what the page shows.
 const faqs = [
@@ -32,6 +34,7 @@ const faqs = [
   },
   {
     q: 'Is there a PCB, or do I have to wire it all by hand?',
+    img: { src: pcbPhoto, alt: 'The Discreet PCB with the ESP32, micro SD card adapter, MAX6675 thermocouple module, AC dimmer module and power converter plugged in, plus screw terminals, a buzzer and a transistor soldered on.' },
     a: 'There is a Discreet PCB. Think of it as a custom perfboard: the modules plug straight into it and connect to each other through the board, with no cables between them, and a few components are soldered directly onto it. You can have it made by PCBWay or JLCPCB. It makes Discreet much easier to build, and easier to look after: a module can be unplugged and swapped without rewiring. The PCB files are shared on the Discord.',
     html: 'There’s a Discreet PCB. Think of it as a custom perfboard: the modules plug straight into it and connect to each other through the board, with no cables between them, and a few components are soldered directly onto it. You can have it made by <strong>PCBWay</strong> or <strong>JLCPCB</strong>. It makes Discreet much easier to build, and easier to look after: a module can be unplugged and swapped without rewiring. The PCB files are on the <a href="/discord" rel="noopener">Discord</a>, and the parts are on the <a href="/hardware">hardware page</a>.',
   },
@@ -83,6 +86,7 @@ const jsonLd = {
       <details open={i === 0}>
         <summary>{f.q}</summary>
         <p style="margin:0" set:html={f.html} />
+        {f.img && <Image class="faq-img" src={f.img.src} alt={f.img.alt} widths={[480, 884]} sizes="(max-width: 800px) 100vw, 700px" />}
       </details>
     ))}
   </div>

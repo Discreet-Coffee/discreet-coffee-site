@@ -222,3 +222,6 @@ table.parts th:nth-child(4) { width: 110px; }
 .wiki-link { display: block; color: var(--ink); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
 .wiki-link h2 { font-size: 1.35rem; margin: 0 0 0.35em; color: var(--blue-dark); }
 .wiki-link:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(20, 30, 40, 0.12); }
+
+/* FAQ answer photo */
+.faq-img { display: block; width: 100%; max-width: 560px; height: auto; margin: 1rem 0 0.2rem; border-radius: var(--radius-sm); }
