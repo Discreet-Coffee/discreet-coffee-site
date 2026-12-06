@@ -5,16 +5,18 @@ import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
 import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
 import thumbIntro from '../assets/updates/g4uoNDZneng.jpg';
+import thumbScreen from '../assets/updates/reddit_screen.jpg';
+import thumbBluetooth from '../assets/updates/reddit_bluetooth.jpg';
 
 // Newest first. Video headings are our own (the YouTube titles name other projects).
 const updates = [
   {
-    kind: 'reddit', title: 'The new touchscreen and a load cell in the drip tray',
+    kind: 'reddit', title: 'The new touchscreen and a load cell in the drip tray', length: '3 min', thumb: thumbScreen,
     url: 'https://www.reddit.com/r/gaggiaclassic/comments/1y57wj2/not_so_discreet_mod_project_update/',
     text: 'The new touchscreen, and a load cell built into the drip tray. Discreet now knows the weight of what is in the cup by itself, so you get brew by weight without a scale sitting on the tray.',
   },
   {
-    kind: 'reddit', title: 'Brew by weight with a Bluetooth scale',
+    kind: 'reddit', title: 'Brew by weight with a Bluetooth scale', length: '2 min', thumb: thumbBluetooth,
     url: 'https://www.reddit.com/r/gaggiaclassic/comments/1xe8xjp/discreet_mod_project_update/',
     text: 'Discreet now connects to a Bluetooth scale and stops the shot when the cup reaches your target weight.',
   },
@@ -42,7 +44,7 @@ const updates = [
   <div class="narrow updates">
     {updates.map((u) => (
       <article class="card update">
-        <p class="update-meta">{u.kind === 'video' ? `YouTube · ${u.date} · ${u.length}` : 'Reddit update'}</p>
+        <p class="update-meta">{u.kind === 'video' ? `YouTube · ${u.date} · ${u.length}` : `Reddit video · ${u.length}`}</p>
         <h2>{u.title}</h2>
         {u.kind === 'video' && (
           <button class="yt" type="button" data-id={u.id} aria-label={`Play video: ${u.title}`}>
@@ -50,9 +52,15 @@ const updates = [
             <span class="yt-play" aria-hidden="true"></span>
           </button>
         )}
+        {u.kind === 'reddit' && (
+          <a class="yt" href={u.url} rel="noopener" aria-label={`Watch on Reddit: ${u.title}`}>
+            <Image src={u.thumb} alt="" widths={[480, 760]} sizes="(max-width: 800px) 100vw, 760px" />
+            <span class="yt-play" aria-hidden="true"></span>
+          </a>
+        )}
         <p>{u.text}</p>
         <a class="btn" href={u.kind === 'video' ? `https://www.youtube.com/watch?v=${u.id}` : u.url} rel="noopener">
-          {u.kind === 'video' ? 'Watch on YouTube' : 'Read on Reddit'}
+          {u.kind === 'video' ? 'Watch on YouTube' : 'Watch on Reddit'}
         </a>
       </article>
     ))}
