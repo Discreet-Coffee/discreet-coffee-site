@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
+import thumbIntro from '../assets/updates/g4uoNDZneng.jpg';
+
+// Newest first. Video headings are our own (the YouTube titles name other projects).
+const updates = [
+  {
+    kind: 'reddit', title: 'The new touchscreen and a load cell in the drip tray',
+    url: 'https://www.reddit.com/r/gaggiaclassic/comments/1y57wj2/not_so_discreet_mod_project_update/',
+    text: 'The new touchscreen, and a load cell built into the drip tray. Discreet now knows the weight of what is in the cup by itself, so you get brew by weight without a scale sitting on the tray.',
+  },
+  {
+    kind: 'reddit', title: 'Brew by weight with a Bluetooth scale',
+    url: 'https://www.reddit.com/r/gaggiaclassic/comments/1xe8xjp/discreet_mod_project_update/',
+    text: 'Discreet now connects to a Bluetooth scale and stops the shot when the cup reaches your target weight.',
+  },
+  {
+    kind: 'video', title: 'Build guide: fitting Discreet to a Gaggia Classic', date: 'May 2026', length: '21 min',
+    id: 'FmgrnBuETBQ', thumb: thumbBuild,
+    text: 'A walk-through of installing Discreet in a Gaggia Classic: an ESP32 controller and common off-the-shelf parts, wired in tidily to give PID temperature control and pressure profiling without a bird’s nest of wiring. This video shows version 1.',
+  },
+  {
+    kind: 'video', title: 'Introducing the Discreet mod', date: 'March 2026', length: '18 min',
+    id: 'g4uoNDZneng', thumb: thumbIntro,
+    text: 'A first look at Discreet: a Gaggia Classic mod built around an ESP32 and common off-the-shelf parts. It adds PID temperature control and pressure profiling, and the code is easy to change if you want to add your own features. This video shows version 1.',
+  },
+];
+---
+<Base
+  title="Gaggia Classic mod update videos"
+  description="Videos and project updates for the Discreet Gaggia Classic mod: the build guide, the first look, Bluetooth scale brew by weight and the new touchscreen."
+>
+  <PageHead
+    title="Update videos"
+    lede="How Discreet has grown, newest first. For day-to-day news, join the Discord."
+  />
+
+  <div class="narrow updates">
+    {updates.map((u) => (
+      <article class="card update">
+        <p class="update-meta">{u.kind === 'video' ? `YouTube · ${u.date} · ${u.length}` : 'Reddit update'}</p>
+        <h2>{u.title}</h2>
+        {u.kind === 'video' && (
+          <button class="yt" type="button" data-id={u.id} aria-label={`Play video: ${u.title}`}>
+            <Image src={u.thumb} alt="" widths={[480, 760]} sizes="(max-width: 800px) 100vw, 760px" />
+            <span class="yt-play" aria-hidden="true"></span>
+          </button>
+        )}
+        <p>{u.text}</p>
+        <a class="btn" href={u.kind === 'video' ? `https://www.youtube.com/watch?v=${u.id}` : u.url} rel="noopener">
+          {u.kind === 'video' ? 'Watch on YouTube' : 'Read on Reddit'}
+        </a>
+      </article>
+    ))}
+    <p class="muted small">More questions? Ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
+  </div>
+
+  <script>
+    // The video only loads from YouTube once someone presses play
+    document.querySelectorAll<HTMLButtonElement>('.yt').forEach((b) => {
+      b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1`;
+        f.title = b.getAttribute('aria-label') ?? 'Video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.className = 'yt-frame';
+        b.replaceWith(f);
+      });
+    });
+  </script>
+</Base>

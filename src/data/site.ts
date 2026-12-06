@@ -33,5 +33,6 @@ export const nav = [
   { href: '/hardware', label: 'Hardware' },
   { href: '/install', label: 'Install' },
   { href: '/beep-codes', label: 'Beep codes' },
+  { href: '/updates', label: 'Updates' },
   { href: '/faq', label: 'FAQ' },
 ];
