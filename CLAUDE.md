@@ -22,6 +22,9 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 - `src/styles/global.css`: all styles. Colours match the machine's touchscreen UI.
 - `src/assets/`: screenshots (Astro resizes them and makes WebP versions at build time).
 - `public/`: copied as is. `_redirects` holds the short links (`/discord`, `/github`).
+- `functions/api/contact.js`: the contact form handler (a Cloudflare Pages Function). It emails
+  messages through Resend, using `RESEND_API_KEY` and `CONTACT_TO` set in Cloudflare (Settings >
+  Variables and secrets). Never put the key or the owner's email address in the repo.
 
 ## Rules
 

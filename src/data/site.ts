@@ -42,4 +42,5 @@ export const nav: NavItem[] = [
   },
   { href: '/updates', label: 'Updates' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/contact', label: 'Contact' },
 ];

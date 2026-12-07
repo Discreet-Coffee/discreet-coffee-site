@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+
+// Must match REASONS in functions/api/contact.js
+const reasons = ['Group buy', 'PCB', 'Help with a build', 'Other'];
+---
+<Base
+  title="Contact Discreet: group buys, PCBs and help"
+  description="Get in touch about the Discreet Gaggia Classic mod: join a group buy, ask about the PCB, or get help with your build. Messages go straight to the developer."
+>
+  <PageHead
+    title="Contact"
+    lede="Want to join a group buy, ask about the PCB, or need a hand with your build? Send a message and you'll get a reply by email."
+  />
+
+  <div class="narrow">
+    <div id="contactSent" class="notice notice-green" hidden>
+      <strong>Thanks, your message has been sent.</strong> You'll get a reply at the email address you gave.
+    </div>
+    <div id="contactError" class="notice notice-red" hidden>
+      <strong>Your message didn't send.</strong> <span id="contactErrorText"></span>
+    </div>
+
+    <form class="prose contact-form" method="post" action="/api/contact">
+      <label>Your name
+        <input name="name" required maxlength="100" autocomplete="name" />
+      </label>
+      <label>Your email
+        <input name="email" type="email" required maxlength="200" autocomplete="email" />
+      </label>
+      <label>What's it about?
+        <select name="reason" required>
+          {reasons.map((r) => <option>{r}</option>)}
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" required maxlength="5000" rows="7"></textarea>
+      </label>
+      <!-- Spam trap: hidden from people, bots fill it in -->
+      <label class="trap" aria-hidden="true">Website
+        <input name="website" tabindex="-1" autocomplete="off" />
+      </label>
+      <button class="btn btn-blue" type="submit">Send message</button>
+      <p class="muted small">Your details are only used to reply to you. For quick questions, the <a href={links.discord} rel="noopener">Discord</a> is often faster.</p>
+    </form>
+  </div>
+
+  <script>
+    const q = new URLSearchParams(location.search);
+    const errors: Record<string, string> = {
+      fields: 'Please fill in every box, with a real email address.',
+      send: `Something went wrong sending it. Please try again, or ask on the Discord.`,
+      setup: 'The contact form is not set up yet. Please ask on the Discord for now.',
+      form: 'Please try again.',
+    };
+    if (q.get('sent')) document.getElementById('contactSent')!.hidden = false;
+    const e = q.get('error');
+    if (e) {
+      document.getElementById('contactErrorText')!.textContent = errors[e] ?? errors.form;
+      document.getElementById('contactError')!.hidden = false;
+    }
+  </script>
+</Base>
