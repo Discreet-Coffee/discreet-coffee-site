@@ -70,7 +70,7 @@ export const partGroups: PartGroup[] = [
     title: 'Load cell',
     parts: [
       { name: '1 kg load cell and HX711 board', qty: '1', priceUsd: 1.0, photo: loadCell },
-      { name: 'Flat ribbon wire', detail: 'For the load cell: runs from the load cell under the drip tray up into the machine. Not essential, but it keeps the wiring tidy', photo: flatWire },
+      { name: 'Flat ribbon wire', detail: 'For the load cell: runs from the load cell under the drip tray up into the machine. Not essential, but it keeps the wiring tidy', qty: '1', priceUsd: 1.0, photo: flatWire },
     ],
   },
   {
