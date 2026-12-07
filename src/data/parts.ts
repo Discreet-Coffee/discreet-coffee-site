@@ -55,7 +55,7 @@ export const partGroups: PartGroup[] = [
       { name: 'MAX6675 module and K-type thermocouple', detail: 'M4 thread for the Gaggia Classic Pro', qty: '1', priceUsd: 1.93, photo: max6675 },
       { name: 'Solid state relay', detail: 'SSR-40DA', qty: '1', priceUsd: 4.02, photo: ssr },
       { name: 'AC dimmer module, 1 channel', detail: '4 A, 400 V', qty: '1', priceUsd: 4.97, photo: dimmer },
-      { name: 'Pressure sensor (transmitter)', detail: '1/8" NPT, 0 to 1.2 MPa (12 bar), 0 to 3.3 V output', qty: '1', priceUsd: 11.12, photo: pressureSensor },
+      { name: 'Pressure sensor (transmitter)', detail: 'G1/8 thread, 0 to 1.2 MPa (12 bar), 5 V supply, 0 to 3.3 V output (this exact type only)', qty: '1', priceUsd: 11.12, photo: pressureSensor },
       { name: 'SD card module', detail: '"TF card" module', qty: '1', priceUsd: 1.0, photo: sdModule },
       { name: 'SD card', detail: '32 GB or smaller', priceUsd: 3.0, photo: sdCard },
       { name: '1 kg load cell and HX711 board', qty: '1', priceUsd: 1.0, photo: loadCell },

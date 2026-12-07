@@ -37,6 +37,14 @@ const gpio = [
       <p>Everything for one complete build: the controller, the touchscreen, the plumbing and the wiring. Prices are a guide, in US dollars. About <strong>${Math.round(totalUsd)}</strong> in total.</p>
     </article>
 
+    <div class="notice notice-red">
+      <strong>The pressure sensor must be this exact type:</strong> 0 to 1.2 MPa (12 bar), with a <strong>0 to 3.3 V output</strong>. Sellers offer the same sensor with other outputs (0.5 to 4.5 V, 0 to 5 V, 1 to 5 V), so pick the 3.3 V option when you order. Any other output gives wrong pressure readings, and more than 3.3 V can damage the ESP32.
+    </div>
+
+    <div class="notice">
+      <strong>Check every listing before you buy.</strong> Products change all the time, and the same name can come with different threads, voltages or pin layouts. Check the thread type in particular: the pressure sensor here is <strong>G1/8</strong>, which is not the same as 1/8" NPT, so make sure it matches your fittings.
+    </div>
+
     {partGroups.map((g) => (
       <section class="parts-group">
         <h3>{g.title}</h3>
