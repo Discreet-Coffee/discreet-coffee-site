@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import { links } from '../data/site';
 import { partGroups, totalUsd } from '../data/parts';
 import esp32Pins from '../assets/parts/esp32_pins.png';
+import pcbPhoto from '../assets/pcb.jpg';
 
 const gpio = [
   ['SD card CS / MOSI / MISO / SCK', '32 / 25 / 26 / 33'],
@@ -57,6 +58,15 @@ const gpio = [
       </section>
     ))}
     <p class="parts-total">Total, guide price: <strong>${totalUsd.toFixed(2)}</strong></p>
+
+    <article class="prose">
+      <h2>The Discreet PCB</h2>
+      <p>The modules plug straight into the Discreet PCB and connect through the board, with no cables between them. A few small parts (the screw terminals, buzzer, transistor and capacitor) are soldered directly onto it.</p>
+      <Image class="faq-img" src={pcbPhoto} alt="The Discreet PCB with the ESP32, micro SD card adapter, MAX6675 thermocouple module, AC dimmer module and power converter plugged in, plus screw terminals, a buzzer and a transistor soldered on." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
+      <h3>Getting one</h3>
+      <p><strong>Ask on the <a href={links.discord} rel="noopener">Discord</a> first.</strong> PCB makers sell boards in batches, so someone may well have a spare they can post to you.</p>
+      <p>Otherwise, get the Gerber files (the PCB design) from the Discord and order the board from <strong>PCBWay</strong> or <strong>JLCPCB</strong>: upload the files on their website and they make and post the boards.</p>
+    </article>
 
     <figure class="pins-figure">
       <Image src={esp32Pins} alt="ESP32 DevKit pin layout: EN, VP, VN, D34, D35, D32, D33, D25, D26, D27, D14, D12, D13, GND, VIN down one side; D23, D22, TX0, RX0, D21, G19, D18, D5, TX2, RTX, D4, D2, D15, GND, 3V3 down the other" width={220} />
