@@ -11,6 +11,7 @@ import pressureSensor from '../assets/parts/pressure_sensor.png';
 import sdModule from '../assets/parts/sd_module.png';
 import sdCard from '../assets/parts/sd_card.png';
 import loadCell from '../assets/parts/load_cell.png';
+import flatWire from '../assets/parts/flat_wire.jpg';
 import relay from '../assets/parts/relay.png';
 import buzzer from '../assets/parts/buzzer.png';
 import transistor from '../assets/parts/transistor.png';
@@ -38,7 +39,7 @@ export interface Part {
   name: string;
   detail?: string;    // the variant to buy, or a note
   qty?: string;       // blank where the sheet gives none
-  priceUsd: number;   // guide price
+  priceUsd?: number;  // guide price; left out where we have none (shown as a dash, not in the total)
   photo: ImageMetadata;
 }
 
@@ -59,6 +60,7 @@ export const partGroups: PartGroup[] = [
       { name: 'SD card module', detail: '"TF card" module', qty: '1', priceUsd: 1.0, photo: sdModule },
       { name: 'SD card', detail: '32 GB or smaller', priceUsd: 3.0, photo: sdCard },
       { name: '1 kg load cell and HX711 board', qty: '1', priceUsd: 1.0, photo: loadCell },
+      { name: 'Flat ribbon wire', detail: 'For the load cell: runs from the load cell under the drip tray up into the machine. Not essential, but it keeps the wiring tidy', photo: flatWire },
       { name: '3 V relay module', priceUsd: 2.0, photo: relay },
       { name: '3 V active buzzer', qty: '1', priceUsd: 1.5, photo: buzzer },
       { name: 'Transistor', detail: 'PN2222', qty: '1', priceUsd: 1.1, photo: transistor },
@@ -111,4 +113,4 @@ export const partGroups: PartGroup[] = [
   },
 ];
 
-export const totalUsd = partGroups.reduce((sum, g) => sum + g.parts.reduce((s, p) => s + p.priceUsd, 0), 0);
+export const totalUsd = partGroups.reduce((sum, g) => sum + g.parts.reduce((s, p) => s + (p.priceUsd ?? 0), 0), 0);

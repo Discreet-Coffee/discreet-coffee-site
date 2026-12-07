@@ -57,7 +57,7 @@ const gpio = [
                   <td class="photo"><Image src={p.photo} alt="" width={64} height={64} densities={[1, 2]} /></td>
                   <td><strong>{p.name}</strong>{p.detail && <span class="detail">{p.detail}</span>}</td>
                   <td class="qty">{p.qty ?? ''}</td>
-                  <td class="num">${p.priceUsd.toFixed(2)}</td>
+                  <td class="num">{p.priceUsd === undefined ? '–' : `${p.priceUsd.toFixed(2)}`}</td>
                 </tr>
               ))}
             </tbody>
