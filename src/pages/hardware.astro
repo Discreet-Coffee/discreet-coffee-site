@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import { Image } from 'astro:assets';
 import { links } from '../data/site';
 import { partGroups, totalUsd } from '../data/parts';
-import esp32Pins from '../assets/parts/esp32_pins.png';
+import esp32Pins from '../assets/parts/esp32_pins.jpg';
 import pcbPhoto from '../assets/pcb.jpg';
 
 const gpio = [
@@ -69,7 +69,7 @@ const gpio = [
     </article>
 
     <figure class="pins-figure">
-      <Image src={esp32Pins} alt="ESP32 DevKit pin layout: EN, VP, VN, D34, D35, D32, D33, D25, D26, D27, D14, D12, D13, GND, VIN down one side; D23, D22, TX0, RX0, D21, G19, D18, D5, TX2, RTX, D4, D2, D15, GND, 3V3 down the other" width={220} />
+      <Image src={esp32Pins} alt="ESP32 DevKit pin layout: EN, VP, VN, D34, D35, D32, D33, D25, D26, D27, D14, D12, D13, GND, VIN down one side; D23, D22, TX0, RX0, D21, G19, D18, D5, TX2 (17), RX2 (16), D4, D2, D15, GND, 3V3 down the other" width={220} />
       <figcaption>The ESP32 board to buy: EN and VIN at one end, D23 and 3V3 at the other.</figcaption>
     </figure>
 
