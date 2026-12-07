@@ -12,6 +12,7 @@ import sdModule from '../assets/parts/sd_module.png';
 import sdCard from '../assets/parts/sd_card.png';
 import loadCell from '../assets/parts/load_cell.png';
 import flatWire from '../assets/parts/flat_wire.jpg';
+import pcb from '../assets/parts/pcb_v2.jpg';
 import relay from '../assets/parts/relay.png';
 import buzzer from '../assets/parts/buzzer.png';
 import transistor from '../assets/parts/transistor.png';
@@ -52,6 +53,7 @@ export const partGroups: PartGroup[] = [
   {
     title: 'Controller electronics',
     parts: [
+      { name: 'Discreet PCB', detail: 'Cost varies: ask on the Discord for a spare, or order one from PCBWay or JLCPCB with the Gerber files from the Discord', qty: '1', priceUsd: 10.0, photo: pcb },
       { name: 'ESP32 DevKit (ESP-WROOM-32)', detail: 'The version with EN and VIN at one end and D23 and 3V3 at the other. Match the pin layout shown below.', qty: '1', priceUsd: 8.02, photo: esp32 },
       { name: 'MAX6675 module and K-type thermocouple', detail: 'M4 thread for the Gaggia Classic Pro', qty: '1', priceUsd: 1.93, photo: max6675 },
       { name: 'Solid state relay', detail: 'SSR-40DA', qty: '1', priceUsd: 4.02, photo: ssr },
