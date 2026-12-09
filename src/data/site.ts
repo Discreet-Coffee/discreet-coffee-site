@@ -15,16 +15,19 @@ export const links = {
   firmwareV1: 'https://github.com/Discreet-Coffee/Discreet',
   screen: 'https://github.com/Discreet-Coffee/Screen_Discreet',
   // The current release. When a new one comes out, change these three (the file names include the version)
-  release: 'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/tag/v2.1.2',
+  release: 'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/tag/v2.2.1',
   fullFlash:
-    'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.1.2/Discreet_V2.1.2_full_flash_at_0x0.bin',
-  sdcard: 'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.1.2/Discreet_V2.1.2_sdcard.zip',
+    'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.2.1/Discreet_V2.2.1_full_flash_at_0x0.bin',
+  sdcard: 'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.2.1/Discreet_V2.2.1_sdcard.zip',
+  screenFullFlash:
+    'https://github.com/Discreet-Coffee/Screen_Discreet/releases/download/v1.3.1/Screen_Discreet_V1.3.1_full_flash_at_0x0.bin',
+  screenRelease: 'https://github.com/Discreet-Coffee/Screen_Discreet/releases/tag/v1.3.1',
   esptool: 'https://espressif.github.io/esptool-js/',
 };
 
 // Shown in a banner at the top of the Install page. Set to '' to hide it.
 export const status =
-  'Version 2.1.2 is the stable release, tested over many shots on the author’s machine. Edge cases may still turn up: if you find one, tell us on the Discord.';
+  'Version 2.2.1 adds the machine’s own Wi-Fi: no editing on the SD card, and the Wi-Fi is set from the touchscreen. Version 2.1.2 was tested over many shots on the author’s machine; 2.2.1 has had less testing. If you find a problem, tell us on the Discord.';
 
 // The top menu. An item with children shows them in a drop-down (and on its own page).
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };

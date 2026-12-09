@@ -9,7 +9,7 @@ const howTo = {
   name: 'Install the Discreet firmware on an ESP32 espresso controller',
   step: [
     { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 921600, connect, and program Discreet_V2_full_flash_at_0x0.bin at address 0x0.' },
-    { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32, unzip the SD card files onto it, and put your Wi-Fi name and password in config.json.' },
+    { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32 and unzip the SD card files onto it. Nothing needs editing.' },
     { '@type': 'HowToStep', name: 'Start the machine', text: 'Listen for 2 short beeps (Wi-Fi) then 1 short beep (SD card), then open http://discreet.local.' },
   ],
 };
@@ -35,21 +35,23 @@ const howTo = {
       <li>
         <h3>Flash the firmware</h3>
         <p>Plug the ESP32 in by USB. In <strong>Chrome or Edge</strong>, open <a href={links.esptool} rel="noopener">esptool-js</a> and set the baud rate to <strong>921600</strong>. Click <strong>Connect</strong> and pick the port. If it won't connect, hold the BOOT button while connecting.</p>
-        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.1.2_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>.</p>
+        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.2.1_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>.</p>
       </li>
       <li>
         <h3>Prepare the SD card</h3>
-        <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Unzip <a href={links.sdcard} rel="noopener"><code>Discreet_V2.1.2_sdcard.zip</code></a> onto the root of the card.</p>
-        <p>Open <code>config.json</code> on the card in a text editor and put in your Wi-Fi name and password:</p>
-        <pre><code>"wifiSsid": "YOUR_WIFI_NAME",
-"wifiPassword": "YOUR_WIFI_PASSWORD",</code></pre>
-        <p>The other values are the defaults, and you can change them later from the web page. A version 1 <code>config.json</code> also works as it is.</p>
-        <p class="muted small"><strong>When you update the web pages later, don't copy <code>config.json</code> again.</strong> It would replace your Wi-Fi details with the placeholders.</p>
+        <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Unzip <a href={links.sdcard} rel="noopener"><code>Discreet_V2.2.1_sdcard.zip</code></a> onto the root of the card. You don't need to edit anything: the Wi-Fi is set once the machine is running.</p>
+        <p>The settings in <code>config.json</code> are the defaults, and you can change them later from the web page. A version 1 <code>config.json</code> also works as it is.</p>
+        <p class="muted small"><strong>When you update the web pages later, don't copy <code>config.json</code> again.</strong> It would wipe your Wi-Fi details and settings.</p>
       </li>
       <li>
         <h3>Start the machine</h3>
-        <p>A normal start sounds <strong>2 short beeps</strong> (Wi-Fi connected), then <strong>1 short beep</strong> (SD card found). Open <a href="http://discreet.local" rel="nofollow"><code>http://discreet.local</code></a> on a phone or computer on the same Wi-Fi. If that doesn't load, use the IP address shown on the serial monitor (115200 baud).</p>
-        <p>Hear two long beeps instead? That's an error code. Look it up in the <a href="/beep-codes">beep code list</a>.</p>
+        <p>With no Wi-Fi set, the machine runs its own Wi-Fi network, <strong>Discreet Coffee</strong> (password <code>discreetcoffee</code>). Everything works on it.</p>
+        <ul>
+          <li><strong>With the touchscreen:</strong> it joins Discreet Coffee by itself. Go to <strong>Defaults, WI-FI, MACHINE WI-FI</strong>, tap your network and type the password. The machine and the screen both move to your Wi-Fi.</li>
+          <li><strong>With a phone:</strong> join Discreet Coffee, open <a href="http://192.168.4.1" rel="nofollow"><code>http://192.168.4.1</code></a>, and enter your Wi-Fi on the Config page. Then restart the machine.</li>
+        </ul>
+        <p>On your Wi-Fi, a normal start sounds <strong>2 short beeps</strong> (Wi-Fi connected), then <strong>1 short beep</strong> (SD card found). Open <a href="http://discreet.local" rel="nofollow"><code>http://discreet.local</code></a> on a phone or computer on the same Wi-Fi. If that doesn't load, use the IP address shown on the serial monitor (115200 baud).</p>
+        <p>If it can't join your Wi-Fi, it starts Discreet Coffee again and sounds heads-up H8 (8 short beeps, 1 long), and keeps trying yours. Hear two long beeps instead? That's an error code. Look it up in the <a href="/beep-codes">beep code list</a>.</p>
       </li>
     </ol>
 

@@ -69,7 +69,11 @@ const shots = [
       <h2>What you need</h2>
       <ul>
         <li>A Waveshare ESP32-S3 Touch LCD 7B (7 inch, 1024 x 600).</li>
-        <li>A machine running Discreet version 2, on the same Wi-Fi network.</li>
+        <li>A machine running Discreet version 2 (2.2.1 or later to set its Wi-Fi from the screen).</li>
+      </ul>
+      <p><strong>No building needed:</strong> download <a href={links.screenFullFlash} rel="noopener"><code>Screen_Discreet_V1.3.1_full_flash_at_0x0.bin</code></a>, plug the screen in by USB, and write it at address <code>0x0</code> with <a href={links.esptool} rel="noopener">esptool-js</a> in Chrome or Edge, the same way as the machine. The file holds no Wi-Fi details: the screen joins the machine's own network by itself, and you choose your Wi-Fi on the screen under <strong>Defaults, WI-FI</strong>. <a href={links.screenRelease} rel="noopener">Release notes</a>.</p>
+      <p>To build it yourself instead, you need:</p>
+      <ul>
         <li>The Arduino IDE with Waveshare's ESP32 XIP board package, version 3.1.1.</li>
         <li>The screen libraries (LVGL 8.4.0 with its settings file, ArduinoJson 7.4.3 and the Waveshare drivers), shared as a zip on the <a href={links.discord} rel="noopener">Discord</a>.</li>
       </ul>
