@@ -11,7 +11,7 @@ const howTo = {
   '@type': 'HowTo',
   name: 'Install the Discreet firmware on an ESP32 espresso controller',
   step: [
-    { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 115200, hold BOOT and click Connect, then program the full flash file at address 0x0 with Erase all ticked, and press EN.' },
+    { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 115200 and click Connect (hold BOOT if it fails to connect), then program the full flash file at address 0x0 with Erase all ticked, and press EN.' },
     { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32 and unzip the SD card files onto it. Nothing needs editing.' },
     { '@type': 'HowToStep', name: 'Start the machine', text: 'Listen for 2 short beeps (Wi-Fi) then 1 short beep (SD card), then open http://discreet.local.' },
   ],
@@ -38,7 +38,8 @@ const howTo = {
       <li>
         <h3>Flash the firmware</h3>
         <p>You need <strong>Chrome or Edge</strong> and the file <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.2.1_full_flash_at_0x0.bin</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new ESP32.</p>
-        <p><strong>1.</strong> Plug the ESP32 in by USB and open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, set <strong>Baudrate</strong> to <strong>115200</strong>. Press and <strong>hold the BOOT button</strong> on the ESP32, click <strong>Connect</strong>, pick the port (often &ldquo;USB-SERIAL CH340&rdquo;), and keep holding BOOT until it says &ldquo;Connected to device: ESP32&hellip;&rdquo;. Then let go.</p>
+        <p><strong>1.</strong> Plug the ESP32 in by USB and open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, set <strong>Baudrate</strong> to <strong>115200</strong>. Click <strong>Connect</strong> and pick the port (often &ldquo;USB-SERIAL CH340&rdquo;). It should say &ldquo;Connected to device: ESP32&hellip;&rdquo;.</p>
+        <p><strong>If it says &ldquo;Failed to connect&rdquo;:</strong> press and <strong>hold the BOOT button</strong> on the ESP32, click <strong>Connect</strong> again, and keep holding BOOT until it connects. Then let go.</p>
         <Image class="faq-img" src={flashConnect} alt="The esptool-js page with Baudrate set to 115200 under Program, and the Connect button." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
         <p><strong>2.</strong> Set <strong>Flash Address</strong> to <code>0x0</code> (it starts as 0x1000, so change it). Click <strong>Choose file</strong> and pick the full flash file. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
         <Image class="faq-img" src={flashProgram} alt="esptool-js connected to an ESP32: Flash Address 0x0, the Discreet full flash file chosen, Flash Mode, Frequency and Size on keep, Erase all ticked, and the Program button." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
