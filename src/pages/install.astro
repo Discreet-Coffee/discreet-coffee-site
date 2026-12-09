@@ -5,6 +5,8 @@ import { Image } from 'astro:assets';
 import { links, status } from '../data/site';
 import flashConnect from '../assets/install/flash_1_connect.png';
 import flashProgram from '../assets/install/flash_2_program.png';
+import flashConsoleStart from '../assets/install/flash_3_console_start.png';
+import flashConsoleOutput from '../assets/install/flash_4_console_output.png';
 
 const howTo = {
   '@context': 'https://schema.org',
@@ -44,7 +46,10 @@ const howTo = {
         <p><strong>2.</strong> Set <strong>Flash Address</strong> to <code>0x0</code> (it starts as 0x1000, so change it). Click <strong>Choose file</strong> and pick the full flash file. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
         <Image class="faq-img" src={flashProgram} alt="esptool-js connected to an ESP32: Flash Address 0x0, the Discreet full flash file chosen, Flash Mode, Frequency and Size on keep, Erase all ticked, and the Program button." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
         <p><strong>3.</strong> When it reaches 100%, it should reboot and you will hear beeping, provided it is plugged in to the Discreet PCB. If it doesn't, press the <strong>EN</strong> (or RST) button.</p>
-        <p class="muted small">To check it started: in the <strong>Console</strong> section of the same page, set 115200, click <strong>Start</strong>, pick the port and press EN. It should show &ldquo;Discreet V2, built&hellip;&rdquo;. With no SD card in yet, it beeps error E5 (2 long, 5 short). That's expected.</p>
+        <p><strong>4. Check it started (optional).</strong> Click <strong>Disconnect</strong> at the top, then in the <strong>Console</strong> section of the same page set <strong>Baudrate</strong> to 115200, click <strong>Start</strong> and pick the port.</p>
+        <Image class="faq-img" src={flashConsoleStart} alt="The esptool-js Console section with Baudrate set to 115200 and the Start button." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
+        <p>Click <strong>Reset</strong> (or press EN). It should show &ldquo;Discreet V2, built&hellip;&rdquo;. With no SD card in yet, it also shows &ldquo;SD card initialization failed!&rdquo; and beeps error E5 (2 long, 5 short). That's expected.</p>
+        <Image class="faq-img" src={flashConsoleOutput} alt="The Console output: the ESP32's start-up lines, then &ldquo;Discreet V2, built&hellip;&rdquo; and &ldquo;SD card initialization failed!&rdquo;." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
       </li>
       <li>
         <h3>Prepare the SD card</h3>
