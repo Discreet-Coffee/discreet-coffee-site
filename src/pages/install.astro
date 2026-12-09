@@ -8,7 +8,7 @@ const howTo = {
   '@type': 'HowTo',
   name: 'Install the Discreet firmware on an ESP32 espresso controller',
   step: [
-    { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 921600, connect, and program Discreet_V2_full_flash_at_0x0.bin at address 0x0.' },
+    { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 921600 (115200 and hold BOOT if it fails to connect), connect, and program the full flash file at address 0x0.' },
     { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32 and unzip the SD card files onto it. Nothing needs editing.' },
     { '@type': 'HowToStep', name: 'Start the machine', text: 'Listen for 2 short beeps (Wi-Fi) then 1 short beep (SD card), then open http://discreet.local.' },
   ],
@@ -34,8 +34,9 @@ const howTo = {
     <ol class="steps">
       <li>
         <h3>Flash the firmware</h3>
-        <p>Plug the ESP32 in by USB. In <strong>Chrome or Edge</strong>, open <a href={links.esptool} rel="noopener">esptool-js</a> and set the baud rate to <strong>921600</strong>. Click <strong>Connect</strong> and pick the port. If it won't connect, hold the BOOT button while connecting.</p>
-        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.2.1_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>.</p>
+        <p>Plug the ESP32 in by USB. In <strong>Chrome or Edge</strong>, open <a href={links.esptool} rel="noopener">esptool-js</a> and set the baud rate to <strong>921600</strong>. Click <strong>Connect</strong> and pick the port.</p>
+        <p><strong>If it says &ldquo;Failed to connect&rdquo;:</strong> set the baud rate to <strong>115200</strong>, then press and <strong>hold the BOOT button</strong> on the ESP32, click <strong>Connect</strong>, pick the port, and keep holding BOOT until the log shows &ldquo;Chip is ESP32&rdquo;. Then let go.</p>
+        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.2.1_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>. When it reaches 100%, click <strong>Disconnect</strong> and press the <strong>EN</strong> (or RST) button, or unplug the USB and plug it back in, so it starts the new firmware.</p>
       </li>
       <li>
         <h3>Prepare the SD card</h3>
