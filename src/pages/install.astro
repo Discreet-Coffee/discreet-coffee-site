@@ -1,14 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { Image } from 'astro:assets';
 import { links, status } from '../data/site';
+import flashConnect from '../assets/install/flash_1_connect.png';
+import flashProgram from '../assets/install/flash_2_program.png';
 
 const howTo = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'Install the Discreet firmware on an ESP32 espresso controller',
   step: [
-    { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 921600 (115200 and hold BOOT if it fails to connect), connect, and program the full flash file at address 0x0.' },
+    { '@type': 'HowToStep', name: 'Flash the firmware', text: 'Connect the ESP32 by USB, open esptool-js in Chrome or Edge, set the baud rate to 115200, hold BOOT and click Connect, then program the full flash file at address 0x0 with Erase all ticked, and press EN.' },
     { '@type': 'HowToStep', name: 'Prepare the SD card', text: 'Format a 32 GB or smaller card as FAT32 and unzip the SD card files onto it. Nothing needs editing.' },
     { '@type': 'HowToStep', name: 'Start the machine', text: 'Listen for 2 short beeps (Wi-Fi) then 1 short beep (SD card), then open http://discreet.local.' },
   ],
@@ -34,9 +37,13 @@ const howTo = {
     <ol class="steps">
       <li>
         <h3>Flash the firmware</h3>
-        <p>Plug the ESP32 in by USB. In <strong>Chrome or Edge</strong>, open <a href={links.esptool} rel="noopener">esptool-js</a> and set the baud rate to <strong>921600</strong>. Click <strong>Connect</strong> and pick the port.</p>
-        <p><strong>If it says &ldquo;Failed to connect&rdquo;:</strong> set the baud rate to <strong>115200</strong>, then press and <strong>hold the BOOT button</strong> on the ESP32, click <strong>Connect</strong>, pick the port, and keep holding BOOT until the log shows &ldquo;Chip is ESP32&rdquo;. Then let go.</p>
-        <p>Set the flash address to <code>0x0</code>, choose <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.2.1_full_flash_at_0x0.bin</code></a>, and click <strong>Program</strong>. When it reaches 100%, click <strong>Disconnect</strong> and press the <strong>EN</strong> (or RST) button, or unplug the USB and plug it back in, so it starts the new firmware.</p>
+        <p>You need <strong>Chrome or Edge</strong> and the file <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.2.1_full_flash_at_0x0.bin</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new ESP32.</p>
+        <p><strong>1.</strong> Plug the ESP32 in by USB and open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, set <strong>Baudrate</strong> to <strong>115200</strong>. Press and <strong>hold the BOOT button</strong> on the ESP32, click <strong>Connect</strong>, pick the port (often &ldquo;USB-SERIAL CH340&rdquo;), and keep holding BOOT until it says &ldquo;Connected to device: ESP32&hellip;&rdquo;. Then let go.</p>
+        <Image class="faq-img" src={flashConnect} alt="The esptool-js page with Baudrate set to 115200 under Program, and the Connect button." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
+        <p><strong>2.</strong> Set <strong>Flash Address</strong> to <code>0x0</code> (it starts as 0x1000, so change it). Click <strong>Choose file</strong> and pick the full flash file. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
+        <Image class="faq-img" src={flashProgram} alt="esptool-js connected to an ESP32: Flash Address 0x0, the Discreet full flash file chosen, Flash Mode, Frequency and Size on keep, Erase all ticked, and the Program button." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
+        <p><strong>3.</strong> When it reaches 100%, click <strong>Disconnect</strong>, then press the <strong>EN</strong> (or RST) button, or unplug the USB and plug it back in, so it starts the new firmware. Don't hold BOOT this time.</p>
+        <p class="muted small">To check it started: in the <strong>Console</strong> section of the same page, set 115200, click <strong>Start</strong>, pick the port and press EN. It should show &ldquo;Discreet V2, built&hellip;&rdquo;. With no SD card in yet, it beeps error E5 (2 long, 5 short). That's expected.</p>
       </li>
       <li>
         <h3>Prepare the SD card</h3>
