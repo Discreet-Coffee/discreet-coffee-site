@@ -20,8 +20,8 @@ export const links = {
     'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.2.1/Discreet_V2.2.1_full_flash_at_0x0.bin',
   sdcard: 'https://github.com/Discreet-Coffee/Discreet_v2.0/releases/download/v2.2.1/Discreet_V2.2.1_sdcard.zip',
   screenFullFlash:
-    'https://github.com/Discreet-Coffee/Screen_Discreet/releases/download/v1.3.1/Screen_Discreet_V1.3.1_full_flash_at_0x0.bin',
-  screenRelease: 'https://github.com/Discreet-Coffee/Screen_Discreet/releases/tag/v1.3.1',
+    'https://github.com/Discreet-Coffee/Screen_Discreet/releases/download/v1.3.3/Screen_Discreet_V1.3.3_full_flash_at_0x0.bin',
+  screenRelease: 'https://github.com/Discreet-Coffee/Screen_Discreet/releases/tag/v1.3.3',
   esptool: 'https://espressif.github.io/esptool-js/',
 };
 
