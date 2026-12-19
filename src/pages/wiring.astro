@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
+import { Image } from 'astro:assets';
+import pcbV2 from '../assets/pcb_v2_3d.png';
 
 // Every pin, from pins.h in Discreet_v2.0. Keep in step with the Hardware page's pin map.
 const pins = [
@@ -284,6 +286,10 @@ const pcbTableV2 = [
         <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. To use them, wire the HX711 to GPIO 16 and 17 and the relay to GPIO 27 yourself.</p>
         <h3>Version 2</h3>
         <p class="muted">Read from the version 2 circuit drawing. Everything from version 1 stays on the same pins; version 2 adds three screw terminals.</p>
+        <figure>
+          <Image class="faq-img" src={pcbV2} alt="Computer view of the Discreet PCB version 2: six screw terminals down the left edge for the load cell, pressure sensor, relay, SSR, 5 V out and 12 V in, the SD card and two ESP32 headers, headers for the MAX6675, buck converter and AC dimmer, plus the buzzer, PN2222, 1 kΩ resistor and 10 µF capacitor." widths={[480, 1088]} sizes="(max-width: 800px) 100vw, 640px" />
+          <figcaption>Version 2 from the design software. The six screw terminals on the left are, from the top: load cell, pressure sensor, relay, SSR, 5 V out and 12 V in.</figcaption>
+        </figure>
         <div class="table-wrap">
           <table>
             <thead><tr><th>New on version 2</th><th>Pins</th><th>Goes to</th></tr></thead>
@@ -292,7 +298,7 @@ const pcbTableV2 = [
             </tbody>
           </table>
         </div>
-        <p>The relay module takes its signal straight from GPIO 27; the module's own transistor does the switching. On the mains side, the brew switch feeds COM and NC goes to the 3-way solenoid, as in the diagram above. A drawing of the version 2 board will go here when it is ready.</p>
+        <p>The relay module takes its signal straight from GPIO 27; the module's own transistor does the switching. On the mains side, the brew switch feeds COM and NC goes to the 3-way solenoid, as in the diagram above.</p>
       </article>
     </div>
   </section>
