@@ -70,6 +70,11 @@ const pcbTable = [
   ['Buzzer', '+ / −', 'GPIO 4 / GND'],
   ['10 µF capacitor', 'EN / GND', 'on the ESP32 reset pin (EN)'],
 ];
+const pcbTableV2 = [
+  ['Load cell terminal (HX711)', 'GND / DT / SCK / VCC', 'GND / GPIO 16 / GPIO 17 / 5 V'],
+  ['Relay terminal', 'GND / VCC / SIG', 'GND / 5 V / GPIO 27'],
+  ['5 V out terminal', '− / +', 'GND / 5 V, spare 5 V for other parts'],
+];
 ---
 <Base
   title="Gaggia Classic mod wiring diagram"
@@ -278,7 +283,16 @@ const pcbTable = [
         </div>
         <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. To use them, wire the HX711 to GPIO 16 and 17 and the relay to GPIO 27 yourself.</p>
         <h3>Version 2</h3>
-        <p>Version 2 is on the way. It adds connections for the load cell and the pressure release relay. Its drawing will go here when the board is ready.</p>
+        <p class="muted">Read from the version 2 circuit drawing. Everything from version 1 stays on the same pins; version 2 adds three screw terminals.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>New on version 2</th><th>Pins</th><th>Goes to</th></tr></thead>
+            <tbody>
+              {pcbTableV2.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>The relay module takes its signal straight from GPIO 27; the module's own transistor does the switching. On the mains side, the brew switch feeds COM and NC goes to the 3-way solenoid, as in the diagram above. A drawing of the version 2 board will go here when it is ready.</p>
       </article>
     </div>
   </section>
