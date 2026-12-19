@@ -39,6 +39,7 @@ export const nav: NavItem[] = [
     href: '/wiki', label: 'Wiki',
     children: [
       { href: '/hardware', label: 'Hardware' },
+      { href: '/wiring', label: 'Wiring' },
       { href: '/install', label: 'Install' },
       { href: '/beep-codes', label: 'Beep codes' },
     ],

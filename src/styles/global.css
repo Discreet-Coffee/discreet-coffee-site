@@ -193,6 +193,9 @@ table.parts .num { text-align: right; white-space: nowrap; }
 .parts-total { text-align: right; font-size: 1.05rem; margin: -0.6rem 0 1.8rem; }
 .pins-figure { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem; margin: 0 0 2rem; display: flex; flex-direction: column; align-items: center; }
 .pins-figure img { height: auto; max-width: 100%; }
+/* Wiring page diagram */
+.wiring-figure { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(0.8rem, 2vw, 1.6rem); margin: 0 0 2rem; }
+.wiring { display: block; width: 100%; min-width: 760px; height: auto; }
 table.parts { table-layout: fixed; }
 table.parts th:nth-child(1) { width: 80px; }
 table.parts th:nth-child(3) { width: 90px; }
