@@ -9,10 +9,66 @@ const pins = [
   ['MAX6675 (thermocouple)', 'CS / CLK / DO', '22 / 23 / 21'],
   ['HX711 (load cell)', 'DT / SCK', '16 / 17'],
   ['Pressure sensor', 'signal, 0 to 3.3 V', '34 (input only)'],
-  ['Buzzer, through the PN2222', 'transistor base, via 1 kΩ', '4'],
-  ['Heater SSR', 'input +', '13 (high = heater on)'],
+  ['Buzzer', '+ (− to GND)', '4'],
+  ['Heater SSR, through the PN2222', 'transistor base, via 1 kΩ', '13 (high = heater on)'],
   ['AC dimmer', 'gate / zero-cross', '18 / 19 (zero-cross low = brew switch on)'],
   ['Pressure release relay', 'IN', '27 (low = relay on)'],
+];
+
+// The version 1 PCB, read from its Gerber files (2026-12-19). Coordinates are the board's,
+// at 20 units per mm, top view. [x, y, square pad]
+const espLeft = ['EN', 'VP', 'VN', '34', '35', '32', '33', '25', '26', '27', '14', '12', '13', 'GND', 'VIN'];
+const espRight = ['23', '22', 'TX', 'RX', '21', '19', '18', '5', '17', '16', '4', '2', '15', 'GND', '3V3'];
+const usedLeft = ['EN', '34', '32', '33', '25', '26', '13', 'GND', 'VIN'];
+const usedRight = ['23', '22', '21', '19', '18', '4', 'GND'];
+const col = (x: number, y0: number, n: number, sqLast = false) =>
+  Array.from({ length: n }, (_, i) => [x, y0 + i * 50.8, sqLast ? i === n - 1 : i === 0] as [number, number, boolean]);
+const pcbPads: [number, number, boolean][] = [
+  [176, 102, true], [176, 204, false], [176, 305, false],
+  [180, 444, true], [180, 546, false],
+  [180, 684, true], [180, 786, false],
+  ...[595, 645, 696, 747, 798].map((x) => [x, 833, false] as [number, number, boolean]), [849, 833, true],
+  ...col(1052, 120, 15, true), ...col(1560, 120, 15, true),
+  ...col(1052, 1138, 5), ...col(1179, 1138, 7), ...col(1620, 1138, 7), ...col(1052, 1544, 4),
+  [1188, 1631, true], [1340, 1631, false],
+  [1458, 1646, false], [1458, 1671, false], [1458, 1696, false],
+  [1538, 1549, false], [1538, 1752, false], [1607, 1601, false], [1607, 1701, false],
+];
+const pcbBoxes = [
+  [68, 48, 230, 310], [72, 391, 230, 207], [72, 631, 230, 207], [568, 806, 306, 54],
+  [1026, 95, 52, 765], [1534, 95, 52, 765], [1026, 1112, 52, 255], [1153, 1112, 52, 357],
+  [1594, 1112, 52, 357], [1026, 1518, 52, 203],
+];
+const W = '#ffffff', G = '#e0b84f', D = '#9fc7ad';
+const pcbLabels: [number, number, string, string, number, string][] = [
+  [320, 102, 'Pressure sensor GND', 'start', 28, G], [320, 204, 'Pressure sensor 5 V', 'start', 28, G], [320, 305, 'Pressure signal → GPIO 34', 'start', 28, G],
+  [320, 444, 'SSR − → PN2222', 'start', 28, G], [320, 546, 'SSR + 5 V', 'start', 28, G],
+  [320, 684, '12 V in −', 'start', 28, G], [320, 786, '12 V in +', 'start', 28, G],
+  [720, 905, 'SD card module', 'middle', 34, W],
+  ...['32', '33', '25', '26', '5V', 'GND'].map((t, i) => [595 + i * 50.8, 775, t, 'middle', 22, G] as [number, number, string, string, number, string]),
+  [1306, 60, 'ESP32 DevKit', 'middle', 34, W],
+  ...espLeft.map((t, i) => [1012, 120 + i * 50.8, t, 'end', 24, usedLeft.includes(t) ? G : D] as [number, number, string, string, number, string]),
+  ...espRight.map((t, i) => [1520, 120 + i * 50.8, t, 'end', 24, usedRight.includes(t) ? G : D] as [number, number, string, string, number, string]),
+  [1052, 1080, 'MAX6675', 'middle', 30, W],
+  ...['GND', '5 V', 'SCK 23', 'CS 22', 'SO 21'].map((t, i) => [1012, 1138 + i * 50.8, t, 'end', 24, G] as [number, number, string, string, number, string]),
+  [1400, 1080, 'Buck converter', 'middle', 30, W],
+  [1220, 1138, '12 V −', 'start', 24, G], [1220, 1442, '12 V +', 'start', 24, G],
+  [1580, 1138, 'GND', 'end', 24, G], [1580, 1442, '5 V out', 'end', 24, G],
+  [1052, 1490, 'AC dimmer', 'middle', 30, W],
+  ...['GND', '5 V', 'Z-C 19', 'PWM 18'].map((t, i) => [1012, 1544 + i * 50.8, t, 'end', 24, G] as [number, number, string, string, number, string]),
+  [1264, 1690, 'Buzzer', 'middle', 30, W], [1188, 1580, '−', 'middle', 28, G], [1340, 1580, '+ GPIO 4', 'middle', 24, G],
+  [1390, 1790, 'PN2222', 'middle', 26, W], [1500, 1500, '1 kΩ', 'middle', 26, W], [1640, 1780, '10 µF', 'end', 26, W],
+];
+const pcbTable = [
+  ['Pressure sensor terminal', '− / + / SIG', 'GND / 5 V / GPIO 34'],
+  ['SSR terminal', '− / +', 'PN2222 collector / 5 V. GPIO 13 drives the PN2222 through 1 kΩ'],
+  ['12 V terminal', '− / +', 'From the 240 V to 12 V LED driver, on to the buck converter'],
+  ['SD card header', 'CS / SCK / MOSI / MISO / VCC / GND', '32 / 33 / 25 / 26 / 5 V / GND'],
+  ['Temp header (MAX6675)', 'GND / VCC / SCK / CS / SO', 'GND / 5 V / 23 / 22 / 21'],
+  ['Traic header (AC dimmer)', 'GND / VCC / Z-C / PWM', 'GND / 5 V / 19 / 18'],
+  ['12vIn and 5vOut headers', 'buck converter', '12 V in; 5 V out to the ESP32 VIN and every module'],
+  ['Buzzer', '+ / −', 'GPIO 4 / GND'],
+  ['10 µF capacitor', 'EN / GND', 'on the ESP32 reset pin (EN)'],
 ];
 ---
 <Base
@@ -27,7 +83,7 @@ const pins = [
   <section class="wrap">
     <figure class="wiring-figure">
       <div class="table-wrap">
-        <svg class="wiring" viewBox="0 0 1200 760" role="img" aria-label="Wiring diagram. The ESP32 in the middle. Left: SD card module on GPIO 32, 25, 26, 33; MAX6675 thermocouple on 22, 23, 21; HX711 load cell on 16 and 17; pressure sensor on 34; buzzer through a transistor on 4. Right: heater SSR on 13, AC dimmer on 18 with zero-cross on 19, pressure release relay on 27. On mains, the SSR switches the boiler heater, the dimmer drives the pump after the brew switch, and the relay's NC contact feeds the 3-way solenoid after the brew switch. Power: mains to a 12 V LED driver, a buck converter to 5 V, then the ESP32 and the pressure sensor. The touchscreen connects over Wi-Fi.">
+        <svg class="wiring" viewBox="0 0 1200 760" role="img" aria-label="Wiring diagram. The ESP32 in the middle. Left: SD card module on GPIO 32, 25, 26, 33; MAX6675 thermocouple on 22, 23, 21; HX711 load cell on 16 and 17; pressure sensor on 34; buzzer on 4. Right: heater SSR switched by a transistor on 13, AC dimmer on 18 with zero-cross on 19, pressure release relay on 27. On mains, the SSR switches the boiler heater, the dimmer drives the pump after the brew switch, and the relay's NC contact feeds the 3-way solenoid after the brew switch. Power: mains to a 12 V LED driver, a buck converter to 5 V, then the ESP32 and every module. The touchscreen connects over Wi-Fi.">
           <defs>
             <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2329"/></marker>
             <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e2452c"/></marker>
@@ -53,7 +109,7 @@ const pins = [
           <text x="44" y="198" font-weight="700">MAX6675</text><text x="44" y="218" fill="#5d6670">K-type thermocouple</text><text x="44" y="238" fill="#5d6670">on the boiler</text>
           <text x="44" y="316" font-weight="700">HX711</text><text x="44" y="336" fill="#5d6670">load cell board</text>
           <text x="44" y="424" font-weight="700">Pressure sensor</text><text x="44" y="444" fill="#5d6670">0–12 bar → 0–3.3 V</text>
-          <text x="44" y="514" font-weight="700">3 V active buzzer</text><text x="44" y="534" fill="#5d6670">switched by a PN2222</text><text x="44" y="550" fill="#5d6670" font-size="12">(1 kΩ to the base)</text>
+          <text x="44" y="514" font-weight="700">3 V active buzzer</text><text x="44" y="534" fill="#5d6670">straight from the pin,</text><text x="44" y="550" fill="#5d6670" font-size="12">− to GND</text>
 
           <rect x="30" y="360" width="200" height="28" rx="6" fill="#e4e7eb"/>
           <text x="130" y="379" text-anchor="middle" font-size="12">1 kg load cell → HX711</text>
@@ -70,7 +126,7 @@ const pins = [
             <text x="250" y="185">CS</text><text x="250" y="207">CLK</text><text x="250" y="229">DO (data)</text>
             <text x="250" y="303">DT (data)</text><text x="250" y="325">SCK</text>
             <text x="250" y="423">signal</text>
-            <text x="250" y="517">transistor base</text>
+            <text x="250" y="517">+</text>
           </g>
           <g fill="#1a78c2" font-weight="700" text-anchor="end">
             <text x="432" y="53">GPIO 32</text><text x="432" y="75">GPIO 25</text><text x="432" y="97">GPIO 26</text><text x="432" y="119">GPIO 33</text>
@@ -85,7 +141,7 @@ const pins = [
             <rect x="770" y="262" width="190" height="96" rx="10"/>
             <rect x="770" y="400" width="190" height="100" rx="10"/>
           </g>
-          <text x="784" y="146" font-weight="700">Heater SSR</text><text x="784" y="166" fill="#5d6670">SSR-40DA</text><text x="784" y="186" fill="#5d6670">high = heater on</text>
+          <text x="784" y="146" font-weight="700">Heater SSR-40DA</text><text x="784" y="166" fill="#5d6670">switched by a PN2222</text><text x="784" y="186" fill="#5d6670">(1 kΩ base), + on 5 V</text>
           <text x="784" y="288" font-weight="700">AC dimmer</text><text x="784" y="308" fill="#5d6670">pump power</text><text x="784" y="328" fill="#5d6670">zero-cross also says</text><text x="784" y="346" fill="#5d6670">the brew switch is on</text>
           <text x="784" y="426" font-weight="700">Pressure release</text><text x="784" y="444" font-weight="700">relay (3 V module)</text><text x="784" y="464" fill="#5d6670">low = relay on</text><text x="784" y="484" fill="#5d6670">jumper on L</text>
 
@@ -99,7 +155,7 @@ const pins = [
             <text x="640" y="154">GPIO 13</text><text x="640" y="284">GPIO 18</text><text x="640" y="341">GPIO 19</text><text x="640" y="444">GPIO 27</text>
           </g>
           <g fill="#5d6670" font-size="12" text-anchor="end">
-            <text x="762" y="154">input +</text><text x="762" y="284">gate</text><text x="762" y="341">zero-cross</text><text x="762" y="444">IN</text>
+            <text x="762" y="154">via PN2222</text><text x="762" y="284">gate</text><text x="762" y="341">zero-cross</text><text x="762" y="444">IN</text>
           </g>
 
           <g fill="#fff" stroke="#e2452c" stroke-width="1.6">
@@ -135,7 +191,7 @@ const pins = [
           <text x="90" y="645" text-anchor="middle">Mains</text>
           <text x="285" y="638" text-anchor="middle" font-weight="700">LED driver</text><text x="285" y="656" text-anchor="middle" font-size="12" fill="#5d6670">240 V → 12 V</text>
           <text x="515" y="638" text-anchor="middle" font-weight="700">SY8205 buck</text><text x="515" y="656" text-anchor="middle" font-size="12" fill="#5d6670">12 V → 5 V</text>
-          <text x="805" y="638" text-anchor="middle" font-weight="700">ESP32 VIN, pressure sensor</text><text x="805" y="656" text-anchor="middle" font-size="12" fill="#5d6670">other modules from the ESP32's 3.3 V</text>
+          <text x="805" y="638" text-anchor="middle" font-weight="700">5 V: ESP32 VIN and every module</text><text x="805" y="656" text-anchor="middle" font-size="12" fill="#5d6670">SD, MAX6675, dimmer, pressure sensor, SSR</text>
           <g stroke="#1d2329" stroke-width="1.6">
             <line x1="150" y1="640" x2="190" y2="640" marker-end="url(#ar)"/>
             <line x1="380" y1="640" x2="420" y2="640" marker-end="url(#ar)"/>
@@ -153,6 +209,7 @@ const pins = [
       <figcaption>The SSR, the dimmer and the relay are the only parts that touch both the low-voltage side and mains. On the Discreet PCB most of these connections run through the board itself.</figcaption>
     </figure>
   </section>
+
 
   <div class="narrow">
     <div class="notice notice-red">
@@ -188,5 +245,42 @@ const pins = [
       </ul>
     </article>
   </div>
+  <section class="wrap" id="pcb">
+    <h2>The Discreet PCB</h2>
+    <h3>Version 1</h3>
+    <p class="muted">Drawn from the board's manufacturing files, seen from the top. Every pad is labelled with what it connects to. The modules plug into the headers; the screw terminals take the wires from the machine.</p>
+    <figure class="wiring-figure">
+      <div class="table-wrap">
+        <svg class="pcb" viewBox="0 0 1692 1840" role="img" aria-label="Discreet PCB version 1 from the top. Left edge: screw terminals for the pressure sensor (GND, 5 V, GPIO 34), the SSR (minus to the transistor, plus 5 V) and 12 V in. Middle: the SD card header. Right: the two ESP32 headers. Lower right: headers for the MAX6675, the buck converter (12 V in, 5 V out) and the AC dimmer, plus the buzzer, the PN2222 transistor, its 1 kΩ resistor and a 10 µF capacitor.">
+          <rect x="20" y="20" width="1651" height="1798" rx="24" fill="#173d27"/>
+          <g font-family="'Segoe UI',system-ui,sans-serif" fill="#fff">
+            {pcbBoxes.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} rx="8" fill="none" stroke="#9fc7ad" stroke-width="3"/>)}
+            {pcbPads.map(([x, y, sq]) => sq
+              ? <rect x={x - 22} y={y - 22} width="44" height="44" fill="#e0b84f"/>
+              : <circle cx={x} cy={y} r="22" fill="#e0b84f"/>)}
+            {pcbLabels.map(([x, y, t, a, s, c]) => <text x={x} y={y} text-anchor={a} font-size={s} fill={c} dominant-baseline="middle">{t}</text>)}
+          </g>
+        </svg>
+      </div>
+      <figcaption>The square pad on each header is pin 1. GPIO 13 drives the PN2222 through the 1 kΩ resistor; the transistor switches the SSR's minus side, so the SSR gets 5 V when the heater is on.</figcaption>
+    </figure>
+
+    <div class="narrow" style="width:auto;max-width:none">
+      <article class="prose">
+        <h3>Where each wire goes on version 1</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>On the board</th><th>Pins</th><th>Goes to</th></tr></thead>
+            <tbody>
+              {pcbTable.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. To use them, wire the HX711 to GPIO 16 and 17 and the relay to GPIO 27 yourself.</p>
+        <h3>Version 2</h3>
+        <p>Version 2 is on the way. It adds connections for the load cell and the pressure release relay. Its drawing will go here when the board is ready.</p>
+      </article>
+    </div>
+  </section>
 </Base>
 
