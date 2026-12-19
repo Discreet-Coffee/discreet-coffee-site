@@ -62,9 +62,9 @@ const pcbLabels: [number, number, string, string, number, string][] = [
   [1390, 1790, 'PN2222', 'middle', 26, W], [1500, 1500, '1 kΩ', 'middle', 26, W], [1640, 1780, '10 µF', 'end', 26, W],
 ];
 const pcbTable = [
-  ['Pressure sensor terminal', '− / + / SIG', 'GND / 5 V / GPIO 34'],
-  ['SSR terminal', '− / +', 'PN2222 collector / 5 V. GPIO 13 drives the PN2222 through 1 kΩ'],
-  ['12 V terminal', '− / +', 'From the mains to 12 V LED driver, on to the buck converter'],
+  ['Pressure sensor connection', '− / + / SIG', 'GND / 5 V / GPIO 34'],
+  ['SSR connection', '− / +', 'PN2222 collector / 5 V. GPIO 13 drives the PN2222 through 1 kΩ'],
+  ['12 V connection', '− / +', 'From the mains to 12 V LED driver, on to the buck converter'],
   ['SD card header', 'CS / SCK / MOSI / MISO / VCC / GND', '32 / 33 / 25 / 26 / 5 V / GND'],
   ['Temp header (MAX6675)', 'GND / VCC / SCK / CS / SO', 'GND / 5 V / 23 / 22 / 21'],
   ['Traic header (AC dimmer)', 'GND / VCC / Z-C / PWM', 'GND / 5 V / 19 / 18'],
@@ -73,9 +73,9 @@ const pcbTable = [
   ['10 µF capacitor', 'EN / GND', 'on the ESP32 reset pin (EN)'],
 ];
 const pcbTableV2 = [
-  ['Load cell terminal (HX711)', 'GND / DT / SCK / VCC', 'GND / GPIO 16 / GPIO 17 / 5 V'],
-  ['Relay terminal', 'GND / VCC / SIG', 'GND / 5 V / GPIO 27'],
-  ['5 V out terminal', '− / +', 'GND / 5 V, spare 5 V for other parts'],
+  ['Load cell connection (HX711)', 'GND / DT / SCK / VCC', 'GND / GPIO 16 / GPIO 17 / 5 V'],
+  ['Relay connection', 'GND / VCC / SIG', 'GND / 5 V / GPIO 27'],
+  ['5 V out connection', '− / +', 'GND / 5 V, spare 5 V for other parts'],
 ];
 ---
 <Base
@@ -253,7 +253,7 @@ const pcbTableV2 = [
   <section class="wrap" id="pcb">
     <h2>The Discreet PCB</h2>
     <h3>Version 1</h3>
-    <p class="muted">Drawn from the board's manufacturing files, seen from the top. Every pad is labelled with what it connects to. The modules plug into the headers; the screw terminals take the wires from the machine.</p>
+    <p class="muted">Drawn from the board's manufacturing files, seen from the top. Every pad is labelled with what it connects to. The modules plug into the headers; the wires from the machine connect down the left edge. The screw terminals are for illustration only: when building we use connectors.</p>
     <figure class="wiring-figure">
       <div class="table-wrap">
         <svg class="pcb" viewBox="0 0 1692 1840" role="img" aria-label="Discreet PCB version 1 from the top. Left edge: screw terminals for the pressure sensor (GND, 5 V, GPIO 34), the SSR (minus to the transistor, plus 5 V) and 12 V in. Middle: the SD card header. Right: the two ESP32 headers. Lower right: headers for the MAX6675, the buck converter (12 V in, 5 V out) and the AC dimmer, plus the buzzer, the PN2222 transistor, its 1 kΩ resistor and a 10 µF capacitor.">
@@ -283,10 +283,10 @@ const pcbTableV2 = [
         </div>
         <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. To use them, wire the HX711 to GPIO 16 and 17 and the relay to GPIO 27 yourself.</p>
         <h3>Version 2</h3>
-        <p class="muted">Read from the version 2 circuit drawing. Everything from version 1 stays on the same pins; version 2 adds three screw terminals.</p>
+        <p class="muted">Read from the version 2 circuit drawing. Everything from version 1 stays on the same pins.</p>
         <figure>
           <Image class="faq-img" src={pcbV2} alt="Computer view of the Discreet PCB version 2: six screw terminals down the left edge for the load cell, pressure sensor, relay, SSR, 5 V out and 12 V in, the SD card and two ESP32 headers, headers for the MAX6675, buck converter and AC dimmer, plus the buzzer, PN2222, 1 kΩ resistor and 10 µF capacitor." widths={[480, 1088]} sizes="(max-width: 800px) 100vw, 640px" />
-          <figcaption>Version 2 from the design software. The six screw terminals on the left are, from the top: load cell, pressure sensor, relay, SSR, 5 V out and 12 V in.</figcaption>
+          <figcaption>Version 2 from the design software. The connections on the left are, from the top: load cell, pressure sensor, relay, SSR, 5 V out and 12 V in. The screw terminals are for illustration only: when building we use connectors.</figcaption>
         </figure>
         <div class="table-wrap">
           <table>
