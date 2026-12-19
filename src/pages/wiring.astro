@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
 import { Image } from 'astro:assets';
 import pcbV2 from '../assets/pcb_v2_3d.png';
+import pcbV1 from '../assets/pcb.jpg';
 import diagram from '../../public/wiring-diagram.svg?raw';
 
 // Every pin, from pins.h in Discreet_v2.0. Keep in step with the Hardware page's pin map.
@@ -92,6 +93,10 @@ const pcbTableV2 = [
     <div class="narrow" style="width:auto;max-width:none">
       <article class="prose">
         <h3>Version 1</h3>
+        <figure>
+          <Image class="faq-img" src={pcbV1} alt="The Discreet PCB version 1 with its modules plugged in: the ESP32, the micro SD card adapter, the MAX6675 thermocouple module, the AC dimmer module and the buck converter, plus three screw terminals, the buzzer, the PN2222 transistor, the 1 kΩ resistor and the 10 µF capacitor." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
+          <figcaption>Version 1 with the ESP32 and the modules plugged in.</figcaption>
+        </figure>
         <div class="table-wrap">
           <table class="stack">
             <thead><tr><th>On the board</th><th>Pins</th><th>Goes to</th></tr></thead>
