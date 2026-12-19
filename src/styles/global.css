@@ -196,7 +196,6 @@ table.parts .num { text-align: right; white-space: nowrap; }
 /* Wiring page diagram */
 .wiring-figure { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(0.8rem, 2vw, 1.6rem); margin: 0 0 2rem; }
 .wiring { display: block; width: 100%; min-width: 760px; height: auto; }
-.pcb { display: block; width: 100%; max-width: 760px; min-width: 520px; height: auto; margin: 0 auto; }
 table.parts { table-layout: fixed; }
 table.parts th:nth-child(1) { width: 80px; }
 table.parts th:nth-child(3) { width: 90px; }

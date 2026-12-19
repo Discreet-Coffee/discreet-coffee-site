@@ -16,51 +16,6 @@ const pins = [
   ['AC dimmer', 'gate / zero-cross', '18 / 19 (zero-cross low = brew switch on)'],
   ['Pressure release relay', 'IN', '27 (low = relay on)'],
 ];
-
-// The version 1 PCB, read from its Gerber files (2026-12-19). Coordinates are the board's,
-// at 20 units per mm, top view. [x, y, square pad]
-const espLeft = ['EN', 'VP', 'VN', '34', '35', '32', '33', '25', '26', '27', '14', '12', '13', 'GND', 'VIN'];
-const espRight = ['23', '22', 'TX', 'RX', '21', '19', '18', '5', '17', '16', '4', '2', '15', 'GND', '3V3'];
-const usedLeft = ['EN', '34', '32', '33', '25', '26', '13', 'GND', 'VIN'];
-const usedRight = ['23', '22', '21', '19', '18', '4', 'GND'];
-const col = (x: number, y0: number, n: number, sqLast = false) =>
-  Array.from({ length: n }, (_, i) => [x, y0 + i * 50.8, sqLast ? i === n - 1 : i === 0] as [number, number, boolean]);
-const pcbPads: [number, number, boolean][] = [
-  [176, 102, true], [176, 204, false], [176, 305, false],
-  [180, 444, true], [180, 546, false],
-  [180, 684, true], [180, 786, false],
-  ...[595, 645, 696, 747, 798].map((x) => [x, 833, false] as [number, number, boolean]), [849, 833, true],
-  ...col(1052, 120, 15, true), ...col(1560, 120, 15, true),
-  ...col(1052, 1138, 5), ...col(1179, 1138, 7), ...col(1620, 1138, 7), ...col(1052, 1544, 4),
-  [1188, 1631, true], [1340, 1631, false],
-  [1458, 1646, false], [1458, 1671, false], [1458, 1696, false],
-  [1538, 1549, false], [1538, 1752, false], [1607, 1601, false], [1607, 1701, false],
-];
-const pcbBoxes = [
-  [68, 48, 230, 310], [72, 391, 230, 207], [72, 631, 230, 207], [568, 806, 306, 54],
-  [1026, 95, 52, 765], [1534, 95, 52, 765], [1026, 1112, 52, 255], [1153, 1112, 52, 357],
-  [1594, 1112, 52, 357], [1026, 1518, 52, 203],
-];
-const W = '#ffffff', G = '#e0b84f', D = '#9fc7ad';
-const pcbLabels: [number, number, string, string, number, string][] = [
-  [320, 102, 'Pressure sensor GND', 'start', 28, G], [320, 204, 'Pressure sensor 5 V', 'start', 28, G], [320, 305, 'Pressure signal → GPIO 34', 'start', 28, G],
-  [320, 444, 'SSR − → PN2222', 'start', 28, G], [320, 546, 'SSR + 5 V', 'start', 28, G],
-  [320, 684, '12 V in −', 'start', 28, G], [320, 786, '12 V in +', 'start', 28, G],
-  [720, 905, 'SD card module', 'middle', 34, W],
-  ...['32', '33', '25', '26', '5V', 'GND'].map((t, i) => [595 + i * 50.8, 775, t, 'middle', 22, G] as [number, number, string, string, number, string]),
-  [1306, 60, 'ESP32 DevKit', 'middle', 34, W],
-  ...espLeft.map((t, i) => [1012, 120 + i * 50.8, t, 'end', 24, usedLeft.includes(t) ? G : D] as [number, number, string, string, number, string]),
-  ...espRight.map((t, i) => [1520, 120 + i * 50.8, t, 'end', 24, usedRight.includes(t) ? G : D] as [number, number, string, string, number, string]),
-  [1052, 1080, 'MAX6675', 'middle', 30, W],
-  ...['GND', '5 V', 'SCK 23', 'CS 22', 'SO 21'].map((t, i) => [1012, 1138 + i * 50.8, t, 'end', 24, G] as [number, number, string, string, number, string]),
-  [1400, 1080, 'Buck converter', 'middle', 30, W],
-  [1220, 1138, '12 V −', 'start', 24, G], [1220, 1442, '12 V +', 'start', 24, G],
-  [1580, 1138, 'GND', 'end', 24, G], [1580, 1442, '5 V out', 'end', 24, G],
-  [1052, 1490, 'AC dimmer', 'middle', 30, W],
-  ...['GND', '5 V', 'Z-C 19', 'PWM 18'].map((t, i) => [1012, 1544 + i * 50.8, t, 'end', 24, G] as [number, number, string, string, number, string]),
-  [1264, 1690, 'Buzzer', 'middle', 30, W], [1188, 1580, '−', 'middle', 28, G], [1340, 1580, '+ GPIO 4', 'middle', 24, G],
-  [1390, 1790, 'PN2222', 'middle', 26, W], [1500, 1500, '1 kΩ', 'middle', 26, W], [1640, 1780, '10 µF', 'end', 26, W],
-];
 const pcbTable = [
   ['Pressure sensor connection', '− / + / SIG', 'GND / 5 V / GPIO 34'],
   ['SSR connection', '− / +', 'PN2222 collector / 5 V. GPIO 13 drives the PN2222 through 1 kΩ'],
@@ -244,7 +199,6 @@ const pcbTableV2 = [
       <h2>Good to know</h2>
       <ul>
         <li>The version 1 PCB has no connections for the load cell or the relay. See the <a href="/hardware">Hardware</a> page.</li>
-        <li>There's no separate wire for the brew switch: the dimmer's zero-cross signal (GPIO 19) only arrives while it's on.</li>
         <li>GPIO 34 reads 0 to 3.3 V. Never give it more: use the 0 to 3.3 V pressure sensor only.</li>
         <li>Spare pin: 14. Avoid 0, 2, 5, 12 and 15, which affect start-up.</li>
       </ul>
@@ -252,27 +206,9 @@ const pcbTableV2 = [
   </div>
   <section class="wrap" id="pcb">
     <h2>The Discreet PCB</h2>
-    <h3>Version 1</h3>
-    <p class="muted">Drawn from the board's manufacturing files, seen from the top. Every pad is labelled with what it connects to. The modules plug into the headers; the wires from the machine connect down the left edge. The screw terminals are for illustration only: when building we use connectors.</p>
-    <figure class="wiring-figure">
-      <div class="table-wrap">
-        <svg class="pcb" viewBox="0 0 1692 1840" role="img" aria-label="Discreet PCB version 1 from the top. Left edge: screw terminals for the pressure sensor (GND, 5 V, GPIO 34), the SSR (minus to the transistor, plus 5 V) and 12 V in. Middle: the SD card header. Right: the two ESP32 headers. Lower right: headers for the MAX6675, the buck converter (12 V in, 5 V out) and the AC dimmer, plus the buzzer, the PN2222 transistor, its 1 kΩ resistor and a 10 µF capacitor.">
-          <rect x="20" y="20" width="1651" height="1798" rx="24" fill="#173d27"/>
-          <g font-family="'Segoe UI',system-ui,sans-serif" fill="#fff">
-            {pcbBoxes.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} rx="8" fill="none" stroke="#9fc7ad" stroke-width="3"/>)}
-            {pcbPads.map(([x, y, sq]) => sq
-              ? <rect x={x - 22} y={y - 22} width="44" height="44" fill="#e0b84f"/>
-              : <circle cx={x} cy={y} r="22" fill="#e0b84f"/>)}
-            {pcbLabels.map(([x, y, t, a, s, c]) => <text x={x} y={y} text-anchor={a} font-size={s} fill={c} dominant-baseline="middle">{t}</text>)}
-          </g>
-        </svg>
-      </div>
-      <figcaption>The square pad on each header is pin 1. GPIO 13 drives the PN2222 through the 1 kΩ resistor; the transistor switches the SSR's minus side, so the SSR gets 5 V when the heater is on.</figcaption>
-    </figure>
-
     <div class="narrow" style="width:auto;max-width:none">
       <article class="prose">
-        <h3>Where each wire goes on version 1</h3>
+        <h3>Version 1</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>On the board</th><th>Pins</th><th>Goes to</th></tr></thead>
