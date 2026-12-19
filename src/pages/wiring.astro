@@ -64,7 +64,7 @@ const pcbLabels: [number, number, string, string, number, string][] = [
 const pcbTable = [
   ['Pressure sensor terminal', '− / + / SIG', 'GND / 5 V / GPIO 34'],
   ['SSR terminal', '− / +', 'PN2222 collector / 5 V. GPIO 13 drives the PN2222 through 1 kΩ'],
-  ['12 V terminal', '− / +', 'From the 240 V to 12 V LED driver, on to the buck converter'],
+  ['12 V terminal', '− / +', 'From the mains to 12 V LED driver, on to the buck converter'],
   ['SD card header', 'CS / SCK / MOSI / MISO / VCC / GND', '32 / 33 / 25 / 26 / 5 V / GND'],
   ['Temp header (MAX6675)', 'GND / VCC / SCK / CS / SO', 'GND / 5 V / 23 / 22 / 21'],
   ['Traic header (AC dimmer)', 'GND / VCC / Z-C / PWM', 'GND / 5 V / 19 / 18'],
@@ -98,7 +98,7 @@ const pcbTableV2 = [
           <g font-family="'Segoe UI',system-ui,sans-serif" font-size="14" fill="#1d2329">
 
           <rect x="990" y="20" width="200" height="560" rx="12" fill="#fdeeeb" stroke="#e2452c" stroke-width="2" stroke-dasharray="8 6"/>
-          <text x="1090" y="48" text-anchor="middle" font-weight="700" fill="#e2452c">Mains (230 V)</text>
+          <text x="1090" y="48" text-anchor="middle" font-weight="700" fill="#e2452c">Mains voltage</text>
 
           <rect x="440" y="30" width="190" height="540" rx="12" fill="#e8f3fd" stroke="#2f9cec" stroke-width="3"/>
           <text x="535" y="290" text-anchor="middle" font-size="26" font-weight="700" fill="#1a78c2">ESP32</text>
@@ -193,7 +193,7 @@ const pcbTableV2 = [
             <rect x="650" y="616" width="310" height="48" rx="10" stroke="#1d2329"/>
           </g>
           <text x="90" y="645" text-anchor="middle">Mains</text>
-          <text x="285" y="638" text-anchor="middle" font-weight="700">LED driver</text><text x="285" y="656" text-anchor="middle" font-size="12" fill="#5d6670">240 V → 12 V</text>
+          <text x="285" y="638" text-anchor="middle" font-weight="700">LED driver</text><text x="285" y="656" text-anchor="middle" font-size="12" fill="#5d6670">mains → 12 V</text>
           <text x="515" y="638" text-anchor="middle" font-weight="700">SY8205 buck</text><text x="515" y="656" text-anchor="middle" font-size="12" fill="#5d6670">12 V → 5 V</text>
           <text x="805" y="638" text-anchor="middle" font-weight="700">5 V: ESP32 VIN and every module</text><text x="805" y="656" text-anchor="middle" font-size="12" fill="#5d6670">SD, MAX6675, dimmer, pressure sensor, SSR</text>
           <g stroke="#1d2329" stroke-width="1.6">
