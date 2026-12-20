@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+---
+<Base
+  title="Predicted weight: brew by weight with no scale"
+  description="How Discreet predicts the weight in the cup from the pump with no scale fitted, how to switch it on safely, and how to calibrate it with a Bluetooth scale, load cell or kitchen scales."
+>
+  <PageHead
+    title="Predicted weight"
+    lede="No scale under the cup? Discreet can still stop the shot at your brew weight, by working out how much water the pump has pushed."
+  />
+
+  <div class="narrow">
+    <div class="notice">
+      <strong>Coming in the next release (firmware V2.3.9, touchscreen V1.4.11).</strong> It is off until you switch it on,
+      and it needs the pressure release valve (version 2 board).
+    </div>
+
+    <article class="prose">
+      <h2>How it works</h2>
+      <p>The pump moves a known amount of water at each power. Discreet adds that up through the shot, allowing for the
+        pressure: the harder the pump pushes, the less it moves. Some water never reaches the cup. The puck and the space
+        above it hold some back, and above 7 bar the pump moves less than it seems to. So Discreet takes off a fixed amount
+        plus a little for every second the shot spends above 7 bar. What is left is the predicted weight in the cup.</p>
+      <p>The built-in numbers come from the developer's own machine: an automatic pump test run twice, and real shots
+        weighed on a scale. Your pump, OPV and grind are different, so expect it to be a few grams out until you calibrate
+        it. A scale always wins: with a Bluetooth scale connected, or the load cell fitted, the shot uses the real weight.</p>
+
+      <h2>Switch it on</h2>
+      <ol>
+        <li>Go to <strong>Tuning &gt; Advanced</strong>, on the touchscreen or the web page.</li>
+        <li>On the <strong>Predicted weight</strong> tile, switch on <strong>Use predicted weight</strong>. A warning
+          explains the risks. <strong>Ask the cup weight</strong> switches on with it.</li>
+        <li>Tap <strong>SAVE</strong>.</li>
+      </ol>
+      <p>The switch on the Brew page's weight tile turns all weighing off, predicted weight included.</p>
+
+      <h2>Teach it your machine</h2>
+      <p>There are three ways. Use whichever suits the scale you have. The calibration is saved on the SD card
+        (<code>predict.json</code>), so a firmware update keeps it.</p>
+
+      <h3>1. Kitchen scales: ask the cup weight</h3>
+      <p>With <strong>Ask the cup weight</strong> on, after each predicted shot the screen and the web page show
+        <em>"I predicted this shot at 36.0 g"</em>. Weigh what is in the cup (take off the cup's own weight) and enter
+        it. Discreet moves its prediction half way to what you weighed, so the next shot lands closer. Do this for about
+        10 shots. Once your answers are close to the prediction, switch <strong>Ask the cup weight</strong> off.</p>
+
+      <h3>2. Bluetooth scale or load cell: the pump test</h3>
+      <p>This measures your own pump. Tap <strong>CALIBRATE</strong> on the Predicted weight tile, then:</p>
+      <ol>
+        <li>Take the portafilter out. Put an empty 1 litre jug on the scale, under the group.</li>
+        <li>Tap <strong>START</strong>, then turn the brew switch on and leave it on. It runs the pump at 12 powers for
+          10 seconds each, with 10 seconds between them for the drips: about 4 minutes, and about 0.7 litres of water.</li>
+        <li>When it says <strong>All done</strong>, turn the brew switch off and empty the jug. Running it twice gives a
+          better average.</li>
+        <li>Tap <strong>SAVE PUMP TEST</strong>.</li>
+      </ol>
+      <p>For safety the pump stops if the pressure passes 10 bar (a portafilter left in), if the scale stops answering, or
+        if the jug passes 900 g. If you turn the brew switch off part way, turning it on again carries on.</p>
+
+      <h3>3. Any scale: test shots</h3>
+      <p>This measures what your puck holds back. On the calibration page or card:</p>
+      <ol>
+        <li>Switch <strong>LOG SHOTS</strong> on.</li>
+        <li>Pull about 10 shots as normal, some quick and some slow. At least 4 are needed.</li>
+        <li>With a Bluetooth scale or the load cell, the weight is recorded for you. With kitchen scales, type each cup
+          weight into the list on the web page, or answer the cup-weight question after each shot.</li>
+        <li>The page shows how far off the numbers in use are on those shots, and how close the new fit is. Tap
+          <strong>SAVE SHOT FIT</strong> to use it. The learnt trim goes back to 0, because the fit now includes it.</li>
+      </ol>
+      <p>Every logged shot is also saved on the SD card as <code>shotlog_N.csv</code>, if you want to look at the numbers
+        yourself.</p>
+
+      <h2>Start again</h2>
+      <p><strong>Back to the built-in numbers</strong> (web page) or <strong>BUILT-IN</strong> (touchscreen) deletes your
+        saved calibration and sets the trim back to 0.</p>
+
+      <h2>Stuck?</h2>
+      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Your <code>shotlog_N.csv</code> files help others see what is going on.</p>
+    </article>
+  </div>
+</Base>

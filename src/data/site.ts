@@ -42,6 +42,7 @@ export const nav: NavItem[] = [
       { href: '/wiring', label: 'Wiring' },
       { href: '/install', label: 'Install' },
       { href: '/beep-codes', label: 'Beep codes' },
+      { href: '/predicted-weight', label: 'Predicted weight' },
     ],
   },
   { href: '/updates', label: 'Updates' },
