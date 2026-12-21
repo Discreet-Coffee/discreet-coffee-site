@@ -22,3 +22,8 @@ npm run build    # output in dist/
 | Environment variable | `NODE_VERSION` = `22.23.5` (Astro needs 22.23.4 or later) |
 
 See `CLAUDE.md` for how the site is organised.
+
+## Licence
+
+The website's text, photos and design: © Discreet Coffee, all rights reserved (see `LICENSE`).
+The firmware and touchscreen code are GPL v3, in their own repositories.
