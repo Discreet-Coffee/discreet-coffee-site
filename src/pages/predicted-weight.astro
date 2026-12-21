@@ -5,7 +5,7 @@ import { links } from '../data/site';
 ---
 <Base
   title="Predicted weight: brew by weight with no scale"
-  description="How Discreet predicts the weight in the cup from the pump with no scale fitted, how to switch it on safely, and how to calibrate it with a Bluetooth scale, load cell or kitchen scales."
+  description="How Discreet predicts the weight in the cup from the pump with no scale fitted, how to switch it on safely, and how it learns your machine over 5 shots."
 >
   <PageHead
     title="Predicted weight"
@@ -14,7 +14,7 @@ import { links } from '../data/site';
 
   <div class="narrow">
     <div class="notice">
-      <strong>Coming in the next release (firmware V2.3.9, touchscreen V1.4.11).</strong> It is off until you switch it on,
+      <strong>Coming in the next release (firmware V2.3.12, touchscreen V1.4.13).</strong> It is off until you switch it on,
       and it needs the pressure release valve (version 2 board).
     </div>
 
@@ -32,23 +32,32 @@ import { links } from '../data/site';
       <ol>
         <li>Go to <strong>Tuning &gt; Advanced</strong>, on the touchscreen or the web page.</li>
         <li>On the <strong>Predicted weight</strong> tile, switch on <strong>Use predicted weight</strong>. A warning
-          explains the risks. <strong>Ask the cup weight</strong> switches on with it.</li>
-        <li>Tap <strong>SAVE</strong>.</li>
+          explains the risks.</li>
+        <li>Tap <strong>SAVE</strong>. The first time, <strong>Learning</strong> switches on with it.</li>
       </ol>
       <p>The switch on the Brew page's weight tile turns all weighing off, predicted weight included.</p>
 
-      <h2>Teach it your machine</h2>
-      <p>There are three ways. Use whichever suits the scale you have. The calibration is saved on the SD card
-        (<code>predict.json</code>), so a firmware update keeps it.</p>
+      <h2>Teach it your machine: learning</h2>
+      <p>While learning is on, every shot is logged, and predicted weight does not stop the shot: you stop it with the
+        brew switch, as you would with no scale. That way the cup shows how far off the prediction was.</p>
+      <ol>
+        <li>Pull a shot as normal, and turn the brew switch off when you would.</li>
+        <li>With kitchen scales: the screen and the web page ask <em>"I predicted 36.0 g. What was in the cup?"</em>
+          Weigh what is in the cup (take off the cup's own weight), enter it and tap <strong>SAVE</strong>.</li>
+        <li>With a Bluetooth scale or the load cell: the shot stops at the scale weight as usual, and there is no
+          question. A report shows what the scale weighed against what Discreet predicted. Tap <strong>OK</strong>.</li>
+        <li>Discreet works its numbers out again after every shot with a cup weight. There is nothing to save.</li>
+      </ol>
+      <p>Learning stays on for the first 5 shots. After that, <strong>I'M HAPPY: STOP LEARNING</strong> appears on the
+        question, and the Learning switch can be turned off and on whenever you like. Aim for within 3 g before you rely
+        on it. New beans or a new grind can move it: switch learning on for a few shots now and then.</p>
+      <p>The calibration is saved on the SD card (<code>predict.json</code>), so a firmware update keeps it. Every logged
+        shot is also saved as <code>shotlog_N.csv</code>, if you want to look at the numbers yourself. On the web page's
+        calibration page you can type a cup weight into any logged shot in the list.</p>
 
-      <h3>1. Kitchen scales: ask the cup weight</h3>
-      <p>With <strong>Ask the cup weight</strong> on, after each predicted shot the screen and the web page show
-        <em>"I predicted this shot at 36.0 g"</em>. Weigh what is in the cup (take off the cup's own weight) and enter
-        it. Discreet moves its prediction half way to what you weighed, so the next shot lands closer. Do this for about
-        10 shots. Once your answers are close to the prediction, switch <strong>Ask the cup weight</strong> off.</p>
-
-      <h3>2. Bluetooth scale or load cell: the pump test</h3>
-      <p>This measures your own pump. Tap <strong>CALIBRATE</strong> on the Predicted weight tile, then:</p>
+      <h3>Bluetooth scale or load cell: the pump test</h3>
+      <p>This measures your own pump, and helps the prediction start closer. Tap <strong>CALIBRATE</strong> on the
+        Predicted weight tile, then:</p>
       <ol>
         <li>Take the portafilter out. Put an empty 1 litre jug on the scale, under the group.</li>
         <li>Tap <strong>START</strong>, then turn the brew switch on and leave it on. It runs the pump at 12 powers for
@@ -60,22 +69,8 @@ import { links } from '../data/site';
       <p>For safety the pump stops if the pressure passes 10 bar (a portafilter left in), if the scale stops answering, or
         if the jug passes 900 g. If you turn the brew switch off part way, turning it on again carries on.</p>
 
-      <h3>3. Any scale: test shots</h3>
-      <p>This measures what your puck holds back. On the calibration page or card:</p>
-      <ol>
-        <li>Switch <strong>LOG SHOTS</strong> on.</li>
-        <li>Pull about 10 shots as normal, some quick and some slow. At least 4 are needed.</li>
-        <li>With a Bluetooth scale or the load cell, the weight is recorded for you. With kitchen scales, type each cup
-          weight into the list on the web page, or answer the cup-weight question after each shot.</li>
-        <li>The page shows how far off the numbers in use are on those shots, and how close the new fit is. Tap
-          <strong>SAVE SHOT FIT</strong> to use it. The learnt trim goes back to 0, because the fit now includes it.</li>
-      </ol>
-      <p>Every logged shot is also saved on the SD card as <code>shotlog_N.csv</code>, if you want to look at the numbers
-        yourself.</p>
-
       <h2>Start again</h2>
-      <p><strong>Back to the built-in numbers</strong> (web page) or <strong>BUILT-IN</strong> (touchscreen) deletes your
-        saved calibration and sets the trim back to 0.</p>
+      <p><strong>Back to the built-in numbers</strong>, on the calibration page or card, deletes your saved calibration.</p>
 
       <h2>Stuck?</h2>
       <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Your <code>shotlog_N.csv</code> files help others see what is going on.</p>
