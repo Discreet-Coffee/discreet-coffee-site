@@ -28,6 +28,9 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 
 ## Rules
 
+- Commits: a short subject saying what changed ("fix: ...", "feat: ...", "docs: ..."), and a body
+  saying why for anything more than a text tweak. main deploys, and cannot be deleted or
+  force-pushed on GitHub (ruleset, 2026-12-21).
 - Content must match the firmware and screen repositories (Discreet_v2.0, Screen_Discreet).
   Do not invent features, part numbers or specifications. If unsure, ask.
 - Every page needs a unique `title` and a `description` (about 150 to 160 characters) for SEO.
