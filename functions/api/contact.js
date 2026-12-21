@@ -10,7 +10,7 @@
 // Optional:
 //   CONTACT_FROM    a sender on a domain verified in Resend, e.g. "Discreet website <contact@...>"
 
-const REASONS = ['Group buy', 'PCB', 'Help with a build', 'Other'];
+const REASONS = ['Group buy', 'PCB', 'Help with a build', 'Report a bug', 'Other'];
 const LIMITS = { name: 100, email: 200, reason: 40, message: 5000 };
 
 const back = (request, query) => Response.redirect(new URL(`/contact?${query}`, request.url).toString(), 303);

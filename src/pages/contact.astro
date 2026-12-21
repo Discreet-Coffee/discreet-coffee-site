@@ -4,15 +4,15 @@ import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
 
 // Must match REASONS in functions/api/contact.js
-const reasons = ['Group buy', 'PCB', 'Help with a build', 'Other'];
+const reasons = ['Group buy', 'PCB', 'Help with a build', 'Report a bug', 'Other'];
 ---
 <Base
   title="Contact Discreet: group buys, PCBs and help"
-  description="Get in touch about the Discreet Gaggia Classic mod: join a group buy, ask about the PCB, or get help with your build. Messages go straight to the developer."
+  description="Get in touch about the Discreet Gaggia Classic mod: join a group buy, ask about the PCB, get help with your build or report a bug. Messages go to the developer."
 >
   <PageHead
     title="Contact"
-    lede="Want to join a group buy, ask about the PCB, or need a hand with your build? Send a message and you'll get a reply by email."
+    lede="Want to join a group buy, ask about the PCB, need a hand with your build, or found a bug? Send a message and you'll get a reply by email."
   />
 
   <div class="narrow">
@@ -35,6 +35,14 @@ const reasons = ['Group buy', 'PCB', 'Help with a build', 'Other'];
           {reasons.map((r) => <option>{r}</option>)}
         </select>
       </label>
+      <div id="bugHint" class="notice" hidden>
+        <strong>Reporting a bug?</strong> Please include: the machine firmware version (bottom of the web page's Tuning
+        tab), the touchscreen version if you have one, what happened and what you expected, the
+        <em>Last restart</em> line under the version, and any beep code. Don't include your Wi-Fi password.
+        Have a GitHub account? You can also report it on GitHub:
+        <a href={`${links.firmware}/issues/new/choose`} rel="noopener">machine</a> or
+        <a href={`${links.screen}/issues/new/choose`} rel="noopener">touchscreen</a>.
+      </div>
       <label>Message
         <textarea name="message" required maxlength="5000" rows="7"></textarea>
       </label>
@@ -49,6 +57,19 @@ const reasons = ['Group buy', 'PCB', 'Help with a build', 'Other'];
 
   <script>
     const q = new URLSearchParams(location.search);
+    // "Report a bug": show what to include, and start the message with those headings.
+    const reason = document.querySelector<HTMLSelectElement>('select[name="reason"]')!;
+    const message = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]')!;
+    const bugTemplate = 'Machine firmware version:\nTouchscreen version:\nLast restart:\nBeep code or error:\n\nWhat happened:\n\nWhat I expected:\n';
+    const showBug = () => {
+      const bug = reason.value === 'Report a bug';
+      document.getElementById('bugHint')!.hidden = !bug;
+      if (bug && !message.value.trim()) message.value = bugTemplate;
+      if (!bug && message.value === bugTemplate) message.value = '';
+    };
+    if (q.get('reason') === 'bug') reason.value = 'Report a bug';
+    reason.addEventListener('change', showBug);
+    showBug();
     const errors: Record<string, string> = {
       fields: 'Please fill in every box, with a real email address.',
       send: `Something went wrong sending it. Please try again, or ask on the Discord.`,
