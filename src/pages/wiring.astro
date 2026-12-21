@@ -5,6 +5,7 @@ import { links } from '../data/site';
 import { Image } from 'astro:assets';
 import pcbV2 from '../assets/pcb_v2_3d.png';
 import pcbV1 from '../assets/pcb.jpg';
+import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
 import diagram from '../../public/wiring-diagram.svg?raw';
 
 // Every pin, from pins.h in Discreet_v2.0. Keep in step with the Hardware page's pin map.
@@ -59,6 +60,31 @@ const pcbTableV2 = [
     <div class="notice notice-red">
       <strong>Mains voltage.</strong> The heater, pump and solenoid run on mains, and the boiler is under pressure. Only wire it if you're confident working with both, and always unplug the machine first.
     </div>
+
+    <article class="prose">
+      <h2>Build video</h2>
+      <p>A 21 minute walk-through of fitting Discreet into a Gaggia Classic and wiring it in tidily. It shows version 1, so where it differs from this page, follow the diagram and the pin table here.</p>
+      <button class="yt" type="button" data-id="FmgrnBuETBQ" aria-label="Play video: Build guide, fitting Discreet to a Gaggia Classic">
+        <Image src={thumbBuild} alt="" widths={[480, 760]} sizes="(max-width: 800px) 100vw, 760px" />
+        <span class="yt-play" aria-hidden="true"></span>
+      </button>
+      <p><a class="btn" href="https://www.youtube.com/watch?v=FmgrnBuETBQ" rel="noopener">Watch on YouTube</a></p>
+    </article>
+
+    <script>
+      // The video only loads from YouTube once someone presses play
+      document.querySelectorAll<HTMLButtonElement>('.yt').forEach((b) => {
+        b.addEventListener('click', () => {
+          const f = document.createElement('iframe');
+          f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1`;
+          f.title = b.getAttribute('aria-label') ?? 'Video';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.className = 'yt-frame';
+          b.replaceWith(f);
+        });
+      });
+    </script>
 
     <article class="prose">
       <h2>Every pin</h2>
