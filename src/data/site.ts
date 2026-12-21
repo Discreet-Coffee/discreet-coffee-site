@@ -41,6 +41,7 @@ export const nav: NavItem[] = [
       { href: '/hardware', label: 'Hardware' },
       { href: '/wiring', label: 'Wiring' },
       { href: '/install', label: 'Install' },
+      { href: '/screen-install', label: 'Flash the screen' },
       { href: '/beep-codes', label: 'Beep codes' },
       { href: '/predicted-weight', label: 'Predicted weight' },
     ],

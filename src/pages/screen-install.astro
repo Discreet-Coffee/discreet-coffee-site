@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { Image } from 'astro:assets';
+import { links } from '../data/site';
+import board from '../assets/screen-flash/flash_1_board.png';
+import connect from '../assets/screen-flash/flash_2_connect.png';
+import port from '../assets/screen-flash/flash_3_port.png';
+import program from '../assets/screen-flash/flash_4_program.png';
+
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Flash the Discreet touchscreen firmware from your browser',
+  step: [
+    { '@type': 'HowToStep', name: 'Plug in the screen', text: 'Set the switch on the back of the Waveshare ESP32-S3 Touch LCD 7B to UART1 and plug a USB-C cable into the UART1 port.' },
+    { '@type': 'HowToStep', name: 'Connect', text: 'Open esptool-js in Chrome or Edge, click Connect and pick the screen’s USB serial port.' },
+    { '@type': 'HowToStep', name: 'Program', text: 'Set Flash Address to 0x0, choose the screen’s full flash file, tick Erase all and click Program.' },
+  ],
+};
+---
+<Base
+  title="Flash the touchscreen firmware"
+  description="Flash the Discreet touchscreen firmware onto a Waveshare ESP32-S3 Touch LCD 7B from your browser with esptool-js. No Arduino IDE needed, about two minutes."
+  jsonLd={howTo}
+>
+  <PageHead
+    title="Flash the touchscreen"
+    lede="No Arduino IDE needed. You flash the screen once from your browser, and updates go over Wi-Fi after that."
+  />
+
+  <div class="narrow">
+    <ol class="steps">
+      <li>
+        <h3>Plug in the screen</h3>
+        <p>You need <strong>Chrome or Edge</strong> on a computer, a USB-C data cable, and the file <a href={links.screenFullFlash} rel="noopener"><code>Screen_Discreet_V1.3.3_full_flash_at_0x0.bin</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new screen.</p>
+        <p>On the back of the board, slide the small switch to <strong>UART1</strong> (top left in the photo). Plug the USB cable into the port marked <strong>UART1</strong> (bottom right), not the one marked USB.</p>
+        <Image class="faq-img" src={board} alt="The back of the Waveshare ESP32-S3 Touch LCD 7B, with the UART2/UART1 switch and the UART1 USB-C port circled in red." widths={[480, 960, 1300]} sizes="(max-width: 800px) 100vw, 560px" />
+      </li>
+      <li>
+        <h3>Connect</h3>
+        <p>Open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, leave <strong>Baudrate</strong> on 921600 and click <strong>Connect</strong>.</p>
+        <Image class="faq-img" src={connect} alt="The esptool-js page with Baudrate 921600 under Program, and the Connect button." widths={[480, 960, 1261]} sizes="(max-width: 800px) 100vw, 560px" />
+        <p>Pick the screen's port, usually <strong>USB Single Serial</strong>, and click <strong>Connect</strong>.</p>
+        <Image class="faq-img" src={port} alt="The browser's serial port window with USB Single Serial (COM7) selected and the Connect button." widths={[480, 572]} sizes="(max-width: 800px) 100vw, 480px" />
+        <p>The page should show something like this, and then <strong>Connected to device: ESP32-S3</strong>:</p>
+        <pre><code>Detecting chip type... ESP32-S3
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: Wi-Fi,BLE,Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+Stub running...
+Changing baudrate to 921600
+Changed</code></pre>
+        <p class="muted small">If it doesn't connect, check the switch is on UART1 and the cable is in the UART1 port, and try a different cable (some USB-C cables only charge).</p>
+      </li>
+      <li>
+        <h3>Program</h3>
+        <p>Set <strong>Flash Address</strong> to <code>0x0</code>. Click <strong>Choose file</strong> and pick the full flash file you downloaded. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
+        <Image class="faq-img" src={program} alt="esptool-js connected to an ESP32-S3: Flash Address 0x0, the screen's full flash file chosen, Flash Mode, Frequency and Size on keep, Erase all ticked, and the Program button." widths={[480, 960, 1408]} sizes="(max-width: 800px) 100vw, 560px" />
+        <p>It erases the chip first (a few seconds), then writes the file, counting up to 100%. It's done when it says:</p>
+        <pre><code>Hash of data verified.
+Leaving...
+Hard resetting via RTS pin...</code></pre>
+        <p>The screen restarts with the Discreet firmware. Nothing in the file holds Wi-Fi details: the screen joins the machine's own network, <strong>Discreet Coffee</strong>, by itself, and you choose your Wi-Fi on the screen under <strong>Defaults, WI-FI</strong>.</p>
+      </li>
+    </ol>
+
+    <article class="prose" style="margin-top:1.4rem">
+      <h2>Updates</h2>
+      <p>After this first flash, updates go over Wi-Fi with the <code>_app.bin</code> file from the <a href={links.screenRelease} rel="noopener">latest screen release</a>. The screen shows up in the Arduino IDE port list as <code>discreet-screen</code>.</p>
+      <p>More about the screen's pages on the <a href="/touchscreen">touchscreen page</a>. The machine itself is flashed the same way: see <a href="/install">Install</a>.</p>
+
+      <h2>Stuck?</h2>
+      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Paste what the esptool-js page showed.</p>
+    </article>
+  </div>
+</Base>
