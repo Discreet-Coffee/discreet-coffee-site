@@ -5,11 +5,15 @@
   --ink: #1d2329;
   --dim: #5d6670;
   --rule: #dde1e6;
-  --blue: #2f9cec;
-  --blue-dark: #1a78c2;
-  --green: #3f9f45;
-  --red: #e2452c;
-  --amber: #b07a12;
+  /* On blue, green and red there is white text, so these are a little darker than the touchscreen's:
+     every pair here has at least 4.5:1 contrast (WCAG AA), links on the grey page included. */
+  --blue: #1a78c2;
+  --blue-dark: #166eb4;
+  --blue-darker: #0f5690;
+  --green: #34853a;
+  --green-dark: #2b7031;
+  --red: #d13b22;
+  --amber: #8a5c0a;
   --chip: #e4e7eb;
   --radius: 22px;
   --radius-sm: 14px;
@@ -26,7 +30,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--blue-dark); text-underline-offset: 2px; }
-a:hover { color: var(--blue); }
+a:hover { color: var(--blue-darker); }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 0.5em; }
 h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
 h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 700; margin-top: 1.6em; }
@@ -53,7 +57,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--chip); padd
 .site-nav a:hover { background: var(--chip); }
 .site-nav a[aria-current='page'] { background: var(--blue); color: #fff; }
 .site-nav .nav-cta { background: var(--green); color: #fff; }
-.site-nav .nav-cta:hover { background: #358a3a; color: #fff; }
+.site-nav .nav-cta:hover { background: var(--green-dark); color: #fff; }
 .menu-btn { display: none; }
 /* Drop-down (Wiki): opens on hover or keyboard focus; tapping "Wiki" opens the Wiki page */
 .nav-drop { position: relative; }
@@ -92,9 +96,9 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--chip); padd
 }
 .btn:hover { background: #d6dade; color: var(--ink); }
 .btn-blue { background: var(--blue); color: #fff; }
-.btn-blue:hover { background: var(--blue-dark); color: #fff; }
+.btn-blue:hover { background: var(--blue-darker); color: #fff; }
 .btn-green { background: var(--green); color: #fff; }
-.btn-green:hover { background: #358a3a; color: #fff; }
+.btn-green:hover { background: var(--green-dark); color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0; }
 
 /* Sections and cards */
