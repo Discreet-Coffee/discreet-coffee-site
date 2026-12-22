@@ -103,7 +103,8 @@ const pcbTableV2 = [
         <li>The relay sits in the 3-way solenoid's power wire, using <strong>COM</strong> and <strong>NC</strong> (normally closed). NO stays empty. The brew switch itself is not touched.</li>
         <li>While the relay rests, NC is connected, so the solenoid works as normal. The firmware switches the relay on (GPIO 27 low) at the weight stop, NC opens, and the solenoid vents.</li>
         <li>On a module with a High/Low jumper, put it on <strong>L</strong>. If you fit a module that switches on with a high, set <code>kValveRelayActiveLow</code> to <code>false</code> in <code>pins.h</code>.</li>
-        <li>If the ESP32 restarts as the relay clicks, its supply is dipping. Ask on the <a href={links.discord} rel="noopener">Discord</a>.</li>
+        <li>Use a <strong>5 V</strong> relay module (the relay is marked 05VDC), with VCC and GND from the 5 V converter, not from the ESP32's 3.3 V pin. Never put a 3 V relay (marked 03VDC) on 5 V: its coil overheats.</li>
+        <li>If the ESP32 restarts as the relay clicks, its supply is dipping. The usual suspect is a relay powered from the 3.3 V pin. Ask on the <a href={links.discord} rel="noopener">Discord</a>.</li>
       </ul>
 
       <h2>Good to know</h2>
@@ -131,7 +132,7 @@ const pcbTableV2 = [
             </tbody>
           </table>
         </div>
-        <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. To use them, wire the HX711 to GPIO 16 and 17 and the relay to GPIO 27 yourself.</p>
+        <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. To use them, wire the HX711 to GPIO 16 and 17 (VCC to 3.3 V) and the relay to GPIO 27 (VCC to 5 V) yourself.</p>
         <h3>Version 2</h3>
         <p class="muted">Read from the version 2 circuit drawing. Everything from version 1 stays on the same pins.</p>
         <figure>

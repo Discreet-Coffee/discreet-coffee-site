@@ -61,7 +61,7 @@ export const partGroups: PartGroup[] = [
       { name: 'Pressure sensor (transmitter)', detail: 'G1/8 thread, 0 to 1.2 MPa (12 bar), 5 V supply, 0 to 3.3 V output (this exact type only)', qty: '1', priceUsd: 11.12, photo: pressureSensor },
       { name: 'SD card module', detail: '"TF card" module', qty: '1', priceUsd: 1.0, photo: sdModule },
       { name: 'SD card', detail: '32 GB or smaller', priceUsd: 3.0, photo: sdCard },
-      { name: '3 V relay module', priceUsd: 2.0, photo: relay },
+      { name: '5 V relay module', detail: '5 V coil (marked 05VDC, not the 03VDC in the photo), with an optocoupler, a High/Low jumper, and an input that works from a 3.3 V signal', priceUsd: 2.0, photo: relay },
       { name: '3 V active buzzer', qty: '1', priceUsd: 1.5, photo: buzzer },
       { name: 'Transistor', detail: 'PN2222', qty: '1', priceUsd: 1.1, photo: transistor },
       { name: '1 kΩ resistor', qty: '1', priceUsd: 1.0, photo: resistor },
