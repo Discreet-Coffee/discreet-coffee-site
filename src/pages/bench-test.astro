@@ -60,14 +60,13 @@ const first = [
             <tr><td data-label="Try this">Join the Wi-Fi network <strong>Discreet Coffee</strong> and open <code>192.168.4.1</code></td><td data-label="You should see">The Brew page, with live readings</td><td data-label="If not">Check the web files are on the card itself, not inside a folder</td></tr>
             <tr><td data-label="Try this">Read the temperature</td><td data-label="You should see">About room temperature</td><td data-label="If not"><a href="/beep-codes#e3">E3</a> means no reading: check the thermocouple and its board</td></tr>
             <tr><td data-label="Try this">Hold the thermocouple tip in your fingers</td><td data-label="You should see">The reading goes up</td><td data-label="If not">If it goes down, the two thermocouple wires are swapped</td></tr>
-            <tr><td data-label="Try this">Read the pressure, with the sensor open to the air</td><td data-label="You should see">0 bar, or very close</td><td data-label="If not">Check the sensor wiring, and that it is the 3.3 V type</td></tr>
             <tr><td data-label="Try this">Look at the light on the solid state relay</td><td data-label="You should see">On, because the sensor is colder than the brew target</td><td data-label="If not">Check its two control wires are the right way round</td></tr>
             <tr><td data-label="Try this">Press gently on the load cell, if you fitted one</td><td data-label="You should see">The weight changes, and comes back</td><td data-label="If not">Check the HX711 board. It needs <a href="/user-guide#weight">calibrating</a> before the number means anything</td></tr>
           </tbody>
         </table>
       </div>
       <p>Don't leave it like this for long. With no heater connected the temperature can't rise, so after 5 minutes the machine reports <a href="/beep-codes#e7">E7</a> and locks the heater. That's the safety check doing its job, and restarting clears it.</p>
-      <p>The pump, the heater and the brew switch can't be tested on the bench. The brew switch is read through the mains side of the dimmer, so it only shows once the machine is wired.</p>
+      <p>The pump, the heater, the brew switch and the pressure sensor can't be tested on the bench. Pressure only shows while the brew switch is on, and reads 0 the rest of the time. The brew switch is read through the mains side of the dimmer, so it only shows once the machine is wired.</p>
 
       <h2>3. Before you plug the machine in</h2>
       <ul class="checklist">{before.map((t) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
