@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site, links } from '../data/site';
+import { costs } from '../data/parts';
 import brew from '../assets/brew.png';
 import phone from '../assets/phone_brew.png';
 import dark from '../assets/brew_dark.png';
@@ -102,6 +103,14 @@ const jsonLd = {
       <a class="card wiki-link" href="/user-guide"><p class="eyebrow">4. Brew</p><h3>Use every feature</h3><p>Profiles, weight, steam and the rest.</p></a>
     </div>
     <p class="muted" style="margin-top:1.2rem">Discreet isn't a finished product. You need to understand how your machine works, and be safe with mains wiring.</p>
+
+    <h2>What the parts cost</h2>
+    <div class="grid grid-3">
+      <div class="card"><p class="price">${Math.round(costs.temperature)}</p><h3>Temperature control</h3><p>The controller, the thermocouple and the heater relay.</p></div>
+      <div class="card"><p class="price">${Math.round(costs.noScreen)}</p><h3>Pressure and weight too</h3><p>Adds the pump control, the pressure sensor and plumbing, a load cell and the pressure release.</p></div>
+      <div class="card"><p class="price">${Math.round(costs.everything)}</p><h3>With the touchscreen</h3><p>Everything on the <a href="/hardware">parts list</a>. Your phone does the screen's job for free.</p></div>
+    </div>
+    <p class="muted small" style="margin-top:1rem">Guide prices in US dollars, before postage. You also need a soldering iron, a crimp tool and a multimeter.</p>
   </section>
 
   <section class="section wrap">

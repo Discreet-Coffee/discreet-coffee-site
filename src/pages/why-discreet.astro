@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { links, site } from '../data/site';
-import { totalUsd } from '../data/parts';
+import { costs } from '../data/parts';
 
 // What each part of Discreet needs. Every row builds on the ESP32 and the SD card.
 const pick = [
@@ -46,7 +46,7 @@ const pick = [
           </tbody>
         </table>
       </div>
-      <p>Buying every part on the <a href="/hardware">parts list</a>, touchscreen included, comes to about <strong>${Math.round(totalUsd)}</strong> before postage. Leave out what you don't need and it costs less.</p>
+      <p>Buying every part on the <a href="/hardware">parts list</a>, touchscreen included, comes to about <strong>${Math.round(costs.everything)}</strong> before postage. Without the touchscreen it's about <strong>${Math.round(costs.noScreen)}</strong>, and for temperature control only about <strong>${Math.round(costs.temperature)}</strong>.</p>
       <p>Or take only the code. It's split into small modules, one job each, so you can lift out the pressure control or the scale handling and use it in something of your own.</p>
 
       <h2>It isn't tied to one machine</h2>
