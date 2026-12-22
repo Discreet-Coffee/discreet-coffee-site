@@ -9,7 +9,6 @@ const look = [
   'No solder bridges, loose strands or cold joints. Use a bright light and a magnifier.',
   'With a multimeter: no short between 5 V and GND, or between 3.3 V and GND.',
   'The pressure sensor is the 0 to 3.3 V type. A higher output can damage the ESP32.',
-  'The SD card has the web files on it and is pushed in.',
 ];
 const before = [
   'The machine is unplugged from the wall.',
@@ -54,7 +53,7 @@ const first = [
       <p>All ticked? Now <a href="/install">install the firmware</a>, then come back for part 2.</p>
 
       <h2 id="usb-power">2. On the bench, on USB power</h2>
-      <p>With the <a href="/install">firmware installed</a>, power the ESP32 from a USB cable only. Leave the 12 V supply and all mains wiring disconnected. Nothing should get hot. If something does, or smells, pull the plug.</p>
+      <p>With the <a href="/install">firmware installed</a> and the SD card pushed in, power the ESP32 from a USB cable only. Leave the 12 V supply and all mains wiring disconnected. Nothing should get hot. If something does, or smells, pull the plug.</p>
       <div class="table-wrap">
         <table class="stack">
           <thead><tr><th>Try this</th><th>You should see</th><th>If not</th></tr></thead>
