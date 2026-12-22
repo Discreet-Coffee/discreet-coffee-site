@@ -37,7 +37,7 @@ const first = [
 >
   <PageHead
     title="Bench test and first start"
-    lede="Find the mistakes on the table, not inside the machine. Three short checklists to work through in order."
+    lede="Find the mistakes on the table, not inside the machine. Part 1 comes before you plug in any USB cable, the rest after you've installed the firmware."
   />
 
   <div class="narrow">
@@ -46,11 +46,13 @@ const first = [
     </div>
 
     <article class="prose">
-      <h2>1. On the bench, before power</h2>
-      <p>No mains anywhere. Just the controller, the sensors and a clear table.</p>
+      <h2 id="before-power">1. On the bench, before power</h2>
+      <p>No mains and no USB cable yet. Just the controller, the sensors and a clear table.</p>
       <ul class="checklist">{look.map((t) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
 
-      <h2>2. On the bench, on USB power</h2>
+      <p>All ticked? Now <a href="/install">install the firmware</a>, then come back for part 2.</p>
+
+      <h2 id="usb-power">2. On the bench, on USB power</h2>
       <p>With the <a href="/install">firmware installed</a>, power the ESP32 from a USB cable only. Leave the 12 V supply and all mains wiring disconnected. Nothing should get hot. If something does, or smells, pull the plug.</p>
       <div class="table-wrap">
         <table class="stack">
