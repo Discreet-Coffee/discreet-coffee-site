@@ -27,7 +27,7 @@ const first = [
   'Fill the boiler straight away: tap FLUSH, turn the brew switch on and run water through the group with no portafilter. Turn it off once the flow is steady.',
   'If no water comes after about 20 seconds, switch the brew switch off and find out why. A pump shouldn\'t run dry.',
   'Look for drips, and listen for anything that sounds wrong.',
-  'Watch the temperature climb. The heater should ease off near the target and settle there.',
+  'Watch the temperature climb. A new machine starts in Maintenance, so it only goes to 30 °C, and the heater should ease off there.',
   'Tap STOP FLUSH MODE when you have finished flushing.',
 ];
 ---
@@ -58,9 +58,9 @@ const first = [
           <tbody>
             <tr><td data-label="Try this">Power it up</td><td data-label="You should see">1 short beep: the SD card was found</td><td data-label="If not">2 long and 5 short is <a href="/beep-codes#e5">E5</a>: reseat the card, or format it as FAT32</td></tr>
             <tr><td data-label="Try this">Join the Wi-Fi network <strong>Discreet Coffee</strong> and open <code>192.168.4.1</code></td><td data-label="You should see">The Brew page, with live readings</td><td data-label="If not">Check the web files are on the card itself, not inside a folder</td></tr>
-            <tr><td data-label="Try this">Read the temperature</td><td data-label="You should see">About room temperature</td><td data-label="If not"><a href="/beep-codes#e3">E3</a> means no reading: check the thermocouple and its board</td></tr>
+            <tr><td data-label="Try this">Read the temperature</td><td data-label="You should see">About 8 °C below room temperature, because the temperature offset starts at 8</td><td data-label="If not"><a href="/beep-codes#e3">E3</a> means no reading: check the thermocouple and its board</td></tr>
             <tr><td data-label="Try this">Hold the thermocouple tip in your fingers</td><td data-label="You should see">The reading goes up</td><td data-label="If not">If it goes down, the two thermocouple wires are swapped</td></tr>
-            <tr><td data-label="Try this">Look at the light on the solid state relay</td><td data-label="You should see">On, because the sensor is colder than the brew target</td><td data-label="If not">Check its two control wires are the right way round</td></tr>
+            <tr><td data-label="Try this">Look at the light on the solid state relay</td><td data-label="You should see">On, because the sensor is colder than the target (30 °C on a new machine)</td><td data-label="If not">Check its two control wires are the right way round</td></tr>
             <tr><td data-label="Try this">Press gently on the load cell, if you fitted one</td><td data-label="You should see">The weight changes, and comes back</td><td data-label="If not">Check the HX711 board. It needs <a href="/user-guide#weight">calibrating</a> before the number means anything</td></tr>
           </tbody>
         </table>
@@ -78,7 +78,7 @@ const first = [
       </div>
 
       <h2>Next</h2>
-      <p>No leaks, no errors and a steady temperature? Go on to the <a href="/first-boot">first boot guide</a> to check the pressure. Stuck? Try <a href="/troubleshooting">troubleshooting</a>, or ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
+      <p>No leaks, no errors and a steady temperature? Go on to the <a href="/first-boot">first boot guide</a>, which tests the pressure, the valve and the heater. Stuck? Try <a href="/troubleshooting">troubleshooting</a>, or ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
     </article>
   </div>
 </Base>

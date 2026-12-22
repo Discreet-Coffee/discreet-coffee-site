@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { links } from '../data/site';
+import { links, files } from '../data/site';
 import brew from '../assets/brew.png';
 import controls from '../assets/controls.png';
 import tuning from '../assets/tuning.png';
@@ -34,8 +34,8 @@ const shots = [
   },
   {
     img: advanced, title: 'Advanced',
-    alt: 'Advanced page with the offsets, graph time, scale calibration, the OPV test and predicted weight.',
-    text: 'The temperature and weight offsets, the graph time, scale calibration, the pressure and OPV test, and predicted weight.',
+    alt: 'Advanced page with the offsets, graph time, the 3-way valve relay switch, load cell calibration, the OPV test, predicted weight and the new install test.',
+    text: 'The temperature and weight offsets, the graph time, the 3-way valve relay switch, load cell calibration, the pressure and OPV test, predicted weight, and the test for a newly built machine.',
   },
   {
     img: profiles, title: 'Profiles',
@@ -72,19 +72,22 @@ const shots = [
 
   <section class="section narrow">
     <article class="prose">
+      <h2>A photo frame when the machine is off</h2>
+      <p>Put JPEG photos on an SD card (FAT32) in the touchscreen. A minute after the machine is switched off, it shows them for 10 seconds each, until the machine comes back.</p>
+
       <h2>What you need</h2>
       <ul>
         <li>A Waveshare ESP32-S3 Touch LCD 7B (7 inch, 1024 x 600).</li>
-        <li>A machine running Discreet version 2 (2.2.1 or later to set its Wi-Fi from the screen).</li>
+        <li>A machine running Discreet version 2. Keep the two on versions from the same release.</li>
       </ul>
-      <p><strong>No building needed:</strong> download <a href={links.screenFullFlash} rel="noopener"><code>Screen_Discreet_V1.3.3_full_flash_at_0x0.bin</code></a>, plug the screen in by USB, and write it at address <code>0x0</code> with <a href={links.esptool} rel="noopener">esptool-js</a> in Chrome or Edge, the same way as the machine (<a href="/screen-install">step-by-step guide with photos</a>). The file holds no Wi-Fi details: the screen joins the machine's own network by itself, and you choose your Wi-Fi on the screen under <strong>Defaults, WI-FI</strong>. <a href={links.screenRelease} rel="noopener">Release notes</a>.</p>
+      <p><strong>No building needed:</strong> download <a href={links.screenFullFlash} rel="noopener"><code>{files.screenFullFlash}</code></a>, plug the screen in by USB, and write it at address <code>0x0</code> with <a href={links.esptool} rel="noopener">esptool-js</a> in Chrome or Edge, the same way as the machine (<a href="/screen-install">step-by-step guide with photos</a>). The file holds no Wi-Fi details: the screen joins the machine's own network by itself, and you choose your Wi-Fi on the screen under <strong>Tuning, WI-FI</strong>. <a href={links.screenRelease} rel="noopener">Release notes</a>.</p>
       <p>To build it yourself instead, you need:</p>
       <ul>
         <li>The Arduino IDE with Waveshare's ESP32 XIP board package, version 3.1.1.</li>
         <li>The screen libraries (LVGL 8.4.0 with its settings file, ArduinoJson 7.4.3 and the Waveshare drivers). You will need to install them manually.</li>
       </ul>
       <p>Machine still on version 1? Use the screen's <code>v1-compatible</code> tag. It has everything except the alert pop-ups.</p>
-      <p>Build steps and board settings are in the <a href={links.screen} rel="noopener">Screen_Discreet repository</a>. After the first upload over USB, the screen updates over Wi-Fi as <code>discreet-screen</code>.</p>
+      <p>Build steps and board settings are in the <a href={links.screen} rel="noopener">Screen_Discreet repository</a>.</p>
     </article>
   </section>
 </Base>

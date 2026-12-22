@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { Image } from 'astro:assets';
-import { links, status } from '../data/site';
+import { links, files, status } from '../data/site';
 import flashConnect from '../assets/install/flash_1_connect.png';
 import flashProgram from '../assets/install/flash_2_program.png';
 import flashConsoleStart from '../assets/install/flash_3_console_start.png';
@@ -26,7 +26,7 @@ const howTo = {
 >
   <PageHead
     title="Install in three steps"
-    lede="No Arduino IDE needed. You flash the firmware from your browser once, and updates go over Wi-Fi after that."
+    lede="No Arduino IDE needed: you flash the firmware from your browser."
   />
 
   <div class="narrow">
@@ -39,7 +39,7 @@ const howTo = {
     <ol class="steps">
       <li>
         <h3>Flash the firmware</h3>
-        <p>You need <strong>Chrome or Edge</strong> and the file <a href={links.fullFlash} rel="noopener"><code>Discreet_V2.2.1_full_flash_at_0x0.bin</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new ESP32.</p>
+        <p>You need <strong>Chrome or Edge</strong> and the file <a href={links.fullFlash} rel="noopener"><code>{files.fullFlash}</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new ESP32.</p>
         <p><strong>1.</strong> Plug the ESP32 in by USB and open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, set <strong>Baudrate</strong> to <strong>115200</strong>. Click <strong>Connect</strong> and pick the port (often &ldquo;USB-SERIAL CH340&rdquo;). It should say &ldquo;Connected to device: ESP32&hellip;&rdquo;.</p>
         <p><strong>If it says &ldquo;Failed to connect&rdquo;:</strong> unplug the USB, press and <strong>hold the BOOT button</strong> on the ESP32, plug the USB back in, let go of BOOT, then click <strong>Connect</strong> again. (The ESP32 only checks BOOT as it starts up, so this puts it into flashing mode and it waits there.)</p>
         <Image class="faq-img" src={flashConnect} alt="The esptool-js page with Baudrate set to 115200 under Program, and the Connect button." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
@@ -53,7 +53,7 @@ const howTo = {
       </li>
       <li>
         <h3>Prepare the SD card</h3>
-        <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Unzip <a href={links.sdcard} rel="noopener"><code>Discreet_V2.2.1_sdcard.zip</code></a> onto the root of the card. You don't need to edit anything: the Wi-Fi is set once the machine is running.</p>
+        <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Unzip <a href={links.sdcard} rel="noopener"><code>{files.sdcard}</code></a> onto the root of the card. You don't need to edit anything: the Wi-Fi is set once the machine is running.</p>
         <p>The settings in <code>config.json</code> are the defaults, and you can change them later from the web page. A version 1 <code>config.json</code> also works as it is.</p>
         <p class="muted small"><strong>When you update the web pages later, don't copy <code>config.json</code> again.</strong> It would wipe your Wi-Fi details and settings.</p>
       </li>
@@ -61,11 +61,12 @@ const howTo = {
         <h3>Start the machine</h3>
         <p>With no Wi-Fi set, the machine runs its own Wi-Fi network, <strong>Discreet Coffee</strong> (password <code>discreetcoffee</code>). Everything works on it.</p>
         <ul>
-          <li><strong>With the touchscreen:</strong> it joins Discreet Coffee by itself. Go to <strong>Defaults, WI-FI, MACHINE WI-FI</strong>, tap your network and type the password. The machine and the screen both move to your Wi-Fi.</li>
-          <li><strong>With a phone:</strong> join Discreet Coffee, open <a href="http://192.168.4.1" rel="nofollow"><code>http://192.168.4.1</code></a>, and enter your Wi-Fi on the Config page. Then restart the machine.</li>
+          <li><strong>With the touchscreen:</strong> it joins Discreet Coffee by itself. Go to <strong>Tuning, WI-FI, MACHINE WI-FI</strong>, tap your network and type the password. The machine and the screen both move to your Wi-Fi.</li>
+          <li><strong>With a phone:</strong> join Discreet Coffee, open <a href="http://192.168.4.1" rel="nofollow"><code>http://192.168.4.1</code></a>, then tap <strong>Tuning</strong> and <strong>WI-FI</strong> and enter your Wi-Fi there. Save it, then restart the machine.</li>
         </ul>
         <p>On your Wi-Fi, a normal start sounds <strong>2 short beeps</strong> (Wi-Fi connected), then <strong>1 short beep</strong> (SD card found). Open <a href="http://discreet.local" rel="nofollow"><code>http://discreet.local</code></a> on a phone or computer on the same Wi-Fi. If that doesn't load, use the IP address shown on the serial monitor (115200 baud).</p>
         <p>If it can't join your Wi-Fi, it starts Discreet Coffee again and sounds heads-up H8 (8 short beeps, 1 long), and keeps trying yours. Hear two long beeps instead? That's an error code. Look it up in the <a href="/beep-codes">beep code list</a>.</p>
+        <p>A new machine starts in <strong>Maintenance</strong>, at 30 °C, so it doesn't get hot before you've checked it. Fitted the pressure release relay? Switch <strong>3-way valve relay fitted</strong> on, under Tuning, Advanced.</p>
       </li>
     </ol>
 
@@ -74,7 +75,14 @@ const howTo = {
       <p>Work through the <a href="/bench-test">bench test and first start checklists</a> before the machine gets mains power. Then the <a href="/first-boot">first boot guide</a> checks the pressure.</p>
 
       <h2 id="updates">Updates</h2>
-      <p>Later firmware updates go over Wi-Fi using the <code>_app.bin</code> file from the <a href={links.release} rel="noopener">latest release</a>, with the hostname <code>Discreet</code> and the password <code>discreet</code>. The heater and pump switch off while an update runs.</p>
+      <p>The machine, the files on its SD card and the touchscreen belong together, so update all three at the same time. The simplest way is by USB, the same as the first time:</p>
+      <ol>
+        <li><strong>The machine.</strong> Unplug it from the wall. Connect the ESP32 by USB and repeat step 1 above with the new file. Your settings are on the SD card, so nothing is lost.</li>
+        <li><strong>The SD card.</strong> Unzip the new SD card files over the old ones, but <strong>don't copy <code>config.json</code></strong>.</li>
+        <li><strong>The touchscreen</strong>, if you have one. <a href="/screen-install">Flash it</a> with its new file. It forgets its Wi-Fi, so choose it again afterwards.</li>
+      </ol>
+      <p><strong>Coming from 2.2.1 with a pressure release relay fitted?</strong> Switch <strong>3-way valve relay fitted</strong> on (Tuning, Advanced). Until you do, shots don't let the pressure go at the end.</p>
+      <p class="muted small">If you have the ESP32 developer tools, the <code>_app.bin</code> file also goes over Wi-Fi with <code>espota</code>: hostname <code>Discreet</code>, password <code>discreet</code>. The heater and pump switch off while an update runs.</p>
 
       <h2>Upgrading from version 1</h2>
       <p>Version 2 changed the machine's web addresses. Update the touchscreen and the SD card pages at the same time as the machine, or they won't connect. Your version 1 <code>config.json</code> still works.</p>

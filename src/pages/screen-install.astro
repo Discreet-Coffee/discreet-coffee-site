@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { Image } from 'astro:assets';
-import { links } from '../data/site';
+import { links, files } from '../data/site';
 import board from '../assets/screen-flash/flash_1_board.png';
 import connect from '../assets/screen-flash/flash_2_connect.png';
 import port from '../assets/screen-flash/flash_3_port.png';
@@ -26,14 +26,14 @@ const howTo = {
 >
   <PageHead
     title="Flash the touchscreen"
-    lede="No Arduino IDE needed. You flash the screen once from your browser, and updates go over Wi-Fi after that."
+    lede="No Arduino IDE needed: you flash the screen from your browser."
   />
 
   <div class="narrow">
     <ol class="steps">
       <li>
         <h3>Plug in the screen</h3>
-        <p>You need <strong>Chrome or Edge</strong> on a computer, a USB-C data cable, and the file <a href={links.screenFullFlash} rel="noopener"><code>Screen_Discreet_V1.3.3_full_flash_at_0x0.bin</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new screen.</p>
+        <p>You need <strong>Chrome or Edge</strong> on a computer, a USB-C data cable, and the file <a href={links.screenFullFlash} rel="noopener"><code>{files.screenFullFlash}</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new screen.</p>
         <p>On the back of the board, slide the small switch to <strong>UART1</strong> (top left in the photo). Plug the USB cable into the port marked <strong>UART1</strong> (bottom right), not the one marked USB.</p>
         <Image class="faq-img" src={board} alt="The back of the Waveshare ESP32-S3 Touch LCD 7B, with the UART2/UART1 switch and the UART1 USB-C port circled in red." widths={[480, 960, 1300]} sizes="(max-width: 800px) 100vw, 560px" />
       </li>
@@ -62,13 +62,13 @@ Changed</code></pre>
         <pre><code>Hash of data verified.
 Leaving...
 Hard resetting via RTS pin...</code></pre>
-        <p>The screen restarts with the Discreet firmware. Nothing in the file holds Wi-Fi details: the screen joins the machine's own network, <strong>Discreet Coffee</strong>, by itself, and you choose your Wi-Fi on the screen under <strong>Defaults, WI-FI</strong>.</p>
+        <p>The screen restarts with the Discreet firmware. Nothing in the file holds Wi-Fi details: the screen joins the machine's own network, <strong>Discreet Coffee</strong>, by itself, and you choose your Wi-Fi on the screen under <strong>Tuning, WI-FI</strong>.</p>
       </li>
     </ol>
 
     <article class="prose" style="margin-top:1.4rem">
       <h2>Updates</h2>
-      <p>After this first flash, updates go over Wi-Fi with the <code>_app.bin</code> file from the <a href={links.screenRelease} rel="noopener">latest screen release</a>. The screen shows up in the Arduino IDE port list as <code>discreet-screen</code>.</p>
+      <p>To update, do the same again with the file from the <a href={links.screenRelease} rel="noopener">latest screen release</a>. The screen forgets its Wi-Fi, so choose it again afterwards. Update <a href="/install#updates">the machine</a> at the same time: they belong together.</p>
       <p>More about the screen's pages on the <a href="/touchscreen">touchscreen page</a>. The machine itself is flashed the same way: see <a href="/install">Install</a>.</p>
 
       <h2>Stuck?</h2>

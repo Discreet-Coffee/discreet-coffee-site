@@ -29,7 +29,7 @@ const toc = [
     </nav>
 
     <div class="notice">
-      <span class="tag tag-amber">Next release</span> marks features in the coming firmware, not in the 2.2.1 download. The pages are laid out a little differently in 2.2.1 too: <strong>Tuning</strong> is called <strong>Defaults</strong> there, and the PID values and offsets share one page.
+      This guide is for version 2.4.0. Something looks different on yours? <a href="/install#updates">Update it</a>.
     </div>
 
     <article class="prose">
@@ -46,7 +46,7 @@ const toc = [
         <li><strong>BREW and STEAM</strong> switch the boiler between its two temperatures.</li>
         <li><strong>TARE</strong> zeroes the scale. The scale also zeroes itself before each shot.</li>
         <li><strong>FLUSH</strong> runs plain water through the group.</li>
-        <li><strong>A switch on the weight tile</strong> turns all weighing off when you don't want it. <span class="tag tag-amber">Next release</span></li>
+        <li><strong>A switch on the weight tile</strong> turns all weighing off when you don't want it.</li>
       </ul>
 
       <h2 id="controls">Controls</h2>
@@ -64,7 +64,10 @@ const toc = [
       <p>A profile is a saved recipe: a list of steps for the pump to follow, with its own temperature and stop weight.</p>
       <Image src={profiles} alt="The Profiles page, with the saved profiles listed and a graph of the selected one." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
       <h3 class="after-img">Use one</h3>
-      <p>Open <strong>Profiles</strong> and tap a name to see its graph, then tap <strong>USE THIS</strong>. Every shot follows it until you pick another. The machine remembers your choice when it's switched off. <strong>Classic</strong> is always in the list.</p>
+      <p>Open <strong>Profiles</strong> and tap a name to see its graph, then tap <strong>USE THIS</strong>. Every shot follows it until you pick another. The machine remembers your choice when it's switched off. <strong>Classic</strong> and <strong>Maintenance</strong> are always in the list.</p>
+      <p>Three starter profiles come on the SD card: Blooming Espresso, Spring Lever and Turbo Shot. Each is set to 90 °C, a middle ground. Try about 93 °C for light roasts and 88 °C for dark.</p>
+      <h3>Maintenance</h3>
+      <p>Maintenance keeps the boiler at 30 °C, for cleaning the machine or working on it. A new machine starts in it. If you turn the brew switch on in Maintenance, the pump waits, you hear 5 short beeps, and it asks whether to cancel the shot or carry on.</p>
       <h3>Make or change one</h3>
       <ol>
         <li>Tap <strong>+ NEW</strong> for a blank one, <strong>FROM TEMPLATE</strong> for a head start, or pick one of yours and tap <strong>EDIT</strong>. <strong>COPY</strong> is a safe way to try a variation.</li>
@@ -82,7 +85,7 @@ const toc = [
       <ul>
         <li><strong>A Bluetooth scale</strong> that uses the KP2048B protocol. It connects by itself when it's on, with 3 short beeps, and it's used first.</li>
         <li><strong>A load cell</strong> built in under the cup.</li>
-        <li><strong>Predicted weight</strong>, which needs no scale. It works out the weight from the pump and learns from your first 5 shots. <a href="/predicted-weight">How it works</a>. <span class="tag tag-amber">Next release</span></li>
+        <li><strong>Predicted weight</strong>, which needs no scale. It works out the weight from the pump and learns from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
       </ul>
       <p>With none of them, you stop the shot yourself. Put the cup on <strong>before</strong> you start, and keep still for a second while the scale zeroes. If the weight does something coffee can't do, such as jumping when you knock the cup, the machine ignores it for that shot instead of stopping early.</p>
       <p><strong>Calibrate a load cell</strong> once: empty it and tap <strong>TARE</strong>, put exactly 400 g on it (a mug of water), wait 3 seconds, then tap <strong>CALIBRATE</strong>.</p>
@@ -93,7 +96,7 @@ const toc = [
       <p>Saving settings while steaming puts the machine back in brew mode.</p>
 
       <h2 id="clean">Flushing and cleaning</h2>
-      <p>Tap <strong>FLUSH</strong> and the brew switch simply runs the pump. There's no profile, no weighing and no 90 second limit, so stay with it. Tap <strong>STOP FLUSH MODE</strong> when you're done.</p>
+      <p>Tap <strong>FLUSH</strong>, wait until it says <strong>FLUSH MODE ON</strong>, then turn the brew switch on. The switch now simply runs the pump. There's no profile, no weighing and no 90 second limit, so stay with it. Tap <strong>STOP FLUSH MODE</strong> when you're done.</p>
       <p>It's handy for rinsing the group, warming a cup, and backflushing with a blind basket if your machine has a 3-way valve. For backflushing and descaling, follow the instructions for your own machine and cleaning product. Discreet has no automatic descale program.</p>
 
       <h2 id="tuning">Tuning</h2>
@@ -109,16 +112,18 @@ const toc = [
         <li><strong>Temperature offset</strong>: the difference between the boiler, where the sensor is, and the water at the coffee.</li>
         <li><strong>Weight offset</strong>: grams allowed for the last drips.</li>
         <li><strong>Graph time</strong>: how many seconds the live graph shows, from 15 to 120.</li>
-        <li><strong>Scale calibration</strong> for the load cell.</li>
-        <li><strong>Pressure and OPV test</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have. <span class="tag tag-amber">Next release</span></li>
-        <li><strong>Predicted weight</strong> and its learning. <span class="tag tag-amber">Next release</span></li>
+        <li><strong>3-way valve relay fitted</strong>: switch this on if you fitted the pressure release relay. With it off, the machine never uses the relay, and the OPV test and predicted weight stay off too.</li>
+        <li><strong>Calibration</strong> for the load cell.</li>
+        <li><strong>Pressure and OPV test</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have.</li>
+        <li><strong>Predicted weight</strong> and its learning.</li>
+        <li><strong>New install</strong>: the test for a newly built machine. The <a href="/first-boot">first boot guide</a> takes you through it.</li>
       </ul>
 
       <h2 id="wifi">Wi-Fi, files and updates</h2>
       <ul>
         <li><strong>Its own Wi-Fi.</strong> If it can't reach yours, the machine starts its own network, Discreet Coffee, and everything carries on working. When your Wi-Fi comes back, it asks before switching.</li>
         <li><strong>Files.</strong> See, add and delete the files on the SD card from the web page, without taking the card out.</li>
-        <li><strong>Updates over Wi-Fi</strong>, for the machine and the touchscreen. The heater and pump switch off while the machine updates. <a href="/install#updates">How to update</a>.</li>
+        <li><strong>Updates</strong>, for the machine, its SD card files and the touchscreen, together. Your settings and profiles are kept. <a href="/install#updates">How to update</a>.</li>
       </ul>
 
       <h2 id="alerts">Alerts and safety</h2>
@@ -128,7 +133,8 @@ const toc = [
         <li>The heater switches off if the temperature sensor stops reading.</li>
         <li>The pump cuts when the pressure goes over its target.</li>
         <li>A shot stops after 4 seconds with no pressure, or after 90 seconds in total.</li>
-        <li>The heater and pump switch off if the controller freezes. <span class="tag tag-amber">Next release</span></li>
+        <li>The heater and pump switch off if the controller freezes.</li>
+        <li>After a restart or a power cut, the pump waits until the brew switch has been turned off, so it never starts by itself.</li>
       </ul>
       <p>These checks are there to help you. They don't replace the machine's own thermal fuse, thermostat and OPV, or keeping an eye on it.</p>
 

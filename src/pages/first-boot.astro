@@ -12,12 +12,12 @@ const results = [
 ];
 ---
 <Base
-  title="First boot guide: check the pressure"
-  description="Your first boot with Discreet: know your OPV, then pull a test shot on the built-in Classic profile and check the pressure holds 3 bar and climbs to 9 bar."
+  title="First boot guide: test your build"
+  description="Your first boot with Discreet: know your OPV, run the new install test on the pressure, the valve and the heater, then pull a test shot on the Classic profile."
 >
   <PageHead
     title="First boot guide"
-    lede="One test shot, watching the pressure and not the taste. It shows that the pump, the dimmer and the pressure sensor agree with each other."
+    lede="First the machine tests itself, starting with cold water. Then you pull one test shot, watching the pressure and not the taste."
   />
 
   <div class="narrow">
@@ -33,10 +33,37 @@ const results = [
         <li><strong>Got a 9 bar OPV?</strong> You'll probably want a <strong>12 bar</strong> spring or valve, so there's room above your highest shot pressure. First check that your boiler, hoses and fittings are rated for it.</li>
         <li><strong>Not sure what you have?</strong> Use the OPV test: <strong>Tuning, Advanced, TEST OPV</strong>, then <strong>NOT SURE</strong>. You watch the OPV's pipe in the tank and tap WATER when you see it run, and the machine tells you the pressure it opened at.</li>
       </ul>
-      <p><span class="tag tag-amber">Next release</span> The OPV test comes with the next firmware, and it needs the pressure release relay (version 2 board). Until then, look up the spring fitted to your machine.</p>
+      <p>The OPV test needs the pressure release relay, with <strong>3-way valve relay fitted</strong> switched on (Tuning, Advanced). No relay? Look up the spring fitted to your machine.</p>
     </article>
 
-    <h2>The test</h2>
+    <h2>1. The new install test</h2>
+    <ol class="steps">
+      <li>
+        <h3>Get ready</h3>
+        <p>Fill the water tank. Lock a <strong>blind basket</strong> (one with no holes) firmly into the group. The boiler has to be cooler than 45 °C to start.</p>
+      </li>
+      <li>
+        <h3>Start it</h3>
+        <p>On the touchscreen or the web page, open <strong>Tuning, Advanced, NEW INSTALL</strong>. Tap <strong>START</strong>, then turn the brew switch on and leave it on.</p>
+      </li>
+      <li>
+        <h3>Pressure and valve, with cold water</h3>
+        <p>The pressure climbs from 3 to 10 bar, one bar at a time, with a short stop at each to look for leaks. If the relay is fitted, the machine then clicks the 3-way valve and checks that the pressure goes. It tells you when to turn the brew switch off.</p>
+      </li>
+      <li>
+        <h3>The heater</h3>
+        <p>The boiler goes to 40, 60, 80 and 90 °C and has to settle at each one. This part takes a while. Stay with the machine and keep the page or the touchscreen open: the test stops by itself if nobody is watching for 5 minutes.</p>
+      </li>
+      <li>
+        <h3>Passed?</h3>
+        <p>Take the blind basket out, then tap <strong>SWITCH TO CLASSIC</strong>. If something fails, the test says what to check, and the boiler goes back to 30 °C.</p>
+      </li>
+    </ol>
+    <div class="notice">
+      <strong>This test is new.</strong> The pressure part has run on the developer's machine. The heater part hasn't been run on a real machine yet, so stay next to it, and switch off at the wall if anything looks, sounds or smells wrong. Please <a href="/contact?reason=bug">tell us how it went</a>.
+    </div>
+
+    <h2>2. A test shot</h2>
     <ol class="steps">
       <li>
         <h3>Load a normal puck</h3>
@@ -44,8 +71,8 @@ const results = [
         <p><strong>Don't use a blind basket for this.</strong> With no way out for the water, the pressure shoots straight up and the machine stops with <a href="/beep-codes#e2">E2</a>, even when nothing is wrong.</p>
       </li>
       <li>
-        <h3>Check the profile is Classic</h3>
-        <p>Classic is there from the start and is already selected on a new install. The Brew page shows which profile is in use. If it isn't Classic, open <strong>Profiles</strong>, tap <strong>Classic</strong>, then <strong>USE THIS</strong>.</p>
+        <h3>Choose Classic</h3>
+        <p>The Brew page shows which profile is in use. A new machine starts in Maintenance, at 30 °C. If yours isn't on Classic yet, open <strong>Profiles</strong>, tap <strong>Classic</strong>, then <strong>USE THIS</strong>, and let it heat up.</p>
         <p>Its starting settings are <strong>8 seconds of pre-infusion at 3 bar, no bloom, then 9 bar</strong>. If you've changed them on the Controls page, switching the machine off and on puts these four back.</p>
       </li>
       <li>

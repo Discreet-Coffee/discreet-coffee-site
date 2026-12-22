@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { links } from '../data/site';
+import { links, versions } from '../data/site';
 
 // From web_api.h, web_api.cpp, control.cpp and web_files.cpp in Discreet_v2.0.
-// next: true = in the coming release, not in 2.2.1.
+// next: true = in the coming release, not in the current one (shows a tag).
 type Row = { a: string; b?: string; t: string; next?: boolean };
 const sections: { title: string; rows: Row[] }[] = [
   { title: 'Reading', rows: [
@@ -20,14 +20,20 @@ const sections: { title: string; rows: Row[] }[] = [
     { a: 'POST /api/config', b: '{"brewTempC":93}', t: 'Saves settings to the card. Send only the ones you want to change.' },
     { a: 'POST /api/wifi', b: '{"ssid":"MyNet","password":"..."}', t: 'Saves new Wi-Fi details and tries them at once.' },
     { a: 'POST /api/calibrate', b: '{"knownWeightG":400}', t: 'Calibrates the load cell with a weight you know, from 5 to 1000 g. Tare it first.' },
-    { a: 'POST /api/predict', b: '{"cupG":36.4}', t: 'Answers "what was in the cup?" after a learning shot. Send {"skip":true} to skip it.', next: true },
+    { a: 'POST /api/predict', b: '{"cupG":36.4}', t: 'Answers "what was in the cup?" after a learning shot. Send {"skip":true} to skip it.' },
   ] },
   { title: 'Profiles', rows: [
-    { a: 'GET /api/profiles', t: 'The names of the saved profiles, and which one is selected ("" is Classic).' },
+    { a: 'GET /api/profiles', t: 'The names of the saved profiles, which one is selected ("" is Classic), and which are built in.' },
     { a: 'GET /api/profile?name=...', t: 'One whole profile.' },
     { a: 'POST /api/profile', b: 'The profile', t: 'Checks and saves a profile. An existing one with the same name is replaced.' },
     { a: 'DELETE /api/profile?name=...', t: 'Deletes one.' },
     { a: 'POST /api/profiles/select', b: '{"name":"Turbo"}', t: 'Uses it from the next shot. Send an empty name for Classic.' },
+  ] },
+  { title: 'Tests and learning', rows: [
+    { a: 'GET /api/installtest', t: 'Where the new install test is, its results, and the points of its graph.' },
+    { a: 'POST /api/installtest', b: '{"action":"stop"}', t: 'start, stop or reset. Only start it with someone at the machine: it runs the pump, then the heater.' },
+    { a: 'GET /api/opvcheck', t: 'The same for the pressure and OPV test. POST starts and stops it.' },
+    { a: 'GET /api/flowtest', t: 'Predicted weight: the pump test, the logged shots and the numbers in use. POST changes them.' },
   ] },
   { title: 'Files on the SD card', rows: [
     { a: 'GET /api/files', t: 'The files on the card.' },
@@ -50,7 +56,8 @@ const statusExample = `{
   "live": { "preinfusionS": 8, "bloomS": 0,
             "extractionPressureBar": 9, "preinfusionPressureBar": 3 },
   "profile": { "name": "", "step": 0, "steps": 0 },
-  "firmware": "V2.2.1"
+  "lastRestart": "switched on",
+  "firmware": "V${versions.machine}"
 }`;
 const curl = `# read everything
 curl http://discreet.local/api/status
@@ -105,7 +112,7 @@ curl -X POST http://discreet.local/api/adjust \\
 
       <h3>Names you can use</h3>
       <ul>
-        <li><strong>Commands:</strong> <code>steamOn</code>, <code>steamOff</code>, <code>tare</code>, <code>flushOn</code>, <code>flushOff</code>, <code>continueShot</code>, <code>wifiUseHome</code>, <code>wifiStayOwn</code>. The next release adds <code>weightOn</code> and <code>weightOff</code>.</li>
+        <li><strong>Commands:</strong> <code>steamOn</code>, <code>steamOff</code>, <code>tare</code>, <code>flushOn</code>, <code>flushOff</code>, <code>continueShot</code>, <code>wifiUseHome</code>, <code>wifiStayOwn</code>, <code>weightOn</code>, <code>weightOff</code>, <code>valveRelayOn</code>, <code>valveRelayOff</code>, <code>maintenanceContinue</code>, <code>maintenanceCancel</code>.</li>
         <li><strong>Adjust:</strong> <code>brewTempC</code>, <code>extractionPressureBar</code>, <code>preinfusionS</code>, <code>preinfusionPressureBar</code>, <code>bloomS</code>, <code>targetWeightG</code>, <code>weightOffsetG</code>.</li>
         <li><strong>Shot states:</strong> <code>idle</code>, <code>hold</code> (zeroing the scale), <code>preinfusion</code>, <code>bloom</code>, <code>extraction</code>, <code>weightReached</code>, <code>aborted</code>.</li>
       </ul>

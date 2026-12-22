@@ -11,8 +11,8 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 ## Where things are
 
 - `src/data/site.ts`: the site name, description, every outside link (Discord, GitHub,
-  firmware downloads: these point at the current GitHub Release, so update them, and the file
-  names on the Install page, when a new release is published),
+  firmware downloads: `versions` holds the two release numbers, and the links and file names on
+  the pages follow from them, so change those when a new release is published),
   the release banner on the Install page, and the navigation. Change links here only.
 - `src/data/beeps.ts`: the beep code table. Copied from `docs/beep_cheat_sheet.html` in
   Discreet-Coffee/Discreet_v2.0; keep the two in step.
@@ -41,5 +41,5 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 - The PCB files stay on the Discord on purpose: say so, never put them here.
 - The site stands on its own: never copy another project's wording, layout or pictures, and never name one.
 - Features not in the public release carry a "Next release" tag (`grep -rn "Next release\|next release\|next: true" src`).
-  At a release, take the tags off, and the 2.2.1 layout note at the top of `user-guide.astro`.
+  At a release, take the tags off, and change the version in the note at the top of `user-guide.astro`.
 - Navigation: Why, Features, Build (in build order), User guide, Help. `wiki.astro` lists every guide in the same order.

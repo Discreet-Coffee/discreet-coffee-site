@@ -11,18 +11,19 @@ export const errors = [
   { code: 'E7', pattern: 'LL SSSSSSS', what: 'Heater not heating', does: 'The heater was full on for 5 minutes with under 5 °C rise. It is locked off until the machine is switched off.', fix: 'Check the heater relay (SSR), its wiring, and the boiler thermostat or thermal fuse. Switch off and on to retry.' },
   { code: 'E8', pattern: 'LL SSSSSSSS', what: 'Shot too long', does: '90 s reached. The shot stops and the pressure is released.', fix: 'Turn the brew switch off. If it happens on a normal shot, check the grind, dose and scale.' },
   { code: 'E9', pattern: 'LL SSSSSSSSS', what: 'Update failed', does: 'A Wi-Fi update did not finish. The old firmware keeps running. Sounds once.', fix: 'Try the update again, with the machine close to the router.' },
-  { code: 'E10', pattern: 'LL SSSSSSSSSS', what: 'Problem with the scale', does: 'The scale would not settle at zero before the shot, or stopped answering. The pump waits.', fix: 'Turn the brew switch off and check the scale (nothing touching it, cup still, wiring). Or tap Continue with shot on the screen: the shot runs with no weight stop.' },
+  { code: 'E10', pattern: 'LL SSSSSSSSSS', what: 'Problem with the scale', does: 'The scale would not settle at zero before the shot, or stopped answering. The pump waits.', fix: 'Turn the brew switch off and check the scale (nothing touching it, cup still, wiring). Or tap Continue on the screen: the shot runs with predicted weight if you have switched it on, otherwise with no weight stop.' },
 ];
 
 export const headsUps = [
-  { code: 'H1', pattern: 'S L', what: 'Bluetooth scale lost', does: 'No weight stop until it reconnects.', fix: 'Check the scale is on and charged. You hear good news 3 when it reconnects.' },
+  { code: 'H1', pattern: 'S L', what: 'Bluetooth scale lost', does: 'The shot carries on with predicted weight if you have switched it on, otherwise with no weight stop until the scale reconnects.', fix: 'Check the scale is on and charged. You hear good news 3 when it reconnects.' },
   { code: 'H2', pattern: 'SS L', what: 'Scale failed the zero check', does: 'No longer used: since 3 Dec 2026 this is error E10.', fix: 'Keep hands and cup still at the start of the shot. Check nothing touches the scale.' },
-  { code: 'H3', pattern: 'SSS L', what: 'Brew by weight disabled', does: 'Unexpected weight on the scale: it climbed faster than 8 g a second, or dropped. No weight stop for the rest of this shot; the shot carries on.', fix: 'Check the cup is not being knocked and the load cell is not touching anything.' },
-  { code: 'H4', pattern: 'SSSS L', what: 'Load cell not responding', does: 'No readings from the load cell board during a shot. No weight stop for this shot.', fix: 'Check the load cell board wiring.' },
+  { code: 'H3', pattern: 'SSS L', what: 'Brew by weight disabled', does: 'Unexpected weight on the scale: it climbed faster than 8 g a second, or dropped. The shot carries on with predicted weight if you have switched it on, otherwise with no weight stop.', fix: 'Check the cup is not being knocked and the load cell is not touching anything.' },
+  { code: 'H4', pattern: 'SSSS L', what: 'Load cell not responding', does: 'No readings from the load cell board during a shot. The shot carries on with predicted weight if you have switched it on, otherwise with no weight stop.', fix: 'Check the load cell board wiring.' },
   { code: 'H5', pattern: 'SSSSS L', what: 'Settings backup used', does: 'config.json could not be read. The last good copy was used.', fix: 'Check your settings on the Config page and save them once.' },
   { code: 'H6', pattern: 'SSSSSS L', what: 'Settings reset to defaults', does: 'There is no readable settings file on the card.', fix: 'Copy your config.json back onto the card, or enter your settings again.' },
-  { code: 'H7', pattern: 'SSSSSSS L', what: 'Memory low', does: 'The machine is running short of memory. It carries on as normal; this is an early warning.', fix: 'Screenshot the bottom of the Defaults page and send it to the developer.' },
-  { code: 'H8', pattern: 'SSSSSSSS L', what: 'Running its own Wi-Fi', does: 'It could not join your Wi-Fi at start-up, or lost it for 10 s, so it started its own network, Discreet Coffee (password discreetcoffee). Everything still works: the touchscreen joins it, and a phone on it opens 192.168.4.1. It tries your Wi-Fi every minute and asks before switching back.', fix: 'Check the router, and the Wi-Fi name and password (touchscreen: Defaults, WI-FI, MACHINE WI-FI).' },
+  { code: 'H7', pattern: 'SSSSSSS L', what: 'Memory low', does: 'The machine is running short of memory. It carries on as normal; this is an early warning.', fix: 'Screenshot the bottom of the Tuning page and send it to the developer.' },
+  { code: 'H8', pattern: 'SSSSSSSS L', what: 'Running its own Wi-Fi', does: 'It could not join your Wi-Fi at start-up, or lost it for 10 s, so it started its own network, Discreet Coffee (password discreetcoffee). Everything still works: the touchscreen joins it, and a phone on it opens 192.168.4.1. It tries your Wi-Fi every minute and asks before switching back.', fix: 'Check the router, and the Wi-Fi name and password (touchscreen: Tuning, WI-FI, MACHINE WI-FI).' },
+  { code: 'H9', pattern: 'SSSSSSSSS L', what: 'Brew switch was on at start-up', does: 'The pump waits, so it can\'t start by itself after a restart or a power cut.', fix: 'Turn the brew switch off, then on when you are ready.' },
 ];
 
 export const goodNews = [
@@ -30,4 +31,5 @@ export const goodNews = [
   { code: '2', pattern: 'SS', what: 'Wi-Fi connected', when: 'At start-up.' },
   { code: '3', pattern: 'SSS', what: 'Bluetooth scale connected', when: 'When the scale pairs.' },
   { code: '4', pattern: 'SSSS', what: 'Steam ready', when: 'Steam temperature reached.' },
+  { code: '5', pattern: 'SSSSS', what: 'Maintenance: the pump is waiting', when: 'You started a shot in Maintenance (30 °C). Cancel it or carry on, on the screen or the web page.' },
 ];

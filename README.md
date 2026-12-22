@@ -29,11 +29,10 @@ Every page is one file in `src/pages/`; its name is its address (`wiring.astro` 
 Build with `npm run build` before every push: pushing to `main` puts the site live within a minute
 or two (Cloudflare runs the same build; a failed build leaves the old site up).
 
-**Point the downloads at a new release.** Change the links in `src/data/site.ts` (`release`,
-`fullFlash`, `sdcard`, and `screenFullFlash`, `screenRelease` for the touchscreen: the file names
-include the version), and the `status` banner text under them. Then search the pages for the old
-version number (`grep -rn "2.2.1" src/pages`) and change the file names written in the Install,
-Touchscreen and Screen install pages.
+**Point the downloads at a new release.** Change the two numbers in `versions` in
+`src/data/site.ts`: the links and the file names on the pages follow. Then change the `status`
+banner text under them, and the version in the note at the top of `user-guide.astro`. Publish the
+GitHub Releases first, or the download links lead nowhere.
 
 **Add a page.** Copy a short page such as `src/pages/faq.astro` to a new name. Give it its own
 `title` and a `description` of about 150 to 160 characters (search engines show it). Add it to the
