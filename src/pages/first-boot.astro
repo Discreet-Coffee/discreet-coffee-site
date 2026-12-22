@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
 import { links } from '../data/site';
 
 const results = [
@@ -106,4 +107,5 @@ const results = [
       <p>Something not right? See <a href="/troubleshooting">troubleshooting</a> or ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
     </article>
   </div>
+  <Next />
 </Base>

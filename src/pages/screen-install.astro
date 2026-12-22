@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
 import { Image } from 'astro:assets';
 import { links, files } from '../data/site';
 import board from '../assets/screen-flash/flash_1_board.png';
@@ -75,4 +76,5 @@ Hard resetting via RTS pin...</code></pre>
       <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Paste what the esptool-js page showed.</p>
     </article>
   </div>
+  <Next />
 </Base>

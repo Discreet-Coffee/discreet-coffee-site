@@ -287,3 +287,8 @@ table.parts th:nth-child(4) { width: 110px; }
 .faq details p:last-child { margin-bottom: 0; }
 code.api { overflow-wrap: anywhere; }
 @media print { .site-header, .site-footer { display: none; } }
+
+/* The way on, at the foot of a page (Next.astro) */
+.next { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: space-between; margin-top: 1.6rem; }
+.next .btn-blue { margin-left: auto; }
+.next p { flex-basis: 100%; text-align: right; margin: 0; }

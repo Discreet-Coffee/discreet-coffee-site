@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
 import { links } from '../data/site';
 import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
 import thumbIntro from '../assets/updates/g4uoNDZneng.jpg';
@@ -81,4 +82,5 @@ const updates = [
       });
     });
   </script>
+  <Next to={{ href: '/wiki', label: 'All guides' }} />
 </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
 import { links } from '../data/site';
 ---
 <Base
@@ -76,4 +77,5 @@ import { links } from '../data/site';
       <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Your <code>shotlog_N.csv</code> files help others see what is going on.</p>
     </article>
   </div>
+  <Next to={{ href: '/user-guide', label: 'User guide' }} />
 </Base>

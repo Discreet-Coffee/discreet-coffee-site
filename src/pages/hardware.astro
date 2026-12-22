@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
 import { Image } from 'astro:assets';
 import { links } from '../data/site';
 import { partGroups, totalUsd } from '../data/parts';
@@ -127,4 +128,5 @@ const gpio = [
       <p>You will need to install these libraries manually, in the Arduino IDE's Library Manager, choosing the versions above. The source is in the <a href={links.firmware} rel="noopener">Discreet_v2.0 repository</a>.</p>
     </article>
   </div>
+  <Next />
 </Base>

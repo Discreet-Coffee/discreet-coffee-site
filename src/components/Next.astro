@@ -1,0 +1,18 @@
+---
+// The way on from a page. On the build pages the order comes from the Build menu in site.ts, so the two
+// can't disagree. Other pages say where to go with `to`.
+import { nav } from '../data/site';
+interface Props { to?: { href: string; label: string } }
+const { to } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const steps = (nav.find((n) => n.label === 'Build')?.children ?? []).filter((c) => c.href !== '/updates');
+const i = steps.findIndex((c) => c.href === path);
+const prev = to ? undefined : steps[i - 1];
+const next = to ?? steps[i + 1] ?? { href: '/user-guide', label: 'User guide' };
+const optional = !to && next.href === '/screen-install' ? steps[i + 2] : undefined;   // not everyone has the touchscreen
+---
+<nav class="next narrow" aria-label="Next step">
+  {prev && <a class="btn" href={prev.href}>&larr; {prev.label}</a>}
+  <a class="btn btn-blue" href={next.href}>Next: {next.label} &rarr;</a>
+  {optional && <p class="muted small">No touchscreen? Go straight to the <a href={optional.href}>{optional.label.toLowerCase()}</a>.</p>}
+</nav>

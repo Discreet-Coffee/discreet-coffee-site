@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
 import profiles from '../assets/profiles.png';
 import editor from '../assets/editor.png';
 import step from '../assets/step.png';
@@ -74,4 +75,5 @@ const example = `{
       <pre><code>{example}</code></pre>
     </article>
   </section>
+  <Next to={{ href: '/user-guide', label: 'User guide' }} />
 </Base>
