@@ -28,7 +28,7 @@ const groups = [
     { q: 'It won\'t reach 9 bar', a: ['Grind finer first: loose coffee can\'t hold pressure. Then check your OPV, because a 9 bar one opens around there. The <a href="/first-boot">first boot guide</a> covers both.'] },
     { q: 'The pump doesn\'t run when I turn the brew switch on', a: ['With a scale connected, the pump waits while it zeroes. If it never settles you get <a href="/beep-codes#e10">E10</a>: clear anything touching the scale, or tap Continue. Also check that <strong>PID only</strong> is off.', 'If the page doesn\'t notice the brew switch at all, check the dimmer: the switch is read through it.'] },
     { q: 'The pressure reads about 12 bar with nothing running', a: ['Between shots that can be normal, because the machine holds its pressure. If it never drops, check you have the <strong>0 to 3.3 V</strong> sensor, then its wiring.'] },
-    { q: 'Shots stop with E2', a: ['The reading stayed at the top of the sensor\'s range for 2 seconds. See <a href="/beep-codes#e2">E2</a>. With a blind basket it can happen on a healthy machine.'] },
+    { q: 'Shots stop with E2', a: ['The reading stayed at the top of the sensor\'s range for 2 seconds. See <a href="/beep-codes#e2">E2</a>. A blind basket in a normal shot sets it off on a healthy machine.'] },
   ] },
   { title: 'Weight', id: 'weight', items: [
     { q: 'The shot doesn\'t stop at my weight', a: ['Check the scale shows a live weight before you start, and that the brew weight isn\'t 0. If a message says brew by weight was disabled, the machine saw a jump it didn\'t believe, often from a knocked cup. The next shot starts fresh.'] },

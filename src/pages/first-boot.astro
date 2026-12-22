@@ -5,20 +5,19 @@ import { links } from '../data/site';
 
 const results = [
   ['About 3 bar, then a climb to about 9 bar that holds', 'The pump, the dimmer and the pressure sensor are all working together. Carry on.'],
-  ['It goes a bit over, then sits there', 'Normal with a blind basket. No water is leaving, so pressure that builds up has nowhere to go. Discreet cuts the pump and waits.'],
-  ['It stops short of 9 bar', 'Your OPV may be opening early: see if water is running from its pipe. If not, look for a leak or air in the line.'],
+  ['It stops short of 9 bar', 'Grind finer first, because loose coffee can\'t hold pressure. Then see if water is running from the OPV\'s pipe: it may be opening early. If not, look for a leak or air in the line.'],
   ['E1: 2 long beeps, 1 short', 'No pressure after 4 seconds. Check the water tank, that the portafilter is locked in, and the sensor wiring.'],
-  ['E2: 2 long beeps, 2 short', 'The reading sat at the top of the sensor\'s range for 2 seconds, so the shot was stopped. A blind basket can cause this on a healthy machine. Let the pressure go, then try again with a normal coffee puck. If E2 comes back, check the solenoid and the sensor before going on.'],
+  ['E2: 2 long beeps, 2 short', 'The reading sat at the top of the sensor\'s range for 2 seconds, so the shot was stopped. Let the pressure go, then try a coarser grind. If E2 comes back, check the solenoid and the sensor before going on.'],
   ['The pump roars at full power past 9 bar and doesn\'t cut', 'Turn the brew switch off straight away, then switch off at the wall. The dimmer isn\'t controlling the pump: check its wiring.'],
 ];
 ---
 <Base
   title="First boot guide: check the pressure"
-  description="Your first boot with Discreet: know your OPV, fit a blind basket, run the built-in Classic profile and check the pressure holds 3 bar, then climbs to 9 bar."
+  description="Your first boot with Discreet: know your OPV, then pull a test shot on the built-in Classic profile and check the pressure holds 3 bar and climbs to 9 bar."
 >
   <PageHead
     title="First boot guide"
-    lede="One quick test before any coffee goes in. It shows that the pump, the dimmer and the pressure sensor agree with each other."
+    lede="One test shot, watching the pressure and not the taste. It shows that the pump, the dimmer and the pressure sensor agree with each other."
   />
 
   <div class="narrow">
@@ -40,8 +39,9 @@ const results = [
     <h2>The test</h2>
     <ol class="steps">
       <li>
-        <h3>Fit the blind basket</h3>
-        <p>A blind basket has no holes. Put it in the portafilter with no coffee, and lock it firmly into the group. Take the cup away.</p>
+        <h3>Load a normal puck</h3>
+        <p>Use your normal basket with a normal dose, ground for espresso and tamped. Lock it firmly into the group and put a cup under it. Old beans are fine.</p>
+        <p><strong>Don't use a blind basket for this.</strong> With no way out for the water, the pressure shoots straight up and the machine stops with <a href="/beep-codes#e2">E2</a>, even when nothing is wrong.</p>
       </li>
       <li>
         <h3>Check the profile is Classic</h3>
@@ -54,7 +54,7 @@ const results = [
         <p>You're looking for <strong>about 3 bar for the first 8 seconds, then a climb to about 9 bar</strong> that stays there.</p>
       </li>
       <li>
-        <h3>Turn it off after about 20 seconds</h3>
+        <h3>Turn it off after about 25 seconds</h3>
         <p>That's long enough to see it hold. If you forget, Discreet stops the shot itself at 90 seconds.</p>
       </li>
       <li>
@@ -73,10 +73,8 @@ const results = [
           </tbody>
         </table>
       </div>
-      <p>A blind basket is a harsh test. With real coffee, water flows out as it goes in, and the pressure follows its target more closely.</p>
-
       <h2>Now make coffee</h2>
-      <p>Swap the blind basket for a normal one, dose and tamp as usual, and pull a shot on Classic. Once you know how your machine behaves, try a <a href="/pressure-profiles">pressure profile</a>. The <a href="/user-guide">user guide</a> covers everything else.</p>
+      <p>Adjust your grind until the shot runs the way you like. Once you know how your machine behaves, try a <a href="/pressure-profiles">pressure profile</a>. The <a href="/user-guide">user guide</a> covers everything else.</p>
       <p>Something not right? See <a href="/troubleshooting">troubleshooting</a> or ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
     </article>
   </div>
