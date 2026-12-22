@@ -97,17 +97,26 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
       <div class="wrap footer-grid">
         <div>
           <p class="footer-brand">Discreet Coffee</p>
-          <p class="muted">An open-source espresso machine controller, built on a Gaggia Classic Pro. Free to use, modify and share under GPL v3.</p>
+          <p class="muted">An open-source framework for adding advanced control to an espresso machine. Free to use, modify and share under GPL v3.</p>
         </div>
         <div>
           <p class="footer-head">The project</p>
           <ul>
+            <li><a href="/why-discreet">Why Discreet</a></li>
             <li><a href="/features">Features</a></li>
-            <li><a href="/wiki">Wiki</a></li>
-            <li><a href="/install">Install</a></li>
-            <li><a href="/beep-codes">Beep codes</a></li>
-            <li><a href="/updates">Update videos</a></li>
+            <li><a href="/wiki">All guides</a></li>
+            <li><a href="/updates">Build videos</a></li>
             <li><a href="/faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head">Help</p>
+          <ul>
+            <li><a href="/user-guide">User guide</a></li>
+            <li><a href="/troubleshooting">Troubleshooting</a></li>
+            <li><a href="/beep-codes">Beep codes</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/privacy">Privacy</a></li>
           </ul>
         </div>
         <div>
@@ -116,7 +125,7 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
             <li><a href={links.firmware} rel="noopener">Machine firmware (GitHub)</a></li>
             <li><a href={links.screen} rel="noopener">Touchscreen (GitHub)</a></li>
             <li><a href={links.discord} rel="noopener">Discord</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><a href="/developers">For developers</a></li>
           </ul>
         </div>
       </div>

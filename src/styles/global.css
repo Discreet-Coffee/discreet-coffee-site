@@ -257,3 +257,29 @@ table.parts th:nth-child(4) { width: 110px; }
 .contact-form textarea { resize: vertical; }
 .contact-form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .contact-form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Guides index, contents boxes, checklists, mission band (2026-12-22) */
+[id] { scroll-margin-top: 90px; }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.wiki-link h3 { margin: 0 0 0.3em; color: var(--blue-dark); }
+.wiki-link p { margin: 0; }
+.wiki-link .eyebrow { margin-bottom: 0.4rem; }
+.guides section + section { margin-top: 2.4rem; }
+.guides h2 { margin: 0 0 0.15em; }
+.toc { padding: 1rem 1.3rem; margin-bottom: 1.2rem; }
+.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.toc a { display: inline-block; background: var(--chip); color: var(--ink); text-decoration: none; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.92rem; }
+.toc a:hover { background: #d6dade; }
+.prose ul.checklist { list-style: none; padding: 0; }
+.checklist label { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.35rem 0; cursor: pointer; }
+.checklist input { width: 1.25rem; height: 1.25rem; margin: 0.2rem 0 0; flex: none; accent-color: var(--green); }
+.checklist input:checked + span { color: var(--dim); }
+.mission { margin-bottom: 1.4rem; }
+.mission .eyebrow { color: #c3cad1; }
+.mission .mission-text { color: #fff; font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 650; line-height: 1.3; margin-bottom: 0.6em; }
+.mission .mission-text:last-child { margin-bottom: 0; }
+.after-steps { margin-top: 1.4rem; }
+.after-img { margin-top: 1rem; }
+.faq details p:last-child { margin-bottom: 0; }
+code.api { overflow-wrap: anywhere; }
+@media print { .site-header, .site-footer { display: none; } }

@@ -9,13 +9,28 @@ import pcbPhoto from '../assets/pcb.jpg';
 const faqs = [
   {
     q: 'What is Discreet?',
-    a: 'Discreet is a free, open-source mod for the Gaggia Classic and Gaggia Classic Pro. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
-    html: 'Discreet is a free, open-source mod for the <strong>Gaggia Classic</strong> and <strong>Gaggia Classic Pro</strong>. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
+    a: 'Discreet is a free, open-source framework for upgrading an espresso machine, developed on a Gaggia Classic Pro. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
+    html: 'Discreet is a free, open-source <strong>framework</strong> for upgrading an espresso machine, developed on a <strong>Gaggia Classic Pro</strong>. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
   },
   {
     q: 'Which espresso machines does Discreet work with?',
-    a: 'Discreet was designed on a Gaggia Classic Pro and suits most single boiler machines.',
-    html: 'Discreet was designed on a <strong>Gaggia Classic Pro</strong> and suits most single boiler machines.',
+    a: 'It was developed on a Gaggia Classic Pro, but it is a framework, not a kit for one machine. It works with a boiler, a heater it can switch, a pump it can drive through a dimmer, and somewhere to fit the sensors. There is no list of machines that will or will not work: fitting it to yours is your project.',
+    html: 'It was developed on a <strong>Gaggia Classic Pro</strong>, but it is a framework, not a kit for one machine. It works with a boiler, a heater it can switch, a pump it can drive through a dimmer, and somewhere to fit the sensors. There is no list of machines that will or won\'t work: fitting it to yours is your project. <a href="/why-discreet">More on that</a>.',
+  },
+  {
+    q: 'Can I use only part of it?',
+    a: 'Yes. You can fit only the temperature control, for example, and leave out the pump control, the scale and the touchscreen. The Why Discreet page lists what each feature needs.',
+    html: 'Yes. You can fit only the temperature control, for example, and leave out the pump control, the scale and the touchscreen. The <a href="/why-discreet">Why Discreet page</a> lists what each feature needs.',
+  },
+  {
+    q: 'Can I buy a finished kit?',
+    a: 'No. Discreet is a parts list, a circuit board design and free code. You buy the parts yourself, mostly from the big online marketplaces, and build it into your own machine. You need to understand how the machine works and be safe with mains wiring.',
+    html: 'No. Discreet is a parts list, a circuit board design and free code. You buy the parts yourself, mostly from the big online marketplaces, and build it into your own machine. You need to understand how the machine works and be safe with mains wiring.',
+  },
+  {
+    q: 'Is there a step-by-step build guide?',
+    a: 'Not for a particular machine, because every machine is different. There are guides for the parts, wiring, firmware, bench test and first boot, and build videos that show it being fitted to a Gaggia Classic.',
+    html: 'Not for a particular machine, because every machine is different. There are <a href="/wiki#build">guides</a> for the parts, wiring, firmware, bench test and first boot, and <a href="/updates">build videos</a> that show it being fitted to a Gaggia Classic.',
   },
   {
     q: 'Is Discreet free?',
@@ -29,8 +44,8 @@ const faqs = [
   },
   {
     q: 'Do I need the touchscreen?',
-    a: 'No. The machine serves its own web page at http://discreet.local with the same Brew, Controls, Defaults and Profiles pages. The 7 inch touchscreen is optional.',
-    html: 'No. The machine serves its own web page at <code>http://discreet.local</code> with the same Brew, Controls, Defaults and Profiles pages, laid out for phones. The <a href="/touchscreen">7 inch touchscreen</a> is optional.',
+    a: 'No. The machine serves its own web page at http://discreet.local with the same main pages: Brew, Controls, Tuning and Profiles. The 7 inch touchscreen is optional.',
+    html: 'No. The machine serves its own web page at <code>http://discreet.local</code> with the same main pages: Brew, Controls, Tuning and Profiles, laid out for phones. The <a href="/touchscreen">7 inch touchscreen</a> is optional.',
   },
   {
     q: 'Is there a PCB, or do I have to wire it all by hand?',
@@ -76,8 +91,8 @@ const jsonLd = {
 };
 ---
 <Base
-  title="Gaggia Classic mod FAQ"
-  description="Questions about Discreet, the open-source Gaggia Classic mod: which machines it suits, cost, installing, brew by weight, pressure profiling and safety."
+  title="Espresso machine mod FAQ"
+  description="Questions about Discreet, the open-source espresso machine mod: what it fits, using part of it, cost, installing, brew by weight, pressure profiles and safety."
   jsonLd={jsonLd}
 >
   <PageHead title="Frequently asked questions" />

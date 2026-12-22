@@ -114,7 +114,7 @@ export const partGroups: PartGroup[] = [
   {
     title: 'Tools and supplies',
     parts: [
-      { name: 'Thermal paste', detail: 'Any CPU paste works', qty: '1', priceUsd: 0.87, photo: thermalPaste },
+      { name: 'Thermal paste', detail: 'Check it is rated for 200 °C or more. The boiler gets much hotter than a computer does', qty: '1', priceUsd: 0.87, photo: thermalPaste },
       { name: 'Single-ear hose clamp pliers', detail: '7 to 21 mm', priceUsd: 3.85, photo: clampPliers },
     ],
   },

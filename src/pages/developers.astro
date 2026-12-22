@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+
+// From web_api.h, web_api.cpp, control.cpp and web_files.cpp in Discreet_v2.0.
+// next: true = in the coming release, not in 2.2.1.
+type Row = { a: string; b?: string; t: string; next?: boolean };
+const sections: { title: string; rows: Row[] }[] = [
+  { title: 'Reading', rows: [
+    { a: 'GET /api/status', t: 'Everything live: temperature, pressure, weight, the shot, the settings in use, Wi-Fi and the firmware version. The web page asks 4 times a second.' },
+    { a: 'GET /api/alerts', t: 'Errors active now, and the last few events, each with a title and advice in plain English.' },
+    { a: 'GET /api/limits', t: 'The default, lowest and highest value of every setting. Use these instead of writing your own limits.' },
+    { a: 'GET /api/config', t: 'The saved settings, which include your Wi-Fi password: see the warning above.' },
+    { a: 'GET /api/calibration', t: 'How a load cell calibration is going.' },
+  ] },
+  { title: 'Doing', rows: [
+    { a: 'POST /api/adjust', b: '{"parameter":"bloomS","delta":1}', t: 'Moves one shot setting up or down by a whole number.' },
+    { a: 'POST /api/command', b: '{"command":"tare"}', t: 'Does one thing now. The commands are listed below.' },
+    { a: 'POST /api/config', b: '{"brewTempC":93}', t: 'Saves settings to the card. Send only the ones you want to change.' },
+    { a: 'POST /api/wifi', b: '{"ssid":"MyNet","password":"..."}', t: 'Saves new Wi-Fi details and tries them at once.' },
+    { a: 'POST /api/calibrate', b: '{"knownWeightG":400}', t: 'Calibrates the load cell with a weight you know, from 5 to 1000 g. Tare it first.' },
+    { a: 'POST /api/predict', b: '{"cupG":36.4}', t: 'Answers "what was in the cup?" after a learning shot. Send {"skip":true} to skip it.', next: true },
+  ] },
+  { title: 'Profiles', rows: [
+    { a: 'GET /api/profiles', t: 'The names of the saved profiles, and which one is selected ("" is Classic).' },
+    { a: 'GET /api/profile?name=...', t: 'One whole profile.' },
+    { a: 'POST /api/profile', b: 'The profile', t: 'Checks and saves a profile. An existing one with the same name is replaced.' },
+    { a: 'DELETE /api/profile?name=...', t: 'Deletes one.' },
+    { a: 'POST /api/profiles/select', b: '{"name":"Turbo"}', t: 'Uses it from the next shot. Send an empty name for Classic.' },
+  ] },
+  { title: 'Files on the SD card', rows: [
+    { a: 'GET /api/files', t: 'The files on the card.' },
+    { a: 'POST /api/files/upload', b: 'A form upload', t: 'Adds or replaces a file. Refused during a shot.' },
+    { a: 'DELETE /api/files?name=...', t: 'Deletes a file.' },
+  ] },
+];
+
+const statusExample = `{
+  "temperatureC": 93.2,
+  "targetTempC": 93,
+  "heaterOn": false,
+  "steaming": false,
+  "pressureBar": 8.9,
+  "shotState": "extraction",
+  "shotSeconds": 21,
+  "brewSwitchOn": true,
+  "scaleSource": "loadCell",
+  "weightG": 24.6,
+  "live": { "preinfusionS": 8, "bloomS": 0,
+            "extractionPressureBar": 9, "preinfusionPressureBar": 3 },
+  "profile": { "name": "", "step": 0, "steps": 0 },
+  "firmware": "V2.2.1"
+}`;
+const curl = `# read everything
+curl http://discreet.local/api/status
+
+# zero the scale
+curl -X POST http://discreet.local/api/command \\
+  -H "Content-Type: application/json" -d '{"command":"tare"}'
+
+# one second more bloom
+curl -X POST http://discreet.local/api/adjust \\
+  -H "Content-Type: application/json" -d '{"parameter":"bloomS","delta":1}'`;
+---
+<Base
+  title="Developer guide and web API"
+  description="Build on Discreet: how the ESP32 firmware is laid out, and the machine's local web API for reading live shot data, sending commands and managing profiles."
+>
+  <PageHead
+    title="For developers"
+    lede="Anything the web page can do, your own project can do too. The machine answers plain web requests on your own network, with no account or key."
+  />
+
+  <div class="narrow">
+    <div class="notice notice-red">
+      <strong>These requests control a real boiler.</strong> <code>steamOn</code> heats it, for example. There is no login: anyone on the same network can send them, and read your Wi-Fi password from <code>/api/config</code>. Only use a network you trust, and <strong>never open the machine to the internet</strong> with port forwarding.
+    </div>
+
+    <article class="prose">
+      <h2>Try it</h2>
+      <pre><code>{curl}</code></pre>
+
+      <h2>Every address</h2>
+      <p>The base is <code>http://discreet.local</code>, or the machine's IP address. Except for a file upload, requests with a body take JSON.</p>
+      {sections.map((s) => (
+        <Fragment>
+          <h3>{s.title}</h3>
+          <div class="table-wrap">
+            <table class="stack">
+              <thead><tr><th>Address</th><th>Send</th><th>What it does</th></tr></thead>
+              <tbody>
+                {s.rows.map((r) => (
+                  <tr>
+                    <td data-label="Address"><code class="api">{r.a}</code></td>
+                    <td data-label="Send">{!r.b ? 'Nothing' : r.b.startsWith('{') ? <code class="api">{r.b}</code> : r.b}</td>
+                    <td data-label="What it does">{r.t} {r.next && <span class="tag tag-amber">Next release</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Fragment>
+      ))}
+
+      <h3>Names you can use</h3>
+      <ul>
+        <li><strong>Commands:</strong> <code>steamOn</code>, <code>steamOff</code>, <code>tare</code>, <code>flushOn</code>, <code>flushOff</code>, <code>continueShot</code>, <code>wifiUseHome</code>, <code>wifiStayOwn</code>. The next release adds <code>weightOn</code> and <code>weightOff</code>.</li>
+        <li><strong>Adjust:</strong> <code>brewTempC</code>, <code>extractionPressureBar</code>, <code>preinfusionS</code>, <code>preinfusionPressureBar</code>, <code>bloomS</code>, <code>targetWeightG</code>, <code>weightOffsetG</code>.</li>
+        <li><strong>Shot states:</strong> <code>idle</code>, <code>hold</code> (zeroing the scale), <code>preinfusion</code>, <code>bloom</code>, <code>extraction</code>, <code>weightReached</code>, <code>aborted</code>.</li>
+      </ul>
+      <p>There is no command to start a shot. That takes a hand on the brew switch.</p>
+
+      <h2>What the status looks like</h2>
+      <p>Shortened here. The real one has more fields, and new versions may add others, so ignore any you don't know.</p>
+      <pre><code>{statusExample}</code></pre>
+
+      <h2>When something is refused</h2>
+      <p>Errors come back as <code>{'{"error": "why"}'}</code>, in words you can show to people. The file addresses answer errors in plain text instead.</p>
+      <ul>
+        <li><strong>400</strong>: the request doesn't make sense, or a profile isn't valid.</li>
+        <li><strong>404</strong>: no such profile or file.</li>
+        <li><strong>409</strong>: not right now, such as changing a profile during a shot.</li>
+      </ul>
+      <p>Saving settings is different. A value outside its limits isn't refused: the <strong>default is used instead</strong>, and the reply says <code>savedWithDefaults</code>. Check <code>/api/limits</code> before you send. Any save also puts the machine back in brew mode.</p>
+      <p>Be gentle with it. The ESP32 answers requests in between running the pump and the heater, so asking a few times a second is plenty.</p>
+
+      <h2>Change the firmware</h2>
+      <p>The code is split into small modules, each with one job and a plain English description at the top of its header file. These are good places to start:</p>
+      <ul>
+        <li><code>pins.h</code>: which pin does what.</li>
+        <li><code>config.h</code>: the constants. The ones meant to be adjusted are marked TUNE.</li>
+        <li><code>settings_table.h</code>: every setting, with its default and limits.</li>
+        <li><code>shot</code>, <code>pump</code>, <code>pressure</code>, <code>temperature</code> and <code>scale</code>: the machine itself.</li>
+        <li><code>web_api</code>: most of the addresses on this page.</li>
+      </ul>
+      <p>The repository has tests that run on a Linux computer (or WSL on Windows), with no ESP32 needed. Run them before you flash a change. If you change anything around the heater, the pump or the safety checks, test it with the machine in front of you.</p>
+      <div class="btn-row">
+        <a class="btn btn-blue" href={links.firmware} rel="noopener">Machine firmware</a>
+        <a class="btn btn-blue" href={links.screen} rel="noopener">Touchscreen</a>
+        <a class="btn" href="/pressure-profiles">Profile file format</a>
+        <a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a>
+      </div>
+      <p class="muted small">Everything is GPL v3. If you share a modified version, share its code too.</p>
+    </article>
+  </div>
+</Base>

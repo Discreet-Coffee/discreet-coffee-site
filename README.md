@@ -1,8 +1,8 @@
 # discreet-coffee-site
 
 The website at [discreetcoffee.co.uk](https://discreetcoffee.co.uk) for
-[Discreet](https://github.com/Discreet-Coffee/Discreet_v2.0), the open-source ESP32 espresso
-controller for the Gaggia Classic.
+[Discreet](https://github.com/Discreet-Coffee/Discreet_v2.0), an open-source ESP32 framework for
+espresso machines, developed on a Gaggia Classic.
 
 Built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
 

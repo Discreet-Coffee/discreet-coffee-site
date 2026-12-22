@@ -2,9 +2,12 @@
 
 export const site = {
   name: 'Discreet Coffee',
-  tagline: 'Open-source ESP32 espresso controller for the Gaggia Classic',
+  tagline: 'An open-source ESP32 framework for espresso machines',
   description:
-    'Discreet is a free, open-source Gaggia Classic mod: an ESP32 controller adding PID, pressure profiling, pre-infusion, bloom, brew by weight and a touchscreen.',
+    'Discreet is a free, open-source ESP32 espresso controller, developed on the Gaggia Classic: PID, pressure profiling, brew by weight and a touchscreen.',
+  // Skorch's mission statement (2026-12-22). Used on the home page and /why-discreet.
+  mission:
+    'To put advanced espresso control within reach of affordable machines, wherever in the world you happen to be.',
   url: 'https://discreetcoffee.co.uk',
 };
 
@@ -32,21 +35,38 @@ export const status =
 // The top menu. An item with children shows them in a drop-down (and on its own page).
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 export const nav: NavItem[] = [
-  { href: '/features', label: 'Features' },
-  { href: '/touchscreen', label: 'Touchscreen' },
-  { href: '/pressure-profiles', label: 'Profiles' },
+  { href: '/why-discreet', label: 'Why Discreet' },
   {
-    href: '/wiki', label: 'Wiki',
+    href: '/features', label: 'Features',
     children: [
-      { href: '/hardware', label: 'Hardware' },
-      { href: '/wiring', label: 'Wiring' },
-      { href: '/install', label: 'Install' },
-      { href: '/screen-install', label: 'Flash the screen' },
-      { href: '/beep-codes', label: 'Beep codes' },
+      { href: '/features', label: 'What it does' },
+      { href: '/touchscreen', label: 'Touchscreen' },
+      { href: '/pressure-profiles', label: 'Pressure profiles' },
       { href: '/predicted-weight', label: 'Predicted weight' },
     ],
   },
-  { href: '/updates', label: 'Updates' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/contact', label: 'Contact' },
+  {
+    href: '/wiki#build', label: 'Build',
+    children: [
+      { href: '/hardware', label: 'Parts list' },
+      { href: '/wiring', label: 'Wiring' },
+      { href: '/install', label: 'Install the firmware' },
+      { href: '/screen-install', label: 'Flash the touchscreen' },
+      { href: '/bench-test', label: 'Bench test' },
+      { href: '/first-boot', label: 'First boot' },
+      { href: '/updates', label: 'Build videos' },
+    ],
+  },
+  { href: '/user-guide', label: 'User guide' },
+  {
+    href: '/wiki#help', label: 'Help',
+    children: [
+      { href: '/troubleshooting', label: 'Troubleshooting' },
+      { href: '/beep-codes', label: 'Beep codes' },
+      { href: '/faq', label: 'FAQ' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/developers', label: 'For developers' },
+      { href: '/wiki', label: 'All guides' },
+    ],
+  },
 ];

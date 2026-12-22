@@ -3,49 +3,71 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
 
-const pages = [
+// Every guide, in the order people need them.
+const groups = [
   {
-    href: '/hardware', title: 'Hardware',
-    text: 'The complete parts list with prices and pictures, and where each part connects on the ESP32.',
+    id: 'start', title: 'Start here', intro: 'Decide if this is a project for you.',
+    pages: [
+      { href: '/why-discreet', title: 'Why Discreet', text: 'What it is, what it isn\'t, and which parts you need for the features you want.' },
+      { href: '/features', title: 'Features', text: 'Everything it can do, in one list.' },
+      { href: '/touchscreen', title: 'Touchscreen', text: 'A look around the optional 7 inch screen.' },
+    ],
   },
   {
-    href: '/wiring', title: 'Wiring',
-    text: 'A diagram of how every part connects: the ESP32 pins, the sensors, the heater, pump and pressure release relay, and the power supply.',
+    id: 'build', title: 'Build', intro: 'In this order. How it fits inside your machine is up to you.',
+    pages: [
+      { href: '/hardware', title: 'Parts list', text: 'Every part, with pictures and guide prices, and the Discreet PCB.' },
+      { href: '/wiring', title: 'Wiring', text: 'A diagram and a table of every connection.' },
+      { href: '/install', title: 'Install the firmware', text: 'Flash the ESP32 from your browser and prepare the SD card.' },
+      { href: '/screen-install', title: 'Flash the touchscreen', text: 'The same for the optional 7 inch screen, with photos.' },
+      { href: '/bench-test', title: 'Bench test and first start', text: 'Checklists for before and after you plug it in.' },
+      { href: '/first-boot', title: 'First boot', text: 'Know your OPV, then check the pressure with a blind basket.' },
+      { href: '/updates', title: 'Build videos', text: 'Watch it being fitted, and see how the project has grown.' },
+    ],
   },
   {
-    href: '/install', title: 'Install',
-    text: 'Flash the firmware from your browser in three steps, prepare the SD card, and update over Wi-Fi after that.',
+    id: 'use', title: 'Use', intro: 'Now make coffee.',
+    pages: [
+      { href: '/user-guide', title: 'User guide', text: 'Every page and every feature, and where to find it.' },
+      { href: '/pressure-profiles', title: 'Pressure profiles', text: 'How profiles work, the templates, and the file format.' },
+      { href: '/predicted-weight', title: 'Predicted weight', text: 'Stop on weight with no scale, and teach it your machine.' },
+    ],
   },
   {
-    href: '/screen-install', title: 'Flash the screen',
-    text: 'Flash the touchscreen firmware from your browser, with photos: which switch and USB port to use on the board, and the esptool-js settings.',
-  },
-  {
-    href: '/beep-codes', title: 'Beep codes',
-    text: 'What every beep means: the errors, the heads-ups and the good news, with what to do for each one.',
-  },
-  {
-    href: '/predicted-weight', title: 'Predicted weight',
-    text: 'Brew by weight with no scale: how to switch it on, and how it learns your machine from kitchen scales, a Bluetooth scale or a load cell.',
+    id: 'help', title: 'Fix and extend', intro: 'When something isn\'t right, or you want to build on it.',
+    pages: [
+      { href: '/troubleshooting', title: 'Troubleshooting', text: 'Find your symptom and what to check first.' },
+      { href: '/beep-codes', title: 'Beep codes', text: 'What every beep means, and what to do.' },
+      { href: '/faq', title: 'FAQ', text: 'Short answers to common questions.' },
+      { href: '/developers', title: 'For developers', text: 'The web API, and how the code is laid out.' },
+    ],
   },
 ];
 ---
 <Base
-  title="Gaggia Classic mod wiki: parts, install and beep codes"
-  description="The Discreet Gaggia Classic mod wiki: the complete parts list and wiring, how to install the firmware from your browser, and what every beep code means."
+  title="Guides: build, use and fix"
+  description="Every Discreet guide in order: parts, wiring, firmware, bench test and first boot, then the user guide, pressure profiles, troubleshooting and beep codes."
 >
   <PageHead
-    title="Wiki"
-    lede="Everything you need to build, install and run Discreet."
+    title="Guides"
+    lede="Everything in the order you'll need it: decide, build, use, fix."
   />
 
-  <div class="narrow wiki">
-    {pages.map((p) => (
-      <a class="card wiki-link" href={p.href}>
-        <h2>{p.title}</h2>
-        <p>{p.text}</p>
-      </a>
+  <div class="wrap guides">
+    {groups.map((g) => (
+      <section>
+        <h2 id={g.id}>{g.title}</h2>
+        <p class="muted">{g.intro}</p>
+        <div class="grid grid-3">
+          {g.pages.map((p) => (
+            <a class="card wiki-link" href={p.href}>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </a>
+          ))}
+        </div>
+      </section>
     ))}
-    <p class="muted small">Stuck? Ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
+    <p class="muted small" style="margin-top:1.4rem">Stuck? Ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
   </div>
 </Base>

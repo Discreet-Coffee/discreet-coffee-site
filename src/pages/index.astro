@@ -28,15 +28,15 @@ const jsonLd = {
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Open source &middot; ESP32 &middot; Gaggia Classic mod</p>
-        <h1>Pressure profiling and brew by weight for your Gaggia Classic.</h1>
+        <p class="eyebrow">Open source &middot; ESP32 &middot; Developed on a Gaggia Classic</p>
+        <h1>Advanced espresso control for the machine you already own.</h1>
         <p class="lede">
-          Discreet is a free, open-source Gaggia Classic mod: a controller for the Gaggia Classic Pro and
-          most single boiler espresso machines. It adds PID temperature control, pressure profiles, pre-infusion and bloom,
-          a weight stop, and a 7 inch touchscreen. Every setting is also on your phone.
+          Discreet is a free, open-source framework for adding PID temperature control, pressure profiling, brew by
+          weight and a touchscreen to an espresso machine. It was developed on a Gaggia Classic Pro. You buy the parts,
+          choose the pieces you want and build it in yourself.
         </p>
         <div class="btn-row">
-          <a class="btn btn-blue" href="/install">How to install it</a>
+          <a class="btn btn-blue" href="/why-discreet">Is it for you?</a>
           <a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a>
           <a class="btn" href={links.github} rel="noopener">GitHub</a>
         </div>
@@ -84,12 +84,32 @@ const jsonLd = {
     <p style="margin-top:1.4rem"><a href="/features">See every feature &rarr;</a></p>
   </section>
 
+  <section class="section-tight wrap">
+    <div class="cta-band mission">
+      <p class="eyebrow">Our mission</p>
+      <p class="mission-text">{site.mission}</p>
+      <p>Finished kits only help if somebody ships them to you. Discreet is a list of common parts you can order almost anywhere, with free code to run them.</p>
+      <div class="btn-row" style="margin-bottom:0"><a class="btn" href="/why-discreet">Why Discreet?</a></div>
+    </div>
+  </section>
+
+  <section class="section-tight wrap">
+    <h2 style="margin-top:0">How a build goes</h2>
+    <div class="grid grid-4">
+      <a class="card wiki-link" href="/why-discreet"><p class="eyebrow">1. Decide</p><h3>Pick your pieces</h3><p>Temperature only, or the lot. Each feature has its own parts.</p></a>
+      <a class="card wiki-link" href="/wiki#build"><p class="eyebrow">2. Build</p><h3>Parts, wiring, firmware</h3><p>Order it, wire it, and flash it from your browser.</p></a>
+      <a class="card wiki-link" href="/bench-test"><p class="eyebrow">3. Check</p><h3>Bench test, first boot</h3><p>Find mistakes on the table, then check the pressure.</p></a>
+      <a class="card wiki-link" href="/user-guide"><p class="eyebrow">4. Brew</p><h3>Use every feature</h3><p>Profiles, weight, steam and the rest.</p></a>
+    </div>
+    <p class="muted" style="margin-top:1.2rem">Discreet isn't a finished product. You need to understand how your machine works, and be safe with mains wiring.</p>
+  </section>
+
   <section class="section wrap">
     <div class="grid grid-2" style="align-items:center">
       <div>
         <p class="eyebrow">Same pages everywhere</p>
         <h2 style="margin-top:0">On the counter, on your phone, in the dark</h2>
-        <p>The touchscreen and the machine's own web page show the same four pages: Brew, Controls, Defaults and Profiles. On a phone the layout stacks into a column. On a computer or a tablet held sideways, it switches to the touchscreen layout.</p>
+        <p>The touchscreen and the machine's own web page have the same main pages: Brew, Controls, Tuning and Profiles. On a phone the layout stacks into a column. On a computer or a tablet held sideways, it switches to the touchscreen layout.</p>
         <p>Dark mode is one switch on the Tuning page. Add the page to your phone's home screen and it works like an app.</p>
         <p><a href="/touchscreen">Tour the touchscreen &rarr;</a></p>
       </div>
@@ -103,7 +123,7 @@ const jsonLd = {
   <section class="section-tight wrap">
     <div class="cta-band">
       <h2 style="margin-top:0">Built in the open, with a community</h2>
-      <p>Discreet was designed on a Gaggia Classic Pro and is shared free under GPL v3. The Discord is the place to ask questions.</p>
+      <p>Discreet is shared free under GPL v3. The circuit board files, spare boards and people who have done it before are all on the Discord.</p>
       <div class="btn-row" style="margin-bottom:0">
         <a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a>
         <a class="btn" href="/hardware">What you need to build one</a>

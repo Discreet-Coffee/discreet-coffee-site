@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+import brew from '../assets/brew.png';
+import profiles from '../assets/profiles.png';
+import step from '../assets/step.png';
+
+const toc = [
+  ['open', 'Opening the pages'], ['brew', 'Brew'], ['controls', 'Controls'], ['profiles', 'Profiles'],
+  ['weight', 'Stopping on weight'], ['steam', 'Steam'], ['clean', 'Flushing and cleaning'],
+  ['tuning', 'Tuning'], ['pid', 'PID'], ['advanced', 'Advanced'], ['wifi', 'Wi-Fi, files and updates'],
+  ['alerts', 'Alerts and safety'],
+];
+---
+<Base
+  title="User guide: every feature"
+  description="The Discreet user guide: pull a shot, choose and edit pressure profiles, stop on weight, steam, flush, tune the PID, and find every other feature it has."
+>
+  <PageHead
+    title="User guide"
+    lede="Everything Discreet can do, and where to find it. Yours may not have all of it: that depends on which parts you fitted."
+  />
+
+  <div class="narrow">
+    <nav class="card toc" aria-label="On this page">
+      <ul>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    <div class="notice">
+      <span class="tag tag-amber">Next release</span> marks features in the coming firmware, not in the 2.2.1 download. The pages are laid out a little differently in 2.2.1 too: <strong>Tuning</strong> is called <strong>Defaults</strong> there, and the PID values and offsets share one page.
+    </div>
+
+    <article class="prose">
+      <h2 id="open">Opening the pages</h2>
+      <p>The touchscreen and the web page have the same main pages: <strong>Brew, Controls, Tuning and Profiles</strong>. On a phone, tablet or computer on the same Wi-Fi, open <code>http://discreet.local</code>. On the machine's own network, Discreet Coffee, open <code>http://192.168.4.1</code>. Add it to your phone's home screen and it opens like an app.</p>
+
+      <h2 id="brew">Brew</h2>
+      <Image src={brew} alt="The Brew page, with the pressure, weight and temperature dials, a live shot graph and the shot timer." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <p class="after-img">The page to leave open. The machine's own brew switch starts and stops the shot.</p>
+      <ul>
+        <li><strong>Live dials</strong> for pressure, weight and temperature, each with its target.</li>
+        <li><strong>Shot timer and pump power</strong>, and the step you're on during a profile shot.</li>
+        <li><strong>Live graph</strong> of all three. The lighter lines are the targets.</li>
+        <li><strong>BREW and STEAM</strong> switch the boiler between its two temperatures.</li>
+        <li><strong>TARE</strong> zeroes the scale. The scale also zeroes itself before each shot.</li>
+        <li><strong>FLUSH</strong> runs plain water through the group.</li>
+        <li><strong>A switch on the weight tile</strong> turns all weighing off when you don't want it. <span class="tag tag-amber">Next release</span></li>
+      </ul>
+
+      <h2 id="controls">Controls</h2>
+      <p>The dials for <strong>Classic</strong>, the everyday shot. Change them and the next shot uses them:</p>
+      <ul>
+        <li><strong>Brew temperature</strong></li>
+        <li><strong>Pressure</strong> for the main part of the shot</li>
+        <li><strong>Pre-infusion</strong>: how long, and at what pressure. A gentle soak before the real pressure arrives.</li>
+        <li><strong>Bloom</strong>: a pause with the pump off, so the water can soak in.</li>
+        <li><strong>Brew weight</strong> to stop at</li>
+      </ul>
+      <p>Pressure, pre-infusion and bloom go back to their starting values when the machine is switched off (9 bar, 8 seconds at 3 bar, no bloom). If you want a recipe to stay, save it as a profile. With a profile in use, its settings are greyed out here and only the brew temperature can be nudged.</p>
+
+      <h2 id="profiles">Profiles</h2>
+      <p>A profile is a saved recipe: a list of steps for the pump to follow, with its own temperature and stop weight.</p>
+      <Image src={profiles} alt="The Profiles page, with the saved profiles listed and a graph of the selected one." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <h3 class="after-img">Use one</h3>
+      <p>Open <strong>Profiles</strong> and tap a name to see its graph, then tap <strong>USE THIS</strong>. Every shot follows it until you pick another. The machine remembers your choice when it's switched off. <strong>Classic</strong> is always in the list.</p>
+      <h3>Make or change one</h3>
+      <ol>
+        <li>Tap <strong>+ NEW</strong> for a blank one, <strong>FROM TEMPLATE</strong> for a head start, or pick one of yours and tap <strong>EDIT</strong>. <strong>COPY</strong> is a safe way to try a variation.</li>
+        <li>Set the name, the temperature and the weight to stop at.</li>
+        <li>Choose what happens at that weight. <strong>Dump</strong> lets the pressure go at once. <strong>Ramp down</strong> stops the pump and lets it fall by itself.</li>
+        <li>Tap a step to change it. Set the pressure, or turn the pump off for a bloom. <strong>Jump</strong> goes straight there and <strong>Ramp</strong> gets there gradually over the step's time.</li>
+        <li>If you like, make a step <strong>end early</strong>, once the pressure or the weight in the cup reaches a number.</li>
+        <li>Tap <strong>SAVE</strong>, then <strong>USE THIS</strong>.</li>
+      </ol>
+      <Image src={step} alt="Editing one step of a profile: the pump, how it gets there, the pressure, the time and the early ends." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <p class="after-img">You can't change profiles while a shot is running. The templates, and the file format for sharing profiles, are on the <a href="/pressure-profiles">pressure profiles page</a>.</p>
+
+      <h2 id="weight">Stopping on weight</h2>
+      <p>Set a brew weight and the shot stops when the cup gets there. You need one of these:</p>
+      <ul>
+        <li><strong>A Bluetooth scale</strong> that uses the KP2048B protocol. It connects by itself when it's on, with 3 short beeps, and it's used first.</li>
+        <li><strong>A load cell</strong> built in under the cup.</li>
+        <li><strong>Predicted weight</strong>, which needs no scale. It works out the weight from the pump and learns from your first 5 shots. <a href="/predicted-weight">How it works</a>. <span class="tag tag-amber">Next release</span></li>
+      </ul>
+      <p>With none of them, you stop the shot yourself. Put the cup on <strong>before</strong> you start, and keep still for a second while the scale zeroes. If the weight does something coffee can't do, such as jumping when you knock the cup, the machine ignores it for that shot instead of stopping early.</p>
+      <p><strong>Calibrate a load cell</strong> once: empty it and tap <strong>TARE</strong>, put exactly 400 g on it (a mug of water), wait 3 seconds, then tap <strong>CALIBRATE</strong>.</p>
+      <p><strong>Weight offset</strong> stops the pump that many grams early, to allow for the last drips. If your cups come out heavy, raise it.</p>
+
+      <h2 id="steam">Steam</h2>
+      <p>Tap <strong>STEAM</strong> and the boiler climbs to the steam temperature. You hear 4 short beeps when it's ready. Tap <strong>BREW</strong> when you've finished. The boiler is far too hot for coffee at that point, so run some water through and let it cool before the next shot.</p>
+      <p>Saving settings while steaming puts the machine back in brew mode.</p>
+
+      <h2 id="clean">Flushing and cleaning</h2>
+      <p>Tap <strong>FLUSH</strong> and the brew switch simply runs the pump. There's no profile, no weighing and no 90 second limit, so stay with it. Tap <strong>STOP FLUSH MODE</strong> when you're done.</p>
+      <p>It's handy for rinsing the group, warming a cup, and backflushing with a blind basket if your machine has a 3-way valve. For backflushing and descaling, follow the instructions for your own machine and cleaning product. Discreet has no automatic descale program.</p>
+
+      <h2 id="tuning">Tuning</h2>
+      <p>The values the machine starts with every time: <strong>brew temperature, steam temperature and brew weight</strong>. Nothing changes until you tap <strong>SAVE</strong>, then tap again to confirm. <strong>REVERT</strong> throws your changes away.</p>
+      <p>From here you also reach PID, Advanced, Wi-Fi and the files on the card, and switch on <strong>dark mode</strong>. The firmware version is at the bottom of the page.</p>
+
+      <h2 id="pid">PID</h2>
+      <p>PID is how the machine holds a steady temperature. <strong>Kp</strong> is how hard it reacts, <strong>Ki</strong> clears up a small error that won't go away, and <strong>Kd</strong> slows it down as it gets close. The starting values suit the developer's machine and are a fair place to begin on another. Change one at a time, a little, and give it several minutes.</p>
+      <p><strong>PID only</strong> leaves the pump and brew switch alone and just looks after the temperature.</p>
+
+      <h2 id="advanced">Advanced</h2>
+      <ul>
+        <li><strong>Temperature offset</strong>: the difference between the boiler, where the sensor is, and the water at the coffee.</li>
+        <li><strong>Weight offset</strong>: grams allowed for the last drips.</li>
+        <li><strong>Graph time</strong>: how many seconds the live graph shows, from 15 to 120.</li>
+        <li><strong>Scale calibration</strong> for the load cell.</li>
+        <li><strong>Pressure and OPV test</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have. <span class="tag tag-amber">Next release</span></li>
+        <li><strong>Predicted weight</strong> and its learning. <span class="tag tag-amber">Next release</span></li>
+      </ul>
+
+      <h2 id="wifi">Wi-Fi, files and updates</h2>
+      <ul>
+        <li><strong>Its own Wi-Fi.</strong> If it can't reach yours, the machine starts its own network, Discreet Coffee, and everything carries on working. When your Wi-Fi comes back, it asks before switching.</li>
+        <li><strong>Files.</strong> See, add and delete the files on the SD card from the web page, without taking the card out.</li>
+        <li><strong>Updates over Wi-Fi</strong>, for the machine and the touchscreen. The heater and pump switch off while the machine updates. <a href="/install#updates">How to update</a>.</li>
+      </ul>
+
+      <h2 id="alerts">Alerts and safety</h2>
+      <p>If something goes wrong, the machine beeps and a message on the screen and web page says what to do. The <a href="/beep-codes">beep code list</a> covers all of them. The machine also protects itself:</p>
+      <ul>
+        <li>The heater locks off above 170 °C, or if it isn't heating when it should.</li>
+        <li>The heater switches off if the temperature sensor stops reading.</li>
+        <li>The pump cuts when the pressure goes over its target.</li>
+        <li>A shot stops after 4 seconds with no pressure, or after 90 seconds in total.</li>
+        <li>The heater and pump switch off if the controller freezes. <span class="tag tag-amber">Next release</span></li>
+      </ul>
+      <p>These checks are there to help you. They don't replace the machine's own thermal fuse, thermostat and OPV, or keeping an eye on it.</p>
+
+      <p>Something missing or unclear? Tell us on the <a href={links.discord} rel="noopener">Discord</a>.</p>
+    </article>
+  </div>
+</Base>

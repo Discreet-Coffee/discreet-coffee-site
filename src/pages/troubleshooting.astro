@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+
+// Answers are HTML. Facts come from the firmware (config.h, scale.h, shot.cpp) and data/beeps.ts.
+const groups = [
+  { title: 'Starting up', id: 'start', items: [
+    { q: 'Nothing happens at all', a: ['Unplug the machine and disconnect the controller\'s 12 V supply, then power the ESP32 from USB on its own. If it beeps, the controller is fine and the problem is its supply: check the 12 V driver, then the 5 V converter.', 'Still nothing? Press EN on the ESP32, then <a href="/install">flash the firmware</a> again. Make sure you use the file with <strong>full_flash_at_0x0</strong> in its name.'] },
+    { q: 'It gives two long beeps when it starts', a: ['That\'s an error. Count the short beeps that follow and look the number up in the <a href="/beep-codes">beep code list</a>. Five means it can\'t read the SD card: push the card in again, and check it is 32 GB or smaller and formatted FAT32.'] },
+    { q: 'It restarts by itself', a: ['If you hear the start-up beeps when you didn\'t switch it on, it restarted. A common cause is a dip in the 5 V supply when the pump or a relay switches. Check the converter, and every 5 V and GND joint.'] },
+  ] },
+  { title: 'Wi-Fi and the pages', id: 'wifi', items: [
+    { q: 'discreet.local won\'t open', a: ['Check your phone is on the same Wi-Fi as the machine, and type <code>http://</code> in front. Some phones and routers don\'t support <code>.local</code> names. Find the machine\'s IP address in your router\'s list of devices and open that instead.', 'If the machine is on its own network, join <strong>Discreet Coffee</strong> and open <code>http://192.168.4.1</code>.'] },
+    { q: 'It won\'t join my Wi-Fi', a: ['The ESP32 only uses <strong>2.4 GHz</strong> Wi-Fi. If your router has separate names for 2.4 and 5 GHz, pick the 2.4 one. Then check the password, including capitals.', 'Meanwhile the machine runs its own network, so you can still make coffee.'] },
+    { q: 'The page loads but looks broken or out of date', a: ['The web files on the SD card must come from the same release as the firmware. Copy them again, but <strong>don\'t copy config.json</strong>, or you will lose your settings. Then refresh the page.'] },
+    { q: 'The touchscreen can\'t find the machine', a: ['Give it a minute after switching on. Then check that the machine and the screen are on versions that belong together: update both at the same time.'] },
+  ] },
+  { title: 'Temperature', id: 'temperature', items: [
+    { q: 'It isn\'t heating', a: ['Look at the light on the solid state relay while the machine is cold. <strong>Light on but no heat</strong>: the problem is on the mains side, so unplug it and check the relay\'s wiring, the thermostat and the thermal fuse. <strong>Light off</strong>: check its two control wires, and whether the machine has locked the heater (<a href="/beep-codes#e6">E6</a> or <a href="/beep-codes#e7">E7</a>).'] },
+    { q: 'It goes past the target and keeps climbing', a: ['<strong>Switch off at the wall.</strong> A solid state relay can fail stuck on. Unplug the machine, let it cool, and test the relay before you use it again.'] },
+    { q: 'The temperature swings up and down', a: ['Let it warm up fully first. Then check the thermocouple is seated properly with thermal paste. If it still swings, lower <strong>Kp</strong> a little on the PID page.'] },
+    { q: 'The reading drops when it should rise', a: ['The two thermocouple wires are swapped at the MAX6675 board. Unplug the machine before you swap them.'] },
+    { q: 'The shot tastes too hot or too cold, but the number is right', a: ['The sensor measures the boiler, not the water at the coffee. Adjust the <strong>temperature offset</strong>, or just the brew temperature.'] },
+  ] },
+  { title: 'Pump and pressure', id: 'pressure', items: [
+    { q: 'The pump runs but there\'s no pressure', a: ['Check the water tank, the hose from it, and that the portafilter is locked in. If the pump has run dry, take the portafilter out and use flush mode until water comes steadily.'] },
+    { q: 'It won\'t reach 9 bar', a: ['Grind finer first: loose coffee can\'t hold pressure. Then check your OPV, because a 9 bar one opens around there. The <a href="/first-boot">first boot guide</a> covers both.'] },
+    { q: 'The pump doesn\'t run when I turn the brew switch on', a: ['With a scale connected, the pump waits while it zeroes. If it never settles you get <a href="/beep-codes#e10">E10</a>: clear anything touching the scale, or tap Continue. Also check that <strong>PID only</strong> is off.', 'If the page doesn\'t notice the brew switch at all, check the dimmer: the switch is read through it.'] },
+    { q: 'The pressure reads about 12 bar with nothing running', a: ['Between shots that can be normal, because the machine holds its pressure. If it never drops, check you have the <strong>0 to 3.3 V</strong> sensor, then its wiring.'] },
+    { q: 'Shots stop with E2', a: ['The reading stayed at the top of the sensor\'s range for 2 seconds. See <a href="/beep-codes#e2">E2</a>. With a blind basket it can happen on a healthy machine.'] },
+  ] },
+  { title: 'Weight', id: 'weight', items: [
+    { q: 'The shot doesn\'t stop at my weight', a: ['Check the scale shows a live weight before you start, and that the brew weight isn\'t 0. If a message says brew by weight was disabled, the machine saw a jump it didn\'t believe, often from a knocked cup. The next shot starts fresh.'] },
+    { q: 'It always stops a few grams heavy or light', a: ['Change the <strong>weight offset</strong>. Raise it if the cup is too heavy, and lower it if it\'s too light.'] },
+    { q: 'My Bluetooth scale won\'t connect', a: ['It has to be a scale that uses the KP2048B protocol. Switch it on near the machine, and close any phone app that is connected to it.'] },
+    { q: 'The load cell reads nonsense', a: ['Check that nothing rubs against it and that its wiring is sound, then <a href="/user-guide#weight">calibrate it</a>.'] },
+  ] },
+  { title: 'Updates', id: 'updates', items: [
+    { q: 'A Wi-Fi update failed', a: ['The old firmware keeps running, so nothing is lost. Try again with the machine close to the router, and check you used the <code>_app.bin</code> file.'] },
+    { q: 'I can\'t get the ESP32 to flash over USB', a: ['Some USB cables only carry power, so try another. Then hold <strong>BOOT</strong> while you plug it in, let go, and connect again. The <a href="/install">install page</a> has pictures.'] },
+  ] },
+];
+---
+<Base
+  title="Troubleshooting by symptom"
+  description="Discreet not behaving? Find your symptom: no power, Wi-Fi that won't join, a heater that won't heat, low pressure, or shots that don't stop at the right weight."
+>
+  <PageHead
+    title="Troubleshooting"
+    lede="Find what your machine is doing, and what to check first. If it beeped at you, start with the beep codes."
+  />
+
+  <div class="narrow">
+    <div class="notice notice-red">
+      <strong>Unplug the machine before you open it.</strong> Off at the switch isn't enough. Let it cool, and let the pressure drop to 0.
+    </div>
+    <nav class="card toc" aria-label="On this page">
+      <ul>
+        <li><a href="/beep-codes">Beep codes</a></li>
+        {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+      </ul>
+    </nav>
+
+    {groups.map((g) => (
+      <section class="faq">
+        <h2 id={g.id}>{g.title}</h2>
+        {g.items.map((i) => (
+          <details>
+            <summary>{i.q}</summary>
+            {i.a.map((p) => <p set:html={p} />)}
+          </details>
+        ))}
+      </section>
+    ))}
+
+    <article class="prose after-steps">
+      <h2>Still stuck?</h2>
+      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. You'll get a better answer if you say which machine and board you have, the firmware version, what you did, what happened, and any beeps. A photo of the wiring helps a lot.</p>
+      <p>Think you've found a bug? <a href="/contact?reason=bug">Report it here</a>.</p>
+    </article>
+  </div>
+</Base>

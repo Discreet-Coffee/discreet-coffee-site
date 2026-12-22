@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../data/site';
+
+const results = [
+  ['About 3 bar, then a climb to about 9 bar that holds', 'The pump, the dimmer and the pressure sensor are all working together. Carry on.'],
+  ['It goes a bit over, then sits there', 'Normal with a blind basket. No water is leaving, so pressure that builds up has nowhere to go. Discreet cuts the pump and waits.'],
+  ['It stops short of 9 bar', 'Your OPV may be opening early: see if water is running from its pipe. If not, look for a leak or air in the line.'],
+  ['E1: 2 long beeps, 1 short', 'No pressure after 4 seconds. Check the water tank, that the portafilter is locked in, and the sensor wiring.'],
+  ['E2: 2 long beeps, 2 short', 'The reading sat at the top of the sensor\'s range for 2 seconds, so the shot was stopped. A blind basket can cause this on a healthy machine. Let the pressure go, then try again with a normal coffee puck. If E2 comes back, check the solenoid and the sensor before going on.'],
+  ['The pump roars at full power past 9 bar and doesn\'t cut', 'Turn the brew switch off straight away, then switch off at the wall. The dimmer isn\'t controlling the pump: check its wiring.'],
+];
+---
+<Base
+  title="First boot guide: check the pressure"
+  description="Your first boot with Discreet: know your OPV, fit a blind basket, run the built-in Classic profile and check the pressure holds 3 bar, then climbs to 9 bar."
+>
+  <PageHead
+    title="First boot guide"
+    lede="One quick test before any coffee goes in. It shows that the pump, the dimmer and the pressure sensor agree with each other."
+  />
+
+  <div class="narrow">
+    <div class="notice">
+      <strong>Do the <a href="/bench-test">bench test and first start checklists</a> first.</strong> This guide assumes the boiler is full, nothing leaks and there are no errors.
+    </div>
+
+    <article class="prose">
+      <h2>Know your OPV</h2>
+      <p>The OPV (over-pressure valve) is a spring-loaded valve near the pump. When the pressure gets too high it opens and sends water back to the tank. It's a safety part, so never block it or take it out.</p>
+      <p>It also sets the ceiling for everything Discreet can do. Once it opens, extra pump power just goes back to the tank. And because the spring starts to give a little before its rated pressure, a <strong>9 bar OPV</strong> gets in the way of a 9 bar shot.</p>
+      <ul>
+        <li><strong>Got a 9 bar OPV?</strong> You'll probably want a <strong>12 bar</strong> spring or valve, so there's room above your highest shot pressure. First check that your boiler, hoses and fittings are rated for it.</li>
+        <li><strong>Not sure what you have?</strong> Use the OPV test: <strong>Tuning, Advanced, TEST OPV</strong>, then <strong>NOT SURE</strong>. You watch the OPV's pipe in the tank and tap WATER when you see it run, and the machine tells you the pressure it opened at.</li>
+      </ul>
+      <p><span class="tag tag-amber">Next release</span> The OPV test comes with the next firmware, and it needs the pressure release relay (version 2 board). Until then, look up the spring fitted to your machine.</p>
+    </article>
+
+    <h2>The test</h2>
+    <ol class="steps">
+      <li>
+        <h3>Fit the blind basket</h3>
+        <p>A blind basket has no holes. Put it in the portafilter with no coffee, and lock it firmly into the group. Take the cup away.</p>
+      </li>
+      <li>
+        <h3>Check the profile is Classic</h3>
+        <p>Classic is there from the start and is already selected on a new install. The Brew page shows which profile is in use. If it isn't Classic, open <strong>Profiles</strong>, tap <strong>Classic</strong>, then <strong>USE THIS</strong>.</p>
+        <p>Its starting settings are <strong>8 seconds of pre-infusion at 3 bar, no bloom, then 9 bar</strong>. If you've changed them on the Controls page, switching the machine off and on puts these four back.</p>
+      </li>
+      <li>
+        <h3>Turn the brew switch on</h3>
+        <p>Watch the pressure on the Brew page. With a load cell or a Bluetooth scale, the pump waits a second or two while the scale zeroes.</p>
+        <p>You're looking for <strong>about 3 bar for the first 8 seconds, then a climb to about 9 bar</strong> that stays there.</p>
+      </li>
+      <li>
+        <h3>Turn it off after about 20 seconds</h3>
+        <p>That's long enough to see it hold. If you forget, Discreet stops the shot itself at 90 seconds.</p>
+      </li>
+      <li>
+        <h3>Let the pressure go</h3>
+        <p><strong>Wait for the reading to drop to 0 before you touch the portafilter.</strong> Under pressure it can come off hard and spray hot water. If your machine has no 3-way valve to release the pressure, give it much longer, and open it slowly.</p>
+      </li>
+    </ol>
+
+    <article class="prose after-steps">
+      <h2>What did you see?</h2>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead><tr><th>You saw</th><th>What it means</th></tr></thead>
+          <tbody>
+            {results.map(([saw, means]) => <tr><td data-label="You saw"><strong>{saw}</strong></td><td data-label="What it means">{means}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>A blind basket is a harsh test. With real coffee, water flows out as it goes in, and the pressure follows its target more closely.</p>
+
+      <h2>Now make coffee</h2>
+      <p>Swap the blind basket for a normal one, dose and tamp as usual, and pull a shot on Classic. Once you know how your machine behaves, try a <a href="/pressure-profiles">pressure profile</a>. The <a href="/user-guide">user guide</a> covers everything else.</p>
+      <p>Something not right? See <a href="/troubleshooting">troubleshooting</a> or ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>
+    </article>
+  </div>
+</Base>

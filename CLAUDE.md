@@ -36,3 +36,10 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 - Every page needs a unique `title` and a `description` (about 150 to 160 characters) for SEO.
 - Keep the writing plain, British English, short sentences.
 - The owner prefers targeted edits over rewrites, and to talk a design through before building it.
+- Discreet is a **framework**, not a kit (Skorch, 2026-12-22). Developed on a Gaggia Classic Pro, but never say
+  which machines will or won't work, and no compatibility table. No step-by-step build guide: the YouTube videos are it.
+- The PCB files stay on the Discord on purpose: say so, never put them here.
+- The site stands on its own: never copy another project's wording, layout or pictures, and never name one.
+- Features not in the public release carry a "Next release" tag (`grep -rn "Next release\|next release\|next: true" src`).
+  At a release, take the tags off, and the 2.2.1 layout note at the top of `user-guide.astro`.
+- Navigation: Why, Features, Build (in build order), User guide, Help. `wiki.astro` lists every guide in the same order.

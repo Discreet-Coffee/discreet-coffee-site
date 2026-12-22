@@ -37,8 +37,8 @@ const reasons = ['Group buy', 'PCB', 'Help with a build', 'Report a bug', 'Other
       </label>
       <div id="bugHint" class="notice" hidden>
         <strong>Reporting a bug?</strong> Please include: the machine firmware version (bottom of the web page's Tuning
-        tab), the touchscreen version if you have one, what happened and what you expected, the
-        <em>Last restart</em> line under the version, and any beep code. Don't include your Wi-Fi password.
+        or Defaults tab), the touchscreen version if you have one, what happened and what you expected, the
+        <em>Last restart</em> line if there is one, and any beep code. Don't include your Wi-Fi password.
         Have a GitHub account? You can also report it on GitHub:
         <a href={`${links.firmware}/issues/new/choose`} rel="noopener">machine</a> or
         <a href={`${links.screen}/issues/new/choose`} rel="noopener">touchscreen</a>.
@@ -51,7 +51,7 @@ const reasons = ['Group buy', 'PCB', 'Help with a build', 'Report a bug', 'Other
         <input name="website" tabindex="-1" autocomplete="off" />
       </label>
       <button class="btn btn-blue" type="submit">Send message</button>
-      <p class="muted small">Your details are only used to reply to you. For quick questions, the <a href={links.discord} rel="noopener">Discord</a> is often faster.</p>
+      <p class="muted small">Your details are only used to reply to you (<a href="/privacy">privacy</a>). For quick questions, the <a href={links.discord} rel="noopener">Discord</a> is often faster.</p>
     </form>
   </div>
 

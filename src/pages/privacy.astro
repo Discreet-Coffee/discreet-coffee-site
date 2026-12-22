@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base
+  title="Privacy"
+  description="What discreetcoffee.co.uk does with your details: what the contact form sends, who handles it, how to have it deleted, and why the site has no tracking cookies."
+>
+  <PageHead
+    title="Privacy"
+    lede="The short version: we only get what you type into the contact form, and we only use it to reply to you."
+  />
+
+  <div class="narrow">
+    <article class="prose">
+      <h2>The contact form</h2>
+      <p>When you send a message, we receive your name, your email address, the subject you picked and what you wrote. We use it to answer you, help with your build or fix the bug you reported, and for nothing else. We don't sell it, share it for marketing or add you to a mailing list.</p>
+      <p>We use your details because you asked us to reply. In data protection terms, that is our legitimate interest in answering messages sent to us.</p>
+
+      <h2>Who handles it on the way</h2>
+      <ul>
+        <li><strong>Cloudflare</strong> hosts this website and runs the form. Like any web host, it handles technical details such as your IP address to deliver pages and block attacks.</li>
+        <li><strong>Resend</strong> turns the form into an email and sends it to the developer's inbox.</li>
+      </ul>
+      <p>These companies may process data outside your own country. The website itself keeps no database of messages.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Messages stay in the developer's email for as long as they're useful for helping you. Ask us to delete yours whenever you like, and we will.</p>
+
+      <h2>Cookies and tracking</h2>
+      <p>This site sets no advertising or analytics cookies, and doesn't track you around the web. Cloudflare may set a cookie that is strictly needed for security.</p>
+      <p>YouTube videos load only when you press play. From then on, YouTube's own privacy rules apply. Links to Discord, GitHub, Reddit and other sites take you to services with their own rules too.</p>
+
+      <h2>Your coffee machine</h2>
+      <p>Discreet doesn't send us anything. Your settings, profiles and shot records stay on the SD card in your machine, and it needs no account and no internet connection. Your Wi-Fi password is stored on that card as plain text, so take care who you lend it to, and never post your <code>config.json</code> file online.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask what we hold about you, and ask us to correct or delete it, through the <a href="/contact">contact form</a>. If you're in the UK and aren't happy with our answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner's Office</a>.</p>
+
+      <p class="muted small">Last updated: 22 December 2026.</p>
+    </article>
+  </div>
+</Base>

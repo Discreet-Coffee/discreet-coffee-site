@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links, site } from '../data/site';
+import { totalUsd } from '../data/parts';
+
+// What each part of Discreet needs. Every row builds on the ESP32 and the SD card.
+const pick = [
+  ['Steady brew and steam temperature', 'Thermocouple with its MAX6675 board, and a solid state relay', 'Switch on PID only mode and Discreet looks after the heater and leaves the pump alone.'],
+  ['Pressure control and profiles', 'AC dimmer and pressure sensor', 'Pre-infusion, bloom and shots of up to 20 steps.'],
+  ['Shots that stop on weight', 'A Bluetooth scale, or a load cell with its HX711 board', 'With no scale fitted, you stop the shot yourself.'],
+  ['Pressure let go at the end of a shot', 'Relay module on the 3-way solenoid', 'Cuts the last drips once the weight is reached.'],
+  ['A screen next to the machine', 'The 7 inch touchscreen', 'Your phone does the same job for free.'],
+  ['Beep codes', 'Buzzer', 'Tells you what is wrong with no screen at all.'],
+];
+---
+<Base
+  title="Why Discreet: a framework, not a kit"
+  description="Discreet is an open framework, not a boxed kit. Pick the parts you want, buy them almost anywhere, and add advanced espresso control to an affordable machine."
+>
+  <PageHead
+    title="A framework, not a kit"
+    lede="Discreet is a parts list, a circuit board design and open code. You choose which pieces to use, and you build it into your own machine."
+  />
+
+  <div class="narrow">
+    <div class="cta-band mission">
+      <p class="eyebrow">Our mission</p>
+      <p class="mission-text">{site.mission}</p>
+    </div>
+
+    <article class="prose">
+      <h2>Why it exists</h2>
+      <p>A lot of what sets an expensive espresso machine apart is control: a few sensors, a small computer and some careful code. None of that has to cost a lot.</p>
+      <p>What stops most people is getting hold of it. A finished kit only helps if somebody sells it, has it in stock and posts it to your country. Discreet takes the shop out of the middle. The parts are common ones from the big online marketplaces, mostly shipped straight from China to most of the world, and everything else is free to download.</p>
+
+      <h2>Take the pieces you want</h2>
+      <p>You don't have to build all of it. Start with the ESP32 and an SD card, then add what you care about. You can always add more later.</p>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead><tr><th>If you want</th><th>Add</th><th>Good to know</th></tr></thead>
+          <tbody>
+            {pick.map(([want, add, note]) => (
+              <tr><td data-label="If you want"><strong>{want}</strong></td><td data-label="Add">{add}</td><td data-label="Good to know">{note}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Buying every part on the <a href="/hardware">parts list</a>, touchscreen included, comes to about <strong>${Math.round(totalUsd)}</strong> before postage. Leave out what you don't need and it costs less.</p>
+      <p>Or take only the code. It's split into small modules, one job each, so you can lift out the pressure control or the scale handling and use it in something of your own.</p>
+
+      <h2>It isn't tied to one machine</h2>
+      <p>Discreet was developed on a Gaggia Classic Pro, because that's the machine on the developer's counter. It isn't a Gaggia product and the idea isn't limited to one. What it works with is a boiler, a heater it can switch, a pump it can drive through a dimmer, and somewhere to fit the sensors.</p>
+      <p>We don't publish a list of machines that will and won't work. Fitting it to yours is your project, and you're the one who can see inside it.</p>
+
+      <h2>Is it for you?</h2>
+      <div class="grid grid-2 plain-grid">
+        <div>
+          <h3>It probably is if you</h3>
+          <ul>
+            <li>understand how your machine works, electrically and hydraulically, or are ready to learn first</li>
+            <li>are confident and safe working with mains wiring</li>
+            <li>can solder, crimp and follow a wiring diagram</li>
+            <li>enjoy working things out</li>
+          </ul>
+        </div>
+        <div>
+          <h3>It probably isn't if you</h3>
+          <ul>
+            <li>want a finished product with a warranty</li>
+            <li>need instructions written for your exact machine</li>
+            <li>haven't worked with mains voltage before and have nobody to help</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice notice-red">
+        <strong>Please take this part seriously.</strong> An espresso machine puts mains electricity, water, heat and pressure in one small box. If you don't understand what a wire does, don't change it. Ask a qualified electrician.
+      </div>
+
+      <h2>Open, and staying that way</h2>
+      <p>The machine firmware and the touchscreen code are both published under <strong>GPL v3</strong>. You can read every line, change it and share it. Anyone who shares a modified version has to share their code too.</p>
+      <p>Nothing needs an account or a cloud service. The machine runs on your own Wi-Fi, or on its own network with no internet at all.</p>
+
+      <h2>Built with other people</h2>
+      <p>The circuit board files, spare boards, build questions and new ideas all live on the Discord. Come and say hello before you order anything.</p>
+      <div class="btn-row">
+        <a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a>
+        <a class="btn btn-blue" href="/features">See what it does</a>
+        <a class="btn" href="/wiki">Browse the guides</a>
+      </div>
+    </article>
+  </div>
+</Base>
