@@ -75,12 +75,21 @@ import { links } from '../data/site';
       <p>Learning stays on for the first 5 shots. After that, <strong>I'M HAPPY: STOP LEARNING</strong> appears on the
         question, and the Learning switch can be turned off and on whenever you like. Aim for within 3 g before you rely
         on it. New beans or a new grind can move it: switch learning on for a few shots now and then.</p>
-      <p>The calibration is saved on the SD card (<code>predict.json</code>), so a firmware update keeps it. Every logged
-        shot is also saved as <code>shotlog_N.csv</code>, if you want to look at the numbers yourself. On the web page's
-        calibration page you can type a cup weight into any logged shot in the list.</p>
+      <p>The numbers come from your newest 10 shots, so a change of beans soon counts. They are saved on the SD card
+        (<code>predict.json</code>), so a firmware update keeps them. Every logged shot is also saved as
+        <code>shotlog_N.csv</code>, if you want to look at the numbers yourself.</p>
+
+      <h3>Shots that don't count</h3>
+      <p>Flush as you like: <strong>FLUSH</strong> is never counted, and nor is a quick flush by hand, under 5 seconds. A shot
+        that ended in an error isn't learnt from, nor one that left less than 5 g on the scale, such as a backflush. The list
+        on the web page's calibration page crosses those out.</p>
+      <p>If a shot went wrong, type <strong>0</strong> as its cup weight in that list to leave it out. You can also type in
+        a weight you missed.</p>
 
       <h2>Start again</h2>
-      <p><strong>Back to the built-in numbers</strong>, on the calibration page or card, deletes your saved calibration.</p>
+      <p><strong>Back to the built-in numbers</strong>, on the calibration page or card, deletes your saved numbers and
+        starts the 5 learning shots again. So does saving a new pump test, because the old shots were counted with the old
+        pump numbers.</p>
 
       <h2>Stuck?</h2>
       <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Your <code>shotlog_N.csv</code> files help others see what is going on.</p>
