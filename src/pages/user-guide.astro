@@ -9,7 +9,7 @@ import step from '../assets/step.png';
 
 const toc = [
   ['open', 'Opening the pages'], ['brew', 'Brew'], ['controls', 'Controls'], ['profiles', 'Profiles'],
-  ['weight', 'Stopping on weight'], ['steam', 'Steam'], ['clean', 'Flushing and cleaning'],
+  ['weight', 'Stopping on weight'], ['tank', 'Water tank'], ['steam', 'Steam'], ['clean', 'Flushing and cleaning'],
   ['tuning', 'Tuning'], ['pid', 'PID'], ['advanced', 'Advanced'], ['wifi', 'Wi-Fi, files and updates'],
   ['alerts', 'Alerts and safety'],
 ];
@@ -46,6 +46,7 @@ const toc = [
         <li><strong>BREW and STEAM</strong> switch the boiler between its two temperatures.</li>
         <li><strong>TARE</strong> zeroes the scale. The scale also zeroes itself before each shot.</li>
         <li><strong>FLUSH</strong> runs plain water through the group.</li>
+        <li><strong>TANK REFILLED</strong>: tap it when you have filled the water tank. <a href="#tank">Why</a>.</li>
         <li><strong>A switch on the weight tile</strong> turns all weighing off when you don't want it.</li>
       </ul>
 
@@ -91,6 +92,17 @@ const toc = [
       <p><strong>Calibrate a load cell</strong> once: empty it and tap <strong>TARE</strong>, put exactly 400 g on it (a mug of water), wait 3 seconds, then tap <strong>CALIBRATE</strong>.</p>
       <p><strong>Weight offset</strong> stops the pump that many grams early, to allow for the last drips. If your cups come out heavy, raise it.</p>
 
+      <h2 id="tank">Water tank</h2>
+      <p>There is no sensor in the tank. Discreet counts the water the pump uses, in shots and flushes, and warns you before a shot when little is left: about 0.3 litres, or 3 shots with a flush each. It's an estimate, so still look at the tank now and then.</p>
+      <ul>
+        <li><strong>Filled it?</strong> Tap <strong>TANK REFILLED</strong> on the Brew page, and confirm. That means full, to the MAX line.</li>
+        <li><strong>The warning</strong> comes when you turn the brew switch on, with 6 short beeps, and the pump waits. Check the tank, then tap <strong>CONTINUE WITH SHOT</strong> or <strong>CANCEL SHOT</strong>. No screen or phone to hand? Turn the brew switch off and on again to carry on.</li>
+        <li><strong>The first warning may come early.</strong> It's better than too late. If you have added no water since you last tapped TANK REFILLED, tap what is really left: 1/3, 1/2 or 2/3. Discreet learns how fast your tank empties, so the next warning is closer. If you have added water, don't: it would learn the wrong thing.</li>
+        <li><strong>A different tank?</strong> Set its size under Tuning, Advanced, <strong>CONFIGURE TANK SIZE</strong>. The standard Gaggia Classic Evo Pro tank holds 2.1 litres. Plumbed in? Set it to 0, and it never asks.</li>
+        <li><strong>Ran dry with no warning?</strong> Tap <strong>EMPTY</strong> there before you refill it, and it learns that too.</li>
+      </ul>
+      <p>With <strong>PID only</strong> switched on the machine doesn't run the pump, so it can't count the water.</p>
+
       <h2 id="steam">Steam</h2>
       <p>Tap <strong>STEAM</strong> and the boiler climbs to the steam temperature. You hear 4 short beeps when it's ready. Tap <strong>BREW</strong> when you've finished. The boiler is far too hot for coffee at that point, so run some water through and let it cool before the next shot.</p>
       <p>Saving settings while steaming puts the machine back in brew mode.</p>
@@ -114,7 +126,8 @@ const toc = [
         <li><strong>Graph time</strong>: how many seconds the live graph shows, from 15 to 120.</li>
         <li><strong>3-way valve relay fitted</strong>: switch this on if you fitted the pressure release relay. With it off, the machine never uses the relay, and the OPV test and predicted weight stay off too.</li>
         <li><strong>Calibration</strong> for the load cell.</li>
-        <li><strong>Pressure and OPV test</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have.</li>
+        <li><strong>OPV</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have.</li>
+        <li><strong>Tank size</strong>, in the same tile: for the <a href="#tank">low water warning</a>.</li>
         <li><strong>Predicted weight</strong> and its learning.</li>
         <li><strong>New install</strong>: the test for a newly built machine. The <a href="/first-boot">first boot guide</a> takes you through it.</li>
       </ul>

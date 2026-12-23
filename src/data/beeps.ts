@@ -32,4 +32,5 @@ export const goodNews = [
   { code: '3', pattern: 'SSS', what: 'Bluetooth scale connected', when: 'When the scale pairs.' },
   { code: '4', pattern: 'SSSS', what: 'Steam ready', when: 'Steam temperature reached.' },
   { code: '5', pattern: 'SSSSS', what: 'Maintenance: the pump is waiting', when: 'You started a shot in Maintenance (30 °C). Cancel it or carry on, on the screen or the web page.' },
+  { code: '6', pattern: 'SSSSSS', what: 'Water may be low: the pump is waiting', when: 'You started a shot and the machine counts little water left in the tank. Check it, then carry on or cancel, on the screen or the web page. Or turn the brew switch off and on again to carry on.' },
 ];

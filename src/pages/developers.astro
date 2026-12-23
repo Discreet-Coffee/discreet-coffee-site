@@ -21,6 +21,7 @@ const sections: { title: string; rows: Row[] }[] = [
     { a: 'POST /api/wifi', b: '{"ssid":"MyNet","password":"..."}', t: 'Saves new Wi-Fi details and tries them at once.' },
     { a: 'POST /api/calibrate', b: '{"knownWeightG":400}', t: 'Calibrates the load cell with a weight you know, from 5 to 1000 g. Tare it first.' },
     { a: 'POST /api/predict', b: '{"cupG":36.4}', t: 'Answers "what was in the cup?" after a learning shot. Send {"skip":true} to skip it.' },
+    { a: 'POST /api/tank', b: '{"action":"refilled"}', t: 'The water tank has just been filled. {"action":"left","part":0.5} says how much is really left, and {"action":"continue"} or {"action":"cancel"} answers a shot that is waiting ("tank" in /api/status).' },
   ] },
   { title: 'Profiles', rows: [
     { a: 'GET /api/profiles', t: 'The names of the saved profiles, which one is selected ("" is Classic), and which are built in.' },
