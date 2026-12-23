@@ -1,0 +1,43 @@
+---
+// One real shot from the developer's machine (23 December 2026, 33 seconds): the pressure and the weight, each on
+// its own scale, with the light target lines the live graph has. The numbers are explained in the list on the page.
+import shots from '../data/shots.json';
+const s = shots.find((x) => x.shot === 12)!;
+const W = 340, L = 34, T = 36;
+const x = (t: number) => L + (t * (W - L - 6)) / T;
+const py = (bar: number) => 24 + 90 * (1 - bar / 11);
+const gy = (g: number) => 156 + 90 * (1 - g / 42);
+const line = (f: (p: number[]) => number) => s.points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${f(p).toFixed(1)}`).join('');
+const marks = [
+  { n: 1, x: x(4), y: py(3) - 16 }, { n: 2, x: x(6.8), y: gy(0.5) - 16 }, { n: 3, x: x(8.7) - 13, y: py(7) },
+  { n: 4, x: x(21), y: py(9) + 22 }, { n: 5, x: x(33.2) - 14, y: py(4.5) },
+];
+---
+<figure class="chart">
+  <svg viewBox={`0 0 ${W} 274`} role="img" aria-label="A 33 second shot. The pressure stays near 3 bar for 8 seconds, climbs to 9 and holds. The first drops arrive after about 7 seconds and the weight then climbs to 36 grams, where the pump stops.">
+    <text x={L} y="12" class="name">Pressure</text>
+    {[3, 9].map((b) => <g><line x1={L} x2={W - 6} y1={py(b)} y2={py(b)} class="grid" /><text x={L - 5} y={py(b) + 4} text-anchor="end">{b} bar</text></g>)}
+    <path d={`M${x(0)} ${py(3)}H${x(8)}V${py(9)}H${x(33.2)}`} class="target blue" />
+    <path d={line((p) => py(p[1]))} class="line blue" />
+    <text x={L} y="144" class="name">In the cup</text>
+    {[0, 36].map((g) => <g><line x1={L} x2={W - 6} y1={gy(g)} y2={gy(g)} class="grid" /><text x={L - 5} y={gy(g) + 4} text-anchor="end">{g} g</text></g>)}
+    <line x1={x(0)} x2={x(33.2)} y1={gy(36)} y2={gy(36)} class="target green" />
+    <path d={line((p) => gy(p[2]))} class="line green" />
+    {[0, 10, 20, 30].map((t) => <text x={x(t)} y="266" text-anchor="middle">{t} s</text>)}
+    {marks.map((m) => <g><circle cx={m.x} cy={m.y} r="8.5" class="mark" /><text x={m.x} y={m.y + 4} text-anchor="middle" class="num">{m.n}</text></g>)}
+  </svg>
+</figure>
+
+<style>
+  .chart { margin: 0.4rem 0 1.4rem; }
+  svg { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+  text { font: 11px var(--font); fill: var(--dim); }
+  .name { font-weight: 650; fill: var(--ink); }
+  .grid { stroke: var(--rule); stroke-width: 1; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .target { fill: none; stroke-width: 3; opacity: 0.28; }
+  .blue { stroke: var(--blue); }
+  .green { stroke: var(--green); }
+  .mark { fill: var(--ink); stroke: var(--card); stroke-width: 2; }
+  .num { fill: #fff; font-weight: 700; }
+</style>

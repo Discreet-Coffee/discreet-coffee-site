@@ -42,7 +42,7 @@ const toc = [
       <ul>
         <li><strong>Live dials</strong> for pressure, weight and temperature, each with its target.</li>
         <li><strong>Shot timer and pump power</strong>, and the step you're on during a profile shot.</li>
-        <li><strong>Live graph</strong> of all three. The lighter lines are the targets.</li>
+        <li><strong>Live graph</strong> of all three. The lighter lines are the targets. <a href="/read-your-shot">How to read it</a>.</li>
         <li><strong>BREW and STEAM</strong> switch the boiler between its two temperatures.</li>
         <li><strong>TARE</strong> zeroes the scale. The scale also zeroes itself before each shot.</li>
         <li><strong>FLUSH</strong> runs plain water through the group.</li>
@@ -138,6 +138,17 @@ const toc = [
         <li><strong>Files.</strong> See, add and delete the files on the SD card from the web page, without taking the card out.</li>
         <li><strong>Updates</strong>, for the machine, its SD card files and the touchscreen, together. Your settings and profiles are kept. <a href="/install#updates">How to update</a>.</li>
       </ul>
+
+      <h3 id="card">What's on the SD card</h3>
+      <ul>
+        <li><code>config.json</code>: your settings, with your Wi-Fi name and password in plain text. Don't share it.</li>
+        <li><code>profiles</code>: your pressure profiles, one file each. These are safe to share.</li>
+        <li><code>predict.json</code>, <code>shots.json</code> and <code>shotlog_N.csv</code>: what predicted weight has learnt, and the shots it learnt from.</li>
+        <li><code>tank.json</code>: the water used since you last filled the tank.</li>
+        <li><code>flowtest.csv</code>, <code>opvtest_N.csv</code> and <code>installtest_*.csv</code>: the results of the tests you have run.</li>
+        <li><strong>Everything else</strong> is the web pages. An update replaces those and leaves your own files alone, as long as you don't copy <code>config.json</code> over yours.</li>
+      </ul>
+      <p>Copy the whole card to your computer now and then. If it ever fails, you can put it all back on a new one.</p>
 
       <h2 id="alerts">Alerts and safety</h2>
       <p>If something goes wrong, the machine beeps and a message on the screen and web page says what to do. The <a href="/beep-codes">beep code list</a> covers all of them. The machine also protects itself:</p>

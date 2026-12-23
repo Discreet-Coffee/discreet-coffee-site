@@ -1,0 +1,31 @@
+---
+// The weight in the cup for three real shots with the same settings: pre-infusion 8 s at 3 bar, 9 bar, stop at 36 g.
+import shots from '../data/shots.json';
+const W = 340, L = 34, T = 46;
+const x = (t: number) => L + (t * (W - L - 6)) / T;
+const y = (g: number) => 18 + 130 * (1 - g / 42);
+const lines = shots.map((s) => {
+  const pts = s.points.filter((p) => p[0] <= s.offS + 0.2), end = pts[pts.length - 1];
+  return { mid: s.shot === 12, d: pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[2]).toFixed(1)}`).join(''), ex: x(end[0]), ey: y(end[2]), label: `${Math.round(s.offS)} s` };
+});
+---
+<figure class="chart">
+  <svg viewBox={`0 0 ${W} 176`} role="img" aria-label="The weight in the cup over time for three shots that all stopped at 36 grams, after 25, 33 and 41 seconds.">
+    {[0, 36].map((g) => <g><line x1={L} x2={W - 6} y1={y(g)} y2={y(g)} class="grid" /><text x={L - 5} y={y(g) + 4} text-anchor="end">{g} g</text></g>)}
+    {lines.map((l) => <g><path d={l.d} class:list={['line', { mid: l.mid }]} /><circle cx={l.ex} cy={l.ey} r="4" class:list={['dot', { mid: l.mid }]} /><text x={l.ex} y={l.ey - 11} text-anchor="middle" class="name">{l.label}</text></g>)}
+    {[0, 10, 20, 30, 40].map((t) => <text x={x(t)} y="170" text-anchor="middle">{t} s</text>)}
+  </svg>
+  <figcaption>Three shots from the developer's machine. Same settings, same 36 g in the cup.</figcaption>
+</figure>
+
+<style>
+  .chart { margin: 0.4rem 0 1.4rem; }
+  svg { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+  text { font: 11px var(--font); fill: var(--dim); }
+  .name { font-weight: 650; fill: var(--ink); }
+  .grid { stroke: var(--rule); stroke-width: 1; }
+  .line { fill: none; stroke: #8a939c; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .dot { fill: #8a939c; stroke: var(--card); stroke-width: 2; }
+  .line.mid { stroke: var(--green); }
+  .dot.mid { fill: var(--green); }
+</style>

@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
+import ShotAnatomy from '../components/ShotAnatomy.astro';
+import ShotTimes from '../components/ShotTimes.astro';
+import { links } from '../data/site';
+
+const signs = [
+  ['The pressure never reaches its target, and the coffee pours fast', 'The water runs through too easily.', 'Grind finer. Still low? See <a href="/first-boot">the first boot guide</a>.'],
+  ['The pressure is there, but the cup stays empty for a long time', 'The coffee is holding the water back.', 'Grind coarser.'],
+  ['The pressure drops part way, and the weight climbs faster', 'The water has found a crack through the coffee.', 'Break up the clumps, level the coffee and tamp it flat.'],
+  ['Small ripples in the pressure', 'The pump correcting itself.', 'Nothing. This is normal.'],
+  ['The temperature falls a few degrees', 'Cold water coming in as the pump runs.', 'Nothing, if it climbs back afterwards.'],
+  ['The weight jumps, or drops', 'The cup was knocked or lifted.', 'Keep still while it pours. The machine ignores a jump coffee can\'t make.'],
+];
+---
+<Base
+  title="Read your shot: what the graph tells you"
+  description="What the live shot graph on Discreet shows, second by second, with real shots: pre-infusion, the climb, the first coffee and the flow, and what to change next time."
+>
+  <PageHead
+    title="Read your shot"
+    lede="The live graph shows how the water got through your coffee. Here's what to look for, with real shots from the developer's machine."
+  />
+
+  <div class="narrow">
+    <article class="prose">
+      <h2>One shot, second by second</h2>
+      <p>This one took 33 seconds, on <strong>Classic</strong>: 8 seconds of pre-infusion at 3 bar, then 9 bar. The light lines are the targets, as on your own graph.</p>
+      <ShotAnatomy />
+      <ol>
+        <li><strong>The soak.</strong> About 3 bar for 8 seconds. The water spreads through the dry coffee before the real pressure arrives. On your screen this is pre-infusion.</li>
+        <li><strong>The first drops,</strong> here after about 7 seconds, while it was still soaking.</li>
+        <li><strong>The climb.</strong> The pump goes for 9 bar, and gets there in a second or two.</li>
+        <li><strong>The main part.</strong> The pressure holds and the weight climbs at a steady rate. This shot poured about 1.8 grams a second.</li>
+        <li><strong>The stop.</strong> The cup reached its weight, so the pump stopped.</li>
+      </ol>
+
+      <h2>How long did it take?</h2>
+      <p>These three shots had the same pressure, the same soak and the same 36 g in the cup. The difference is how easily the coffee let the water through, and that comes down to the grind, the dose and the beans.</p>
+      <ShotTimes />
+      <p>Look at where the slow one lost its time. Its first drops took 14 seconds, twice as long as the other two. After that it poured almost as fast as the 33 second shot.</p>
+      <p>About 25 to 35 seconds is a common place to start. <strong>Faster than you like? Grind finer. Slower? Grind coarser.</strong> Then trust your taste more than the clock.</p>
+
+      <h2>What you might see</h2>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead><tr><th>On the graph</th><th>What it usually means</th><th>Try</th></tr></thead>
+          <tbody>
+            {signs.map(([saw, means, tryIt]) => <tr><td data-label="On the graph"><strong>{saw}</strong></td><td data-label="What it usually means">{means}</td><td data-label="Try" set:html={tryIt} /></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Change one thing at a time</h2>
+      <p>Otherwise you won't know what made the difference. This order works well:</p>
+      <ol>
+        <li><strong>Grind,</strong> until the time is about right.</li>
+        <li><strong>Brew weight.</strong> Less in the cup is stronger, more is weaker.</li>
+        <li><strong>Temperature,</strong> a degree or two. Hotter if it's sharp and sour, cooler if it's harsh and bitter.</li>
+        <li><strong>Pre-infusion and pressure,</strong> once the rest is steady.</li>
+      </ol>
+      <p>They're all on the <strong>Controls</strong> page, and the next shot uses them. When you find something you like, save the temperature and weight under <strong>Tuning</strong>, or build the whole shot as a <a href="/pressure-profiles">pressure profile</a>.</p>
+
+      <h2>Want to compare shots?</h2>
+      <p>With <a href="/predicted-weight">predicted weight's Learning</a> switched on, the machine saves every shot to the SD card as <code>shotlog_N.csv</code>. It opens in any spreadsheet. Got one you can't explain? Bring it to the <a href={links.discord} rel="noopener">Discord</a>.</p>
+    </article>
+  </div>
+  <Next to={{ href: '/pressure-profiles', label: 'Pressure profiles' }} />
+</Base>

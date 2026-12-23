@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
+---
+<Base
+  title="Set it up for your machine"
+  description="After the first boot test: the settings that make Discreet fit your espresso machine, in order. Relay, pressure sensor, scale, water tank, temperature and a backup."
+>
+  <PageHead
+    title="Set it up for your machine"
+    lede="Your build has passed its tests. These settings make Discreet fit your machine. Go down the list, and skip anything you haven't fitted."
+  />
+
+  <div class="narrow">
+    <div class="notice">
+      <strong>Not tested yet?</strong> Do the <a href="/first-boot">first boot guide</a> first.
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h2 class="h3">Your everyday temperature and weight</h2>
+        <p>On the <strong>Tuning</strong> page, set the brew temperature and the brew weight you want every day. It starts at 90 °C and 36 g. Twice the weight of your dry coffee is a common place to start.</p>
+        <p>Tap <strong>SAVE</strong>, then tap it again to confirm.</p>
+      </li>
+      <li>
+        <h2 class="h3">The pressure release relay</h2>
+        <p>If you fitted it, go to <strong>Tuning, Advanced</strong> and check that <strong>3-way valve relay fitted</strong> is on. Shots then let the pressure go at the end. The OPV test and predicted weight need it too.</p>
+      </li>
+      <li>
+        <h2 class="h3">Check the pressure sensor</h2>
+        <p>On the same page, <strong>TEST OPV</strong> compares the sensor with your OPV, which opens at a pressure you know. The test takes you through it, with a blind basket. Don't know your OPV? It can find that out as well.</p>
+      </li>
+      <li>
+        <h2 class="h3">Stop on weight</h2>
+        <p>Do the one that fits you:</p>
+        <ul>
+          <li><strong>Load cell:</strong> empty it and tap <strong>TARE</strong>, put exactly 400 g on it, wait 3 seconds, then tap <strong>CALIBRATE</strong>.</li>
+          <li><strong>Bluetooth scale:</strong> switch it on. You hear 3 short beeps when it connects.</li>
+          <li><strong>No scale:</strong> try <a href="/predicted-weight">predicted weight</a>. It learns from your first 5 shots.</li>
+        </ul>
+      </li>
+      <li>
+        <h2 class="h3">The water tank</h2>
+        <p>The standard Gaggia Classic Evo Pro tank is 2.1 litres. If yours is different, tap <strong>CONFIGURE TANK SIZE</strong> on the Advanced page. Plumbed in? Set it to 0.</p>
+        <p>Then fill the tank to its MAX line and tap <strong>TANK REFILLED</strong> on the Brew page. From now on Discreet warns you when little is left. <a href="/user-guide#tank">How that works</a>.</p>
+      </li>
+      <li>
+        <h2 class="h3">Leave the rest alone for now</h2>
+        <p>The PID values and the temperature offset have sensible starting values. Pull a few shots first. If the coffee always tastes too hot or too cold, change the <strong>temperature offset</strong> a degree at a time.</p>
+      </li>
+      <li>
+        <h2 class="h3">Copy the SD card</h2>
+        <p>Unplug the machine, put the card in your computer and copy everything on it into a folder. If the card ever fails, that's your settings, your profiles and what it has learnt, ready to go on a new one.</p>
+        <p><strong>Keep the copy to yourself.</strong> <code>config.json</code> holds your Wi-Fi password. <a href="/user-guide#card">What's on the card</a>.</p>
+      </li>
+    </ol>
+
+    <article class="prose after-steps">
+      <h2>Then, now and again</h2>
+      <ul>
+        <li><strong>Every time you fill the tank:</strong> tap <strong>TANK REFILLED</strong>.</li>
+        <li><strong>Every few weeks, if you use predicted weight:</strong> put a cup on your kitchen scales. Within about 5 g is fine.</li>
+        <li><strong>After you change your profiles or settings:</strong> copy the SD card again.</li>
+        <li><strong>When a new version comes out:</strong> read its notes, then <a href="/install#updates">update</a> the machine, its SD card files and the touchscreen together.</li>
+      </ul>
+    </article>
+  </div>
+  <Next to={{ href: '/read-your-shot', label: 'Read your shot' }} />
+</Base>
