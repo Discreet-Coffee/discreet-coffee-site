@@ -3,13 +3,18 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { links, files } from '../data/site';
-import brew from '../assets/brew.png';
-import controls from '../assets/controls.png';
-import tuning from '../assets/tuning.png';
-import pid from '../assets/pid.png';
-import advanced from '../assets/advanced.png';
-import profiles from '../assets/profiles.png';
-import dark from '../assets/brew_dark.png';
+// drawn by the touchscreen's own code: tests/run_all.sh in the Screen_Discreet repository
+import brew from '../assets/touchscreen/brew.png';
+import controls from '../assets/touchscreen/controls.png';
+import tuning from '../assets/touchscreen/tuning.png';
+import pid from '../assets/touchscreen/pid.png';
+import advanced from '../assets/touchscreen/advanced.png';
+import profiles from '../assets/touchscreen/profiles.png';
+import editor from '../assets/touchscreen/editor.png';
+import tank from '../assets/touchscreen/tank.png';
+import install from '../assets/touchscreen/install.png';
+import opv from '../assets/touchscreen/opv.png';
+import dark from '../assets/touchscreen/dark.png';
 
 const shots = [
   {
@@ -25,12 +30,12 @@ const shots = [
   {
     img: tuning, title: 'Tuning',
     alt: 'Tuning page with the saved temperatures and brew weight, and the ways into PID and Advanced.',
-    text: 'The saved brew temperature, steam temperature and brew weight. Buttons into PID and Advanced. Dark mode, Wi-Fi and the SD card files live here too.',
+    text: 'The saved brew temperature, steam temperature and brew weight. Buttons into PID, Advanced and Wi-Fi, and the dark mode switch.',
   },
   {
     img: pid, title: 'PID',
     alt: 'PID page with the heater PID values and the PID only switch.',
-    text: "The heater's PID values and the PID only switch. BACK returns to Tuning.",
+    text: "The heater's PID values, and the PID only switch for just heating the water.",
   },
   {
     img: advanced, title: 'Advanced',
@@ -43,9 +48,29 @@ const shots = [
     text: 'Pressure profiles stored on the machine. Pick one to see its graph, then use, edit, copy or delete it, or start a new one from a template.',
   },
   {
+    img: editor, title: 'The profile editor',
+    alt: 'Profile editor with the name, temperature, stop weight, a graph of the pressure, and the steps underneath.',
+    text: 'Name, temperature, stop weight and up to 20 steps. The graph changes as you do, and tapping a step opens it.',
+  },
+  {
+    img: tank, title: 'Low water',
+    alt: 'A card that says Check the water tank, with Cancel shot, Continue with shot, and buttons for how much is really left.',
+    text: 'When the machine counts little water left, the shot waits and the screen asks you to check the tank. <a href="/user-guide#tank">How it works</a>.',
+  },
+  {
+    img: opv, title: 'The OPV test',
+    alt: 'The OPV test, with its steps on the left and a graph of the pressure rising to 12 bar on the right.',
+    text: 'Checks the pressure sensor against your OPV with a live graph, or finds out which OPV you have.',
+  },
+  {
+    img: install, title: 'The new install test',
+    alt: 'The new install test, with a list of checks and a graph of the temperature rising to 90 degrees.',
+    text: 'For a newly built machine: pressure, then the 3-way valve, then the heater, one step at a time. <a href="/first-boot">First boot guide</a>.',
+  },
+  {
     img: dark, title: 'Dark mode',
-    alt: 'The brew page in dark mode.',
-    text: 'One switch on the Tuning page. Each browser remembers its own choice.',
+    alt: 'The Brew page in dark mode.',
+    text: 'One switch on the Tuning page. The screen restarts to change over, which takes a few seconds.',
   },
 ];
 ---
@@ -64,7 +89,7 @@ const shots = [
         <figure class="card">
           <Image src={s.img} alt={s.alt} widths={[560, 900]} sizes="(min-width: 700px) 540px, 100vw" class="shot" />
           <h2 class="h3" style="margin-top:1rem">{s.title}</h2>
-          <p class="muted" style="margin:0">{s.text}</p>
+          <p class="muted" style="margin:0" set:html={s.text} />
         </figure>
       ))}
     </div>
@@ -84,7 +109,8 @@ const shots = [
       <p>To build it yourself instead, you need:</p>
       <ul>
         <li>The Arduino IDE with Waveshare's ESP32 XIP board package, version 3.1.1.</li>
-        <li>The screen libraries (LVGL 8.4.0 with its settings file, ArduinoJson 7.4.3 and the Waveshare drivers). You will need to install them manually.</li>
+        <li>The screen libraries (LVGL 8.4.0, ArduinoJson 7.4.3 and the Waveshare drivers). You will need to install them manually.</li>
+        <li>LVGL's settings file from our repository: copy <code>lvgl_settings/lv_conf.h</code> next to the <code>lvgl</code> folder. Any other one gives the screen too little memory, and it won't build.</li>
       </ul>
       <p>Machine still on version 1? Use the screen's <code>v1-compatible</code> tag. It has everything except the alert pop-ups.</p>
       <p>Build steps and board settings are in the <a href={links.screen} rel="noopener">Screen_Discreet repository</a>.</p>

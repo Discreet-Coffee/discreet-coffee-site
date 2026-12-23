@@ -6,6 +6,7 @@ import { links } from '../data/site';
 import brew from '../assets/brew.png';
 import profiles from '../assets/profiles.png';
 import step from '../assets/step.png';
+import tank from '../assets/touchscreen/tank.png';
 
 const toc = [
   ['open', 'Opening the pages'], ['brew', 'Brew'], ['controls', 'Controls'], ['profiles', 'Profiles'],
@@ -94,6 +95,7 @@ const toc = [
 
       <h2 id="tank">Water tank</h2>
       <p>There is no sensor in the tank. Discreet counts the water the pump uses, in shots and flushes, and warns you before a shot when little is left: about 0.3 litres, or 3 shots with a flush each. It's an estimate, so still look at the tank now and then.</p>
+      <Image src={tank} alt="The low water question: Cancel shot, Continue with shot, and below them how much is really left: a third, a half or two thirds." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
       <ul>
         <li><strong>Filled it?</strong> Tap <strong>TANK REFILLED</strong> on the Brew page, and confirm. That means full, to the MAX line.</li>
         <li><strong>The warning</strong> comes when you turn the brew switch on, with 6 short beeps, and the pump waits. Check the tank, then tap <strong>CONTINUE WITH SHOT</strong> or <strong>CANCEL SHOT</strong>. No screen or phone to hand? Turn the brew switch off and on again to carry on.</li>
