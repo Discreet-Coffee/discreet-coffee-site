@@ -22,16 +22,18 @@ import { links } from '../data/site';
     <article class="prose">
       <h2>How it works</h2>
       <p>The pump moves a known amount of water at each power. Discreet adds that up through the shot, allowing for the
-        pressure: the harder the pump pushes, the less it moves. Some water never reaches the cup. The puck and the space
-        above it hold some back, and above 7 bar the pump moves less than it seems to. So Discreet takes off a fixed amount
-        plus a little for every second the shot spends above 7 bar. What is left is the predicted weight in the cup.</p>
+        pressure: every bar takes some of the pump's power away, so the harder it has to push, the less it moves. Some water
+        never reaches the cup: the coffee soaks it up, and the space above it holds some. That is much the same amount in
+        every shot, about 41 g on the developer's machine, so Discreet takes it off. What is left is the predicted weight in
+        the cup, and that one amount is what it learns on your machine.</p>
       <p>The built-in numbers come from the developer's own machine: an automatic pump test run twice, and real shots
         weighed on a scale. Your pump, OPV and grind are different, so expect it to be further out until it has learnt your
         machine.</p>
 
       <h2>How close does it get?</h2>
-      <p>Usually within a few grams, once it has learnt the machine. These are 13 real shots of about 36 g. Ten had within
-        about 3 g of what was predicted. The furthest out had 6 g more.</p>
+      <p>Usually within about 5 g, once it has learnt the machine. These are 13 real shots, worked out again from their logs:
+        had predicted weight stopped each one at 36 g, this is what would have been in the cup. Eleven are within 5 g. Two,
+        pulled on the same day, would have been about 11 and 12 g short. It does as well at 25 g or 45 g.</p>
       <ShotMisses />
       <p>A scale is still better, and always wins: with a Bluetooth scale connected, or the load cell fitted, the shot uses
         the real weight.</p>
