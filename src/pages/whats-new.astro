@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
+import { links } from '../data/site';
+import brew from '../assets/touchscreen/brew.png';
+import install from '../assets/touchscreen/install.png';
+import tank from '../assets/touchscreen/tank.png';
+---
+<Base
+  title="What's new in Discreet 2.4 and touchscreen 1.5"
+  description="The first major release of Discreet version 2 and its touchscreen: a new install test, a low water warning, simpler beeps, safety fixes, and how to update."
+>
+  <PageHead
+    title="Discreet 2.4 and touchscreen 1.5"
+    lede="The first major release of version 2 and of the touchscreen. This is what has changed since the last downloads, 2.2.1 and 1.3.3, and how to update."
+  />
+
+  <div class="narrow">
+    <article class="prose">
+      <p>Version 2 is a complete rewrite of the original Discreet firmware, with a touchscreen to go with it. Early versions of both have been on GitHub since 5 December 2026. If you've been waiting for one to build with, start here.</p>
+      <Image src={brew} alt="The touchscreen's Brew page during a shot, with pressure, brew weight and temperature gauges, a live graph and the shot timer." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+
+      <h2 id="safety">On 2.2.1? Please update</h2>
+      <p>These are the reasons not to stay on it:</p>
+      <ul>
+        <li><strong>The heater could stay on.</strong> If the temperature board's data wire failed, 2.2.1 could run the heater flat out for up to 5 minutes. It now switches off.</li>
+        <li><strong>A frozen controller.</strong> If the program stops responding for a second, the heater and pump go off until it carries on.</li>
+        <li><strong>After a power cut</strong>, the pump waits until the brew switch has been turned off, so it can't start by itself.</li>
+        <li><strong>Other websites</strong> could send the machine commands, such as turning steam on, if you had one open in your browser. They are refused now.</li>
+        <li><strong>Your home Wi-Fi password</strong> is hidden from anyone who joins the machine's own network, and so are the settings files.</li>
+        <li><strong>File uploads</strong> switch the heater off while they run. One that fails says why, and never leaves half a file behind.</li>
+      </ul>
+
+      <h2 id="new">New features</h2>
+
+      <h3>A test for new builds</h3>
+      <p>The new install test takes a fresh build through its first run. It checks the pressure with cold water from 3 to 10 bar, clicks the 3-way valve if its relay is fitted, then heats to 40, 60, 80 and 90 °C. If a step fails, it says what to look at. The <a href="/first-boot">first boot guide</a> goes through it.</p>
+      <Image src={install} alt="The new install test on the touchscreen, with a list of checks and a graph of the temperature." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+
+      <h3>A low water warning</h3>
+      <p>There's no sensor in the tank. The machine counts the water its pump moves, and when little is left it holds the next shot and asks you to check. Tap <strong>TANK REFILLED</strong> each time you fill up. The first warning may come early: tell it how much is really left and it learns how fast your tank empties. <a href="/user-guide#tank">How it works</a>.</p>
+      <Image src={tank} alt="The low water question on the touchscreen, with Cancel shot and Continue with shot, and buttons to say how much water is really left." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+
+      <h3>Beeps you don't have to count</h3>
+      <p>Every code used to have its own number of beeps, up to twelve. There are three signals now: 2 long means something is wrong, 2 short means look at the screen, and 1 short is just to let you know. The touchscreen or your phone shows <a href="/beep-codes">what it is and what to do</a>.</p>
+
+      <h3>Predicted weight</h3>
+      <p>For machines with no scale, Discreet can work out the weight in the cup from the pump. It's off until you switch it on, it needs the pressure release relay, and it learns from your first 5 shots. Up to about 5 g either way is normal. That figure comes from replaying 13 logged shots, because it hasn't stopped a real one yet. <a href="/predicted-weight">How it works</a>.</p>
+
+      <h3>Also new</h3>
+      <ul>
+        <li><strong>Maintenance</strong>, a built-in 30 °C setting for cleaning the machine or working on it. New machines start in it, and a shot in it asks first.</li>
+        <li><strong>A pressure and OPV test.</strong> It checks the pressure sensor against your OPV, or finds out which OPV you have. It needs the relay.</li>
+        <li><strong>Three starter profiles:</strong> Blooming Espresso, Spring Lever and Turbo Shot.</li>
+        <li><strong>A switch on the weight dial</strong> that turns all weighing off.</li>
+        <li><strong>The reason for the last restart</strong>, at the bottom of the web page's Tuning page.</li>
+      </ul>
+
+      <h2 id="touchscreen">On the touchscreen</h2>
+      <ul>
+        <li><strong>Four times the graphics memory.</strong> In testing, the screen ran out after several pages had been opened, and froze until it was unplugged.</li>
+        <li><strong>A photo frame.</strong> Put JPEG photos on an SD card in the screen, and it shows them when the machine is off. Tap to get back to the coffee pages.</li>
+        <li><strong>The Wi-Fi pages</strong> show which network the screen and the machine are on.</li>
+        <li><strong>Machine errors</strong> come in front of whatever else is open, and the graph stays still after a shot so you can read it.</li>
+        <li><strong>A button tapped while the machine is off</strong> is forgotten. It used to be sent when the machine came back on.</li>
+      </ul>
+
+      <h2 id="changed">Changes you'll notice</h2>
+      <ul>
+        <li><strong>12 bar is the highest pressure you can set.</strong> A 12 bar shot no longer ends in an error part way.</li>
+        <li><strong>The Defaults page is now called Tuning</strong>, with pages of its own for PID and Advanced.</li>
+        <li><strong>Themes are gone.</strong> Light and dark mode stay.</li>
+        <li><strong>TARE does nothing during a shot.</strong> It used to look like a knocked cup, which turned the weight stop off.</li>
+        <li><strong>In PID only mode</strong> the pump gets full power, so the brew switch works as on a standard machine.</li>
+      </ul>
+
+      <h2 id="update">Updating</h2>
+      <p>Update the machine, the files on its SD card and the touchscreen together. <strong>Please use USB this time</strong>, even if you usually update over Wi-Fi: it gives the chip more room for later versions. The <a href="/install#updates">update steps</a> are on the install page.</p>
+      <div class="notice">
+        <strong>Pressure release relay fitted?</strong> After updating, switch <strong>3-way valve relay fitted</strong> on (Tuning, Advanced). It starts off, and until you switch it on, shots don't let the pressure go at the end.
+      </div>
+      <p>Building one for the first time? <a href="/why-discreet">Is it for you?</a> is the place to start, then the <a href="/hardware">parts list</a>.</p>
+
+      <h2 id="untested">Not tested on a real machine yet</h2>
+      <p>One machine has run this version so far, the developer's. Every change to the code also goes through automatic tests: 31 sets for the machine, and 55 for the touchscreen that draw its pages and press the buttons. These still need someone to try them:</p>
+      <ul>
+        <li>The low water warning, and a flush since its last fix.</li>
+        <li>Predicted weight stopping a shot.</li>
+        <li>A restart with the brew switch left on.</li>
+        <li>The version 2 circuit board.</li>
+        <li>60 Hz mains, as in the US. The pump control is set for 50 Hz.</li>
+      </ul>
+      <p>If something goes wrong, tell us on the <a href={links.discord} rel="noopener">Discord</a> or <a href="/contact?reason=bug">report a bug</a>. Say what the screen showed and which version you're on.</p>
+
+      <h2 id="licence">The licence has changed</h2>
+      <p>From this version Discreet is free for your own machine, but not for making money. You can use it, change it and share it. Selling it, selling machines or kits with it, or using it in a business needs permission. Earlier versions stay under GPL v3.</p>
+
+      <h2 id="downloads">Downloads</h2>
+      <p><a href={links.release} rel="noopener">Machine 2.4.0</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.0</a> are on GitHub, with every change listed in their changelogs.</p>
+    </article>
+  </div>
+  <Next to={{ href: '/install', label: 'Install the firmware' }} />
+</Base>
