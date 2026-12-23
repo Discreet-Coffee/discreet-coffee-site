@@ -73,7 +73,7 @@ export const nav: NavItem[] = [
     href: '/wiki#help', label: 'Help',
     children: [
       { href: '/troubleshooting', label: 'Troubleshooting' },
-      { href: '/beep-codes', label: 'Beep codes' },
+      { href: '/beep-codes', label: 'Beeps and codes' },
       { href: '/faq', label: 'FAQ' },
       { href: '/contact', label: 'Contact' },
       { href: '/developers', label: 'For developers' },

@@ -23,7 +23,7 @@ const before = [
 ];
 const first = [
   'Close the case, stand clear of bare metal, then plug in and switch on. Keep a hand near the wall switch.',
-  'Listen for the start-up beeps. Two long beeps mean an error: look it up before going on.',
+  'Listen for the start-up beep. One short is good. Two long mean an error: open the web page to see which one before going on.',
   'Fill the boiler straight away: tap FLUSH, turn the brew switch on and run water through the group with no portafilter. Turn it off once the flow is steady.',
   'If no water comes after about 20 seconds, switch the brew switch off and find out why. A pump shouldn\'t run dry.',
   'Look for drips, and listen for anything that sounds wrong.',
@@ -58,7 +58,7 @@ const first = [
         <table class="stack">
           <thead><tr><th>Try this</th><th>You should see</th><th>If not</th></tr></thead>
           <tbody>
-            <tr><td data-label="Try this">Power it up</td><td data-label="You should see">1 short beep: the SD card was found</td><td data-label="If not">2 long and 5 short is <a href="/beep-codes#e5">E5</a>: reseat the card, or format it as FAT32</td></tr>
+            <tr><td data-label="Try this">Power it up</td><td data-label="You should see">1 short beep: the SD card was found</td><td data-label="If not">2 long beeps with no card found is <a href="/beep-codes#e5">E5</a>: reseat the card, or format it as FAT32</td></tr>
             <tr><td data-label="Try this">Join the Wi-Fi network <strong>Discreet Coffee</strong> and open <code>192.168.4.1</code></td><td data-label="You should see">The Brew page, with live readings</td><td data-label="If not">Check the web files are on the card itself, not inside a folder</td></tr>
             <tr><td data-label="Try this">Read the temperature</td><td data-label="You should see">About 8 °C below room temperature, because the temperature offset starts at 8</td><td data-label="If not"><a href="/beep-codes#e3">E3</a> means no reading: check the thermocouple and its board</td></tr>
             <tr><td data-label="Try this">Hold the thermocouple tip in your fingers</td><td data-label="You should see">The reading goes up</td><td data-label="If not">If it goes down, the two thermocouple wires are swapped</td></tr>

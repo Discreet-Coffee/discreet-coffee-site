@@ -7,8 +7,8 @@ import { links } from '../data/site';
 const groups = [
   { title: 'Starting up', id: 'start', items: [
     { q: 'Nothing happens at all', a: ['Unplug the machine and disconnect the controller\'s 12 V supply, then power the ESP32 from USB on its own. If it beeps, the controller is fine and the problem is its supply: check the 12 V driver, then the 5 V converter.', 'Still nothing? Press EN on the ESP32, then <a href="/install">flash the firmware</a> again. Make sure you use the file with <strong>full_flash_at_0x0</strong> in its name.'] },
-    { q: 'It gives two long beeps when it starts', a: ['That\'s an error. Count the short beeps that follow and look the number up in the <a href="/beep-codes">beep code list</a>. Five means it can\'t read the SD card: push the card in again, and check it is 32 GB or smaller and formatted FAT32.'] },
-    { q: 'It restarts by itself', a: ['If you hear the start-up beeps when you didn\'t switch it on, it restarted. A common cause is a dip in the 5 V supply when the pump or a relay switches. Check the converter, and every 5 V and GND joint.', 'The bottom of the web page\'s <strong>Tuning</strong> page says why it last restarted.'] },
+    { q: 'It gives two long beeps when it starts', a: ['Something is wrong. The touchscreen, or the web page on your phone, shows a code: look it up in <a href="/beep-codes">the code list</a>. At start-up it is most often E5, which means it can\'t read the SD card: push the card in again, and check it is 32 GB or smaller and formatted FAT32.'] },
+    { q: 'It restarts by itself', a: ['If you hear the start-up beep when you didn\'t switch it on, it restarted. A common cause is a dip in the 5 V supply when the pump or a relay switches. Check the converter, and every 5 V and GND joint.', 'The bottom of the web page\'s <strong>Tuning</strong> page says why it last restarted.'] },
   ] },
   { title: 'Wi-Fi and the pages', id: 'wifi', items: [
     { q: 'discreet.local won\'t open', a: ['Check your phone is on the same Wi-Fi as the machine, and type <code>http://</code> in front. Some phones and routers don\'t support <code>.local</code> names. Find the machine\'s IP address in your router\'s list of devices and open that instead.', 'If the machine is on its own network, join <strong>Discreet Coffee</strong> and open <code>http://192.168.4.1</code>.'] },
@@ -26,7 +26,7 @@ const groups = [
   { title: 'Pump and pressure', id: 'pressure', items: [
     { q: 'The pump runs but there\'s no pressure', a: ['Check the water tank, the hose from it, and that the portafilter is locked in. If the pump has run dry, take the portafilter out and use flush mode until water comes steadily.'] },
     { q: 'It won\'t reach 9 bar', a: ['Grind finer first: loose coffee can\'t hold pressure. Then check your OPV, because a 9 bar one opens around there. The <a href="/first-boot">first boot guide</a> covers both.'] },
-    { q: 'The pump doesn\'t run when I turn the brew switch on', a: ['With a scale connected, the pump waits while it zeroes. If it never settles you get <a href="/beep-codes#e10">E10</a>: clear anything touching the scale, or tap Continue. Also check that <strong>PID only</strong> is off.', 'Nine short beeps and a long one (<a href="/beep-codes#h9">H9</a>) mean the brew switch was on when the machine started: turn it off, then on. Five short beeps mean the machine is in Maintenance and is asking you first.', 'If the page doesn\'t notice the brew switch at all, check the dimmer: the switch is read through it.'] },
+    { q: 'The pump doesn\'t run when I turn the brew switch on', a: ['With a scale connected, the pump waits while it zeroes. If it never settles you get <a href="/beep-codes#e10">E10</a>: clear anything touching the scale, or tap Continue. Also check that <strong>PID only</strong> is off.', 'Two short beeps and <a href="/beep-codes#h9">H9</a> on the screen mean the brew switch was on when the machine started: turn it off, then on. Two short beeps and MAINTENANCE MODE on the screen mean the machine is in Maintenance and is asking you first.', 'If the page doesn\'t notice the brew switch at all, check the dimmer: the switch is read through it.'] },
     { q: 'The pressure always reads 0 between shots', a: ['That\'s normal. The pressure is only shown while the brew switch is on. The boiler can still hold pressure when it says 0, so open things slowly.'] },
     { q: 'Shots don\'t let the pressure go at the end', a: ['If you fitted the pressure release relay, switch <strong>3-way valve relay fitted</strong> on, under Tuning, Advanced. It is off until you do, also after updating from 2.2.1. A profile set to <strong>Ramp down</strong> keeps the pressure on purpose.'] },
     { q: 'Shots stop with E2', a: ['The pressure went straight to the top of the sensor\'s range at the start of the shot. A blind basket left in can do that on a healthy machine. If there isn\'t one, see <a href="/beep-codes#e2">E2</a>.'] },
@@ -49,7 +49,7 @@ const groups = [
 >
   <PageHead
     title="Troubleshooting"
-    lede="Find what your machine is doing, and what to check first. If it beeped at you, start with the beep codes."
+    lede="Find what your machine is doing, and what to check first. If it shows a code, like E3 or H1, start with the code list."
   />
 
   <div class="narrow">
@@ -58,7 +58,7 @@ const groups = [
     </div>
     <nav class="card toc" aria-label="On this page">
       <ul>
-        <li><a href="/beep-codes">Beep codes</a></li>
+        <li><a href="/beep-codes">Beeps and codes</a></li>
         {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
       </ul>
     </nav>
@@ -77,7 +77,7 @@ const groups = [
 
     <article class="prose after-steps">
       <h2>Still stuck?</h2>
-      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. You'll get a better answer if you say which machine and board you have, the firmware version, what you did, what happened, and any beeps. A photo of the wiring helps a lot.</p>
+      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. You'll get a better answer if you say which machine and board you have, the firmware version, what you did, what happened, and any code it shows. A photo of the wiring helps a lot.</p>
       <p>Think you've found a bug? <a href="/contact?reason=bug">Report it here</a>.</p>
     </article>
   </div>

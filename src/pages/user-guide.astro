@@ -69,7 +69,7 @@ const toc = [
       <p>Open <strong>Profiles</strong> and tap a name to see its graph, then tap <strong>USE THIS</strong>. Every shot follows it until you pick another. The machine remembers your choice when it's switched off. <strong>Classic</strong> and <strong>Maintenance</strong> are always in the list.</p>
       <p>Three starter profiles come on the SD card: Blooming Espresso, Spring Lever and Turbo Shot. Each is set to 90 °C, a middle ground. Try about 93 °C for light roasts and 88 °C for dark.</p>
       <h3>Maintenance</h3>
-      <p>Maintenance keeps the boiler at 30 °C, for cleaning the machine or working on it. A new machine starts in it. If you turn the brew switch on in Maintenance, the pump waits, you hear 5 short beeps, and it asks whether to cancel the shot or carry on.</p>
+      <p>Maintenance keeps the boiler at 30 °C, for cleaning the machine or working on it. A new machine starts in it. If you turn the brew switch on in Maintenance, the pump waits, you hear 2 short beeps, and it asks whether to cancel the shot or carry on.</p>
       <h3>Make or change one</h3>
       <ol>
         <li>Tap <strong>+ NEW</strong> for a blank one, <strong>FROM TEMPLATE</strong> for a head start, or pick one of yours and tap <strong>EDIT</strong>. <strong>COPY</strong> is a safe way to try a variation.</li>
@@ -85,7 +85,7 @@ const toc = [
       <h2 id="weight">Stopping on weight</h2>
       <p>Set a brew weight and the shot stops when the cup gets there. You need one of these:</p>
       <ul>
-        <li><strong>A Bluetooth scale</strong> that uses the KP2048B protocol. It connects by itself when it's on, with 3 short beeps, and it's used first.</li>
+        <li><strong>A Bluetooth scale</strong> that uses the KP2048B protocol. It connects by itself when it's on, with 1 short beep, and it's used first.</li>
         <li><strong>A load cell</strong> built in under the cup.</li>
         <li><strong>Predicted weight</strong>, which needs no scale. It works out the weight from the pump and learns from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
       </ul>
@@ -98,7 +98,7 @@ const toc = [
       <Image src={tank} alt="The low water question: Cancel shot, Continue with shot, and below them how much is really left: a third, a half or two thirds." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
       <ul>
         <li><strong>Filled it?</strong> Tap <strong>TANK REFILLED</strong> on the Brew page, and confirm. That means full, to the MAX line.</li>
-        <li><strong>The warning</strong> comes when you turn the brew switch on, with 6 short beeps, and the pump waits. Check the tank, then tap <strong>CONTINUE WITH SHOT</strong> or <strong>CANCEL SHOT</strong>. No screen or phone to hand? Turn the brew switch off and on again to carry on.</li>
+        <li><strong>The warning</strong> comes when you turn the brew switch on, with 2 short beeps, and the pump waits. Check the tank, then tap <strong>CONTINUE WITH SHOT</strong> or <strong>CANCEL SHOT</strong>. No screen or phone to hand? Turn the brew switch off and on again to carry on.</li>
         <li><strong>The first warning may come early.</strong> It's better than too late. If you have added no water since you last tapped TANK REFILLED, tap what is really left: 1/3, 1/2 or 2/3. Discreet learns how fast your tank empties, so the next warning is closer. Less than a third left? Then the count is right: just continue. If you have added water, don't tap them either: it would learn the wrong thing.</li>
         <li><strong>A different tank?</strong> Set its size under Tuning, Advanced, <strong>CONFIGURE TANK SIZE</strong>. The standard Gaggia Classic Evo Pro tank holds 2.1 litres. Plumbed in? Set it to 0, and it never asks.</li>
         <li><strong>Ran dry with no warning?</strong> Tap <strong>EMPTY</strong> there before you refill it, and it learns that too.</li>
@@ -106,7 +106,7 @@ const toc = [
       <p>With <strong>PID only</strong> switched on the machine leaves the pump alone, so it doesn't count the water.</p>
 
       <h2 id="steam">Steam</h2>
-      <p>Tap <strong>STEAM</strong> and the boiler climbs to the steam temperature. You hear 4 short beeps when it's ready. Tap <strong>BREW</strong> when you've finished. The boiler is far too hot for coffee at that point, so run some water through and let it cool before the next shot.</p>
+      <p>Tap <strong>STEAM</strong> and the boiler climbs to the steam temperature. You hear 1 short beep when it's ready. Tap <strong>BREW</strong> when you've finished. The boiler is far too hot for coffee at that point, so run some water through and let it cool before the next shot.</p>
       <p>Saving settings while steaming puts the machine back in brew mode.</p>
 
       <h2 id="clean">Flushing and cleaning</h2>
@@ -153,7 +153,7 @@ const toc = [
       <p>Copy the whole card to your computer now and then. If it ever fails, you can put it all back on a new one.</p>
 
       <h2 id="alerts">Alerts and safety</h2>
-      <p>If something goes wrong, the machine beeps and a message on the screen and web page says what to do. The <a href="/beep-codes">beep code list</a> covers all of them. The machine also protects itself:</p>
+      <p>If something goes wrong, you hear 2 long beeps, and a message on the screen and web page says what to do. <a href="/beep-codes">The code list</a> covers all of them. The machine also protects itself:</p>
       <ul>
         <li>The heater locks off above 170 °C, or if it isn't heating when it should.</li>
         <li>The heater switches off if the temperature sensor stops reading.</li>

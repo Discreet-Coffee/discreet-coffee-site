@@ -2,48 +2,47 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Beeps from '../components/Beeps.astro';
-import { errors, headsUps, goodNews } from '../data/beeps';
+import { errors, headsUps, waiting } from '../data/beeps';
 import { links } from '../data/site';
 ---
 <Base
-  title="Beep codes and errors"
-  description="Every beep code of the Discreet Gaggia Classic mod explained: errors E1 to E10, heads-ups H1 to H9 and the good news beeps, with what to do for each one."
+  title="Beeps and error codes"
+  description="What the beeps of the Discreet Gaggia Classic mod mean, and every code explained: errors E1 to E10 and heads-ups H1 to H9, with what to do for each one."
 >
   <PageHead
     title="What your machine is telling you"
-    lede="Discreet reports problems with beeps, so you know what's wrong even without a screen. A long beep is a bar, a short beep is a dot."
+    lede="The beep tells you how serious it is. The touchscreen, or the web page on your phone, tells you what it is and what to do."
   />
 
   <section class="wrap">
     <div class="grid grid-3">
       <div class="card">
         <span class="tag tag-red">Error</span>
-        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="LL S" /> &nbsp;2 long, then shorts</h2>
-        <p class="muted">Count the short beeps after the two long ones. Sounds once. The screen keeps showing the error while the problem is there.</p>
+        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="LL" /> &nbsp;2 long</h2>
+        <p class="muted">Something is wrong. The screen keeps showing it, with its code, while the problem is there.</p>
       </div>
       <div class="card">
-        <span class="tag tag-amber">Heads-up</span>
-        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="SS L" /> &nbsp;Shorts, then 1 long</h2>
-        <p class="muted">Count the short beeps before the long one. Sounds once. The machine carries on.</p>
+        <span class="tag tag-amber">Look at the screen</span>
+        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="SS" /> &nbsp;2 short</h2>
+        <p class="muted">It needs you: a heads-up, a question before the pump starts, or the next step of a test.</p>
       </div>
       <div class="card">
         <span class="tag tag-green">Good news</span>
-        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="SSS" /> &nbsp;Shorts only</h2>
-        <p class="muted">Count the short beeps. A normal start-up is 2 (Wi-Fi), then 1 (SD card).</p>
+        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="S" /> &nbsp;1 short</h2>
+        <p class="muted">Just so you know: Wi-Fi connected, scale connected, steam ready, a test passed. A normal start-up is 1 short beep.</p>
       </div>
     </div>
   </section>
 
   <section class="section-tight wrap">
     <article class="prose">
-      <h2 id="errors" style="margin-top:0">Errors</h2>
+      <h2 id="errors" style="margin-top:0">Errors: 2 long beeps</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Beeps</th><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
+          <thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
           <tbody>
             {errors.map((e) => (
               <tr id={e.code.toLowerCase()}>
-                <td><Beeps pattern={e.pattern} /></td>
                 <td class="code">{e.code}</td>
                 <td><strong>{e.what}</strong><br /><span class="muted">{e.does}</span></td>
                 <td>{e.fix}</td>
@@ -53,14 +52,14 @@ import { links } from '../data/site';
         </table>
       </div>
 
-      <h2 id="heads-ups">Heads-ups</h2>
+      <h2 id="heads-ups">Heads-ups: 2 short beeps</h2>
+      <p>The machine carries on.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Beeps</th><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
+          <thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
           <tbody>
             {headsUps.map((h) => (
               <tr id={h.code.toLowerCase()}>
-                <td><Beeps pattern={h.pattern} /></td>
                 <td class="code">{h.code}</td>
                 <td><strong>{h.what}</strong><br /><span class="muted">{h.does}</span></td>
                 <td>{h.fix}</td>
@@ -70,24 +69,28 @@ import { links } from '../data/site';
         </table>
       </div>
 
-      <h2 id="good-news">Good news</h2>
+      <h2 id="waiting">Waiting for you: 2 short beeps</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Beeps</th><th>No.</th><th>Meaning</th><th>When</th></tr></thead>
+          <thead><tr><th>What</th><th>What to do</th></tr></thead>
           <tbody>
-            {goodNews.map((g) => (
+            {waiting.map((w) => (
               <tr>
-                <td><Beeps pattern={g.pattern} /></td>
-                <td class="code">{g.code}</td>
-                <td><strong>{g.what}</strong></td>
-                <td>{g.when}</td>
+                <td><strong>{w.what}</strong></td>
+                <td>{w.when}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <h2 id="no-touchscreen">No touchscreen?</h2>
+      <p>Open the machine's web page on your phone, at <code>http://discreet.local</code>. It shows the same messages and codes. If the SD card is missing, it says that too.</p>
+
+      <h2 id="older">Firmware older than V2.4.0?</h2>
+      <p>There the short beeps were a count. 2 long beeps and then 3 short ones was error E3. 1 short beep and then a long one was heads-up H1. The codes in the tables are the same. <a href="/install">Update when you can</a>.</p>
       <p>No beeps, but something isn't right? Try <a href="/troubleshooting">troubleshooting by symptom</a>.</p>
-      <p class="muted small">This list is for firmware version 2. A printable A4 version is in the <a href={`${links.firmware}/blob/main/docs/beep_cheat_sheet.html`} rel="noopener">firmware repository</a>.</p>
+      <p class="muted small">A printable A4 version is in the <a href={`${links.firmware}/blob/main/docs/beep_cheat_sheet.html`} rel="noopener">firmware repository</a>.</p>
     </article>
   </section>
 </Base>
