@@ -3,7 +3,7 @@
 
 export const errors = [
   { code: 'E1', pattern: 'LL S', what: 'No pressure', does: 'The pump ran 4 s with almost no pressure. The shot stops.', fix: 'Check the water tank and that the portafilter is locked in. Normal if you flush the group with no portafilter. Clears when the brew switch goes off.' },
-  { code: 'E2', pattern: 'LL SS', what: 'Pressure sensor fault', does: 'During a shot, the pressure is still about 12 bar after 2 s. The shot stops.', fix: 'Check that the brew solenoid opens, and check the pressure sensor plug and wiring. Clears when the brew switch goes off. (12 bar between shots is normal.)' },
+  { code: 'E2', pattern: 'LL SS', what: 'Too much pressure at the start', does: 'The pressure went to about 12 bar in the first 3 seconds of a shot, and stayed there. The shot stops.', fix: 'Is a blind basket still in? If not, check that the brew solenoid opens, and check the pressure sensor plug and wiring. Clears when the brew switch goes off. (12 bar between shots, or later in a shot, is not an error.)' },
   { code: 'E3', pattern: 'LL SSS', what: 'No temperature reading', does: 'The thermocouple is not reading. The heater is off.', fix: 'Check the thermocouple and its board. Clears after 5 s of good readings.' },
   { code: 'E4', pattern: 'LL SSSS', what: 'No Wi-Fi', does: 'No longer used: since version 2.2.1 the machine starts its own Wi-Fi network instead (heads-up H8).', fix: 'Update to the latest firmware.' },
   { code: 'E5', pattern: 'LL SSSSS', what: 'No SD card', does: 'The built-in settings are used. Sounds once.', fix: 'Reseat the card (FAT32). Without the card the machine has no Wi-Fi details, so it also runs its own network, Discreet Coffee.' },

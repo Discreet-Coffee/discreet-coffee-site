@@ -39,6 +39,8 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 - Discreet is a **framework**, not a kit (Skorch, 2026-12-22). Developed on a Gaggia Classic Pro, but never say
   which machines will or won't work, and no compatibility table. No step-by-step build guide: the YouTube videos are it.
 - The PCB files stay on the Discord on purpose: say so, never put them here.
+- **Never call Discreet open source** (Skorch, 2026-12-23). From 2.4.0 the code is non-commercial (PolyForm Noncommercial): free
+  to use, change and share for your own machine, not to sell or use in a business without asking. Say "free".
 - The site stands on its own: never copy another project's wording, layout or pictures, and never name one.
 - Features not in the public release carry a "Next release" tag (`grep -rn "Next release\|next release\|next: true" src`).
   At a release, take the tags off, and change the version in the note at the top of `user-guide.astro`.

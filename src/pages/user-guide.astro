@@ -101,7 +101,7 @@ const toc = [
         <li><strong>A different tank?</strong> Set its size under Tuning, Advanced, <strong>CONFIGURE TANK SIZE</strong>. The standard Gaggia Classic Evo Pro tank holds 2.1 litres. Plumbed in? Set it to 0, and it never asks.</li>
         <li><strong>Ran dry with no warning?</strong> Tap <strong>EMPTY</strong> there before you refill it, and it learns that too.</li>
       </ul>
-      <p>With <strong>PID only</strong> switched on the machine doesn't run the pump, so it can't count the water.</p>
+      <p>With <strong>PID only</strong> switched on the machine leaves the pump alone, so it doesn't count the water.</p>
 
       <h2 id="steam">Steam</h2>
       <p>Tap <strong>STEAM</strong> and the boiler climbs to the steam temperature. You hear 4 short beeps when it's ready. Tap <strong>BREW</strong> when you've finished. The boiler is far too hot for coffee at that point, so run some water through and let it cool before the next shot.</p>
@@ -117,7 +117,7 @@ const toc = [
 
       <h2 id="pid">PID</h2>
       <p>PID is how the machine holds a steady temperature. <strong>Kp</strong> is how hard it reacts, <strong>Ki</strong> clears up a small error that won't go away, and <strong>Kd</strong> slows it down as it gets close. The starting values suit the developer's machine and are a fair place to begin on another. Change one at a time, a little, and give it several minutes.</p>
-      <p><strong>PID only</strong> leaves the pump and brew switch alone and just looks after the temperature.</p>
+      <p><strong>PID only</strong> leaves the pump and brew switch alone and just looks after the temperature. The brew switch then works the pump at full power, as on a standard machine.</p>
 
       <h2 id="advanced">Advanced</h2>
       <ul>
@@ -156,6 +156,7 @@ const toc = [
         <li>The heater locks off above 170 °C, or if it isn't heating when it should.</li>
         <li>The heater switches off if the temperature sensor stops reading.</li>
         <li>The pump cuts when the pressure goes over its target.</li>
+        <li>A shot stops if the pressure goes straight to 12 bar at the start, which usually means a blind basket was left in.</li>
         <li>A shot stops after 4 seconds with no pressure, or after 90 seconds in total.</li>
         <li>The heater and pump switch off if the controller freezes.</li>
         <li>After a restart or a power cut, the pump waits until the brew switch has been turned off, so it never starts by itself.</li>

@@ -9,8 +9,8 @@ import pcbPhoto from '../assets/pcb.jpg';
 const faqs = [
   {
     q: 'What is Discreet?',
-    a: 'Discreet is a free, open-source framework for upgrading an espresso machine, developed on a Gaggia Classic Pro. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
-    html: 'Discreet is a free, open-source <strong>framework</strong> for upgrading an espresso machine, developed on a <strong>Gaggia Classic Pro</strong>. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
+    a: 'Discreet is a free framework for upgrading an espresso machine, developed on a Gaggia Classic Pro. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
+    html: 'Discreet is a free <strong>framework</strong> for upgrading an espresso machine, developed on a <strong>Gaggia Classic Pro</strong>. An ESP32 inside the machine adds PID temperature control, pressure profiling, pre-infusion and bloom, a weight stop and a 7 inch touchscreen, and every setting is also on your phone.',
   },
   {
     q: 'Which espresso machines does Discreet work with?',
@@ -39,8 +39,13 @@ const faqs = [
   },
   {
     q: 'Is Discreet free?',
-    a: 'Yes. The firmware and touchscreen code are open source under GPL v3. You are free to use, modify and share them, and any derivative work must also be released under GPL v3. You buy your own parts.',
-    html: `Yes. The firmware and touchscreen code are open source under GPL v3, on <a href="${links.github}" rel="noopener">GitHub</a>. You're free to use, modify and share them, and any derivative work must also be released under GPL v3. You buy your own parts.`,
+    a: 'Yes, for your own machine. You can use the firmware and touchscreen code, change it and share it. You buy your own parts.',
+    html: `Yes, for your own machine. The firmware and touchscreen code are on <a href="${links.github}" rel="noopener">GitHub</a>. You can use them, change them and share them. You buy your own parts.`,
+  },
+  {
+    q: 'Can I sell it, or get paid for fitting it?',
+    a: 'Not without asking first. From version 2.4.0 the code has a non-commercial licence, so selling it, selling machines or kits with it, or using it in a business needs permission. If you have something in mind, get in touch.',
+    html: 'Not without asking first. From version 2.4.0 the code has a non-commercial licence, so selling it, selling machines or kits with it, or using it in a business needs permission. Have something in mind? <a href="/contact">Get in touch</a>.',
   },
   {
     q: 'Do I need the Arduino IDE to install it?',
@@ -97,7 +102,7 @@ const jsonLd = {
 ---
 <Base
   title="Espresso machine mod FAQ"
-  description="Questions about Discreet, the open-source espresso machine mod: what it fits, using part of it, cost, installing, brew by weight, pressure profiles and safety."
+  description="Questions about Discreet, the free espresso machine mod: what it fits, using part of it, cost, installing, brew by weight, pressure profiles and safety."
   jsonLd={jsonLd}
 >
   <PageHead title="Frequently asked questions" />
