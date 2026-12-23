@@ -1,0 +1,60 @@
+---
+// How close predicted weight gets: the developer's 13 logged shots (TESTING.md in Discreet_v2.0).
+// Each is compared with the numbers learnt from the other twelve, so no shot marks its own homework.
+// [grams in the cup, grams predicted], in the order they were pulled, 18 to 23 December 2026.
+const shots = [
+  [36.4, 37.8], [36.4, 33.9], [36.6, 41.0], [36.1, 39.1], [37.0, 38.5], [36.8, 38.0], [37.0, 30.7],
+  [36.1, 35.7], [37.4, 37.2], [36.9, 33.5], [35.7, 33.7], [36.6, 39.1], [36.7, 37.0],
+].map(([cup, predicted], i) => ({ n: i + 1, cup, predicted, off: Math.round((cup - predicted) * 10) / 10 }));
+
+const W = 300, H = 146, base = 88, r = 5.5, gap = 13;          // drawn at phone size, a little bigger on a computer
+const x = (g: number) => W / 2 + g * 18;
+// dots that would touch are stacked, so every shot can be seen
+const placed: { x: number; level: number }[] = [];
+const dots = [...shots].sort((a, b) => a.off - b.off).map((s) => {
+  let level = 0;
+  while (placed.some((p) => p.level === level && Math.abs(p.x - x(s.off)) < gap)) level++;
+  placed.push({ x: x(s.off), level });
+  return { ...s, cx: x(s.off), cy: base - 12 - level * gap };
+});
+const signed = (g: number) => (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g).toFixed(1);
+---
+<figure class="shot-misses">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Thirteen shots, each a dot. Ten had within about 3 grams of the predicted weight in the cup. The furthest out had 6 grams more.">
+    <rect x={x(-3)} y="26" width={x(3) - x(-3)} height={base - 26} rx="6" class="band" />
+    <text x={x(0)} y="18" text-anchor="middle">within 3 g</text>
+    <line x1={x(-8)} x2={x(8)} y1={base} y2={base} class="axis" />
+    <line x1={x(0)} x2={x(0)} y1="26" y2={base} class="axis" />
+    {dots.map((d) => <circle cx={d.cx} cy={d.cy} r={r} class="dot"><title>{`Shot ${d.n}: ${d.cup.toFixed(1)} g in the cup, ${d.predicted.toFixed(1)} g predicted`}</title></circle>)}
+    {[-6, -3, 0, 3, 6].map((g) => <text x={x(g)} y={base + 18} text-anchor="middle" class="tick">{g === 0 ? '0' : (g > 0 ? '+' : '−') + Math.abs(g) + ' g'}</text>)}
+    <text x={x(-8)} y={base + 38}>less in the cup</text>
+    <text x={x(0)} y={base + 38} text-anchor="middle">as predicted</text>
+    <text x={x(8)} y={base + 38} text-anchor="end">more in the cup</text>
+  </svg>
+  <figcaption>Each dot is one shot on the developer's machine, weighed on a scale and compared with what the other twelve
+    shots would have predicted.</figcaption>
+  <details>
+    <summary>The 13 shots as numbers</summary>
+    <table>
+      <thead><tr><th>Shot</th><th>Predicted</th><th>In the cup</th><th>Difference</th></tr></thead>
+      <tbody>{shots.map((s) => <tr><td>{s.n}</td><td>{s.predicted.toFixed(1)} g</td><td>{s.cup.toFixed(1)} g</td><td>{signed(s.off)} g</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>
+
+<style>
+  .shot-misses { margin: 0.4rem 0 1.6rem; }
+  svg { display: block; width: 100%; max-width: 440px; height: auto; margin-inline: auto; }
+  text { font: 12px var(--font); fill: var(--dim); }
+  .tick { font-variant-numeric: tabular-nums; }
+  .band { fill: var(--chip); }
+  .axis { stroke: var(--rule); stroke-width: 1; }
+  .dot { fill: var(--blue); stroke: var(--card); stroke-width: 2; }
+  .dot:hover { fill: var(--blue-darker); }
+  details { margin-top: 0.8rem; font-size: 0.95rem; }
+  summary { cursor: pointer; color: var(--blue-dark); }
+  table { width: 100%; max-width: 420px; border-collapse: collapse; margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--dim); font-weight: 600; }
+</style>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
+import ShotMisses from '../components/ShotMisses.astro';
 import { links } from '../data/site';
 ---
 <Base
@@ -26,8 +27,15 @@ import { links } from '../data/site';
         above it hold some back, and above 7 bar the pump moves less than it seems to. So Discreet takes off a fixed amount
         plus a little for every second the shot spends above 7 bar. What is left is the predicted weight in the cup.</p>
       <p>The built-in numbers come from the developer's own machine: an automatic pump test run twice, and real shots
-        weighed on a scale. Your pump, OPV and grind are different, so expect it to be a few grams out until you calibrate
-        it. A scale always wins: with a Bluetooth scale connected, or the load cell fitted, the shot uses the real weight.</p>
+        weighed on a scale. Your pump, OPV and grind are different, so expect it to be further out until it has learnt your
+        machine.</p>
+
+      <h2>How close does it get?</h2>
+      <p>Usually within a few grams, once it has learnt the machine. These are 13 real shots of about 36 g. Ten had within
+        about 3 g of what was predicted. The furthest out had 6 g more.</p>
+      <ShotMisses />
+      <p>A scale is still better, and always wins: with a Bluetooth scale connected, or the load cell fitted, the shot uses
+        the real weight.</p>
 
       <h2>Switch it on</h2>
       <ol>
@@ -37,6 +45,21 @@ import { links } from '../data/site';
         <li>Tap <strong>SAVE</strong>. The first time, <strong>Learning</strong> switches on with it.</li>
       </ol>
       <p>The switch on the Brew page's weight tile turns all weighing off, predicted weight included.</p>
+
+      <h2>Got a scale? Run the pump test first</h2>
+      <p>With a Bluetooth scale or the load cell, Discreet can measure your own pump, so the prediction starts closer. Do it
+        before the learning below: the learning builds on it. With kitchen scales only, skip this part.</p>
+      <p>Tap <strong>CALIBRATE</strong> on the Predicted weight tile, then:</p>
+      <ol>
+        <li>Take the portafilter out. Put an empty 1 litre jug on the scale, under the group.</li>
+        <li>Tap <strong>START</strong>, then turn the brew switch on and leave it on. It runs the pump at 12 powers for
+          10 seconds each, with 10 seconds between them for the drips: about 4 minutes, and about 0.7 litres of water.</li>
+        <li>When it says <strong>All done</strong>, turn the brew switch off and empty the jug. Running it twice gives a
+          better average.</li>
+        <li>Tap <strong>SAVE PUMP TEST</strong>.</li>
+      </ol>
+      <p>For safety the pump stops if the pressure passes 10 bar (a portafilter left in), if the scale stops answering, or
+        if the jug passes 900 g. If you turn the brew switch off part way, turning it on again carries on.</p>
 
       <h2>Teach it your machine: learning</h2>
       <p>While learning is on, every shot is logged, and predicted weight does not stop the shot: you stop it with the
@@ -55,20 +78,6 @@ import { links } from '../data/site';
       <p>The calibration is saved on the SD card (<code>predict.json</code>), so a firmware update keeps it. Every logged
         shot is also saved as <code>shotlog_N.csv</code>, if you want to look at the numbers yourself. On the web page's
         calibration page you can type a cup weight into any logged shot in the list.</p>
-
-      <h3>Bluetooth scale or load cell: the pump test</h3>
-      <p>This measures your own pump, and helps the prediction start closer. Tap <strong>CALIBRATE</strong> on the
-        Predicted weight tile, then:</p>
-      <ol>
-        <li>Take the portafilter out. Put an empty 1 litre jug on the scale, under the group.</li>
-        <li>Tap <strong>START</strong>, then turn the brew switch on and leave it on. It runs the pump at 12 powers for
-          10 seconds each, with 10 seconds between them for the drips: about 4 minutes, and about 0.7 litres of water.</li>
-        <li>When it says <strong>All done</strong>, turn the brew switch off and empty the jug. Running it twice gives a
-          better average.</li>
-        <li>Tap <strong>SAVE PUMP TEST</strong>.</li>
-      </ol>
-      <p>For safety the pump stops if the pressure passes 10 bar (a portafilter left in), if the scale stops answering, or
-        if the jug passes 900 g. If you turn the brew switch off part way, turning it on again carries on.</p>
 
       <h2>Start again</h2>
       <p><strong>Back to the built-in numbers</strong>, on the calibration page or card, deletes your saved calibration.</p>
