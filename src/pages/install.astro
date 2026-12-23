@@ -43,7 +43,7 @@ const howTo = {
 
     <ol class="steps">
       <li>
-        <h3>Flash the firmware</h3>
+        <h2 class="h3">Flash the firmware</h2>
         <p>You need <strong>Chrome or Edge</strong> and the file <a href={links.fullFlash} rel="noopener"><code>{files.fullFlash}</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new ESP32.</p>
         <p><strong>1.</strong> Plug the ESP32 in by USB and open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, set <strong>Baudrate</strong> to <strong>115200</strong>. Click <strong>Connect</strong> and pick the port (often &ldquo;USB-SERIAL CH340&rdquo;). It should say &ldquo;Connected to device: ESP32&hellip;&rdquo;.</p>
         <p><strong>If it says &ldquo;Failed to connect&rdquo;:</strong> unplug the USB, press and <strong>hold the BOOT button</strong> on the ESP32, plug the USB back in, let go of BOOT, then click <strong>Connect</strong> again. (The ESP32 only checks BOOT as it starts up, so this puts it into flashing mode and it waits there.)</p>
@@ -57,13 +57,13 @@ const howTo = {
         <Image class="faq-img" src={flashConsoleOutput} alt="The Console output: the ESP32's start-up lines, then &ldquo;Discreet V2, built&hellip;&rdquo; and &ldquo;SD card initialization failed!&rdquo;." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
       </li>
       <li>
-        <h3>Prepare the SD card</h3>
+        <h2 class="h3">Prepare the SD card</h2>
         <p>Use a card of <strong>32 GB or smaller, formatted FAT32</strong>. Unzip <a href={links.sdcard} rel="noopener"><code>{files.sdcard}</code></a> onto the root of the card. You don't need to edit anything: the Wi-Fi is set once the machine is running.</p>
         <p>The settings in <code>config.json</code> are the defaults, and you can change them later from the web page. A version 1 <code>config.json</code> also works as it is.</p>
         <p class="muted small"><strong>When you update the web pages later, don't copy <code>config.json</code> again.</strong> It would wipe your Wi-Fi details and settings.</p>
       </li>
       <li>
-        <h3>Start the machine</h3>
+        <h2 class="h3">Start the machine</h2>
         <p>With no Wi-Fi set, the machine runs its own Wi-Fi network, <strong>Discreet Coffee</strong> (password <code>discreetcoffee</code>). Everything works on it.</p>
         <ul>
           <li><strong>With the touchscreen:</strong> it joins Discreet Coffee by itself. Go to <strong>Tuning, WI-FI, MACHINE WI-FI</strong>, tap your network and type the password. The machine and the screen both move to your Wi-Fi.</li>

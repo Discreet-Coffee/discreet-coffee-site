@@ -63,7 +63,7 @@ const shots = [
       {shots.map((s) => (
         <figure class="card">
           <Image src={s.img} alt={s.alt} widths={[560, 900]} sizes="(min-width: 700px) 540px, 100vw" class="shot" />
-          <h3 style="margin-top:1rem">{s.title}</h3>
+          <h2 class="h3" style="margin-top:1rem">{s.title}</h2>
           <p class="muted" style="margin:0">{s.text}</p>
         </figure>
       ))}

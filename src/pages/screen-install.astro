@@ -33,13 +33,13 @@ const howTo = {
   <div class="narrow">
     <ol class="steps">
       <li>
-        <h3>Plug in the screen</h3>
+        <h2 class="h3">Plug in the screen</h2>
         <p>You need <strong>Chrome or Edge</strong> on a computer, a USB-C data cable, and the file <a href={links.screenFullFlash} rel="noopener"><code>{files.screenFullFlash}</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new screen.</p>
         <p>On the back of the board, slide the small switch to <strong>UART1</strong> (top left in the photo). Plug the USB cable into the port marked <strong>UART1</strong> (bottom right), not the one marked USB.</p>
         <Image class="faq-img" src={board} alt="The back of the Waveshare ESP32-S3 Touch LCD 7B, with the UART2/UART1 switch and the UART1 USB-C port circled in red." widths={[480, 960, 1300]} sizes="(max-width: 800px) 100vw, 560px" />
       </li>
       <li>
-        <h3>Connect</h3>
+        <h2 class="h3">Connect</h2>
         <p>Open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, leave <strong>Baudrate</strong> on 921600 and click <strong>Connect</strong>.</p>
         <Image class="faq-img" src={connect} alt="The esptool-js page with Baudrate 921600 under Program, and the Connect button." widths={[480, 960, 1261]} sizes="(max-width: 800px) 100vw, 560px" />
         <p>Pick the screen's port, usually <strong>USB Single Serial</strong>, and click <strong>Connect</strong>.</p>
@@ -56,7 +56,7 @@ Changed</code></pre>
         <p class="muted small">If no port appears at all, your computer may need a driver for the screen's USB chip, the <strong>CH343</strong>. Most Windows 10 and 11 computers, Macs and Linux work without one (the port may then be called &ldquo;USB Serial Device&rdquo;). If yours doesn't, install the CH343 driver (CH343SER) from the chip maker, <a href="https://www.wch-ic.com/" rel="noopener">WCH</a>, then try again.</p>
       </li>
       <li>
-        <h3>Program</h3>
+        <h2 class="h3">Program</h2>
         <p>Set <strong>Flash Address</strong> to <code>0x0</code>. Click <strong>Choose file</strong> and pick the full flash file you downloaded. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
         <Image class="faq-img" src={program} alt="esptool-js connected to an ESP32-S3: Flash Address 0x0, the screen's full flash file chosen, Flash Mode, Frequency and Size on keep, Erase all ticked, and the Program button." widths={[480, 960, 1408]} sizes="(max-width: 800px) 100vw, 560px" />
         <p>It erases the chip first (a few seconds), then writes the file, counting up to 100%. It's done when it says:</p>
