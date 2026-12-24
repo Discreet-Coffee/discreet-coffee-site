@@ -152,7 +152,7 @@ const pcbTableV2 = [
         <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. You can add both without buying a version 2 board. Unplug the machine, take the board out, and solder the wires to the ESP32's pins on the back.</p>
         <figure>
           <Image class="faq-img" src={pcbV1Back} alt="The back of a version 1 Discreet PCB. A ribbon of green, yellow and orange wires and a ribbon of white, black, brown and red wires are soldered to the ESP32's pins and held down with green tape." widths={[480, 866]} sizes="(max-width: 800px) 100vw, 560px" />
-          <figcaption>The back of a version 1 board with both added. The three-wire ribbon goes to the relay, the four-wire one to the load cell's HX711 board. The orange part is the capacitor between EN and GND, in the table above.</figcaption>
+          <figcaption>The back of a version 1 board with both added. The three-wire ribbon goes to the relay, the four-wire one to the load cell's HX711 board. Ignore the orange capacitor, it isn't part of this.</figcaption>
         </figure>
         <figure style="margin-bottom:1rem">
           <Image class="faq-img" src={pcbV1Pins} alt="Close-up of the ESP32's two rows of pins from the back, with labels. In the top row, orange and red go to 3V3, yellow and black to GND, white to RX2 (16) and brown to TX2 (17). In the bottom row, green goes to D27, and VIN (5 V) is marked for a 5 V relay." widths={[480, 1150]} sizes="(max-width: 800px) 100vw, 560px" />
