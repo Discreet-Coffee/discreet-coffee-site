@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { Image } from 'astro:assets';
+import phoneWifi from '../assets/phone_wifi.png';
 import { links, files, status } from '../data/site';
 import flashConnect from '../assets/install/flash_1_connect.png';
 import flashProgram from '../assets/install/flash_2_program.png';
@@ -67,8 +68,9 @@ const howTo = {
         <p>With no Wi-Fi set, the machine runs its own Wi-Fi network, <strong>Discreet Coffee</strong> (password <code>discreetcoffee</code>). Everything works on it.</p>
         <ul>
           <li><strong>With the touchscreen:</strong> it joins Discreet Coffee by itself. Go to <strong>Settings, WI-FI, MACHINE WI-FI</strong>, tap your network and type the password. The machine and the screen both move to your Wi-Fi.</li>
-          <li><strong>With a phone:</strong> join Discreet Coffee, open <a href="http://192.168.4.1" rel="nofollow"><code>http://192.168.4.1</code></a>, then tap <strong>Settings</strong> and <strong>WI-FI</strong> and enter your Wi-Fi there. Save it, then restart the machine.</li>
+          <li><strong>With a phone:</strong> join Discreet Coffee, open <a href="http://192.168.4.1" rel="nofollow"><code>http://192.168.4.1</code></a>, then tap <strong>Settings</strong> and <strong>WI-FI</strong> and enter your Wi-Fi there. The machine tries it straight away and tells you if it joined. Then put your phone back on your own Wi-Fi.</li>
         </ul>
+        <Image src={phoneWifi} alt="The Wi-Fi page on a phone: the machine is on its own Wi-Fi, Discreet Coffee, with boxes for your Wi-Fi's name and password and a Join button." widths={[260, 400]} sizes="260px" class="shot" style="width:260px;height:auto" />
         <p>A normal start sounds <strong>1 short beep</strong>. Once it is on your Wi-Fi, open <a href="http://discreet.local" rel="nofollow"><code>http://discreet.local</code></a> on a phone or computer on the same Wi-Fi. If that doesn't load, use the IP address shown on the serial monitor (115200 baud).</p>
         <p>If it can't join your Wi-Fi, it starts Discreet Coffee again with 2 short beeps (heads-up H8), and keeps trying yours. Hear 2 long beeps instead? Something is wrong: the touchscreen or the web page says what, and <a href="/beep-codes">the code list</a> says what to do.</p>
         <p>A new machine starts in <strong>Maintenance</strong>, at 30 °C, so it doesn't get hot before you've checked it. Fitted the pressure release relay? Switch <strong>3-way valve relay fitted</strong> on, under Settings, Advanced.</p>
