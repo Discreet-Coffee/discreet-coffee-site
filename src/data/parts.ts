@@ -93,7 +93,7 @@ export const partGroups: PartGroup[] = [
     title: 'Plumbing',
     parts: [
       { name: 'Braided hose to fit your machine', detail: 'Must handle 12 bar. The Gaggia Classic Pro uses 6 mm.', priceUsd: 12.03, photo: braidedHose },
-      { name: '1/8" NPT female hose barb fitting', detail: 'Barb size to match your hose (1/8" NPT female x 1/4" male shown)', priceUsd: 1.51, photo: barbFitting },
+      { name: '1/8" NPT female hose barb fitting', detail: 'This is what connects to the pressure sensor, so check that the two threads match. Barb size to match your hose.', priceUsd: 1.51, photo: barbFitting },
       { name: 'Tee piece to fit your machine', detail: 'For the Gaggia Classic Pro with 6 mm hose, a 6 mm tee', priceUsd: 1.9, photo: tee },
       { name: '304 stainless single-ear hose clamps', detail: '8.3 to 10 mm, pack of 10', qty: '1', priceUsd: 3.83, photo: hoseClamps },
     ],
