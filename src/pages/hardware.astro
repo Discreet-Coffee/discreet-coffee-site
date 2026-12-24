@@ -41,7 +41,7 @@ const gpio = [
     </div>
 
     <div class="notice notice-red">
-      <strong>The pressure sensor must be this exact type:</strong> 0 to 1.2 MPa (12 bar), with a <strong>0 to 3.3 V output</strong>. Sellers offer the same sensor with other outputs (0.5 to 4.5 V, 0 to 5 V, 1 to 5 V), so pick the 3.3 V option when you order. Any other output gives wrong pressure readings, and more than 3.3 V can damage the ESP32.
+      <strong>The pressure sensor's output must be 3.3 V.</strong> Get the 0 to 1.2 MPa (12 bar) one with a <strong>0 to 3.3 V output</strong>. Sellers offer the same sensor with other outputs (0.5 to 4.5 V, 0 to 5 V, 1 to 5 V), so pick the 3.3 V option when you order. Any other output gives wrong pressure readings, and more than 3.3 V can damage the ESP32.
     </div>
 
     <div class="notice">
@@ -49,7 +49,7 @@ const gpio = [
     </div>
 
     <div class="notice">
-      <strong>Check every listing before you buy.</strong> Products change all the time, and the same name can come with different threads, voltages or pin layouts. Check the thread type in particular: the pressure sensor here is <strong>G1/8</strong>, which is not the same as 1/8" NPT, so make sure it matches your fittings.
+      <strong>Check every listing before you buy.</strong> Products change all the time, and the same name can come with different threads, voltages or pin layouts. Check the threads in particular: the pressure sensor and the hose barb fitting it screws into must match.
     </div>
 
     {partGroups.map((g) => (
@@ -62,7 +62,7 @@ const gpio = [
               {g.parts.map((p) => (
                 <tr>
                   <td class="photo"><Image src={p.photo} alt="" width={64} height={64} densities={[1, 2]} /></td>
-                  <td><strong>{p.name}</strong>{p.detail && <span class="detail">{p.detail}</span>}</td>
+                  <td><strong>{p.name}</strong>{p.must && <span class="detail must">{p.must}</span>}{p.detail && <span class="detail">{p.detail}</span>}</td>
                   <td class="qty">{p.qty ?? ''}</td>
                   <td class="num">{p.priceUsd === undefined ? '–' : `${p.priceUsd.toFixed(2)}`}</td>
                 </tr>

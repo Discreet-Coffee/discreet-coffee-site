@@ -39,6 +39,7 @@ import clampPliers from '../assets/parts/clamp_pliers.png';
 export interface Part {
   name: string;
   detail?: string;    // the variant to buy, or a note
+  must?: string;      // shown first, in bold red: buy the wrong one and something can break
   qty?: string;       // blank where the sheet gives none
   priceUsd?: number;  // guide price; left out where we have none (shown as a dash, not in the total)
   photo: ImageMetadata;
@@ -59,7 +60,7 @@ export const partGroups: PartGroup[] = [
       { name: 'MAX6675 module and K-type thermocouple', temp: true, detail: 'M4 thread for the Gaggia Classic Pro', qty: '1', priceUsd: 1.93, photo: max6675 },
       { name: 'Solid state relay', temp: true, detail: 'SSR-40DA', qty: '1', priceUsd: 4.02, photo: ssr },
       { name: 'AC dimmer module, 1 channel', detail: '4 A, 400 V', qty: '1', priceUsd: 4.97, photo: dimmer },
-      { name: 'Pressure sensor (transmitter)', detail: 'G1/8 thread, 0 to 1.2 MPa (12 bar), 5 V supply, 0 to 3.3 V output (this exact type only)', qty: '1', priceUsd: 11.12, photo: pressureSensor },
+      { name: 'Pressure sensor (transmitter)', must: 'The output must be 0 to 3.3 V', detail: '0 to 1.2 MPa (12 bar), 5 V supply. Its thread must match the hose barb fitting', qty: '1', priceUsd: 11.12, photo: pressureSensor },
       { name: 'SD card module', temp: true, detail: '"TF card" module', qty: '1', priceUsd: 1.0, photo: sdModule },
       { name: 'SD card', temp: true, detail: '32 GB or smaller', priceUsd: 3.0, photo: sdCard },
       { name: '5 V relay module', detail: '5 V coil (marked 05VDC, not the 03VDC in the photo), with an optocoupler, a High/Low jumper, and an input that works from a 3.3 V signal', priceUsd: 2.0, photo: relay },
@@ -93,7 +94,7 @@ export const partGroups: PartGroup[] = [
     title: 'Plumbing',
     parts: [
       { name: 'Braided hose to fit your machine', detail: 'Must handle 12 bar. The Gaggia Classic Pro uses 6 mm.', priceUsd: 12.03, photo: braidedHose },
-      { name: '1/8" NPT female hose barb fitting', detail: 'This is what connects to the pressure sensor, so check that the two threads match. Barb size to match your hose.', priceUsd: 1.51, photo: barbFitting },
+      { name: 'Female hose barb fitting', detail: 'This is what connects to the pressure sensor. Each listing could be different, so make sure the two threads match. Barb size to match your hose.', priceUsd: 1.51, photo: barbFitting },
       { name: 'Tee piece to fit your machine', detail: 'For the Gaggia Classic Pro with 6 mm hose, a 6 mm tee', priceUsd: 1.9, photo: tee },
       { name: '304 stainless single-ear hose clamps', detail: '8.3 to 10 mm, pack of 10', qty: '1', priceUsd: 3.83, photo: hoseClamps },
     ],
