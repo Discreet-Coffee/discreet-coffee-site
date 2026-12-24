@@ -139,8 +139,6 @@ figcaption { font-size: 0.9rem; color: var(--dim); margin-top: 0.6rem; }
 
 /* The film at the top of the home page */
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.film .btn { cursor: pointer; font: inherit; font-weight: 600; font-size: 0.95rem; padding: 0.6rem 1.1rem; margin-top: 0.9rem; }
-.film .btn[hidden] { display: none; }
 
 /* Tables */
 .table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
