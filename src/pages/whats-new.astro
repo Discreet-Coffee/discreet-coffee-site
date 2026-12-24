@@ -36,8 +36,8 @@ import tank from '../assets/touchscreen/tank.png';
       <h2 id="new">New features</h2>
 
       <h3>A test for new builds</h3>
-      <p>The new install test takes a fresh build through its first run. It checks the pressure with cold water from 3 to 10 bar, clicks the 3-way valve if its relay is fitted, then heats to 40, 60, 80 and 90 °C. If a step fails, it says what to look at. The <a href="/first-boot">first boot guide</a> goes through it.</p>
-      <Image src={install} alt="The new install test on the touchscreen, with a list of checks and a graph of the temperature." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <p>The new install test takes a fresh build through its first run. It checks the pressure with cold water, one bar at a time from 3 to 10, clicks the 3-way valve if its relay is fitted, then heats to 40, 60, 80 and 90 °C. Every step gets its own result, and if one fails it says what to look at. The <a href="/first-boot">first boot guide</a> goes through it.</p>
+      <Image src={install} alt="The new install test on the touchscreen, part way through its pressures. 3 to 8 bar have passed, and the graph shows the pressure climbing and holding at every step." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
 
       <h3>A low water warning</h3>
       <p>There's no sensor in the tank. The machine counts the water its pump moves, and when little is left it holds the next shot and asks you to check. Tap <strong>TANK REFILLED</strong> each time you fill up. The first warning may come early: tell it how much is really left and it learns how fast your tank empties. <a href="/user-guide#tank">How it works</a>.</p>
@@ -62,6 +62,7 @@ import tank from '../assets/touchscreen/tank.png';
       <ul>
         <li><strong>Four times the graphics memory.</strong> In testing, the screen ran out after several pages had been opened, and froze until it was unplugged.</li>
         <li><strong>A photo frame.</strong> Put JPEG photos on an SD card in the screen, and it shows them when the machine is off. Tap to get back to the coffee pages.</li>
+        <li><strong>If the Wi-Fi drops during a shot</strong>, the screen says the shot is still running and whether it will stop by itself. The machine doesn't need the screen to finish a shot.</li>
         <li><strong>The Wi-Fi pages</strong> show which network the screen and the machine are on.</li>
         <li><strong>Machine errors</strong> come in front of whatever else is open, and the graph stays still after a shot so you can read it.</li>
         <li><strong>A button tapped while the machine is off</strong> is forgotten. It used to be sent when the machine came back on.</li>

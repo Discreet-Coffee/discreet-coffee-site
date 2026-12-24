@@ -1,6 +1,6 @@
 # discreetcoffee.co.uk
 
-The website for Discreet, the open-source ESP32 espresso machine controller.
+The website for Discreet, the free ESP32 espresso machine controller.
 Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` deploys it.
 
 ## Commands
