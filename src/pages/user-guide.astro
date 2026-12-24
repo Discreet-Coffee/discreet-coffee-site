@@ -9,6 +9,13 @@ import step from '../assets/step.png';
 import tank from '../assets/touchscreen/tank.png';
 import settings from '../assets/touchscreen/settings.png';
 import advanced from '../assets/touchscreen/advanced.png';
+import controls from '../assets/touchscreen/controls.png';
+import maintenance from '../assets/touchscreen/maintenance.png';
+import flush from '../assets/touchscreen/flush.png';
+import pid from '../assets/touchscreen/pid.png';
+import wifi from '../assets/touchscreen/wifi.png';
+import alert from '../assets/touchscreen/alert.png';
+import lost from '../assets/touchscreen/lost_contact.png';
 
 const toc = [
   ['open', 'Opening the pages'], ['brew', 'Brew'], ['controls', 'Controls'], ['profiles', 'Profiles'],
@@ -53,9 +60,11 @@ const toc = [
         <li><strong>A switch on the weight tile</strong> turns all weighing off when you don't want it.</li>
       </ul>
       <p>If the touchscreen loses the machine during a shot, a bar at the top says so. The shot carries on without the screen. The bar also tells you whether it will stop by itself at your weight, or needs switching off by hand. <a href="/troubleshooting#wifi">Why it happens</a>.</p>
+      <Image src={lost} alt="The Brew page during a shot with a bar at the top: Lost contact. The shot is still running and will stop by itself at 36 g." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
 
       <h2 id="controls">Controls</h2>
-      <p>The dials for <strong>Classic</strong>, the everyday shot. Change them and the next shot uses them:</p>
+      <Image src={controls} alt="The Controls page, with dials for brew temperature, pressure, pre-infusion time and pressure, bloom and brew weight." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <p class="after-img">The dials for <strong>Classic</strong>, the everyday shot. Change them and the next shot uses them:</p>
       <ul>
         <li><strong>Brew temperature</strong></li>
         <li><strong>Pressure</strong> for the main part of the shot</li>
@@ -72,6 +81,7 @@ const toc = [
       <p>Open <strong>Profiles</strong> and tap a name to see its graph, then tap <strong>USE THIS</strong>. Every shot follows it until you pick another. The machine remembers your choice when it's switched off. <strong>Classic</strong> and <strong>Maintenance</strong> are always in the list.</p>
       <p>Three starter profiles come on the SD card: Blooming Espresso, Spring Lever and Turbo Shot. Each is set to 90 °C, a middle ground. Try about 93 °C for light roasts and 88 °C for dark.</p>
       <h3>Maintenance</h3>
+      <Image src={maintenance} alt="The question before a shot in Maintenance: the water is only about 30 degrees and the pump is waiting, with Cancel shot and Continue anyway." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
       <p>Maintenance keeps the boiler at 30 °C, for cleaning the machine or working on it. A new machine starts in it. If you turn the brew switch on in Maintenance, the pump waits, you hear 2 short beeps, and it asks whether to cancel the shot or carry on.</p>
       <h3>Make or change one</h3>
       <ol>
@@ -92,13 +102,14 @@ const toc = [
         <li><strong>A load cell</strong> built in under the cup.</li>
         <li><strong>Predicted weight</strong>, which needs no scale. It works out the weight from the pump and learns from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
       </ul>
-      <p>With none of them, you stop the shot yourself. Put the cup on <strong>before</strong> you start, and keep still for a second while the scale zeroes. If the weight does something coffee can't do, such as jumping when you knock the cup, the machine ignores it for that shot instead of stopping early.</p>
+      <p>With none of them, you stop the shot yourself. Put the cup on <strong>before</strong> you start, and keep still for a second while the scale zeroes. If the weight does something coffee can't do, such as jumping when you knock the cup, the machine ignores the scale for that shot instead of stopping early.</p>
+      <p><strong>Knocked or lifted the cup?</strong> You hear 2 short beeps and the weight dial says NO WEIGHT STOP. That shot won't stop by itself any more, so switch it off by hand. If predicted weight is on, it takes over instead. The next shot is back to normal.</p>
       <p><strong>Calibrate a load cell</strong> once: empty it and tap <strong>TARE</strong>, put exactly 400 g on it (a mug of water), wait 3 seconds, then tap <strong>CALIBRATE</strong>.</p>
       <p><strong>Weight offset</strong> stops the pump that many grams early, to allow for the last drips. If your cups come out heavy, raise it.</p>
 
       <h2 id="tank">Water tank</h2>
       <p>There is no sensor in the tank. Discreet counts the water the pump uses, in shots and flushes, and warns you before a shot when little is left: about 0.3 litres, or 3 shots with a flush each. It's an estimate, so still look at the tank now and then.</p>
-      <Image src={tank} alt="The low water question: Cancel shot, Continue with shot, and below them how much is really left: a third, a half or two thirds." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <Image src={tank} alt="The low water question: Cancel shot, Continue with shot, and below them how much is really left: a third, a half or two thirds." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
       <ul>
         <li><strong>Filled it?</strong> Tap <strong>TANK REFILLED</strong> on the Brew page, and confirm. That means full, to the MAX line.</li>
         <li><strong>The warning</strong> comes when you turn the brew switch on, with 2 short beeps, and the pump waits. Check the tank, then tap <strong>CONTINUE WITH SHOT</strong> or <strong>CANCEL SHOT</strong>. No screen or phone to hand? Turn the brew switch off and on again to carry on.</li>
@@ -113,7 +124,8 @@ const toc = [
       <p>Saving settings while steaming puts the machine back in brew mode.</p>
 
       <h2 id="clean">Flushing and cleaning</h2>
-      <p>Tap <strong>FLUSH</strong>, wait until it says <strong>FLUSH MODE ON</strong>, then turn the brew switch on. The switch now simply runs the pump. There's no profile, no weighing and no 90 second limit, so stay with it. Tap <strong>STOP FLUSH MODE</strong> when you're done.</p>
+      <Image src={flush} alt="Flush mode on, filling the screen: turn the brew switch on to flush the group head, with a large Stop flush mode button." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <p class="after-img">Tap <strong>FLUSH</strong>, wait until it says <strong>FLUSH MODE ON</strong>, then turn the brew switch on. The switch now simply runs the pump. There's no profile, no weighing and no 90 second limit, so stay with it. Tap <strong>STOP FLUSH MODE</strong> when you're done.</p>
       <p>It's handy for rinsing the group, warming a cup, and backflushing with a blind basket if your machine has a 3-way valve. For backflushing and descaling, follow the instructions for your own machine and cleaning product. Discreet has no automatic descale program.</p>
 
       <h2 id="settings">Settings</h2>
@@ -122,7 +134,8 @@ const toc = [
       <p>From here you also reach PID, Advanced, Wi-Fi and the files on the card, and switch on <strong>dark mode</strong>. The firmware version is at the bottom of the page.</p>
 
       <h2 id="pid">PID</h2>
-      <p>PID is how the machine holds a steady temperature. <strong>Kp</strong> is how hard it reacts, <strong>Ki</strong> clears up a small error that won't go away, and <strong>Kd</strong> slows it down as it gets close. The starting values suit the developer's machine and are a fair place to begin on another. Change one at a time, a little, and give it several minutes.</p>
+      <Image src={pid} alt="The PID page with its starting values, Kp 75, Ki 3 and Kd 40, and the PID only switch." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <p class="after-img">PID is how the machine holds a steady temperature. <strong>Kp</strong> is how hard it reacts, <strong>Ki</strong> clears up a small error that won't go away, and <strong>Kd</strong> slows it down as it gets close. The starting values suit the developer's machine and are a fair place to begin on another. Change one at a time, a little, and give it several minutes.</p>
       <p><strong>PID only</strong> leaves the pump and brew switch alone and just looks after the temperature. The brew switch then works the pump at full power, as on a standard machine.</p>
 
       <h2 id="advanced">Advanced</h2>
@@ -140,6 +153,7 @@ const toc = [
       </ul>
 
       <h2 id="wifi">Wi-Fi, files and updates</h2>
+      <Image src={wifi} alt="The Machine Wi-Fi page: a list of networks with their strength, and which Wi-Fi the machine and the screen are on." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
       <ul>
         <li><strong>Changing your Wi-Fi.</strong> On the touchscreen, open <strong>Settings, WI-FI, MACHINE WI-FI</strong>, tap your network and type the password. The machine and the screen both move to it, and the page shows which network each one is on. With no touchscreen, open <strong>Settings, WI-FI</strong> on the web page, save it there, then restart the machine.</li>
         <li><strong>Its own Wi-Fi.</strong> If it can't reach yours, the machine starts its own network, Discreet Coffee, and everything carries on working. When your Wi-Fi comes back, it asks before switching.</li>
@@ -162,6 +176,7 @@ const toc = [
       <p>The touchscreen can show your photos while the machine is off. Put JPEG photos on an SD card (FAT32) in the screen. A minute after the machine is switched off, it shows them for 10 seconds each. Tap the screen to get back to the coffee pages.</p>
 
       <h2 id="alerts">Alerts and safety</h2>
+      <Image src={alert} alt="An error message on the touchscreen: E2, too much pressure at the start, with what to check and an OK button." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
       <p>If something goes wrong, you hear 2 long beeps, and a message on the screen and web page says what to do. <a href="/beep-codes">The code list</a> covers all of them. The machine also protects itself:</p>
       <ul>
         <li>The heater locks off above 170 °C, or if it isn't heating when it should.</li>
