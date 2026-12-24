@@ -2,7 +2,6 @@
 
 export const site = {
   name: 'Discreet Coffee',
-  tagline: 'A free ESP32 framework for espresso machines',
   description:
     'Discreet is a free ESP32 espresso controller, developed on the Gaggia Classic: PID, pressure profiling, brew by weight and a touchscreen.',
   // Skorch's mission statement (2026-12-22). Used on the home page and /why-discreet.

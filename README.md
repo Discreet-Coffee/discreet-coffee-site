@@ -1,7 +1,7 @@
 # discreet-coffee-site
 
 The website at [discreetcoffee.co.uk](https://discreetcoffee.co.uk) for
-[Discreet](https://github.com/Discreet-Coffee/Discreet_v2.0), an open-source ESP32 framework for
+[Discreet](https://github.com/Discreet-Coffee/Discreet_v2.0), a free ESP32 framework for
 espresso machines, developed on a Gaggia Classic.
 
 Built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
@@ -55,4 +55,5 @@ secrets), never in this repository. The list of reasons is in that file and in
 ## Licence
 
 The website's text, photos and design: © Discreet Coffee, all rights reserved (see `LICENSE`).
-The firmware and touchscreen code are GPL v3, in their own repositories.
+The firmware and touchscreen code have their own licence, in their own repositories: PolyForm
+Noncommercial from versions 2.4.0 and 1.5.0, GPL v3 before that.

@@ -6,7 +6,8 @@ contact form on the website.
 
 Linking to the website, and quoting short passages with a link back, is welcome.
 
-The Discreet firmware and touchscreen code are free software under the GNU General Public
-License v3, in their own repositories:
+The Discreet firmware and touchscreen code are in their own repositories, under their own licence.
+From versions 2.4.0 and 1.5.0 that is the PolyForm Noncommercial License 1.0.0; earlier versions
+are under the GNU General Public License v3:
   https://github.com/Discreet-Coffee/Discreet_v2.0
   https://github.com/Discreet-Coffee/Screen_Discreet
