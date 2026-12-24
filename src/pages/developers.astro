@@ -100,8 +100,8 @@ curl -X POST http://discreet.local/api/adjust \\
               <tbody>
                 {s.rows.map((r) => (
                   <tr>
-                    <td data-label="Address"><code class="api">{r.a}</code></td>
-                    <td data-label="Send">{!r.b ? 'Nothing' : r.b.startsWith('{') ? <code class="api">{r.b}</code> : r.b}</td>
+                    <td data-label="Address"><code>{r.a}</code></td>
+                    <td data-label="Send">{!r.b ? 'Nothing' : r.b.startsWith('{') ? <code>{r.b}</code> : r.b}</td>
                     <td data-label="What it does">{r.t} {r.next && <span class="tag tag-amber">Next release</span>}</td>
                   </tr>
                 ))}
