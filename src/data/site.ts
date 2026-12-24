@@ -66,6 +66,7 @@ export const nav: NavItem[] = [
       { href: '/first-boot', label: 'First boot' },
       { href: '/set-up', label: 'Set it up' },
       { href: '/updates', label: 'Build videos' },
+      { href: '/other-machines', label: 'In other machines' },
     ],
   },
   { href: '/user-guide', label: 'User guide' },

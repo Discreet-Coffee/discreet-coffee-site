@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
+import { links } from '../data/site';
+import rancilio from '../assets/machines/rancilio.jpg';
+// Only machines somebody has really fitted it to: a photo and what is where. Never a promise that a model will work.
+---
+<Base
+  title="Discreet in other machines: a Rancilio"
+  description="Discreet was developed on a Gaggia Classic Pro, but it isn't tied to one machine. Here it is inside a Rancilio, with the main parts marked on the photo."
+>
+  <PageHead
+    title="In other machines"
+    lede="Discreet was developed on a Gaggia Classic Pro, but it isn't tied to one machine. Here it is in a Rancilio."
+  />
+
+  <div class="narrow">
+    <article class="prose">
+      <h2>Rancilio</h2>
+      <figure>
+        <Image class="faq-img" src={rancilio} alt="The inside of a Rancilio espresso machine from above, with three numbers: 1 is the Discreet board in a black case on the back left corner, 2 is the blue thermocouple wire that runs into the top of the brass boiler, and 3 is the pressure sensor on a hose at the back." widths={[480, 760, 1080]} sizes="(max-width: 800px) 100vw, 560px" loading="eager" />
+      </figure>
+      <ol style="margin-top:1rem">
+        <li><strong>The Discreet board</strong>, in a black case. It's the same version 1 board as in the Gaggia.</li>
+        <li><strong>The thermocouple.</strong> The blue wire goes into the top of the brass boiler.</li>
+        <li><strong>The pressure sensor</strong>, on the end of its own hose at the back.</li>
+      </ol>
+
+      <h2>What changes from machine to machine</h2>
+      <p>The board, the code and the pages on your phone are the same in any machine. Where the parts go, the hoses and fittings, and a few settings are what change. Measure your own machine before you order anything, and go through <a href="/set-up">Set it up</a> once it runs.</p>
+      <p>It needs a boiler, a heater it can switch, a pump it can drive through a dimmer, and somewhere to fit the sensors. A photo here means somebody has fitted it, not that there's a kit for that machine. <a href="/why-discreet">Fitting it to yours is your project</a>.</p>
+
+      <h2>Fitted it to something else?</h2>
+      <p>Show us on the <a href={links.discord} rel="noopener">Discord</a>. A photo of the inside helps the next person with the same machine.</p>
+    </article>
+
+    <div class="notice notice-red">
+      <strong>Mains voltage.</strong> With the lid off, mains connections are within reach and the boiler can be hot and under pressure. Always unplug the machine first.
+    </div>
+  </div>
+  <Next to={{ href: '/hardware', label: 'Parts list' }} />
+</Base>

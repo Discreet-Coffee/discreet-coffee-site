@@ -5,7 +5,7 @@ import { nav } from '../data/site';
 interface Props { to?: { href: string; label: string } }
 const { to } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
-const steps = (nav.find((n) => n.label === 'Build')?.children ?? []).filter((c) => c.href !== '/updates');
+const steps = (nav.find((n) => n.label === 'Build')?.children ?? []).filter((c) => !['/updates', '/other-machines'].includes(c.href));   // these two aren't steps
 const i = steps.findIndex((c) => c.href === path);
 const prev = to ? undefined : steps[i - 1];
 const next = to ?? steps[i + 1] ?? { href: '/user-guide', label: 'User guide' };
