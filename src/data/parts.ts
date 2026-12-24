@@ -80,7 +80,7 @@ export const partGroups: PartGroup[] = [
   {
     title: 'Power',
     parts: [
-      { name: 'LED driver, 240 V to 12 V', temp: true, qty: '1', priceUsd: 1.0, photo: ledDriver },
+      { name: 'LED driver, mains to 12 V', temp: true, qty: '1', priceUsd: 1.0, photo: ledDriver },
       { name: 'SY8205 buck converter', temp: true, detail: '12 V to 5 V', qty: '1', priceUsd: 2.47, photo: buck },
     ],
   },
