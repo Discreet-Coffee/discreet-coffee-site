@@ -6,6 +6,8 @@ import { links } from '../data/site';
 import { Image } from 'astro:assets';
 import pcbV2 from '../assets/pcb_v2_3d.png';
 import pcbV1 from '../assets/pcb.jpg';
+import pcbV1Back from '../assets/pcb_v1_back.jpg';
+import pcbV1Pins from '../assets/pcb_v1_back_pins.jpg';
 import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
 import diagram from '../../public/wiring-diagram.svg?raw';
 
@@ -30,6 +32,16 @@ const pcbTable = [
   ['12vIn and 5vOut headers', 'buck converter', '12 V in; 5 V out to the ESP32 VIN and every module'],
   ['Buzzer', '+ / −', 'GPIO 4 / GND'],
   ['10 µF capacitor', 'EN / GND', 'on the ESP32 reset pin (EN)'],
+];
+// Read off the photo of the back of the board, and checked against pins.h.
+const v1Wires = [
+  ['Relay VCC (+)', '<code>VIN</code> for a 5 V relay, <code>3V3</code> for a 3 V one', 'orange, on 3V3'],
+  ['Relay GND (−)', '<code>GND</code>', 'yellow'],
+  ['Relay IN', '<code>D27</code> (GPIO 27)', 'green'],
+  ['HX711 VCC (+)', '<code>3V3</code>', 'red'],
+  ['HX711 GND (−)', '<code>GND</code>', 'black'],
+  ['HX711 DT', '<code>RX2</code> (GPIO 16)', 'white'],
+  ['HX711 SCK', '<code>TX2</code> (GPIO 17)', 'brown'],
 ];
 const pcbTableV2 = [
   ['Load cell connection (HX711)', 'GND / DT / SCK / VCC', 'GND / GPIO 16 / GPIO 17 / 5 V'],
@@ -101,7 +113,7 @@ const pcbTableV2 = [
         </table>
       </div>
 
-      <h2>The pressure release relay</h2>
+      <h2 id="relay">The pressure release relay</h2>
       <p>At the end of a shot the relay cuts the power to the machine's own 3-way solenoid, so it vents the pressure straight away.</p>
       <ul>
         <li>The relay sits in the 3-way solenoid's power wire, using <strong>COM</strong> and <strong>NC</strong> (normally closed). NO stays empty. The brew switch itself is not touched.</li>
@@ -113,7 +125,7 @@ const pcbTableV2 = [
 
       <h2>Good to know</h2>
       <ul>
-        <li>The version 1 PCB has no connections for the load cell or the relay. See the <a href="/hardware">Hardware</a> page.</li>
+        <li>The version 1 PCB has no connections for the load cell or the relay, but <a href="#modify-version-1">you can add them</a>.</li>
         <li>GPIO 34 reads 0 to 3.3 V. Never give it more: use the 0 to 3.3 V pressure sensor only.</li>
         <li>Spare pin: 14. Avoid 0, 2, 5, 12 and 15, which affect start-up.</li>
       </ul>
@@ -136,7 +148,32 @@ const pcbTableV2 = [
             </tbody>
           </table>
         </div>
-        <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. To use them, wire the HX711 to GPIO 16 and 17 (VCC to 3.3 V) and the relay to GPIO 27 (VCC to 5 V) yourself.</p>
+        <h3 id="modify-version-1">Adding the relay and load cell to version 1</h3>
+        <p>Version 1 has <strong>no connections for the load cell or the pressure release relay</strong>. You can add both without buying a version 2 board. Unplug the machine, take the board out, and solder the wires to the ESP32's pins on the back.</p>
+        <figure>
+          <Image class="faq-img" src={pcbV1Back} alt="The back of a version 1 Discreet PCB. A ribbon of green, yellow and orange wires and a ribbon of white, black, brown and red wires are soldered to the ESP32's pins and held down with green tape." widths={[480, 866]} sizes="(max-width: 800px) 100vw, 560px" />
+          <figcaption>The back of a version 1 board with both added. The three-wire ribbon goes to the relay, the four-wire one to the load cell's HX711 board. The orange part is the capacitor between EN and GND, in the table above.</figcaption>
+        </figure>
+        <figure style="margin-bottom:1rem">
+          <Image class="faq-img" src={pcbV1Pins} alt="Close-up of the ESP32's two rows of pins from the back, with labels. In the top row, orange and red go to 3V3, yellow and black to GND, white to RX2 (16) and brown to TX2 (17). In the bottom row, green goes to D27, and VIN (5 V) is marked for a 5 V relay." widths={[480, 1150]} sizes="(max-width: 800px) 100vw, 560px" />
+          <figcaption>The same pins close up, with the ESP32's USB end on the left. The green wire runs under the others to D27.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>From</th><th>Solder to</th><th>In the photo</th></tr></thead>
+            <tbody>
+              {v1Wires.map(([a, b, c]) => <tr><td>{a}</td><td set:html={b} /><td>{c}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Check what your relay is marked before you power it.</strong> 05VDC, the one in the <a href="/hardware">parts list</a>, takes its VCC from <code>VIN</code>, which is 5 V. 03VDC takes <code>3V3</code>, as in the photo, but a relay on that pin can make the ESP32 restart when it clicks.</li>
+          <li>The pin names aren't printed on the back, so count from the ESP32's USB end. In the row nearest the edge of the board, <code>3V3</code> is 1st, <code>GND</code> 2nd, <code>RX2</code> 6th and <code>TX2</code> 7th. In the other row, <code>VIN</code> is 1st and <code>D27</code> is 6th.</li>
+          <li>The wire colours don't matter. These were the wires to hand, so follow the pins.</li>
+          <li>The four load cell wires go to the HX711 board, not to the load cell itself.</li>
+          <li>For the relay's mains side, see <a href="#relay">The pressure release relay</a>.</li>
+          <li>When it's all back together, switch on <strong>3-way valve relay fitted</strong> (Settings, Advanced) and <a href="/user-guide#weight">calibrate the load cell</a>.</li>
+        </ul>
         <h3>Version 2</h3>
         <p class="muted">Read from the version 2 circuit drawing. Everything from version 1 stays on the same pins.</p>
         <figure>
