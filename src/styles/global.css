@@ -137,6 +137,12 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--chip); padd
 figure { margin: 0; }
 figcaption { font-size: 0.9rem; color: var(--dim); margin-top: 0.6rem; }
 
+/* The film at the top of the home page */
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.film figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin-top: 0.8rem; }
+.film figcaption span { flex: 1 1 16rem; }
+.film .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; padding: 0.6rem 1.1rem; }
+
 /* Tables */
 .table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }

@@ -1,11 +1,13 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site, links } from '../data/site';
 import { costs } from '../data/parts';
-import brew from '../assets/brew.png';
+import filmStart from '../assets/film_poster.jpg';
 import phone from '../assets/phone_brew.png';
 import dark from '../assets/brew_dark.png';
+
+const poster = await getImage({ src: filmStart, width: 1280, format: 'webp' });
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -43,9 +45,15 @@ const jsonLd = {
         </div>
         <p class="muted small" style="margin-top:1rem">New: <a href="/whats-new">Discreet 2.4.0 and touchscreen 1.5.0</a></p>
       </div>
-      <figure>
-        <Image src={brew} alt="The Discreet brew screen near the end of a shot: pressure gauge at 8.8 bar, brew weight 33.8 g of a 36 g target, temperature 90.3 °C, and a live graph of pressure, weight and temperature." widths={[640, 1024, 1400]} sizes="(min-width: 960px) 640px, 100vw" class="shot" loading="eager" />
-        <figcaption>The end of a Classic shot: 8 seconds of pre-infusion at 3 bar, then 9 bar until the weight stop at 36 g. Pictured with a simulated shot.</figcaption>
+      <figure class="film">
+        <video id="film" class="shot" width="1920" height="1080" poster={poster.src} muted loop playsinline controls preload="none" aria-label="A 50 second film of Discreet: the touchscreen on the machine, a shot with its temperature, pressure and weight, the pressure profiles, the phone page, dark mode, what is new in 2.4.0, and the photo frame.">
+          <source src="/video/discreet-2.4.0-phone.mp4" type="video/mp4" media="(max-width: 700px)" />
+          <source src="/video/discreet-2.4.0.mp4" type="video/mp4" />
+        </video>
+        <figcaption>
+          <span>Discreet 2.4.0 in 50 seconds. The machine is a drawing, the screens are the real thing.</span>
+          <button class="btn" id="film-music" type="button" hidden>Play with music</button>
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -105,3 +113,25 @@ const jsonLd = {
     </div>
   </section>
 </Base>
+
+<script>
+  // The film at the top plays silently while it's on the screen (browsers only allow sound after a tap). The button starts it again with its music.
+  const film = document.querySelector<HTMLVideoElement>('#film'), music = document.querySelector<HTMLButtonElement>('#film-music');
+  if (film && music) {
+    music.hidden = false;
+    music.addEventListener('click', () => {
+      film.muted = !film.muted;
+      if (!film.muted) { film.currentTime = 0; film.play(); }
+    });
+    film.addEventListener('volumechange', () => { film.loop = film.muted; music.textContent = film.muted ? 'Play with music' : 'Music off'; });
+
+    // Not by itself for anyone who asked their device for less motion, or to save data
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    let mine = true; // stopped by the page, not by the visitor
+    if (!saving && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([e]) => {
+      if (!film.muted) return;
+      if (e.isIntersecting && mine) { mine = false; film.play().catch(() => {}); }
+      else if (!e.isIntersecting && !film.paused) { mine = true; film.pause(); }
+    }, { threshold: 0.3 }).observe(film);
+  }
+</script>
