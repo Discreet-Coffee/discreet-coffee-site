@@ -121,8 +121,7 @@ The order changed on 25 December, after walking through every page as three firs
 Everything that could be done without Skorch is done (25 December 2026, 21:20: 1,216 tests, none failing). The rest needs something from him:
 
 - **A real ESP32 on the Install page.** It has only met a pretend one. So has the SD card button: a pretend card.
-- **A page about PID.** It needs real readings: ten minutes at 90 °C with two shots in between. On purpose not made with the pretend boiler: it settles within half a degree, and his
-  install test of 23 December swung a few degrees either way for some minutes, so it would flatter the machine.
+- **A page about PID.** It needs real readings: ten minutes at 90 °C with two shots in between. The pretend boiler is a simple one, so it can't show how steady a real one is.
 - **People.** Photos and words of others who have built one, how long it took them, and a line about who makes it.
 - **The version 2 board**: a date instead of "a few weeks". Whether the site may say how many people are on the Discord.
 - **Cloudflare**: "how everybody did today" for Today's bag (free, but it needs a database made in his account).

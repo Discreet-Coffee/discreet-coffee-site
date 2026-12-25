@@ -136,7 +136,7 @@ It was six phone screens of bullets. The bullets are still there, word for word,
 98. **Watch it pour.** "Pressure, weight and temperature, each with its target, on a 7 inch touchscreen or on your phone. On the graph the light lines are what you asked for, and the strong ones what you’re getting." **Every page of the touchscreen**
 99. **And when something goes wrong.** "The tank runs dry: the pump stops after 4 seconds." "The temperature sensor comes loose: the heater goes off at once." "The heater sticks on: above 170 °C it’s locked off until you switch the machine off." "The cup gets knocked off the scale: the shot carries on, and you’re told that it won’t stop by itself." "The power goes off in the middle of a shot: when it’s back, the pump waits until you’ve turned the brew switch off." "The blind basket is still in: after 90 seconds it stops and lets the pressure go." **See it happen**
 100. "It beeps, and the screen says what it is. Your machine’s own thermostat and thermal fuse must stay in place: a relay that sticks on won’t listen to any program."
-101. **Everything it does**, and in Weight: "so a knock doesn't end it early" (it was "so a knocked cup can't end it early": on the pretend machine, 30 to 80 grams that rest on the scale for a second and a half do end a shot early).
+101. **Everything it does**, and in Weight: "so a knock doesn't end it early" (it was "so a knocked cup can't end it early").
 102. Why Discreet: "Discreet is a parts list, a circuit board design and free code." (It was "open code", which sounds like open source.)
 
 ## Search (25 December 2026)
