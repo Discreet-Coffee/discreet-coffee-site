@@ -49,8 +49,8 @@ The order changed on 25 December, after walking through every page as three firs
 | 3 | **Install from our own page**: flash the ESP32 and the touchscreen, and write the SD card, with one button each (`/install`, `/screen-install`); the bench test page listens to the machine | live 25 Dec |
 | 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link (`/draw-a-profile`) | live 25 Dec |
 | 5 | **Today's bag** (`/todays-bag`): a daily dial-in game with a result to share | live 25 Dec |
-| 6 | next: the guides use the live machine: practise the install test, flushing, low water. Hear the beeps, type in a code. Ticks that stay | |
-| 7 | Home page round the big idea; search and AI answers, speed, security, access, what builders see afterwards | |
+| 6 | The guides use the live machine: `/pull-a-shot?practise=install`, `flush`, `water`, `steam`; `?break=tank` and so on from the codes page. A button for every code, and the beeps to hear | live 25 Dec |
+| 7 | next: home page round the big idea; search and AI answers, speed, security, access, what builders see afterwards | |
 
 ## Done, and how it is built
 
@@ -71,6 +71,10 @@ The order changed on 25 December, after walking through every page as three firs
 - **Today's bag**: `src/scripts/bag/` (`bag.js` makes the day's bag from its number, 1 = 25 December 2026: never change its lists or numbers, or everybody's bag of the day changes;
   `pull.js` one shot; `page.ts` the game). A test wins every bag of the next 400 days. An idea that needs his Cloudflare login: how everybody did today, kept in a free database.
 - `src/components/MachinePicture.astro` and `src/scripts/sim/picture.js`: the machine's drawing, used by the simulator and the game.
+
+- **Practising**: `src/scripts/sim/practise.js`. The new install test runs from start to end on the pretend machine.
+- A page whose own script doesn't arrive loads itself again once (Base.astro): for a few seconds after a push, a new page can be there before its files are. So wait 20 seconds
+  after a push before testing the live site.
 
 ## His answers and decisions
 

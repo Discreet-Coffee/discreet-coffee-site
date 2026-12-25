@@ -1,0 +1,19 @@
+---
+// The codes, one card each: easier with one hand on a phone than a table. See: which accident on "Pull a shot" shows it happening.
+interface Code { code: string; what: string; does: string; fix: string }
+interface Props { list: Code[]; see?: Record<string, string> }
+const { list, see = {} } = Astro.props;
+---
+<div class="codes">
+  {list.map((e) => (
+    <article class:list={['code-card', { old: /No longer used/.test(e.does) }]} id={e.code.toLowerCase()}>
+      <h3><b>{e.code}</b> {e.what}</h3>
+      <p class="does">{e.does}</p>
+      <p>{e.fix}</p>
+      {see[e.code] && <p class="see"><a href={`/pull-a-shot?break=${see[e.code]}`}>See it happen</a></p>}
+    </article>
+  ))}
+</div>
+<style is:global>
+  .codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); gap: 0.9rem; margin: 0 0 1.4rem; } .code-card { background: #f6f8fa; border-radius: var(--radius-sm); padding: 1.1rem 1.25rem; box-shadow: inset 0 0 0 1px var(--rule); min-width: 0; } .code-card h3 { font-size: 1.13rem; margin: 0 0 0.4em; display: flex; flex-wrap: wrap; gap: 0 0.7rem; align-items: baseline; overflow-wrap: anywhere; } .code-card h3 b { font-size: 1.35rem; font-weight: 800; } .code-card p { margin: 0 0 0.5em; } .code-card p:last-child { margin: 0; } .code-card .does { color: var(--dim); font-size: 0.97rem; } .code-card .see { font-weight: 600; } .code-card:target, .code-card.found { background: #fff; box-shadow: 0 0 0 3px var(--blue); }
+</style>

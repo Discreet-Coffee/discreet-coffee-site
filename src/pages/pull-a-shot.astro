@@ -49,6 +49,7 @@ const BREAKS = [
   import { chart, card } from '../scripts/sim/chart.js';
   import { play } from '../scripts/sim/breaks.js';
   import { read, write, say, machineFor } from '../scripts/build';
+  import { practise, PLANS } from '../scripts/sim/practise.js';
   import bare from '../assets/sim/bare.webp';
   import { fromCode, tidy, toCode, inWords } from '../scripts/profile/model.js';
   const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root), $ = (s: string, p: ParentNode = document) => p.querySelector<HTMLElement>(s)!;
@@ -69,7 +70,11 @@ const BREAKS = [
     const img = $('.sim-machine img', root) as HTMLImageElement, whole = img.src; stage.setup = machineFor(mine); if (!mine.screen) { root.dataset.bare = '1'; img.src = bare.src; stage.show('phone'); }
     $('span', note).textContent = `Your plan: ${say(mine)}.${mine.weight && mine.how === 'ble' ? ' The scale under the glass stands in for your Bluetooth one.' : ''}`; ($('a', note) as HTMLAnchorElement).href = '/plan#' + write(mine); note.hidden = false;
     const all = () => { stage.setup = null; delete root.dataset.bare; img.src = whole; note.hidden = true; history.replaceState(history.state, '', location.pathname + location.hash); }; root.addEventListener('fullmachine', all); $('button', note).addEventListener('click', () => { all(); if (!matchMedia('(max-width: 759px)').matches) stage.show('screen'); if (stage.machine) stage.fresh(); });
-  } if (want.has('grind')) stage.grind(Math.max(1, Math.min(30, +want.get('grind')! || 14)));
+  }
+  // sent here by a guide to practise something, or by the list of codes to see one happen
+  const lesson = (PLANS as any)[want.get('practise') || '']; if (lesson) { $('span', note).textContent = `Practising ${lesson.title}.`; const a = $('a', note) as HTMLAnchorElement; a.href = lesson.guide; a.textContent = lesson.back; $('button', note).textContent = 'Just pull a shot'; note.hidden = false; const leave = () => { note.hidden = true; stage.setup = null; stage.hooks = []; stage.telling = false; }; $('button', note).addEventListener('click', () => { leave(); if (stage.machine) stage.fresh(); }); stage.e.start.addEventListener('click', (e: Event) => { e.stopImmediatePropagation(); practise(stage, want.get('practise')!, leave); }, { once: true, capture: true }); stage.e.start.textContent = 'Start practising'; stage.say(`Switch it on, and it takes you through ${lesson.title}, step by step.`); }
+  const accident = want.get('break') && document.querySelector<HTMLElement>(`[data-break="${CSS.escape(want.get('break')!)}"]`); if (accident) { $('#break').scrollIntoView({ block: 'start' }); accident.click(); }
+  if (want.has('grind')) stage.grind(Math.max(1, Math.min(30, +want.get('grind')! || 14)));
 </script>
 
 <style is:global>

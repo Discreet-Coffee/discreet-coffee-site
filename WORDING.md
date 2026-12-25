@@ -82,3 +82,12 @@ So that Skorch can say "change 14". Newest stage last. Words that were already o
 64. At the end: **Share it**, **Compare on the Discord**, Played, Dialled in, In a row, Best, "The next bag comes in 8 hours and 24 minutes." **Practise on another bag** ("No points for this one, only practice.")
 65. What it shares: "Today’s bag, no. 1: Long Compass", the squares, "3 of 5, 29.6 seconds" or "the bag won. Nearest: 26.0 seconds"
 66. **Why this is worth five minutes.** "Every new bag of beans needs its own grind. Too coarse and the water runs through. Too fine and it struggles. This is that hunt, without wasting any coffee: one thing to change, and the time to tell you which way." and "The bags are pretend too: their names, their pictures and how they pour are made up by the day’s number. On a real machine you’d taste it as well, and trust that more than the clock."
+
+## The guides, tried out (25 December 2026)
+
+67. Beeps and codes: **What does the screen say?** with a button for every code, **Hear it** by the three signals, **See it happen** by seven of the codes. (The words of the codes themselves are as they were.)
+68. First boot: "Never seen it run? Practise it first, on a pretend machine in your browser. It’s the same test, in the same firmware, and nothing can go wrong."
+69. User guide: "Try the low water warning on a pretend machine in your browser." "Try it …" (steam) "Try a flush …" "Draw one in your browser, see the shot it makes, and save it for your machine."
+70. Read your shot: "Want to feel how much one notch does? Pull a few shots on a pretend machine, or try today’s bag: a new coffee every day, and five shots to get it right."
+71. While you practise the install test: "A new machine: cold, full of water, with a blind basket locked in. Open Settings, then Advanced, then NEW INSTALL, and tap START." (**Start it for me**) "Now turn the brew switch on, within 10 seconds, and leave it on." "Holding 5 bar. At each one the pump rests for 2 seconds, and the pressure has to stay put." "It lets the pressure go. On a real one, listen for the click." "The pressure is done. Turn the brew switch off." "Heating to 60 °C. Speeded up here: on a real machine it takes a few minutes. Stay with it." "All tests passed. On your own machine, take the blind basket out now, then tap SWITCH TO CLASSIC."
+72. While you practise a flush, the low water warning and steam: two to four sentences each (`src/scripts/sim/practise.js`). **Start practising**, **Just pull a shot**, "Practising the new install test."

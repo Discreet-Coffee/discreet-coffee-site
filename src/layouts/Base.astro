@@ -32,7 +32,8 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* js: there are scripts. And if one of the page's own doesn't arrive (for a few seconds after a new version goes live that can happen), load the page again, once */}
+    <script is:inline>document.documentElement.classList.add('js');addEventListener('error',function(e){var t=e.target;if(t&&/^(SCRIPT|LINK)$/.test(t.tagName)&&/_astro/.test(t.src||t.href||'')){try{var k='again'+location.pathname;if(Date.now()-(+sessionStorage.getItem(k)||0)<6e4)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},1500)}catch(x){}}},true);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

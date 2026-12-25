@@ -4,6 +4,8 @@ import PageHead from '../components/PageHead.astro';
 import Beeps from '../components/Beeps.astro';
 import { errors, headsUps, waiting } from '../data/beeps';
 import { links } from '../data/site';
+import CodeList from '../components/CodeList.astro';
+const SEE = { E1: 'tank', E2: 'pressure', E3: 'sensor', E6: 'heat', E8: 'blind', H3: 'cup', H9: 'power' };
 ---
 <Base
   title="Beeps and error codes"
@@ -15,20 +17,25 @@ import { links } from '../data/site';
   />
 
   <section class="wrap">
+    <div class="code-find">
+      <h2 class="h3" id="find">What does the screen say?</h2>
+      <div class="code-keys" role="group" aria-labelledby="find">{errors.map((e) => <a href={`#${e.code.toLowerCase()}`}>{e.code}</a>)}<span></span>{headsUps.map((e) => <a href={`#${e.code.toLowerCase()}`}>{e.code}</a>)}</div>
+      <div class="code-found" aria-live="polite" hidden></div>
+    </div>
     <div class="grid grid-3">
       <div class="card">
         <span class="tag tag-red">Error</span>
-        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="LL" /> &nbsp;2 long</h2>
+        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="LL" /> &nbsp;2 long <button class="hear" type="button" data-hear="LL" aria-label="Hear 2 long">Hear it</button></h2>
         <p class="muted">Something is wrong. The screen keeps showing it, with its code, while the problem is there.</p>
       </div>
       <div class="card">
         <span class="tag tag-amber">Look at the screen</span>
-        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="SS" /> &nbsp;2 short</h2>
+        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="SS" /> &nbsp;2 short <button class="hear" type="button" data-hear="SS" aria-label="Hear 2 short">Hear it</button></h2>
         <p class="muted">It needs you: a heads-up, a question before the pump starts, or the next step of a test.</p>
       </div>
       <div class="card">
         <span class="tag tag-green">Good news</span>
-        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="S" /> &nbsp;1 short</h2>
+        <h2 class="h3" style="margin-top:0.7rem"><Beeps pattern="S" /> &nbsp;1 short <button class="hear" type="button" data-hear="S" aria-label="Hear 1 short">Hear it</button></h2>
         <p class="muted">Just so you know: Wi-Fi connected, scale connected, steam ready, a test passed. A normal start-up is 1 short beep.</p>
       </div>
     </div>
@@ -37,47 +44,21 @@ import { links } from '../data/site';
   <section class="section-tight wrap">
     <article class="prose">
       <h2 id="errors" style="margin-top:0">Errors: 2 long beeps</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
-          <tbody>
-            {errors.map((e) => (
-              <tr id={e.code.toLowerCase()}>
-                <td class="code">{e.code}</td>
-                <td><strong>{e.what}</strong><br /><span class="muted">{e.does}</span></td>
-                <td>{e.fix}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CodeList list={errors} see={SEE} />
 
       <h2 id="heads-ups">Heads-ups: 2 short beeps</h2>
       <p>The machine carries on.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
-          <tbody>
-            {headsUps.map((h) => (
-              <tr id={h.code.toLowerCase()}>
-                <td class="code">{h.code}</td>
-                <td><strong>{h.what}</strong><br /><span class="muted">{h.does}</span></td>
-                <td>{h.fix}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <CodeList list={headsUps} see={SEE} />
 
       <h2 id="waiting">Waiting for you: 2 short beeps</h2>
       <div class="table-wrap">
-        <table>
+        <table class="stack">
           <thead><tr><th>What</th><th>What to do</th></tr></thead>
           <tbody>
             {waiting.map((w) => (
               <tr>
                 <td><strong>{w.what}</strong></td>
-                <td>{w.when}</td>
+                <td data-label="What to do">{w.when}</td>
               </tr>
             ))}
           </tbody>
@@ -94,3 +75,16 @@ import { links } from '../data/site';
     </article>
   </section>
 </Base>
+<script>
+  import { Sound } from '../scripts/sim/sound.js';
+  // hear the three signals: the machine's own lengths (kBeepLongMs, kBeepShortMs and kBeepGapMs in its config.h)
+  let sound: any = null; const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  document.querySelectorAll<HTMLButtonElement>('[data-hear]').forEach((b) => b.addEventListener('click', async () => { sound ??= new Sound(); sound.start(); sound.set(true); await wait(120); for (const c of b.dataset.hear!) { sound.beep(true); await wait(c === 'L' ? 700 : 150); sound.beep(false); await wait(200); } }));
+  // tap a code: its card comes up here, with no scrolling
+  const found = document.querySelector<HTMLElement>('.code-found')!, keys = [...document.querySelectorAll<HTMLAnchorElement>('.code-keys a')]; const show = (code: string) => { const card = document.getElementById(code); if (!card?.classList.contains('code-card')) return false; const c = card.cloneNode(true) as HTMLElement; c.removeAttribute('id'); c.classList.add('found'); found.replaceChildren(c); found.hidden = false; keys.forEach((k) => k.toggleAttribute('aria-current', k.hash === '#' + code)); return true; };
+  keys.forEach((k) => k.addEventListener('click', (e) => { if (show(k.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', k.hash); } }));
+</script>
+<style is:global>
+  .code-find { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.3rem 1.4rem 1.4rem; margin-bottom: 1.1rem; } .code-find h2 { margin: 0 0 0.8rem; font-size: 1.3rem; } .code-keys { display: flex; flex-wrap: wrap; gap: 0.45rem; } .code-keys span { flex-basis: 100%; height: 0; } .code-keys a { min-width: 3.1rem; text-align: center; padding: 0.5rem 0.5rem; border-radius: 11px; background: #39424b; color: #fff; text-decoration: none; font-weight: 700; font-variant-numeric: tabular-nums; } .code-keys a:hover { background: #4a545e; color: #fff; } .code-keys a[aria-current] { background: var(--blue); } .code-find :focus-visible { outline: 3px solid #fff; outline-offset: 2px; } .code-found { margin-top: 1rem; } .code-found .code-card { color: var(--ink); box-shadow: none; }
+  .hear { font: 600 0.85rem/1 var(--font); border: 0; border-radius: 99px; padding: 0.45rem 0.8rem; background: var(--chip); color: var(--ink); cursor: pointer; margin-left: 0.5rem; vertical-align: 0.1em; } .hear:hover { background: #d6dade; } .hear:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+</style>

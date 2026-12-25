@@ -76,6 +76,7 @@ const toc = [
 
       <h2 id="profiles">Profiles</h2>
       <p>A profile is a saved recipe: a list of steps for the pump to follow, with its own temperature and stop weight.</p>
+      <p><a href="/draw-a-profile">Draw one in your browser</a>, see the shot it makes, and save it for your machine.</p>
       <Image src={profiles} alt="The Profiles page, with the saved profiles listed and a graph of the selected one." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
       <h3 class="after-img">Use one</h3>
       <p>Open <strong>Profiles</strong> and tap a name to see its graph, then tap <strong>USE THIS</strong>. Every shot follows it until you pick another. The machine remembers your choice when it's switched off. <strong>Classic</strong> and <strong>Maintenance</strong> are always in the list.</p>
@@ -109,6 +110,7 @@ const toc = [
 
       <h2 id="tank">Water tank</h2>
       <p>There is no sensor in the tank. Discreet counts the water the pump uses, in shots and flushes, and warns you before a shot when little is left: about 0.3 litres, or 3 shots with a flush each. It's an estimate, so still look at the tank now and then.</p>
+      <p><a href="/pull-a-shot?practise=water">Try the low water warning</a> on a pretend machine in your browser.</p>
       <Image src={tank} alt="The low water question: Cancel shot, Continue with shot, and below them how much is really left: a third, a half or two thirds." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
       <ul>
         <li><strong>Filled it?</strong> Tap <strong>TANK REFILLED</strong> on the Brew page, and confirm. That means full, to the MAX line.</li>
@@ -121,11 +123,13 @@ const toc = [
 
       <h2 id="steam">Steam</h2>
       <p>Tap <strong>STEAM</strong> and the boiler climbs to the steam temperature. You hear 1 short beep when it's ready. Tap <strong>BREW</strong> when you've finished. The boiler is far too hot for coffee at that point, so run some water through and let it cool before the next shot.</p>
+      <p><a href="/pull-a-shot?practise=steam">Try it</a> on a pretend machine in your browser.</p>
       <p>Saving settings while steaming puts the machine back in brew mode.</p>
 
       <h2 id="clean">Flushing and cleaning</h2>
       <Image src={flush} alt="Flush mode on, filling the screen: turn the brew switch on to flush the group head, with a large Stop flush mode button." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
       <p class="after-img">Tap <strong>FLUSH</strong>, wait until it says <strong>FLUSH MODE ON</strong>, then turn the brew switch on. The switch now simply runs the pump. There's no profile, no weighing and no 90 second limit, so stay with it. Tap <strong>STOP FLUSH MODE</strong> when you're done.</p>
+      <p><a href="/pull-a-shot?practise=flush">Try a flush</a> on a pretend machine in your browser.</p>
       <p>It's handy for rinsing the group, warming a cup, and backflushing with a blind basket if your machine has a 3-way valve. For backflushing and descaling, follow the instructions for your own machine and cleaning product. Discreet has no automatic descale program.</p>
 
       <h2 id="settings">Settings</h2>

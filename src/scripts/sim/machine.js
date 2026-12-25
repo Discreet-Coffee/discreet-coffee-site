@@ -11,12 +11,12 @@ const text = new TextEncoder();
 export const fetchMachine = program(sim.machine);        // (the program itself, before it is needed)
 
 export class Machine {
-  /** Switches one on. card: the files on its SD card, by name (else a machine that is set up and ready); boiler in °C; tank in grams; world: what the person did, "grind=0.19&basket=coffee" */
-  static async on({ settings = {}, card = null, profiles = {}, boiler = 86, tank = 2100, world = '', settle = 0 } = {}) {
+  /** Switches one on. card: the files on its SD card, by name (else a machine that is set up and ready; files: a few more on that); boiler in °C; tank in grams; world: what the person did, "grind=0.19&basket=coffee" */
+  static async on({ settings = {}, card = null, files: extra = {}, profiles = {}, boiler = 86, tank = 2100, world = '', settle = 0 } = {}) {
     const make = await fetchMachine(), self = new Machine();
     self.m = await make({ print: () => {}, printErr: () => {} });
     const fs = self.m.FS; fs.mkdir('/card'); fs.mkdir('/card/profiles');
-    const files = card ?? { 'config.json': JSON.stringify({ ...SETTINGS, ...settings }), ...Object.fromEntries(Object.entries({ ...sim.profiles, ...profiles }).map(([f, p]) => ['profiles/' + f, JSON.stringify(p)])) };
+    const files = card ?? { 'config.json': JSON.stringify({ ...SETTINGS, ...settings }), ...Object.fromEntries(Object.entries({ ...sim.profiles, ...profiles }).map(([f, p]) => ['profiles/' + f, JSON.stringify(p)])), ...extra };
     for (const [f, t] of Object.entries(files)) fs.writeFile('/card/' + f, t);
     if (world) self.set(world); self.m._vm_boot(boiler, tank, 1000); self.shot = null; self.shots = []; self.hear = () => {}; self.wasSounding = 0; if (settle) self.run(settle); return self;
   }
