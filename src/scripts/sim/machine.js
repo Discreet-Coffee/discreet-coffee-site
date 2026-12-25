@@ -1,19 +1,20 @@
 // The pretend machine: Discreet's real firmware (public/sim, built by simulator/build.sh), its SD card, the time that passes, and a record of
 // every shot. It knows nothing about the page. What the firmware is asked goes through ask(), as over Wi-Fi.
 import sim from '../../data/sim.json';
+import { program } from './program.js';
 
 export const FIRMWARE = sim.firmware, TOUCHSCREEN = sim.touchscreen;
 // a machine that is set up: the relay and a load cell fitted, on the home Wi-Fi, on Classic. Everything else is what a new one starts with
 const SETTINGS = { wifiSsid: 'Home', wifiPassword: 'homepass1', pidKp: 75, pidKi: 3, pidKd: 40, brewTempC: 90, tempOffsetC: 8, steamTempC: 135, targetWeightG: 36, weightOffsetG: 2, pidOnly: false, loadCellFactor: -642.9802, valveRelay: true, profile: 'Classic' };
 const [TIME, SWITCH, POWER, BAR, GRAMS, BOILER, HEATER, RELAY, TANK, BUZZER, ERROR, OWN_WIFI] = Array.from({ length: 12 }, (_, i) => i);
-const text = new TextEncoder(); let program = null;
-export const fetchMachine = () => (program ??= import(/* @vite-ignore */ sim.machine));        // (the file itself, before it is needed)
+const text = new TextEncoder();
+export const fetchMachine = program(sim.machine);        // (the program itself, before it is needed)
 
 export class Machine {
   /** Switches one on. card: the files on its SD card, by name (else a machine that is set up and ready); boiler in °C; tank in grams; world: what the person did, "grind=0.19&basket=coffee" */
   static async on({ settings = {}, card = null, profiles = {}, boiler = 86, tank = 2100, world = '', settle = 0 } = {}) {
-    const { default: make } = await fetchMachine(), self = new Machine(); const dir = sim.machine.slice(0, sim.machine.lastIndexOf('/') + 1);
-    self.m = await make({ locateFile: (f) => dir + f, print: () => {}, printErr: () => {} });
+    const make = await fetchMachine(), self = new Machine();
+    self.m = await make({ print: () => {}, printErr: () => {} });
     const fs = self.m.FS; fs.mkdir('/card'); fs.mkdir('/card/profiles');
     const files = card ?? { 'config.json': JSON.stringify({ ...SETTINGS, ...settings }), ...Object.fromEntries(Object.entries({ ...sim.profiles, ...profiles }).map(([f, p]) => ['profiles/' + f, JSON.stringify(p)])) };
     for (const [f, t] of Object.entries(files)) fs.writeFile('/card/' + f, t);

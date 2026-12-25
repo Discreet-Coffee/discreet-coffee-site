@@ -1,13 +1,14 @@
 // The touchscreen: its real program (public/sim), drawn on a canvas of 1024 x 600 and touched like the real one.
 import sim from '../../data/sim.json';
-let program = null; export const fetchScreen = () => (program ??= import(/* @vite-ignore */ sim.screen));
+import { program } from './program.js';
+export const fetchScreen = program(sim.screen);
 
 export class Screen {
   /** ask(method, path, body) reaches the machine, or answers { code: 0 } while it is off */
   static async on(canvas, ask, { ownWifi = () => 0, memory = {} } = {}) { const s = new Screen(); Object.assign(s, { canvas, ask, ownWifi, memory: { wifiSsid: 'Home', wifiPass: 'homepass1', ...memory }, pen: canvas.getContext('2d', { alpha: false }) }); await s.#start(); return s; }
   async #start() {
-    const { default: make } = await fetchScreen(), dir = sim.screen.slice(0, sim.screen.lastIndexOf('/') + 1); this.off = false;
-    const m = await make({ locateFile: (f) => dir + f, print: () => {}, ask: (...a) => this.ask(...a), ownWifi: () => this.ownWifi(), keep: (k, v) => { this.memory[k] = v; }, restart: () => { this.off = true; } });
+    const make = await fetchScreen(); this.off = false;
+    const m = await make({ print: () => {}, ask: (...a) => this.ask(...a), ownWifi: () => this.ownWifi(), keep: (k, v) => { this.memory[k] = v; }, restart: () => { this.off = true; } });
     for (const [k, v] of Object.entries(this.memory)) m.ccall('scr_preference', null, ['string', 'string'], [k, String(v)]); m._scr_boot(); this.m = m; this.picture = null;
   }
   /** Lets time pass and draws what changed. True if it did */
