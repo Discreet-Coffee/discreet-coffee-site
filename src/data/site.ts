@@ -39,7 +39,7 @@ export const links = {
 
 // Shown in a banner at the top of the Install page. Set to '' to hide it.
 export const status =
-  'Version 2.4.0 is safer than 2.2.1, so please update. It is new: what hasn’t been tried on a real machine yet is listed in the release notes. If you find a problem, tell us on the Discord.';
+  'Version 2.4.0 is safer than 2.2.1, so please update. If you find a problem, tell us on the Discord.';
 
 // The top menu. An item with children shows them in a drop-down (and on its own page).
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
