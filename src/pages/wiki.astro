@@ -15,6 +15,7 @@ import { groups } from '../data/guides';
   />
 
   <div class="wrap guides">
+    <button class="find-field" type="button" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg><span>A code, a part, a word…</span></button>
     {groups.map((g) => (
       <section>
         <h2 id={g.id}>{g.title}</h2>

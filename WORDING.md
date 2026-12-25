@@ -138,3 +138,9 @@ It was six phone screens of bullets. The bullets are still there, word for word,
 100. "It beeps, and the screen says what it is. Your machine’s own thermostat and thermal fuse must stay in place: a relay that sticks on won’t listen to any program."
 101. **Everything it does**, and in Weight: "so a knock doesn't end it early" (it was "so a knocked cup can't end it early": on the pretend machine, 30 to 80 grams that rest on the scale for a second and a half do end a shot early).
 102. Why Discreet: "Discreet is a parts list, a circuit board design and free code." (It was "open code", which sounds like open source.)
+
+## Search (25 December 2026)
+
+103. A magnifying glass in the header, "Search the guides". In the box: "A code, a part, a word…" "Try" E1, Wi-Fi, Load cell, OPV, Update, Weight offset, Steam, Blind basket. "8 answers", "The best 14 answers". "Nothing for “calibarte”. This is “calibrate”:" "Nothing has all of those words. The nearest:" "Nothing found. Try one word, or ask on the Discord."
+104. Page not found: "Search for “calibrate the scale”" (the words that were in the address).
+105. Among the answers: "Join the Discord. Build questions, the circuit board files, spare boards, new ideas and people who have done it before." and "The code on GitHub. The machine firmware and the touchscreen, every version and every release."

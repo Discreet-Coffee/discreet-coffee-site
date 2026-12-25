@@ -55,6 +55,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 9 | **Links that show what they are**: a shared profile (`/p/…`), shot (`/s/…`), pretend shot (`/x/…`) or plan (`/b/…`) gets its own words and its own picture in a chat (`src/edge/`, `functions/`) | live 25 Dec |
 | 10 | **The pictures work**: every picture of the touchscreen in the guides comes alive when it's tapped, on that very page; on a phone it fills the screen on its side. The touchscreen page is one big live screen | live 25 Dec |
 | 11 | **The features page**: ask for a shot (a shape and a weight, pulled by the real firmware), see it pour, what happens when something goes wrong, and the old list folded up | live 25 Dec |
+| 12 | **Search**: every heading, question and code of the site, from the magnifying glass in the header or the / key. Every question has its own address, to link to on the Discord | live 25 Dec |
 
 ## Done, and how it is built
 
@@ -94,6 +95,10 @@ The order changed on 25 December, after walking through every page as three firs
 - **Live pictures**: `src/components/LivePicture.astro` (a picture and its scene), `src/scripts/sim/scenes.js` (what somebody did to get there: press this, turn the switch on, wait),
   `src/scripts/sim/live.js` (plays the scene behind the picture in a fraction of a second, then shows it). Buttons are found by their words (`scr_find` in
   `simulator/screen/screen_web.cpp`), so a new version of the touchscreen that moves a button still works, and one that renames it fails the test (`node simulator/tests/scenes.mjs`).
+
+- **Search**: `scripts/find.mjs` reads the finished pages after every build, gives every heading and question an id, and writes `dist/find.json`; `src/scripts/find.ts` is the box. New pages are in
+  it by themselves. Words that mean the same: `SAME` in find.ts. What people type and what they should get: the table in `tests/find.spec.mjs`.
+- **The features page**: `src/components/AskForAShot.astro`, `src/scripts/ask.ts`; the shot that stands there at first is `src/data/asked.json` (`node simulator/art/asked.mjs` after a new firmware).
 
 ## His answers and decisions
 

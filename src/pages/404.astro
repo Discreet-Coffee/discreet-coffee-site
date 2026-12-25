@@ -5,5 +5,10 @@ import Base from '../layouts/Base.astro';
   <section class="page-head narrow">
     <h1>Page not found</h1>
     <p class="lede">That page doesn't exist. Try the <a href="/">home page</a> or <a href="/wiki">all the guides</a>. Or <a href="/pull-a-shot">pull a shot</a> while you’re here.</p>
+    <button class="find-field" type="button" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg><span>Search the guides</span></button>
   </section>
 </Base>
+<script>
+  // what was in the address may be what they were after
+  const b = document.querySelector<HTMLElement>('.find-field')!; try { const w = decodeURIComponent(location.pathname).replace(/\.html?$/, '').replace(/[^A-Za-z0-9]+/g, ' ').trim().slice(0, 40); if (w && w !== '404') { b.dataset.find = w; b.querySelector('span')!.textContent = `Search for “${w}”`; } } catch { /* leave it */ }
+</script>
