@@ -37,7 +37,7 @@ Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has deci
 - `src/scripts/sim/`: what drives it on a page (machine, screen, sound, stage). `src/components/Simulator.astro`: the thing itself, one on a page.
 - `src/components/LivePicture.astro`: use it for every picture of the touchscreen in a guide. Its `scene` is one of `src/scripts/sim/scenes.js`: the picture comes alive there when it's tapped.
 - `src/scripts/install/`, `src/components/Installer.astro`: flashing the ESP32 and the touchscreen, filling the SD card and listening to the machine, from the Install, Flash the
-  touchscreen and Bench test pages (Chrome and Edge). The files it writes are in `public/firmware/`. **At a release: change `versions` in site.ts, run `node scripts/get-firmware.mjs`
+  touchscreen and Bench test pages (Chrome and Edge). The files it writes are in `public/firmware/`. **At a release: change `versions` in site.ts, add it to `src/data/releases.ts` (the feed), run `node scripts/get-firmware.mjs`
   (it compares them with GitHub's fingerprints), build the simulator again, run the tests.** They write to a pretend ESP32 (`tests/fake-esp32.mjs`), byte for byte.
 - `src/pages/plan.astro`, `src/scripts/plan.ts`, `src/scripts/build.ts`: the planner. `src/scripts/board/`, `src/data/board.ts`: the 3D board.
 - `functions/{p,s,x,b}/`, `src/edge/`: links to a profile, a shot or a plan that show their own words and picture in a chat (Cloudflare Pages Functions, like the contact form).

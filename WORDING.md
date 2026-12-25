@@ -144,3 +144,9 @@ It was six phone screens of bullets. The bullets are still there, word for word,
 103. A magnifying glass in the header, "Search the guides". In the box: "A code, a part, a word…" "Try" E1, Wi-Fi, Load cell, OPV, Update, Weight offset, Steam, Blind basket. "8 answers", "The best 14 answers". "Nothing for “calibarte”. This is “calibrate”:" "Nothing has all of those words. The nearest:" "Nothing found. Try one word, or ask on the Discord."
 104. Page not found: "Search for “calibrate the scale”" (the words that were in the address).
 105. Among the answers: "Join the Discord. Build questions, the circuit board files, spare boards, new ideas and people who have done it before." and "The code on GitHub. The machine firmware and the touchscreen, every version and every release."
+
+## On paper, and new versions (25 December 2026)
+
+106. On a printed plan: "Steady temperature, pressure control, a scale built in and pressure release. 32 things to buy, about $99 before postage. This plan is at discreetcoffee.co.uk/b/pressure+scale+release". The wiring page now prints every part with its pins.
+107. What's new, **Hear about the next one**: "On GitHub, open the page of the machine and of the touchscreen, press Watch, then Custom, and tick Releases. It emails you when there’s a new version. The Discord hears first. Or put this feed in your feed reader." Install, Updates: "(How to hear about a new version.)"
+108. The feed's only entry so far: "Machine 2.4.0 and touchscreen 1.5.0. Safer than 2.2.1, so please update. New: a test for a newly built machine, predicted weight, a low water warning, and a touchscreen with four times the graphics memory. Update the machine, the files on its SD card and the touchscreen together, by USB."

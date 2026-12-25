@@ -293,7 +293,7 @@ table.parts th:nth-child(4) { width: 110px; }
 .after-steps { margin-top: 1.4rem; }
 .after-img { margin-top: 1rem; }
 .faq details p:last-child { margin-bottom: 0; }
-@media print { .site-header, .site-footer { display: none; } }
+@media print { .site-header, .site-footer, .toc, .skip, .find-field { display: none !important; } body { background: #fff; } .card, .prose, .notice { box-shadow: none !important; } }
 
 /* The way on, at the foot of a page (Next.astro) */
 .next { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: space-between; margin-top: 1.6rem; }

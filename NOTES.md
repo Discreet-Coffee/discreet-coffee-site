@@ -56,6 +56,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 10 | **The pictures work**: every picture of the touchscreen in the guides comes alive when it's tapped, on that very page; on a phone it fills the screen on its side. The touchscreen page is one big live screen | live 25 Dec |
 | 11 | **The features page**: ask for a shot (a shape and a weight, pulled by the real firmware), see it pour, what happens when something goes wrong, and the old list folded up | live 25 Dec |
 | 12 | **Search**: every heading, question and code of the site, from the magnifying glass in the header or the / key. Every question has its own address, to link to on the Discord | live 25 Dec |
+| 13 | The plan and the wiring on paper, a feed of new versions (`src/data/releases.ts`), and the 3D board no longer cut off at the edge | live 25 Dec |
 
 ## Done, and how it is built
 
