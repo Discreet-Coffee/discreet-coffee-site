@@ -77,7 +77,7 @@ export class Stage {
     else if (s.scaleSource === 'none' && this.state === 'extraction' && cup > 30) this.say(`About ${cup.toFixed(0)} grams in the glass. This build has no scale, so turn the brew switch off yourself.`);
     else if (s.maintenanceAsk || s.tank.ask) this.say('The pump is waiting. The machine has a question for you: answer it on the screen.');
     else switch (this.state) {
-      case 'idle': this.say(shot?.done ? 'The last drips are falling.' : s.temperatureC < s.targetTempC - 1.6 && s.temperatureC < 88 ? `Heating: ${s.temperatureC.toFixed(0)} °C of ${s.targetTempC}. A real one takes a few minutes from cold.` : `It’s at ${s.temperatureC.toFixed(0)} °C and ready. Turn the brew switch on.`); break;
+      case 'idle': this.say(shot?.done ? 'The last drips are falling.' : s.temperatureC < s.targetTempC - 1.6 && s.temperatureC < 88 ? `Heating: ${s.temperatureC.toFixed(0)} °C of ${s.targetTempC}.` : `It’s at ${s.temperatureC.toFixed(0)} °C and ready. Turn the brew switch on.`); break;
       case 'hold': this.say('The pump waits a second or two while the scale zeroes itself.'); break;
       case 'preinfusion': this.say(shot?.first ? `First drops, after ${shot.first.toFixed(0)} seconds.` : `The soak: ${s.live.preinfusionPressureBar} bar, so the water spreads through the dry coffee.`); break;
       case 'bloom': this.say('Bloom: the pump is off, and the water soaks in.'); break;

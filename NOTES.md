@@ -61,6 +61,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 15 | **Dial in your own bag** (`/dial-in`): from somebody's own shots, the next setting for their grinder. Any machine. `src/scripts/dial/` | live 25 Dec |
 | 16 | The seven profiles shown with the shot each makes; the same profile gives everybody the same shot; no page jumps any more when its scripts arrive | live 25 Dec |
 | 17 | **Brew by weight** (`/brew-by-weight`): which way to weigh, and what weight offset does, to slide (`src/components/LastDrips.astro`, `simulator/art/drips.mjs`) | live 25 Dec |
+| 18 | The dial-in helper on the home page, the codes on two sheets of paper, every page checked on tablets and wide screens | live 25 Dec |
 
 ## Done, and how it is built
 
@@ -114,3 +115,17 @@ The order changed on 25 December, after walking through every page as three firs
 - 25 Dec: yes to "Pull a shot" with an unchanged copy of the firmware ("carry on with everything, just only change website code").
 - Questions sent on 25 December and not answered yet: is the board still "a few weeks" away; may the site say how many people are on the
   Discord; are the guide prices still right. Until then: as they are, no number, yes.
+
+## What's left, and what it needs
+
+Everything that could be done without Skorch is done (25 December 2026, 21:20: 1,216 tests, none failing). The rest needs something from him:
+
+- **A real ESP32 on the Install page.** It has only met a pretend one. So has the SD card button: a pretend card.
+- **A page about PID.** It needs real readings: ten minutes at 90 °C with two shots in between. On purpose not made with the pretend boiler: it settles within half a degree, and his
+  install test of 23 December swung a few degrees either way for some minutes, so it would flatter the machine.
+- **People.** Photos and words of others who have built one, how long it took them, and a line about who makes it.
+- **The version 2 board**: a date instead of "a few weeks". Whether the site may say how many people are on the Discord.
+- **Cloudflare**: "how everybody did today" for Today's bag (free, but it needs a database made in his account).
+- **Google Search Console**: to see what people search for, and to send it the new pages.
+- **The privacy page**: a sentence about Cloudflare's visitor counter (no cookies). Legal text, so he decides.
+- For the firmware one day: a "load a profile file" button on the machine's own web page.
