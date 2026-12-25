@@ -9,6 +9,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
   <div class="wrap draw" id="draw">
     <header class="draw-head"><h1>Draw a pressure profile</h1><p class="lede">Drag the dots. As you go, the real firmware pulls the shot on a pretend machine, and you see what ends up in the glass.</p></header>
     <p class="draw-sent" hidden></p>
+    <p class="draw-coffee" hidden><span></span> <button class="as-link" type="button">Use the usual one</button></p>
     <div class="draw-starts" data-may-scroll role="group" aria-label="Start from"><span>Start from</span>{STARTS.map((p, i) => <button type="button" data-start={i}>{p.name}</button>)}</div>
     <div class="draw-board">
       <div class="pad"></div>
@@ -48,14 +49,14 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
     <section class="prose" aria-labelledby="real">
       <h2 id="real">What is real, and what isn’t</h2>
       <p>The firmware is: the same code as in the machine checks your profile, drives the pump and stops the shot. The boiler, the pump and the coffee are a small model that follows shots logged on the developer’s machine. It shows you how a profile behaves. It can’t taste it.</p>
-      <p>Every coffee and grinder is different, so expect your own graph to differ. That’s what the grinder above is for. More about <a href="/pressure-profiles">how profiles work</a>, and how to <a href="/read-your-shot">read your shot</a>.</p>
+      <p>Every coffee and grinder is different, so expect your own graph to differ. That’s what the grinder above is for. Got a shot log from your own machine? <a href="/read-your-shot">Drop it on Read your shot</a>, and draw with your own coffee. More about <a href="/pressure-profiles">how profiles work</a>, and how to <a href="/read-your-shot">read your shot</a>.</p>
       <noscript><p><strong>The drawing needs JavaScript.</strong> You can still write a profile by hand: <a href="/pressure-profiles">the file format is here</a>.</p></noscript>
     </section>
   </div>
 </Base>
 <script>import '../scripts/profile/page.ts';</script>
 <style is:global>
-  .draw-head { padding: 2.2rem 0 1rem; } .draw-head h1 { margin-bottom: 0.25em; } .draw-head .lede { font-size: 1.2rem; color: var(--dim); max-width: 46rem; margin: 0; } .draw [hidden] { display: none !important; } .draw .btn { font: inherit; font-weight: 650; cursor: pointer; } .draw-sent { background: #eaf4ea; border-radius: var(--radius-sm); padding: 0.7rem 1.1rem; }
+  .draw-head { padding: 2.2rem 0 1rem; } .draw-head h1 { margin-bottom: 0.25em; } .draw-head .lede { font-size: 1.2rem; color: var(--dim); max-width: 46rem; margin: 0; } .draw [hidden] { display: none !important; } .draw .btn { font: inherit; font-weight: 650; cursor: pointer; } :is(.draw-sent, .draw-coffee) { background: #eaf4ea; border-radius: var(--radius-sm); padding: 0.7rem 1.1rem; }
   .draw-starts { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.9rem; } .draw-starts span { color: var(--dim); margin-right: 0.3rem; font-size: 0.95rem; } .draw-starts button, .draw-chips button { font: inherit; font-size: 0.93rem; font-weight: 550; border: 0; border-radius: 999px; padding: 0.35rem 0.9rem; background: #fff; box-shadow: 0 0 0 1px #cfd6de; color: var(--ink); cursor: pointer; } .draw-starts button:hover, .draw-chips button:hover { box-shadow: 0 0 0 2px var(--blue); } .draw-chips button[aria-pressed='true'] { background: var(--blue); color: #fff; box-shadow: none; }
   .draw-board { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 0.9rem 0.9rem; } .pad { position: relative; min-height: 392px; user-select: none; -webkit-user-select: none; } .pad-svg { display: block; width: 100%; overflow: visible; }
   .pad-knob { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border: 0; background: none; padding: 0; touch-action: none; cursor: grab; } .pad-knob.held { cursor: grabbing; z-index: 3; } .pad-knob::before { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3.5px var(--blue), 0 2px 6px rgba(20, 40, 60, 0.35); transition: transform 0.12s; } .pad-knob.on::before { background: var(--blue); } .pad-knob:hover::before, .pad-knob.held::before { transform: scale(1.25); } .pad-knob:focus-visible { outline: 0; } .pad-knob:focus-visible::before { box-shadow: 0 0 0 3.5px var(--blue), 0 0 0 8px rgba(26, 120, 194, 0.35); } .pad-stop::before { box-shadow: 0 0 0 3.5px var(--green), 0 2px 6px rgba(20, 40, 60, 0.35); } .pad-stop { cursor: ns-resize; }

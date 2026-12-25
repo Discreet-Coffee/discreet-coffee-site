@@ -33,7 +33,7 @@ const BREAKS = [
     <section class="prose" aria-labelledby="real">
       <h2 id="real">How real is it?</h2>
       <p>The program is firmware {sim.firmware.slice(1)}, the same code that goes on the ESP32 in a real machine, and touchscreen {sim.touchscreen.slice(1)}. The phone view is the web page that comes on the SD card. Every number, message and beep is theirs.</p>
-      <p>The boiler, the pump, the coffee, the water tank and the scale are a small model. It follows shots logged on the developer’s machine: how much water goes in before the first drops, what the pump moves at each pressure, how fast the boiler warms. It’s good enough to show you how the machine behaves. It can’t tell you how the coffee tastes, and it says nothing about your own machine’s parts.</p>
+      <p>The boiler, the pump, the coffee, the water tank and the scale are a small model. It follows shots logged on the developer’s machine: how much water goes in before the first drops, what the pump moves at each pressure, how fast the boiler warms. Give it the coffee from any of the developer’s sixteen logged shots, and it pulls that shot again to within about a second. <a href="/read-your-shot">It can take the coffee from your own logs too.</a> It can’t tell you how the coffee tastes, and it says nothing about your own machine’s parts.</p>
       <p>Nothing you do here leaves your browser. Reload the page and it’s a new machine.</p>
       <p class="muted small">Inside it, besides Discreet’s own code: LVGL, ArduinoJson and the Arduino PID library. <a href="/sim/LICENSES.txt">Their licences</a>.</p>
       <h2>Want one in your kitchen?</h2>
@@ -50,6 +50,7 @@ const BREAKS = [
   import { play } from '../scripts/sim/breaks.js';
   import { read, write, say, machineFor } from '../scripts/build';
   import { practise, PLANS } from '../scripts/sim/practise.js';
+  import { coffeeFrom, worldOf, easeOf } from '../scripts/shot/coffee.js';
   import bare from '../assets/sim/bare.webp';
   import { fromCode, tidy, toCode, inWords } from '../scripts/profile/model.js';
   const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root), $ = (s: string, p: ParentNode = document) => p.querySelector<HTMLElement>(s)!;
@@ -71,6 +72,7 @@ const BREAKS = [
     $('span', note).textContent = `Your plan: ${say(mine)}.${mine.weight && mine.how === 'ble' ? ' The scale under the glass stands in for your Bluetooth one.' : ''}`; ($('a', note) as HTMLAnchorElement).href = '/plan#' + write(mine); note.hidden = false;
     const all = () => { stage.setup = null; delete root.dataset.bare; img.src = whole; note.hidden = true; history.replaceState(history.state, '', location.pathname + location.hash); }; root.addEventListener('fullmachine', all); $('button', note).addEventListener('click', () => { all(); if (!matchMedia('(max-width: 759px)').matches) stage.show('screen'); if (stage.machine) stage.fresh(); });
   }
+  const own = coffeeFrom(want.get('coffee')); if (own) { stage.ease = easeOf(own); stage.setup = { ...stage.setup, world: worldOf(own) }; $('span', note).textContent += ` The coffee is the one from that ${own.seconds} second shot: the grinder at 14 is how it was.`; }
   // sent here by a guide to practise something, or by the list of codes to see one happen
   const lesson = (PLANS as any)[want.get('practise') || '']; if (lesson) { $('span', note).textContent = `Practising ${lesson.title}.`; const a = $('a', note) as HTMLAnchorElement; a.href = lesson.guide; a.textContent = lesson.back; $('button', note).textContent = 'Just pull a shot'; note.hidden = false; const leave = () => { note.hidden = true; stage.setup = null; stage.hooks = []; stage.telling = false; }; $('button', note).addEventListener('click', () => { leave(); if (stage.machine) stage.fresh(); }); stage.e.start.addEventListener('click', (e: Event) => { e.stopImmediatePropagation(); practise(stage, want.get('practise')!, leave); }, { once: true, capture: true }); stage.e.start.textContent = 'Start practising'; stage.say(`Switch it on, and it takes you through ${lesson.title}, step by step.`); }
   const accident = want.get('break') && document.querySelector<HTMLElement>(`[data-break="${CSS.escape(want.get('break')!)}"]`); if (accident) { $('#break').scrollIntoView({ block: 'start' }); accident.click(); }

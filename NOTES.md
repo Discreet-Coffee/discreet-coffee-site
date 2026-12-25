@@ -51,7 +51,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 5 | **Today's bag** (`/todays-bag`): a daily dial-in game with a result to share | live 25 Dec |
 | 6 | The guides use the live machine: `/pull-a-shot?practise=install`, `flush`, `water`, `steam`; `?break=tank` and so on from the codes page. A button for every code, and the beeps to hear | live 25 Dec |
 | 7 | Home page round the big idea, `llms.txt`, breadcrumbs, security rules (`scripts/security.mjs`), accessibility checked by axe on every page | live 25 Dec |
-| 8 | **Read one of yours** (`/read-your-shot`): drop a shot log from the machine's SD card, see it drawn and explained, compare a few, send a link (`src/scripts/shot/`) | live 25 Dec |
+| 8 | **Read one of yours** (`/read-your-shot`): drop a shot log from the machine's SD card, see it drawn and explained, compare a few, send a link (`src/scripts/shot/`); and draw a profile for the coffee in that very shot (`coffee.js`) | live 25 Dec |
 
 ## Done, and how it is built
 
@@ -76,6 +76,12 @@ The order changed on 25 December, after walking through every page as three firs
 - **Practising**: `src/scripts/sim/practise.js`. The new install test runs from start to end on the pretend machine.
 - A page whose own script doesn't arrive loads itself again once (Base.astro): for a few seconds after a push, a new page can be there before its files are. So wait 20 seconds
   after a push before testing the live site.
+
+- **Reading a shot log**: `src/scripts/shot/` (`log.js` reads the file and says what it shows, by the rules of the page it's on; `coffee.js` works out the coffee: how easily it lets
+  water through, how that changes as it pours, how long it takes to get wet; `page.ts` the rest). With the coffee read off each of Skorch's sixteen logs, the pretend machine pulls
+  every one of those shots again to within a second (a test does it, on his computer only: the logs aren't in here).
+- The shot is offered ("See the shot") once the firmware itself says it's over. Until 25 December, 17:45, the offer was lost if somebody took more than 2.5 seconds to turn the brew
+  switch off. Only one test in forty showed it, because tests are quick: when a test fails once and passes the next time, find out why before pushing.
 
 ## His answers and decisions
 

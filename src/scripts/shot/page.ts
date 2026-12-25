@@ -2,10 +2,12 @@
 import { parse, read, pack, unpack } from './log.js';
 import { chart, card } from '../sim/chart.js';
 import example from '../../data/shots.json';
+import { coffeeOf, coffeeCode } from './coffee.js';
 const root = document.getElementById('drop')!, $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!, shots: any[] = []; let at = 0; const input = $<HTMLInputElement>('input[type=file]');
 function show(i: number, look = false) {
   at = i; const s = shots[i], g = $('.drop-graph'); $('.drop-shot').hidden = false; $('.drop-wrong').hidden = true; const y = (t: number, k: number) => s.points.find((p: number[]) => p[0] >= t)?.[k] ?? 0; const marks = s.see.map((x: any, n: number) => x.at === undefined ? null : { n: n + 1, t: x.at, low: /drops|weight|grams|came/.test(x.title), y: y(x.at, /drops|weight|grams|came/.test(x.title) ? 2 : 1) }).filter(Boolean);
   g.innerHTML = chart(s, { w: Math.max(330, Math.min(700, g.clientWidth)), aim: 0, ghosts: shots.filter((x) => x !== s), marks }); $('.drop-says h2').textContent = `${Math.round(s.seconds)} seconds, ${s.grams.toFixed(1)} grams`; $('.drop-says ol').replaceChildren(...s.see.map((x: any) => { const li = document.createElement('li'), b = document.createElement('strong'); li.className = x.kind; b.textContent = x.title; li.append(b, x.text); return li; }));
+  const c = coffeeOf(s), draw = $<HTMLAnchorElement>('[data-coffee]'); draw.hidden = !c; if (c) draw.href = '/draw-a-profile?coffee=' + coffeeCode(c);
   $('.drop-tabs').replaceChildren(...(shots.length > 1 ? shots.map((x, n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${x.name.replace(/\.csv$/i, '')}: ${Math.round(x.seconds)} s`; b.setAttribute('aria-pressed', String(n === i)); b.onclick = () => show(n); return b; }) : [])); if (look) { $('.drop-shot').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('.drop-says h2').focus({ preventScroll: true }); }
 }
 const wrong = (t: string) => { const w = $('.drop-wrong'); w.textContent = t; w.hidden = false; };

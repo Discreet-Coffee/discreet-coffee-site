@@ -33,6 +33,8 @@ struct World {
   double grind = 0.19;           // how easily the coffee lets water through: g/s for each bar
   double soak = 27;              // grams of water that go in before the first drops
   double erode = 0;              // how much more easily, for every 10 g through it (0 = the same all the way)
+  double wet = 0;                // how long the water takes to find its way through: bar times seconds before the first drops (0 = only the soak decides)
+  double wetted = 0;
   double roomC = 22;
   double opvBar = 12.0;
   int    sensorStuck = -1;       // 0 to 4095: the pressure sensor says this whatever happens
@@ -79,7 +81,8 @@ static void physics(double dt) {                                        // secon
     if (w.basket == 0) { w.bar = 0.25; flow = w.waterG > 0 ? realFlow() : 0; w.cupG += flow * dt; }
     else {
       double out = 0, back = 0;
-      if (w.basket == 1 && w.groupG > 0.9 * groupHoldsG()) out = w.grind * (1 + w.erode * w.throughG / 10) * w.bar * std::min(1.0, (w.groupG / groupHoldsG() - 0.9) / 0.1);
+      w.wetted += w.bar * dt;
+      if (w.basket == 1 && w.groupG > 0.9 * groupHoldsG() && w.wetted >= w.wet) out = w.grind * (1 + w.erode * w.throughG / 10) * w.bar * std::min(1.0, (w.groupG / groupHoldsG() - 0.9) / 0.1);
       if (w.bar > w.opvBar) back = (w.bar - w.opvBar) * 6.0;            // the OPV sends the rest back to the tank
       w.groupG = std::max(0.0, w.groupG + (flow - out - back) * dt);
       if (w.waterG <= 0) w.groupG = std::max(0.0, w.groupG - 8 * dt);
@@ -165,7 +168,7 @@ EMSCRIPTEN_KEEPALIVE const char* vm_reply_type() { return s_reply.type.c_str(); 
 EMSCRIPTEN_KEEPALIVE void vm_set(const char* what) {
   for (const auto& kv : queryOf(what)) {
     const std::string& k = kv.first; const double v = atof(kv.second.c_str());
-    if (k == "switch") { if (v != 0 && !w.switchOn) w.throughG = 0; w.switchOn = v != 0; }
+    if (k == "switch") { if (v != 0 && !w.switchOn) w.throughG = w.wetted = 0; w.switchOn = v != 0; }
     else if (k == "basket") w.basket = kv.second == "none" ? 0 : kv.second == "blind" ? 2 : 1;
     else if (k == "scale") w.scale = v != 0;
     else if (k == "thermo") w.thermo = v != 0;
@@ -174,6 +177,7 @@ EMSCRIPTEN_KEEPALIVE void vm_set(const char* what) {
     else if (k == "grind") w.grind = v;
     else if (k == "soak") w.soak = v;
     else if (k == "erode") w.erode = v;
+    else if (k == "wet") w.wet = v;
     else if (k == "pump") w.pumpFactor = v;
     else if (k == "boiler") w.boilerC = w.wallC = v;
     else if (k == "opv") w.opvBar = v;
