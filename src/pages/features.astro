@@ -1,7 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import LivePicture from '../components/LivePicture.astro';
+import AskForAShot from '../components/AskForAShot.astro';
 import { links } from '../data/site';
+import brew from '../assets/touchscreen/brew.png';
+// what goes wrong, what the firmware does about it, and the accident on /pull-a-shot that shows it
+const wrong = [
+  ['The tank runs dry', 'The pump stops after 4 seconds.', 'tank'],
+  ['The temperature sensor comes loose', 'The heater goes off at once.', 'sensor'],
+  ['The heater sticks on', 'Above 170 °C it’s locked off until you switch the machine off.', 'heat'],
+  ['The cup gets knocked off the scale', 'The shot carries on, and you’re told that it won’t stop by itself.', 'cup'],
+  ['The power goes off in the middle of a shot', 'When it’s back, the pump waits until you’ve turned the brew switch off.', 'power'],
+  ['The blind basket is still in', 'After 90 seconds it stops and lets the pressure go.', 'blind'],
+];
 ---
 <Base
   title="Gaggia Classic mod features"
@@ -9,73 +21,105 @@ import { links } from '../data/site';
 >
   <PageHead
     title="What Discreet does"
-    lede="One ESP32 inside the machine runs the heater, the pump, the scale and the web page. Here's everything it handles. Use all of it, or only the parts you want."
+    lede="You say how much pressure, how many grams and how hot. One ESP32 inside the machine runs the heater, the pump and the scale to match. Use all of it, or only the parts you want."
   />
 
-  <div class="narrow">
-    <article class="prose">
-      <h2>Temperature</h2>
-      <ul>
-        <li><strong>PID temperature control</strong> through a solid state relay, read from a K-type thermocouple on a MAX6675 board.</li>
-        <li><strong>Separate brew and steam targets</strong>, plus a temperature offset and PID tuning.</li>
-        <li><strong>Each pressure profile can set its own brew temperature.</strong></li>
-      </ul>
+  <section class="wrap does">
+    <h2>Ask for a shot</h2>
+    <p class="muted">The real firmware pulls it, here in your browser, on a pretend machine.</p>
+    <AskForAShot />
+  </section>
 
-      <h2>Pressure</h2>
-      <ul>
-        <li><strong>Closed-loop pump control</strong> through a dimmer, using a 0 to 12 bar pressure sensor.</li>
-        <li><strong>Pre-infusion</strong> with its own time and pressure, and <strong>bloom</strong>, a pause with the pump off.</li>
-        <li><strong>Pressure profiles</strong> of up to 20 steps, stored as files on the SD card. <a href="/pressure-profiles">More on profiles</a>.</li>
-        <li><strong>Flush mode</strong>: the brew switch just runs the pump, with no scale, profile or shot checks, for cleaning the group.</li>
-      </ul>
+  <section class="wrap does does-see">
+    <div>
+      <h2>Watch it pour</h2>
+      <p>Pressure, weight and temperature, each with its target, on a 7 inch touchscreen or on your phone. On the graph the light lines are what you asked for, and the strong ones what you’re getting.</p>
+      <p><a href="/touchscreen">Every page of the touchscreen</a></p>
+    </div>
+    <LivePicture src={brew} scene="brew" what="the touchscreen, during a shot" alt="The Brew page during a shot, with pressure, brew weight and temperature gauges, a live graph and the shot timer." sizes="(min-width: 960px) 640px, 100vw" />
+  </section>
 
-      <h2>Weight</h2>
-      <ul>
-        <li><strong>Brew by weight</strong> with a Bluetooth scale or an HX711 load cell. If a Bluetooth scale is connected, it is used first.</li>
-        <li><strong>Predicted weight</strong> for machines with no scale: the weight in the cup worked out from the pump, off until you switch it on, and it learns your machine from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
-        <li><strong>A pressure release relay</strong> dumps the pressure when the target weight is reached. Or a profile can ramp the pressure down instead.</li>
-        <li><strong>Scale checks before every shot.</strong> The scale is tared and checked for a steady zero before the pump starts. During the shot, a weight that climbs implausibly fast turns the weight stop off for that shot, so a knocked cup can't end it early.</li>
-        <li><strong>Load cell calibration from the screen</strong>: tare the empty scale, put exactly 400 g on (a mug of water), then calibrate.</li>
-      </ul>
+  <section class="wrap does">
+    <h2>And when something goes wrong</h2>
+    <table class="does-wrong">
+      <thead class="sr"><tr><th>What goes wrong</th><th>What it does</th><th>See it</th></tr></thead>
+      <tbody>{wrong.map(([what, does, id]) => <tr><th scope="row">{what}</th><td>{does}</td><td><a href={`/pull-a-shot?break=${id}`} aria-label={`See it happen: ${what}`}>See it happen</a></td></tr>)}</tbody>
+    </table>
+    <p class="muted">It beeps, and the screen says what it is. Your machine’s own thermostat and thermal fuse must stay in place: a relay that sticks on won’t listen to any program.</p>
+  </section>
 
-      <h2>Checks and tools</h2>
-      <ul>
-        <li><strong>New install test</strong>: checks a new build's pressure with cold water, one bar at a time, then the 3-way valve, then the heater. Every step gets its own result, and it says what to look at if something fails. <a href="/first-boot">First boot guide</a>.</li>
-        <li><strong>Maintenance</strong>: a built-in 30 °C setting for working on the machine. New machines start in it.</li>
-        <li><strong>Pressure and OPV test</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have. It needs the pressure release relay.</li>
-        <li><strong>A low water warning</strong>: the machine counts the water it uses and asks you to check the tank before a shot when little is left. <a href="/user-guide#tank">How it works</a>.</li>
-        <li><strong>PID only mode</strong>: just the temperature control, leaving the pump alone.</li>
-        <li><strong>A web API</strong> for your own projects. <a href="/developers">For developers</a>.</li>
-      </ul>
-
-      <h2>Screens and control</h2>
-      <ul>
-        <li><strong>A web page served from the SD card</strong> at <code>http://discreet.local</code>, with a live shot graph, settings, a file manager and calibration.</li>
-        <li><strong>An optional 7 inch touchscreen</strong> (Waveshare ESP32-S3 Touch LCD 7B) with the same pages. <a href="/touchscreen">See the touchscreen</a>.</li>
-        <li><strong>Dark mode</strong>, and a phone layout that switches automatically.</li>
-        <li><strong>A photo frame</strong>: when the machine is off, the touchscreen can show your photos from its own SD card.</li>
-        <li><strong>Limits come from the machine</strong>, so the screen never offers a value the machine would refuse.</li>
-      </ul>
-
-      <h2>Safety</h2>
-      <ul>
-        <li><strong>Over-temperature lock</strong>: the heater locks off above 170 °C until the machine is switched off.</li>
-        <li><strong>Heater-not-heating check</strong>: if the heater runs flat out for 5 minutes with under 5 °C rise, it locks off.</li>
-        <li><strong>Pump cut on overpressure</strong>, and a <strong>90 second shot limit</strong>.</li>
-        <li><strong>Heater and pump off during updates</strong>, and if the controller ever freezes.</li>
-        <li><strong>No surprise starts</strong>: after a restart or a power cut, the pump waits until the brew switch has been turned off.</li>
-        <li><strong>Beeps you can't mix up</strong>: 2 long, something is wrong. 2 short, look at the screen. 1 short, just so you know. The touchscreen or web page says what it is. <a href="/beep-codes">All the codes</a>.</li>
-      </ul>
-
-      <h2>Updates and settings</h2>
-      <ul>
-        <li><strong>Browser install</strong>: flash the first time from Chrome or Edge, no Arduino IDE needed. <a href="/install">Install guide</a>.</li>
-        <li><strong>Updates</strong> the same way, without losing your settings. With the ESP32 developer tools they also go over Wi-Fi. <a href="/install#updates">How to update</a>.</li>
-        <li><strong>Safe settings save</strong>: settings go to a temporary file first, with a backup, so a power cut mid-save can't lose them.</li>
-      </ul>
-
-      <h2>Free to use and change</h2>
-      <p>New to it? The <a href="/user-guide">user guide</a> shows where each of these lives. The firmware and touchscreen code are on <a href={links.github} rel="noopener">GitHub</a>. You're free to use them, change them and share them, but not to sell them or use them in a business <a href="/contact">without asking</a>.</p>
-    </article>
-  </div>
+  <section class="wrap does">
+    <h2 id="all">Everything it does</h2>
+    <div class="does-all">
+      <details open><summary><h3>Temperature</h3></summary>
+        <ul>
+          <li><strong>PID temperature control</strong> through a solid state relay, read from a K-type thermocouple on a MAX6675 board.</li>
+          <li><strong>Separate brew and steam targets</strong>, plus a temperature offset and PID tuning.</li>
+          <li><strong>Each pressure profile can set its own brew temperature.</strong></li>
+        </ul>
+      </details>
+      <details open><summary><h3>Pressure</h3></summary>
+        <ul>
+          <li><strong>Closed-loop pump control</strong> through a dimmer, using a 0 to 12 bar pressure sensor.</li>
+          <li><strong>Pre-infusion</strong> with its own time and pressure, and <strong>bloom</strong>, a pause with the pump off.</li>
+          <li><strong>Pressure profiles</strong> of up to 20 steps, stored as files on the SD card. <a href="/pressure-profiles">More on profiles</a>.</li>
+          <li><strong>Flush mode</strong>: the brew switch just runs the pump, with no scale, profile or shot checks, for cleaning the group.</li>
+        </ul>
+      </details>
+      <details open><summary><h3>Weight</h3></summary>
+        <ul>
+          <li><strong>Brew by weight</strong> with a Bluetooth scale or an HX711 load cell. If a Bluetooth scale is connected, it is used first.</li>
+          <li><strong>Predicted weight</strong> for machines with no scale: the weight in the cup worked out from the pump, off until you switch it on, and it learns your machine from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
+          <li><strong>A pressure release relay</strong> dumps the pressure when the target weight is reached. Or a profile can ramp the pressure down instead.</li>
+          <li><strong>Scale checks before every shot.</strong> The scale is tared and checked for a steady zero before the pump starts. During the shot, a weight that climbs implausibly fast turns the weight stop off for that shot, so a knock doesn't end it early.</li>
+          <li><strong>Load cell calibration from the screen</strong>: tare the empty scale, put exactly 400 g on (a mug of water), then calibrate.</li>
+        </ul>
+      </details>
+      <details open><summary><h3>Checks and tools</h3></summary>
+        <ul>
+          <li><strong>New install test</strong>: checks a new build's pressure with cold water, one bar at a time, then the 3-way valve, then the heater. Every step gets its own result, and it says what to look at if something fails. <a href="/first-boot">First boot guide</a>.</li>
+          <li><strong>Maintenance</strong>: a built-in 30 °C setting for working on the machine. New machines start in it.</li>
+          <li><strong>Pressure and OPV test</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have. It needs the pressure release relay.</li>
+          <li><strong>A low water warning</strong>: the machine counts the water it uses and asks you to check the tank before a shot when little is left. <a href="/user-guide#tank">How it works</a>.</li>
+          <li><strong>PID only mode</strong>: just the temperature control, leaving the pump alone.</li>
+          <li><strong>A web API</strong> for your own projects. <a href="/developers">For developers</a>.</li>
+        </ul>
+      </details>
+      <details open><summary><h3>Screens and control</h3></summary>
+        <ul>
+          <li><strong>A web page served from the SD card</strong> at <code>http://discreet.local</code>, with a live shot graph, settings, a file manager and calibration.</li>
+          <li><strong>An optional 7 inch touchscreen</strong> (Waveshare ESP32-S3 Touch LCD 7B) with the same pages. <a href="/touchscreen">See the touchscreen</a>.</li>
+          <li><strong>Dark mode</strong>, and a phone layout that switches automatically.</li>
+          <li><strong>A photo frame</strong>: when the machine is off, the touchscreen can show your photos from its own SD card.</li>
+          <li><strong>Limits come from the machine</strong>, so the screen never offers a value the machine would refuse.</li>
+        </ul>
+      </details>
+      <details open><summary><h3>Safety</h3></summary>
+        <ul>
+          <li><strong>Over-temperature lock</strong>: the heater locks off above 170 °C until the machine is switched off.</li>
+          <li><strong>Heater-not-heating check</strong>: if the heater runs flat out for 5 minutes with under 5 °C rise, it locks off.</li>
+          <li><strong>Pump cut on overpressure</strong>, and a <strong>90 second shot limit</strong>.</li>
+          <li><strong>Heater and pump off during updates</strong>, and if the controller ever freezes.</li>
+          <li><strong>No surprise starts</strong>: after a restart or a power cut, the pump waits until the brew switch has been turned off.</li>
+          <li><strong>Beeps you can't mix up</strong>: 2 long, something is wrong. 2 short, look at the screen. 1 short, just so you know. The touchscreen or web page says what it is. <a href="/beep-codes">All the codes</a>.</li>
+        </ul>
+      </details>
+      <details open><summary><h3>Updates and settings</h3></summary>
+        <ul>
+          <li><strong>Browser install</strong>: flash the first time from Chrome or Edge, no Arduino IDE needed. <a href="/install">Install guide</a>.</li>
+          <li><strong>Updates</strong> the same way, without losing your settings. With the ESP32 developer tools they also go over Wi-Fi. <a href="/install#updates">How to update</a>.</li>
+          <li><strong>Safe settings save</strong>: settings go to a temporary file first, with a backup, so a power cut mid-save can't lose them.</li>
+        </ul>
+      </details>
+    </div>
+    <script is:inline>if (innerWidth < 760) document.querySelectorAll('.does-all details').forEach((d) => { d.open = false; });</script>
+    <p>New to it? The <a href="/user-guide">user guide</a> shows where each of these lives. The firmware and touchscreen code are on <a href={links.github} rel="noopener">GitHub</a>. You're free to use them, change them and share them, but not to sell them or use them in a business <a href="/contact">without asking</a>.</p>
+  </section>
 </Base>
+<style is:global>
+  .does { margin-bottom: 3.4rem; } .does > h2, .does-see h2 { margin: 0 0 0.3em; } .does > .muted { margin: 0 0 1.2rem; }
+  .does-see { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2.4rem; align-items: center; } .does-see .live { margin-bottom: 1.4rem; }
+  .does-wrong { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin: 1rem 0 1rem; overflow: hidden; } .does-wrong :is(th, td) { text-align: left; padding: 0.85rem 1.4rem; border-top: 1px solid var(--rule); vertical-align: top; font-weight: 400; } .does-wrong tr:first-child :is(th, td) { border-top: 0; } .does-wrong th[scope] { font-weight: 700; width: 34%; font-size: inherit; color: var(--ink); text-transform: none; letter-spacing: 0; border-bottom: 0; } .does-wrong td:last-child { white-space: nowrap; text-align: right; }
+  .does-all { columns: 2; column-gap: 2.6rem; margin: 1rem 0 1.6rem; } .does-all details { break-inside: avoid; border-top: 1px solid var(--rule); padding: 0.9rem 0 1.1rem; } .does-all summary { cursor: pointer; display: flex; align-items: center; gap: 0.6rem; list-style: none; } .does-all summary::-webkit-details-marker { display: none; } .does-all summary::before { content: ''; width: 0.5em; height: 0.5em; border: solid var(--dim); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.15s; flex: none; margin-left: 0.15em; } .does-all [open] > summary::before { transform: rotate(45deg); } .does-all h3 { margin: 0; font-size: 1.2rem; } .does-all ul { margin: 0.7rem 0 0; padding-left: 1.3rem; } .does-all li { margin: 0 0 0.55rem; font-size: 0.98rem; }
+  @media (max-width: 859px) { .does { margin-bottom: 2.6rem; } .does-see { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } .does-all { columns: 1; } .does-wrong, .does-wrong :is(tbody, tr, th, td) { display: block; width: auto; } .does-wrong tr { padding: 0.8rem 1.1rem; border-top: 1px solid var(--rule); } .does-wrong tr:first-child { border-top: 0; } .does-wrong :is(th, td) { padding: 0; border: 0; } .does-wrong th[scope] { width: auto; } .does-wrong td:last-child { text-align: left; } }
+</style>

@@ -1,0 +1,32 @@
+---
+// "Ask for a shot" on /features: a shape for the pressure and a weight, and the real firmware pulls it (src/scripts/ask.ts). The first one stands there already.
+import { STARTS } from '../scripts/profile/starts.js';
+import { isOff, long, toCode } from '../scripts/profile/model.js';
+import { chart } from '../scripts/sim/chart.js';
+import asked from '../data/asked.json';
+const shapes = STARTS.slice(0, 4), WORDS = ['A soak, then 9 bar', 'Up to 9, then easing off', 'A long pause in the middle', '6 bar, short and fast'];
+// each shape as a little line: seconds across, bar up
+const line = (p: any) => { const T = long(p), X = (t: number) => 3 + t / T * 58, Y = (b: number) => 27 - b / 10 * 22; let t = 0, b = 0, d = ''; p.steps.forEach((s: any, i: number) => { const to = isOff(s) ? 0 : s.pressureBar, slope = !isOff(s) && s.transition === 'ramp'; d += `${i ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(i || slope ? b : to).toFixed(1)}`; if (!slope) d += `L${X(t).toFixed(1)} ${Y(to).toFixed(1)}`; t += s.seconds; d += `L${X(t).toFixed(1)} ${Y(to).toFixed(1)}`; b = to; }); return d; };
+const first = { ...asked, bar: 9 }, code = toCode({ ...shapes[0], stopAtWeightG: 36 });
+---
+<div class="ask" id="ask">
+  <form class="ask-for">
+    <fieldset><legend>How should the pressure go?</legend>
+      {shapes.map((p, i) => <label><input type="radio" name="shape" value={i} checked={i === 0} class="sr" /><svg viewBox="0 0 64 30" aria-hidden="true"><path d={line(p)} /></svg><span><b>{p.name}</b> {WORDS[i]}</span></label>)}
+    </fieldset>
+    <div class="ask-weight"><label for="ask-weight">How much in the cup?</label><output for="ask-weight">36 g</output><input id="ask-weight" type="range" min="18" max="60" step="1" value="36" /></div>
+  </form>
+  <div class="ask-got">
+    <figure class="ask-graph" set:html={chart(first, { w: 620, aim: 36 })} />
+    <p class="ask-says" role="status"><b>{Math.round(asked.seconds)} seconds, {asked.grams.toFixed(1)} grams.</b> It stopped by itself.</p>
+    <div class="btn-row"><a class="btn btn-blue" data-draw href={`/draw-a-profile#${code}`}>Change the line yourself</a><a class="btn" data-machine href={`/pull-a-shot?profile=${code}`}>Pull it on the machine</a></div>
+  </div>
+</div>
+<script>import '../scripts/ask.ts';</script>
+<style is:global>
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.4rem 2.4rem; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.7rem 1.8rem; align-items: center; } .ask fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.5rem; } .ask legend, .ask-weight label { font-weight: 700; padding: 0; margin-bottom: 0.6rem; }
+  .ask fieldset label { min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: 0.9rem; padding: 0.55rem 0.9rem; border-radius: 14px; box-shadow: inset 0 0 0 2px var(--rule); cursor: pointer; font-size: 0.95rem; color: var(--dim); } .ask fieldset b { display: block; color: var(--ink); font-size: 1.02rem; } .ask fieldset svg { width: 64px; flex: none; } .ask fieldset path { fill: none; stroke: #9fb0bf; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; } .ask fieldset label:has(:checked) { box-shadow: inset 0 0 0 2.5px var(--blue); background: #f2f8fd; } .ask fieldset label:has(:checked) path { stroke: var(--blue); } .ask fieldset label:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .ask-weight { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; margin-top: 1.4rem; } .ask-weight output { font-weight: 700; color: var(--green); font-size: 1.15rem; } .ask-weight input { width: 100%; accent-color: var(--green); height: 1.8rem; cursor: pointer; }
+  .ask-graph { margin: 0; } .ask-graph svg { display: block; width: 100%; height: auto; } .ask-says { margin: 0.6rem 0 1rem; } .ask .btn-row { margin: 0; } .ask-graph.drawing path[pathLength] { stroke-dasharray: 1; animation: ask-draw 1.1s ease-out both; } @keyframes ask-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (max-width: 859px) { .ask { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 1rem; } .ask fieldset { grid-template-columns: repeat(auto-fit, minmax(min(8.4rem, 100%), 1fr)); min-width: 0; } .ask legend { grid-column: 1 / -1; } .ask fieldset label { flex-direction: column; align-items: flex-start; gap: 0.3rem; padding: 0.6rem 0.8rem; line-height: 1.35; } } @media (prefers-reduced-motion: reduce) { .ask-graph.drawing path[pathLength] { animation: none; stroke-dasharray: none; } }
+</style>

@@ -1,0 +1,6 @@
+// The shot that stands on the features page before anybody asks for one: pulled by the real firmware on the page /draw-a-profile, and written to src/data/asked.json.
+// After a new firmware or a change to the pretend coffee: node simulator/art/asked.mjs (with the private copy running, tests/server.mjs). A test compares the two.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
+const here = path.dirname(fileURLToPath(import.meta.url)), { chromium } = createRequire(path.join(here, '../../tests/package.json'))('@playwright/test');
+const b = await chromium.launch(), p = await b.newPage(); await p.goto((process.env.SITE || 'http://localhost:4400') + '/draw-a-profile#Simple;90;36;dump;3j8,9j30'); await p.waitForFunction(() => window.discreetDraw?.shot?.points?.length > 100, null, { timeout: 60000 }); const s = await p.evaluate(() => discreetDraw.shot); await b.close();
+fs.writeFileSync(path.join(here, '../../src/data/asked.json'), JSON.stringify({ seconds: +s.seconds.toFixed(2), grams: +s.grams.toFixed(2), first: +s.first.toFixed(1), points: s.points.filter((_, i) => i % 2 === 0).map((q) => [+q[0].toFixed(1), +q[1].toFixed(2), +q[2].toFixed(2)]) }) + '\n'); console.log(s.seconds.toFixed(1), 's', s.grams.toFixed(1), 'g');
