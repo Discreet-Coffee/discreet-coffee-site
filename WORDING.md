@@ -179,3 +179,7 @@ It was six phone screens of bullets. The bullets are still there, word for word,
 123. **What you need for it.** "To stop the pump, Discreet has to control it, so it goes with the pressure control. Add the pressure release relay and it lets the pressure go as well. Get the parts, the price and the wiring for: A load cell, A Bluetooth scale, No scale."
 124. Home page, a fourth picture: "Dial in your own bag. Two shots in, and it works out your next grinder setting."
 125. Beeps and codes, at the end: **Print the codes**, "Two sheets of A4, for next to the machine." (It said "A printable A4 version is in the firmware repository", but that link shows the page's code, not a sheet.)
+
+## Privacy (25 December 2026)
+
+126. Privacy, under Cookies and tracking (asked, and Skorch said yes): "Cloudflare also counts the visits, without cookies: which pages are opened, from which country and which site, with what kind of browser and device, and how fast they load. We see totals, not who you are." From Cloudflare's own pages: https://www.cloudflare.com/web-analytics/ ("does not use any client-side state, such as cookies or localStorage") and https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/ (what it counts).

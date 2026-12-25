@@ -113,6 +113,7 @@ The order changed on 25 December, after walking through every page as three firs
 ## His answers and decisions
 
 - 25 Dec: yes to "Pull a shot" with an unchanged copy of the firmware ("carry on with everything, just only change website code").
+- 25 Dec, evening: yes to a sentence on the privacy page about Cloudflare's visitor counter.
 - Questions sent on 25 December and not answered yet: is the board still "a few weeks" away; may the site say how many people are on the
   Discord; are the guide prices still right. Until then: as they are, no number, yes.
 
@@ -126,5 +127,4 @@ Everything that could be done without Skorch is done (25 December 2026, 21:20: 1
 - **The version 2 board**: a date instead of "a few weeks". Whether the site may say how many people are on the Discord.
 - **Cloudflare**: "how everybody did today" for Today's bag (free, but it needs a database made in his account).
 - **Google Search Console**: to see what people search for, and to send it the new pages.
-- **The privacy page**: a sentence about Cloudflare's visitor counter (no cookies). Legal text, so he decides.
 - For the firmware one day: a "load a profile file" button on the machine's own web page.
