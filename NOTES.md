@@ -50,7 +50,8 @@ The order changed on 25 December, after walking through every page as three firs
 | 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link (`/draw-a-profile`) | live 25 Dec |
 | 5 | **Today's bag** (`/todays-bag`): a daily dial-in game with a result to share | live 25 Dec |
 | 6 | The guides use the live machine: `/pull-a-shot?practise=install`, `flush`, `water`, `steam`; `?break=tank` and so on from the codes page. A button for every code, and the beeps to hear | live 25 Dec |
-| 7 | next: home page round the big idea; search and AI answers, speed, security, access, what builders see afterwards | |
+| 7 | Home page round the big idea, `llms.txt`, breadcrumbs, security rules (`scripts/security.mjs`), accessibility checked by axe on every page | live 25 Dec |
+| 8 | **Drop your own shot**: a shot log from the machine's SD card, drawn and read on `/read-your-shot` | next |
 
 ## Done, and how it is built
 

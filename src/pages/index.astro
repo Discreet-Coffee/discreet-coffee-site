@@ -7,10 +7,15 @@ import filmStart from '../assets/film_poster.jpg';
 import phone from '../assets/phone_brew.png';
 import dark from '../assets/brew_dark.png';
 import Simulator from '../components/Simulator.astro';
+import profilePicture from '../assets/home/profile.svg?raw';
+import boardPicture from '../assets/board/all.webp';
+import { bagOf, drawBag } from '../scripts/bag/bag.js';
 
 const poster = await getImage({ src: filmStart, width: 1280, format: 'webp' });
 
-const jsonLd = {
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: 'Discreet', url: site.url }, {
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Discreet: advanced espresso control for the machine you already own', description: 'A one minute film of Discreet: the touchscreen on the machine, a shot, the pressure profiles, the phone page, the parts slotting into the circuit board, and the photo frame.', thumbnailUrl: new URL(poster.src, site.url).toString(), uploadDate: '2026-12-25', duration: 'PT62S', contentUrl: site.url + '/video/discreet-2.4.0-v2.mp4',
+}, {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Discreet',
@@ -22,7 +27,7 @@ const jsonLd = {
   codeRepository: links.firmware,
   license: 'https://polyformproject.org/licenses/noncommercial/1.0.0',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
-};
+}];
 ---
 <Base
   title="Discreet: free Gaggia Classic mod with pressure profiling"
@@ -35,9 +40,9 @@ const jsonLd = {
         <p class="eyebrow">Free &middot; ESP32 &middot; Developed on a Gaggia Classic</p>
         <h1>Advanced espresso control for the machine you already own.</h1>
         <p class="lede">
-          Discreet is a free framework for adding PID temperature control, pressure profiling, brew by
-          weight and a touchscreen to an espresso machine. It was developed on a Gaggia Classic Pro. You buy the parts,
-          choose the pieces you want and build it in yourself.
+          Discreet is a free framework for your espresso machine. It holds the temperature steady (PID), shapes the
+          pressure and stops at the weight you want, on a touchscreen or your phone. It was developed on a Gaggia
+          Classic Pro. You buy the parts, choose the pieces you want and build it in yourself.
         </p>
         <div class="btn-row">
           <a class="btn btn-blue" href="#try">Pull a shot</a>
@@ -60,6 +65,11 @@ const jsonLd = {
     <p class="lede-2">This is the real firmware and the real touchscreen, running in your browser. Only the boiler, the pump and the coffee are pretend. Switch it on and pull a shot.</p>
     <Simulator lazy />
     <p class="after-sim">Then <a href="/pull-a-shot#break">try to break it</a>: let the tank run dry, or cut the power in the middle of a shot.</p>
+    <div class="more">
+      <a href="/draw-a-profile"><span class="more-pic"><Fragment set:html={profilePicture} /></span><strong>Draw a pressure profile</strong><span>Drag the line. The real firmware pulls the shot as you go.</span></a>
+      <a href="/todays-bag"><span class="more-pic" data-bag><Fragment set:html={drawBag(bagOf(1))} /></span><strong>Today’s bag</strong><span>A new coffee every day. Five shots to find its grind.</span></a>
+      <a href="/plan"><span class="more-pic"><img src={boardPicture.src} width={boardPicture.width} height={boardPicture.height} alt="" loading="lazy" /></span><strong>Plan your build</strong><span>Pick what it should do. Get the parts, the price and the wiring.</span></a>
+    </div>
   </section>
 
   <section class="section-tight wrap">
@@ -73,16 +83,16 @@ const jsonLd = {
 
   <section class="section-tight wrap">
     <h2 style="margin-top:0">How a build goes</h2>
-    <div class="grid grid-4">
+    <div class="grid grid-4 rows">
       <a class="card wiki-link" href="/plan"><p class="eyebrow">1. Decide</p><h3>Pick your pieces</h3><p>Temperature only, or the lot. Get the parts, the price and the wiring for just those.</p></a>
-      <a class="card wiki-link" href="/wiki#build"><p class="eyebrow">2. Build</p><h3>Parts, wiring, firmware</h3><p>Order it, wire it, and flash it from your browser.</p></a>
-      <a class="card wiki-link" href="/bench-test"><p class="eyebrow">3. Check</p><h3>Bench test, first boot</h3><p>Find mistakes on the table, then check the pressure.</p></a>
+      <a class="card wiki-link" href="/wiki#build"><p class="eyebrow">2. Build</p><h3>Parts, wiring, firmware</h3><p>Order it, wire it, and install it from your browser with one button.</p></a>
+      <a class="card wiki-link" href="/bench-test"><p class="eyebrow">3. Check</p><h3>Bench test, first boot</h3><p>Find mistakes on the table. Practise the first boot before you do it.</p></a>
       <a class="card wiki-link" href="/user-guide"><p class="eyebrow">4. Brew</p><h3>Use every feature</h3><p>Profiles, weight, steam and the rest.</p></a>
     </div>
     <p class="muted" style="margin-top:1.2rem">Discreet isn't a finished product. You need to understand how your machine works, and be safe with mains wiring.</p>
 
     <h2>What the parts cost</h2>
-    <div class="grid grid-3">
+    <div class="grid grid-3 rows prices">
       <div class="card"><p class="price">${Math.round(costs.temperature)}</p><h3>Temperature control</h3><p>The controller, the thermocouple and the heater relay.</p></div>
       <div class="card"><p class="price">${Math.round(costs.noScreen)}</p><h3>Pressure and weight too</h3><p>Adds the pump control, the pressure sensor and plumbing, a load cell and the pressure release.</p></div>
       <div class="card"><p class="price">${Math.round(costs.everything)}</p><h3>With the touchscreen</h3><p>Everything on the <a href="/hardware">parts list</a>. Your phone does the screen's job for free.</p></div>
@@ -121,6 +131,8 @@ const jsonLd = {
 
 <script>
   import { Stage, verdict } from '../scripts/sim/stage.js';
+  import { bagOf, dayOf, drawBag } from '../scripts/bag/bag.js';
+  document.querySelector('[data-bag]')!.innerHTML = drawBag(bagOf(dayOf()));        // the bag of this very day
   // The live machine. A shot pulled here goes along to its own page, with its graph
   const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root);
   root.addEventListener('brew', () => root.classList.add('brewed'), { once: true });

@@ -1,0 +1,2 @@
+// How long every page is on a phone, in screens: node look-all.mjs
+import { chromium } from '@playwright/test'; import { PAGES } from './list.mjs'; const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage(); for (const u of PAGES) { await p.goto('http://localhost:4400' + u); await p.waitForTimeout(120); console.log((await p.evaluate(() => document.documentElement.scrollHeight / 844)).toFixed(1).padStart(5), u); } await b.close();

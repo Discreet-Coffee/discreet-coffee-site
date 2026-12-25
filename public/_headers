@@ -1,4 +1,7 @@
-# Cloudflare Pages reads this file. The simulator's programs are in folders named after what is in them, so a browser can keep them for good
+# Cloudflare Pages reads this file; scripts/security.mjs adds the security rules to it at every build.
+# Files with a fingerprint or a version in their name never change, so a browser can keep them for good (a missing file is never kept)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
 /sim/*/machine.js
   Cache-Control: public, max-age=31536000, immutable
 /sim/*/machine.wasm
@@ -6,6 +9,8 @@
 /sim/*/screen.js
   Cache-Control: public, max-age=31536000, immutable
 /sim/*/screen.wasm
+  Cache-Control: public, max-age=31536000, immutable
+/video/*
   Cache-Control: public, max-age=31536000, immutable
 /sim/phone/*
   X-Robots-Tag: noindex

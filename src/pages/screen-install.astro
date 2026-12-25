@@ -52,7 +52,7 @@ const howTo = {
         <p>Pick the screen's port, usually <strong>USB Single Serial</strong>, and click <strong>Connect</strong>.</p>
         <Image class="faq-img" src={port} alt="The browser's serial port window with USB Single Serial (COM7) selected and the Connect button." widths={[480, 572]} sizes="(max-width: 800px) 100vw, 480px" />
         <p>The page should show something like this, and then <strong>Connected to device: ESP32-S3</strong>:</p>
-        <pre><code>Detecting chip type... ESP32-S3
+        <pre tabindex="0"><code>Detecting chip type... ESP32-S3
 Chip is ESP32-S3 (QFN56) (revision v0.2)
 Features: Wi-Fi,BLE,Embedded PSRAM 8MB (AP_3v3)
 Crystal is 40MHz
@@ -63,7 +63,7 @@ Changed</code></pre>
         <p>Then set <strong>Flash Address</strong> to <code>0x0</code>. Click <strong>Choose file</strong> and pick the full flash file you downloaded. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
         <Image class="faq-img" src={program} alt="esptool-js connected to an ESP32-S3: Flash Address 0x0, the screen's full flash file chosen, Flash Mode, Frequency and Size on keep, Erase all ticked, and the Program button." widths={[480, 960, 1408]} sizes="(max-width: 800px) 100vw, 560px" />
         <p>It erases the chip first (a few seconds), then writes the file, counting up to 100%. It's done when it says:</p>
-        <pre><code>Hash of data verified.
+        <pre tabindex="0"><code>Hash of data verified.
 Leaving...
 Hard resetting via RTS pin...</code></pre>
         <p>The screen restarts with the Discreet firmware.</p>

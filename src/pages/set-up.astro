@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
+import { links } from '../data/site';
 ---
 <Base
   title="Set it up for your machine"
@@ -66,5 +67,12 @@ import Next from '../components/Next.astro';
       </ul>
     </article>
   </div>
+  <section class="narrow" style="margin-top:1.6rem">
+    <div class="cta-band">
+      <h2 style="margin-top:0">You’ve built one</h2>
+      <p>Show the others. A photo of the inside helps the next person with the same machine. Then draw a profile of your own.</p>
+      <div class="btn-row" style="margin-bottom:0"><a class="btn btn-green" href={links.discord} rel="noopener">Show it on the Discord</a><a class="btn" href="/draw-a-profile">Draw a profile</a></div>
+    </div>
+  </section>
   <Next to={{ href: '/read-your-shot', label: 'Read your shot' }} />
 </Base>

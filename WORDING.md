@@ -91,3 +91,13 @@ So that Skorch can say "change 14". Newest stage last. Words that were already o
 70. Read your shot: "Want to feel how much one notch does? Pull a few shots on a pretend machine, or try today’s bag: a new coffee every day, and five shots to get it right."
 71. While you practise the install test: "A new machine: cold, full of water, with a blind basket locked in. Open Settings, then Advanced, then NEW INSTALL, and tap START." (**Start it for me**) "Now turn the brew switch on, within 10 seconds, and leave it on." "Holding 5 bar. At each one the pump rests for 2 seconds, and the pressure has to stay put." "It lets the pressure go. On a real one, listen for the click." "The pressure is done. Turn the brew switch off." "Heating to 60 °C. Speeded up here: on a real machine it takes a few minutes. Stay with it." "All tests passed. On your own machine, take the blind basket out now, then tap SWITCH TO CLASSIC."
 72. While you practise a flush, the low water warning and steam: two to four sentences each (`src/scripts/sim/practise.js`). **Start practising**, **Just pull a shot**, "Practising the new install test."
+
+## The front door, and small things (25 December 2026)
+
+73. Home page, under the headline: "Discreet is a free framework for your espresso machine. It holds the temperature steady (PID), shapes the pressure and stops at the weight you want, on a touchscreen or your phone. It was developed on a Gaggia Classic Pro. You buy the parts, choose the pieces you want and build it in yourself." (It was: "Discreet is a free framework for adding PID temperature control, pressure profiling, brew by weight and a touchscreen to an espresso machine. …")
+74. Under the machine: "Draw a pressure profile. Drag the line. The real firmware pulls the shot as you go." "Today’s bag. A new coffee every day. Five shots to find its grind." "Plan your build. Pick what it should do. Get the parts, the price and the wiring."
+75. How a build goes: "Order it, wire it, and install it from your browser with one button." "Find mistakes on the table. Practise the first boot before you do it."
+76. FAQ: "No. The install page writes the ready-made firmware onto the ESP32 from Chrome or Edge, and fills the SD card. You update it the same way." and "Plan your build lists the parts, the price and the wiring for just the pieces you pick."
+77. At the end of Set it up: **You’ve built one.** "Show the others. A photo of the inside helps the next person with the same machine. Then draw a profile of your own." **Show it on the Discord**
+78. Page not found: "Or pull a shot while you’re here."
+79. For AI assistants, `/llms.txt`: what Discreet is, what it costs, the licence, that there's no list of machines, that it's not a Gaggia product, and a list of the pages.

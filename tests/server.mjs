@@ -4,12 +4,16 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const here = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(here, '../dist'), port = Number(process.argv[2] || process.env.PORT || 4400), emails = [];
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.wasm': 'application/wasm', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 const lines = (f) => { try { return fs.readFileSync(path.join(dist, f), 'utf8').split(/\r?\n/); } catch { return []; } };
-const redirects = lines('_redirects').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/)); const headers = []; for (const l of lines('_headers')) { if (!l.trim() || l.trim().startsWith('#')) continue; if (!/^\s/.test(l)) headers.push([l.trim(), []]); else { const i = l.indexOf(':'); headers.at(-1)[1].push([l.slice(0, i).trim(), l.slice(i + 1).trim()]); } }
+let redirects = [], headers = [], readAt = ''; const read = () => {            // again after every build
+  const at = ['_redirects', '_headers'].map((f) => { try { return fs.statSync(path.join(dist, f)).mtimeMs; } catch { return 0; } }).join(); if (at === readAt) return; readAt = at; redirects = lines('_redirects').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/)); headers = [];
+  for (const l of lines('_headers')) { if (!l.trim() || l.trim().startsWith('#')) continue; if (!/^\s/.test(l)) headers.push([l.trim(), []]); else { const i = l.indexOf(':'); headers.at(-1)[1].push([l.slice(0, i).trim(), l.slice(i + 1).trim()]); } }
+};
 const fits = (rule, p) => new RegExp('^' + rule.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(p);
 const real = globalThis.fetch; globalThis.fetch = async (u, o) => String(u).startsWith('https://api.resend.com/') ? (emails.push(JSON.parse(o.body)), new Response(emails.at(-1).subject.includes('FAIL') ? 'no' : '{"id":"pretend"}', { status: emails.at(-1).subject.includes('FAIL') ? 500 : 200 })) : real(u, o);
 const contact = await import('../functions/api/contact.js');
 process.on('uncaughtException', (e) => console.error(String(e)));            // (while the site is being built again, files come and go)
 http.createServer(async (q, a) => { try {
+  read();
   const url = new URL(q.url, `http://localhost:${port}`), p = decodeURIComponent(url.pathname); const send = (code, type, body, more = {}) => { const h = { 'Content-Type': type, ...more }; for (const [rule, list] of headers) if (fits(rule, p)) for (const [k, v] of list) h[k] = v; a.writeHead(code, h); a.end(body); };
   if (p === '/__emails') return send(200, 'application/json', JSON.stringify(emails)); if (p === '/__forget') { emails.length = 0; return send(200, 'text/plain', 'ok'); }
   if (p === '/api/contact') { const chunks = []; for await (const c of q) chunks.push(c); const request = new Request(url, { method: q.method, headers: q.headers, body: ['GET', 'HEAD'].includes(q.method) ? undefined : Buffer.concat(chunks), duplex: 'half' }), r = await (q.method === 'POST' ? contact.onRequestPost : contact.onRequest)({ request, env: { RESEND_API_KEY: 'pretend', CONTACT_TO: 'owner@example.com' } }); a.writeHead(r.status, Object.fromEntries(r.headers)); return a.end(Buffer.from(await r.arrayBuffer())); }

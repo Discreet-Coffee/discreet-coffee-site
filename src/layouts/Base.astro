@@ -26,7 +26,11 @@ const orgLd = {
   logo: new URL('/favicon.png', site.url).toString(),
   sameAs: [links.github, links.discord],
 };
-const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+// where a page is in the menu, for search engines
+const home = { name: 'Home', href: '/' }, section = nav.find((n) => n.children?.some((c) => c.href === path)), here = section?.children?.find((c) => c.href === path) ?? nav.find((n) => n.href === path);
+const crumbs = path === '/' || !here ? [] : [home, ...(section && section.href !== path && !section.href.includes('#') ? [{ name: section.label, href: section.href }] : []), { name: here.label, href: path }];
+const crumbLd = crumbs.length > 1 ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site.url).toString() })) }] : [];
+const ld = [orgLd, ...crumbLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
 <html lang="en-GB">
