@@ -2,7 +2,7 @@
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let turn = 0;
 export async function play(stage, id, { what }, says) {
   const mine = ++turn, gone = () => mine !== turn, until = async (test, max = 40000) => { for (const t0 = performance.now(); performance.now() - t0 < max && !gone(); await wait(50)) if (stage.machine && test(stage.machine, stage.now)) return true; return false; };
-  says.innerHTML = `<p>${what}</p><p class="muted">Watch the machine.</p>`; stage.telling = true; stage.e.basket.value = 'coffee'; await stage.fresh({ world: `grind=${(0.19).toFixed(3)}&basket=${id === 'blind' ? 'blind' : 'coffee'}` }); if (gone()) return; stage.telling = true; stage.root.classList.add('brewed'); stage.say(what); if (!matchMedia('(max-width: 759px)').matches) stage.see();
+  says.innerHTML = `<p>${what}</p><p class="muted">Watch the machine.</p>`; stage.telling = true; stage.e.basket.value = 'coffee'; stage.setup = null; stage.root.dispatchEvent(new CustomEvent('fullmachine')); await stage.fresh({ world: `grind=${(0.19).toFixed(3)}&basket=${id === 'blind' ? 'blind' : 'coffee'}` }); if (gone()) return; stage.telling = true; stage.root.classList.add('brewed'); stage.say(what); if (!matchMedia('(max-width: 759px)').matches) stage.see();
   await until((m) => m.time > 3500); await wait(700); if (gone()) return; const m = stage.machine, from = m.time; let seen = null; const answer = (code) => until((x) => { const a = x.get('/api/alerts'); seen = a?.events.filter((e) => e.code === code).at(-1) ?? a?.active.find((e) => e.code === code); return !!seen; });
   const brewing = async (s) => { stage.brew(true); stage.speed = 3; await until((x) => x.shot?.seconds > s); stage.speed = 1; };
   let code = '';

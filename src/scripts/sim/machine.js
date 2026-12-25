@@ -37,11 +37,12 @@ export class Machine {
     const on = this.brewing, power = this.power, t = this.time;
     if (on && !this.shot && power > 0) this.shot = { from: t, cup: this.grams, points: [], done: false, seconds: 0, next: t };
     const s = this.shot; if (!s) return;
-    if (!s.done) { s.seconds = (t - s.from) / 1000; if (!on || this.venting) { s.done = true; s.end = t; s.stopped = on ? 'machine' : 'person'; } }
+    if (!s.done) { s.seconds = (t - s.from) / 1000; if (!on || this.venting || (!power && s.was && this.#over())) { s.done = true; s.end = t; s.stopped = on ? 'machine' : 'person'; } s.was = power; }
     if (t >= s.next && !(s.done && t > s.end + 3000)) { s.next += 100; s.points.push([(t - s.from) / 1000, this.bar, this.grams - s.cup, this.boiler, power]); }
     if (s.done && t > s.end + 2500 && !s.kept) { s.kept = true; s.grams = this.grams - s.cup; s.top = Math.max(0, ...s.points.map((p) => p[1])); const hard = s.points.filter((p) => p[0] < s.seconds && p[1] > 6); s.bar = hard.length ? hard.reduce((a, p) => a + p[1], 0) / hard.length : s.top; this.shots.push(s); this.onShot?.(s); }
     if (!on && s.kept) this.shot = null;
   }
+  #over() { return ['weightReached', 'aborted'].includes(this.status()?.shotState); }        // the pump has stopped: for good, or for a bloom? (with the relay fitted, it lets the pressure go at once)
   /** The plug out and in again: the card, the water and the heat stay */
   async again(more = {}) { const next = await Machine.on({ card: this.card(), boiler: this.boiler, tank: this.tank, ...more }); next.shots = this.shots; next.onShot = this.onShot; next.hear = this.hear; return next; }
   card() { const fs = this.m.FS, files = {}, read = (dir) => { for (const n of fs.readdir('/card' + dir)) { if (n[0] === '.') continue; const p = dir + '/' + n; if (fs.isDir(fs.stat('/card' + p).mode)) read(p); else files[p.slice(1)] = fs.readFile('/card' + p, { encoding: 'utf8' }); } }; read(''); return files; }

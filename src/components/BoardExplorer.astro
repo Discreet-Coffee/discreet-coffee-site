@@ -1,0 +1,53 @@
+---
+// "Tap a part to see where its wires go": the live board with what it says about each part. Without scripts, everything it can say is listed.
+import Board3D from './Board3D.astro';
+import { onBoard } from '../data/board';
+import { partGroups } from '../data/parts';
+import picture from '../assets/board/all.webp';
+import { Image } from 'astro:assets';
+const parts = partGroups.flatMap((g) => g.parts), part = (n?: string) => parts.find((p) => p.name === n);
+for (const o of onBoard) if (o.part && !part(o.part)) throw new Error(`board.ts: no part "${o.part}" in parts.ts`);
+const plugs = onBoard.filter((o) => o.side === 'left'), modules = onBoard.filter((o) => o.side !== 'left');
+---
+<div class="bx">
+  <div class="bx-stage">
+    <Board3D picture={picture} alt="The Discreet board, version 2, with every module plugged in: the ESP32, the SD card reader, the thermocouple board, the pump dimmer and the 12 V to 5 V converter, with six green connectors down its left side." />
+    <label class="bx-lift">Lift the parts off<input type="range" min="0" max="100" value="0" /></label>
+  </div>
+  <div class="bx-side">
+    <div class="bx-keys" role="group" aria-label="Parts of the board">
+      <p>Plugged in or soldered on</p><div>{modules.map((o) => <button type="button" data-key={o.key} aria-pressed="false">{o.label}</button>)}</div>
+      <p>Connections to the rest of the machine</p><div>{plugs.map((o) => <button type="button" data-key={o.key} aria-pressed="false">{o.label}</button>)}</div>
+    </div>
+    <div class="bx-says" aria-live="polite">
+      <p class="bx-none">Tap a part to see what it does and where its wires go. Drag to turn the board round.</p>
+      {onBoard.map((o) => { const p = part(o.part); return (
+        <article data-key={o.key}>
+          {p && <Image src={p.photo} alt="" width={84} height={84} densities={[1, 2]} />}
+          <h3>{o.name}</h3>
+          <p>{o.what}</p>
+          <ul>{o.pins.map((w) => <li><i style={`background:${w.color}`}></i><b>{w.pin}</b><span>{w.to}</span></li>)}</ul>
+          <p class="how">{o.how}</p>
+          {p && <p class="how"><a href="/hardware">On the parts list</a>: {p.name}{p.priceUsd !== undefined && `, about $${p.priceUsd.toFixed(2)}`}</p>}
+        </article>); })}
+    </div>
+  </div>
+</div>
+<script>
+  import { mountBoard } from '../scripts/board/mount.js';
+  document.querySelectorAll<HTMLElement>('.bx').forEach((bx) => {
+    let board: any = null, want: string | null = null; const box = bx.querySelector<HTMLElement>('.b3')!, keys = [...bx.querySelectorAll<HTMLButtonElement>('.bx-keys button')], says = [...bx.querySelectorAll<HTMLElement>('.bx-says article')], none = bx.querySelector<HTMLElement>('.bx-none')!, lift = bx.querySelector<HTMLInputElement>('.bx-lift input')!; bx.classList.add('ready');
+    const show = (key: string | null) => { want = key; keys.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.key === key))); says.forEach((a) => { a.hidden = a.dataset.key !== key; }); none.hidden = !!key; if (key && +lift.value > 4) { lift.value = '0'; board?.lift(0); } }; show(null);
+    const start = mountBoard(box, { labelled: true, view: { round: -24, tip: 40, aside: matchMedia('(max-width: 859px)').matches ? 0 : 0.07 }, onPick: show, ready: (b: any) => { board = b; b.lift(+lift.value / 100); if (want) b.pick(want); } });
+    keys.forEach((k) => k.addEventListener('click', () => { start(); const key = want === k.dataset.key ? null : k.dataset.key!; show(key); board?.pick(key); })); lift.addEventListener('input', () => { start(); if (want && +lift.value > 4) { show(null); board?.pick(null); } board?.lift(+lift.value / 100); });
+  });
+</script>
+<style is:global>
+  .bx { background: radial-gradient(80% 90% at 32% 40%, #fff 0%, #f3f5f8 50%, #dfe4eb 100%); border-radius: var(--radius); box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); overflow: hidden; overflow: clip; }
+  .bx-stage { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; } .bx-stage .b3 { min-height: min(600px, 74vh); } .bx-lift { display: flex; align-items: center; gap: 1rem; font-weight: 600; font-size: 0.95rem; padding: 0 1.6rem 1.3rem; } .bx-lift input { flex: 1; accent-color: var(--blue); height: 1.6rem; cursor: pointer; } .bx:not(.ready) .bx-lift, .bx:not(.ready) .bx-keys { display: none; }
+  .bx-side { padding: 1.5rem 1.6rem 1.5rem 0.4rem; display: grid; align-content: start; gap: 1.1rem; } .bx-keys p { font-size: 0.85rem; color: var(--dim); margin: 0 0 0.4rem; } .bx-keys div { display: flex; flex-wrap: wrap; gap: 0.4rem; } .bx-keys div + p { margin-top: 0.8rem; } .bx-keys button { font: inherit; font-size: 0.9rem; font-weight: 550; border: 0; border-radius: 999px; padding: 0.32rem 0.85rem; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px #cfd6de; cursor: pointer; } .bx-keys button:hover { box-shadow: 0 0 0 2px var(--blue); } .bx-keys button[aria-pressed='true'] { background: var(--blue); color: #fff; box-shadow: none; } .bx-keys button:focus-visible, .bx-lift input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .bx-says { background: #fff; border-radius: var(--radius-sm); padding: 1.2rem 1.3rem; box-shadow: var(--shadow); min-height: 16rem; } .bx-says p { margin: 0 0 0.7em; } .bx-says h3 { font-size: 1.25rem; margin: 0 0 0.3em; } .bx-says img { float: right; width: 84px; height: 84px; object-fit: contain; margin: 0 0 0.4rem 0.8rem; border-radius: 10px; } .bx-says .how { font-size: 0.95rem; color: var(--dim); margin-bottom: 0.5em; } .bx-says .bx-none { color: var(--dim); }
+  .bx-says ul { list-style: none; margin: 0 0 0.8rem; padding: 0; clear: none; } .bx-says li { display: grid; grid-template-columns: 0.8rem minmax(4.6rem, auto) 1fr; gap: 0.7rem; align-items: center; padding: 0.28rem 0; border-bottom: 1px solid var(--rule); font-size: 0.97rem; } .bx-says li i { width: 0.8rem; height: 0.8rem; border-radius: 50%; } .bx:not(.ready) article + article { margin-top: 1.6rem; clear: both; }
+  /* on a phone the board stays in sight, and what is said about it goes under it */
+  @media (max-width: 859px) { .bx { grid-template-columns: minmax(0, 1fr); } .bx-stage { position: sticky; top: 68px; z-index: 3; background: linear-gradient(#fbfcfd, #eef1f5); box-shadow: 0 6px 14px rgba(20, 30, 40, 0.1); margin-bottom: 1rem; } .bx-stage .b3 { min-height: 0; height: min(88vw, 40vh); } .bx-side { padding: 0 1rem 1.1rem; } .bx-lift { padding: 0 1.1rem 0.5rem; font-size: 0.88rem; } .bx-says { min-height: 0; } }
+</style>

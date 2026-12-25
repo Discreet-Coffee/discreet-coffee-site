@@ -10,6 +10,7 @@ import pcbV1Back from '../assets/pcb_v1_back.jpg';
 import pcbV1Pins from '../assets/pcb_v1_back_pins.jpg';
 import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
 import diagram from '../../public/wiring-diagram.svg?raw';
+import BoardExplorer from '../components/BoardExplorer.astro';
 
 // Every pin, from pins.h in Discreet_v2.0. Keep in step with the Hardware page's pin map.
 const pins = [
@@ -55,10 +56,14 @@ const pcbTableV2 = [
 >
   <PageHead
     title="How it all connects"
-    lede="Every connection between the ESP32 and the parts of the machine, from the firmware's pin map. Arrows show which way each signal goes; mains wiring is in red. Fit the parts you chose and leave out the rest."
+    lede="Every connection between the ESP32 and the parts of the machine, from the firmware's pin map. Tap a part of the board to see where its wires go."
   />
 
+  <section class="wrap" aria-label="The board"><BoardExplorer /><p class="muted small" style="margin:0.7rem 0 2.2rem">This is version 2 of the board. Version 1 has no load cell, pressure release or 5 V out connection. The rest is on the same pins.</p></section>
+
   <section class="wrap">
+    <h2 style="margin-top:0">The whole machine</h2>
+    <p>Arrows show which way each signal goes; mains wiring is in red. Fit the parts you chose and leave out the rest, or <a href="/plan">plan your build</a> and see only yours.</p>
     <figure class="wiring-figure">
       <a class="wiring-link" href="/wiring-diagram.svg" title="Open the diagram on its own">
         <Fragment set:html={diagram.replace(/^<\?xml[^>]*>\s*/, '')} />
@@ -102,7 +107,7 @@ const pcbTableV2 = [
       });
     </script>
 
-    <article class="prose">
+    <article class="prose" style="margin-top:1.2rem">
       <h2>Every pin</h2>
       <div class="table-wrap">
         <table class="stack">

@@ -42,6 +42,8 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--chip); padd
 .pixel { image-rendering: pixelated; }
 .muted { color: var(--dim); }
 .small { font-size: 0.85rem; }
+/* read out by screen readers, not shown */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 .narrow { width: min(760px, 100% - 2.5rem); margin-inline: auto; }
 .skip { position: absolute; left: -999px; }

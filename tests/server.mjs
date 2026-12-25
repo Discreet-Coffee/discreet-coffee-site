@@ -8,7 +8,8 @@ const redirects = lines('_redirects').filter((l) => l.trim() && !l.startsWith('#
 const fits = (rule, p) => new RegExp('^' + rule.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(p);
 const real = globalThis.fetch; globalThis.fetch = async (u, o) => String(u).startsWith('https://api.resend.com/') ? (emails.push(JSON.parse(o.body)), new Response(emails.at(-1).subject.includes('FAIL') ? 'no' : '{"id":"pretend"}', { status: emails.at(-1).subject.includes('FAIL') ? 500 : 200 })) : real(u, o);
 const contact = await import('../functions/api/contact.js');
-http.createServer(async (q, a) => {
+process.on('uncaughtException', (e) => console.error(String(e)));            // (while the site is being built again, files come and go)
+http.createServer(async (q, a) => { try {
   const url = new URL(q.url, `http://localhost:${port}`), p = decodeURIComponent(url.pathname); const send = (code, type, body, more = {}) => { const h = { 'Content-Type': type, ...more }; for (const [rule, list] of headers) if (fits(rule, p)) for (const [k, v] of list) h[k] = v; a.writeHead(code, h); a.end(body); };
   if (p === '/__emails') return send(200, 'application/json', JSON.stringify(emails)); if (p === '/__forget') { emails.length = 0; return send(200, 'text/plain', 'ok'); }
   if (p === '/api/contact') { const chunks = []; for await (const c of q) chunks.push(c); const request = new Request(url, { method: q.method, headers: q.headers, body: ['GET', 'HEAD'].includes(q.method) ? undefined : Buffer.concat(chunks), duplex: 'half' }), r = await (q.method === 'POST' ? contact.onRequestPost : contact.onRequest)({ request, env: { RESEND_API_KEY: 'pretend', CONTACT_TO: 'owner@example.com' } }); a.writeHead(r.status, Object.fromEntries(r.headers)); return a.end(Buffer.from(await r.arrayBuffer())); }
@@ -17,4 +18,4 @@ http.createServer(async (q, a) => {
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); else if (!fs.existsSync(f)) f += '.html'; if (!fs.existsSync(f)) return send(404, T['.html'], fs.readFileSync(path.join(dist, '404.html')));
   const n = fs.statSync(f).size, ext = path.extname(f), m = /bytes=(\d*)-(\d*)/.exec(q.headers.range || ''); if (m) { const x = +m[1] || 0, y = Math.min(n - 1, m[2] ? +m[2] : n - 1), h = { 'Content-Type': T[ext] || 'application/octet-stream', 'Content-Range': `bytes ${x}-${y}/${n}`, 'Accept-Ranges': 'bytes', 'Content-Length': y - x + 1 }; a.writeHead(206, h); return fs.createReadStream(f, { start: x, end: y }).pipe(a); }
   let b = fs.readFileSync(f); const more = { 'Accept-Ranges': 'bytes' }; if (/\.(html|js|css|svg|json|wasm|txt|xml|md)$/.test(f) && /gzip/.test(q.headers['accept-encoding'] || '')) { b = gzipSync(b); more['Content-Encoding'] = 'gzip'; } send(200, T[ext] || 'application/octet-stream', b, more);
-}).listen(port, '127.0.0.1', () => console.log(`the private copy is at http://localhost:${port}`));
+  } catch (e) { console.error(String(e)); if (!a.headersSent) a.writeHead(503); a.end(); } }).listen(port, '127.0.0.1', () => console.log(`the private copy is at http://localhost:${port}`));

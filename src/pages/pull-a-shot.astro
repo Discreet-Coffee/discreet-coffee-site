@@ -12,6 +12,7 @@ const BREAKS = [
 <Base title="Pull a shot: an espresso machine simulator with real firmware" description="Pull an espresso in your browser. This simulator runs Discreet's real firmware and touchscreen: change the grind, try a pressure profile, and break things safely." jsonLd={ld} ogImage="/og-pull-a-shot.jpg">
   <div class="wrap pull">
     <header class="pull-head"><h1>Pull a shot</h1><p class="lede">This is Discreet’s real firmware and its real touchscreen, running in your browser. Only the boiler, the pump and the coffee are pretend.</p></header>
+    <p class="my-build" hidden><span></span> <a href="/plan">Change it</a> <button type="button">Fit everything</button></p>
     <Simulator />
 
     <section class="yours" aria-labelledby="yours" hidden>
@@ -47,6 +48,8 @@ const BREAKS = [
   import { Stage, verdict } from '../scripts/sim/stage.js';
   import { chart, card } from '../scripts/sim/chart.js';
   import { play } from '../scripts/sim/breaks.js';
+  import { read, write, say, machineFor } from '../scripts/build';
+  import bare from '../assets/sim/bare.webp';
   const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root), $ = (s: string, p: ParentNode = document) => p.querySelector<HTMLElement>(s)!;
   const yours = $('.yours'), list: any[] = []; let picked: any = null;
   const show = (s: any, focus = false) => { picked = s; const v = verdict(s); $('#yours').textContent = v.title; $('.yours-text').textContent = `${s.grams.toFixed(1)} grams in the glass, on ${s.profile} with the grinder at ${s.notch}. ${v.text}`; $('.yours-graph').innerHTML = chart(s); yours.hidden = false; $('.yours-shots').innerHTML = list.length > 1 ? list.map((x, i) => `<li><button type="button" data-shot="${i}" class="${verdict(x).mark}" aria-pressed="${x === s}"><b>${Math.round(x.seconds)} s</b> grind ${x.notch}</button></li>`).join('') : ''; if (focus) $('#yours').focus({ preventScroll: true }); };
@@ -58,11 +61,18 @@ const BREAKS = [
   $('[data-share]').addEventListener('click', async (e) => { const text = `I pulled a ${Math.round(picked.seconds)} second shot on a real espresso controller, in my browser.`, url = 'https://discreetcoffee.co.uk/pull-a-shot', b = e.currentTarget as HTMLElement; const file = new File([await card(picked, verdict(picked))], 'my-discreet-shot.png', { type: 'image/png' }); try { if (navigator.canShare?.({ files: [file] })) return void await navigator.share({ text, url, files: [file] }); if (navigator.share) return void await navigator.share({ text, url }); } catch { return; } try { await navigator.clipboard.writeText(`${text} ${url}`); b.textContent = 'Copied: paste it anywhere'; } catch { save(); } setTimeout(() => { b.textContent = 'Share this shot'; }, 2600); });
   const accidents = JSON.parse($('#breaks').textContent!), says = $('.break-says'); document.querySelectorAll<HTMLElement>('[data-break]').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('[data-break]').forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); play(stage, b.dataset.break!, accidents[b.dataset.break!], says); }));
   try { const kept = JSON.parse(sessionStorage.getItem('discreetShot') || 'null'); if (kept) { sessionStorage.removeItem('discreetShot'); list.push(kept); show(kept); stage.grind(kept.notch); if (location.hash === '#yours') requestAnimationFrame(() => yours.scrollIntoView({ block: 'center' })); } } catch { /* no shot came along */ }
-  const want = new URLSearchParams(location.search); if (want.has('grind')) stage.grind(Math.max(1, Math.min(30, +want.get('grind')! || 14)));
+  // a machine with only the pieces somebody picked in the planner (/pull-a-shot?build=pressure,scale)
+  const want = new URLSearchParams(location.search), mine = read(want.get('build')), note = $('.my-build');
+  if (mine) {
+    const img = $('.sim-machine img', root) as HTMLImageElement, whole = img.src; stage.setup = machineFor(mine); if (!mine.screen) { root.dataset.bare = '1'; img.src = bare.src; stage.show('phone'); }
+    $('span', note).textContent = `Your plan: ${say(mine)}.${mine.weight && mine.how === 'ble' ? ' The scale under the glass stands in for your Bluetooth one.' : ''}`; ($('a', note) as HTMLAnchorElement).href = '/plan#' + write(mine); note.hidden = false;
+    const all = () => { stage.setup = null; delete root.dataset.bare; img.src = whole; note.hidden = true; history.replaceState(history.state, '', location.pathname + location.hash); }; root.addEventListener('fullmachine', all); $('button', note).addEventListener('click', () => { all(); if (!matchMedia('(max-width: 759px)').matches) stage.show('screen'); if (stage.machine) stage.fresh(); });
+  } if (want.has('grind')) stage.grind(Math.max(1, Math.min(30, +want.get('grind')! || 14)));
 </script>
 
 <style is:global>
   .pull-head { padding: 2.2rem 0 1.4rem; } .pull-head h1 { margin-bottom: 0.25em; } .pull-head .lede { font-size: 1.2rem; color: var(--dim); max-width: 46rem; margin: 0; }
+  .my-build { background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 0.7rem 1.1rem; margin: 0 0 1rem; } .my-build a, .my-build button { margin-left: 0.6rem; white-space: nowrap; } .my-build button { font: inherit; color: var(--blue-dark); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .pull > section { margin-top: 2.6rem; } .pull .btn { font: inherit; font-weight: 650; cursor: pointer; } .pull :is(ul, li, button) { min-width: 0; max-width: 100%; }
   .yours { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1.6rem 2.4rem; align-items: center; } .yours[hidden] { display: none; } .yours h2 { margin: 0 0 0.4em; outline: 0; } .yours-text { font-size: 1.1rem; } .yours-graph { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; } .yours-graph svg { display: block; width: 100%; height: auto; }
   .yours-shots { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1rem; } .yours-shots button { font: inherit; font-size: 0.92rem; border: 2px solid transparent; border-radius: 999px; padding: 0.3rem 0.85rem; background: var(--chip); color: var(--ink); cursor: pointer; } .yours-shots .good { background: #dff0e0; } .yours-shots .fast { background: #fde9c8; } .yours-shots .slow { background: #dcebf8; } .yours-shots [aria-pressed='true'] { border-color: var(--ink); }

@@ -1,0 +1,132 @@
+---
+// "Plan your build": pick what it should do, get the parts, the price, the wiring and the steps for exactly that. src/scripts/plan.ts does the sums;
+// which part belongs to which wish is in src/data/parts.ts (need), what is on the board in src/data/board.ts. Without scripts it lists a full build.
+import Base from '../layouts/Base.astro';
+import Board3D from '../components/Board3D.astro';
+import { Image } from 'astro:assets';
+import { partGroups, costs, costOf } from '../data/parts';
+import { onBoard } from '../data/board';
+import { links } from '../data/site';
+import picture from '../assets/board/base.webp';
+import diagram from '../../public/wiring-diagram.svg?raw';
+const usd = (n: number) => `$${Math.round(n)}`, ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Plan your build', url: 'https://discreetcoffee.co.uk/plan', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any, in a web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Pick what your espresso machine should do and get the parts, the guide price, the wiring and the steps for exactly that build.' };
+const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Where the wires off the board go. need: which wish it is for
+const OUTSIDE = [
+  { need: 'base', name: 'LED driver, mains to 12 V', board: '12 V in', wires: '− and + to the board’s 12 V in.', mains: 'Its mains side is live. It feeds everything else.' },
+  { need: 'base', name: 'Heater relay (SSR)', board: 'SSR', wires: '− and + to the board’s SSR connection.', mains: 'Its mains side takes the two wires of the old thermostat. The steam thermostat and the thermal fuse stay in the heater’s circuit.' },
+  { need: 'base', name: 'Thermocouple', board: 'Thermocouple board', wires: 'Its two wires go in the screws of the thermocouple board. If the reading falls when it should rise, swap them.', measure: 'Check the thread it needs to screw into your boiler. M4 is the Gaggia Classic Pro’s.' },
+  { need: 'pump', name: 'Pump dimmer', board: 'Traic', wires: 'The dimmer plugs into the board.', mains: 'Its mains side goes to the pump’s live and neutral.' },
+  { need: 'pump', name: 'Pressure sensor', board: 'Pressure', wires: '−, + and SIG to the board’s pressure connection. The output must be 0 to 3.3 V: a higher one can damage the ESP32.', measure: 'Find where a tee fits in the hose after the pump, and measure that hose. 6 mm is the Gaggia Classic Pro’s.' },
+  { need: 'cell', name: 'Load cell and its HX711 board', board: 'Load cell', wires: 'The load cell’s four wires go to the HX711 board. From there GND, DT, SCK and VCC go to the board.', v1: 'A version 1 board has no connection for it. Solder VCC to 3V3, GND to GND, DT to RX2 (GPIO 16) and SCK to TX2 (GPIO 17) on the back.' },
+  { need: 'relay', name: 'Pressure release relay', board: 'Relay', wires: 'GND, VCC and SIG to the board’s relay connection. Put the module’s High/Low jumper on L.', mains: 'Its mains side sits in the 3-way solenoid’s power wire, on COM and NC. NO stays empty.', v1: 'A version 1 board has no connection for it. Solder VCC to VIN (5 V), GND to GND and IN to D27 on the back.' },
+  { need: 'screen', name: 'Touchscreen', board: '5 V', wires: 'It only needs a 5 V supply. It talks to the machine over Wi-Fi.' },
+] as { need: string; name: string; board: string; wires: string; mains?: string; v1?: string; measure?: string }[];
+const part = (n: string) => partGroups.flatMap((g) => g.parts).find((p) => p.name.startsWith(n))!;
+const photo: Record<string, any> = { 'LED driver, mains to 12 V': part('LED driver').photo, 'Heater relay (SSR)': part('Solid state').photo, Thermocouple: part('MAX6675').photo, 'Pump dimmer': part('AC dimmer').photo, 'Pressure sensor': part('Pressure sensor').photo, 'Load cell and its HX711 board': part('1 kg load').photo, 'Pressure release relay': part('5 V relay').photo, Touchscreen: part('Waveshare').photo };
+---
+<Base title="Plan your build: parts, price and wiring for your machine" description="Pick what you want your espresso machine to do. You get the parts list, the guide price, the wiring and the steps in order for exactly that build. Free." jsonLd={ld} ogImage="/og-plan.jpg">
+  <div class="wrap plan" id="plan">
+    <header class="plan-head"><h1>Plan your build</h1><p class="lede">Pick what it should do. You get the parts, the price, the wiring and the steps for exactly that.</p></header>
+
+    <div class="plan-top">
+      <div class="plan-see">
+        <Board3D picture={picture} lazy={false} alt="The Discreet board with the modules a build needs plugged in." />
+        <p class="plan-sum" role="status"><b data-total>{usd(costs.temperature)}</b><span data-count>before postage</span></p>
+        <p class="plan-tip" hidden></p>
+        <noscript><p class="plan-tip">This page needs JavaScript to count. Below is everything for a full build, about {usd(costs.everything)}.</p></noscript>
+      </div>
+      <form class="plan-pick" autocomplete="off">
+        <div class="pick on"><span class="tick" aria-hidden="true"></span><div><strong>Hold the temperature steady</strong><p>For brewing and for steam. Every build starts with this.</p></div><b>{usd(costs.temperature)}</b></div>
+        <label class="pick"><input type="checkbox" name="pump" /><span class="tick" aria-hidden="true"></span><div><strong>Control the pressure</strong><p>A gentle soak, then 9 bar, or any shape you like in up to 20 steps.</p></div><b>+{usd(costOf('pump'))}</b></label>
+        <label class="pick"><input type="checkbox" name="weight" /><span class="tick" aria-hidden="true"></span><div><strong>Stop at your weight</strong><p>The pump stops by itself when the cup is as full as you asked for.</p></div><b data-weight-cost>+{usd(costOf('cell'))}</b></label>
+        <fieldset class="pick-how" data-if="weight"><legend class="sr">How it weighs the cup</legend>
+          <label><input type="radio" name="how" value="cell" checked /><span><b>A scale built in</b> under the cup</span></label>
+          <label><input type="radio" name="how" value="ble" /><span><b>A Bluetooth scale</b> you have. It has to use the KP2048B protocol</span></label>
+          <label><input type="radio" name="how" value="predict" /><span><b>No scale.</b> It works the weight out from the pump, usually to within about 5 g once it has learnt your machine</span></label>
+        </fieldset>
+        <label class="pick"><input type="checkbox" name="relay" /><span class="tick" aria-hidden="true"></span><div><strong>Let the pressure go at the end</strong><p>Cuts the last drips, and can test your OPV for you.</p></div><b>+{usd(costOf('relay'))}</b></label>
+        <label class="pick"><input type="checkbox" name="screen" /><span class="tick" aria-hidden="true"></span><div><strong>A touchscreen next to it</strong><p>7 inches. Your phone shows the same pages for free.</p></div><b>+{usd(costOf('screen'))}</b></label>
+        <p class="pick-note" role="status" hidden></p>
+        <div class="pick-more">
+          <fieldset data-if="wires"><legend>Which Discreet board?</legend><label><input type="radio" name="board" value="v2" checked /><span>Version 2</span></label><label><input type="radio" name="board" value="v1" /><span>Version 1</span></label></fieldset>
+          <fieldset><legend>Your machine</legend><label><input type="radio" name="machine" value="classic" checked /><span>Gaggia Classic Pro</span></label><label><input type="radio" name="machine" value="other" /><span>Something else</span></label></fieldset>
+        </div>
+      </form>
+    </div>
+
+    <div class="plan-go">
+      <a class="btn btn-blue" href="/pull-a-shot" data-try>Try this build first</a>
+      <button class="btn" type="button" data-copy>Copy my plan</button>
+      <button class="btn" type="button" data-print>Print it</button>
+      <p class="muted small">Copy it to a friend, or to the <a href={links.discord} rel="noopener">Discord</a> to ask what others think. The link in it opens this same plan.</p>
+    </div>
+
+    <section aria-labelledby="buy">
+      <h2 id="buy">Buy this</h2>
+      <p>Tick what you already have. Your ticks stay in this browser. <strong data-left></strong></p>
+      <div class="notice notice-red" data-need="pump"><strong>The pressure sensor’s output must be 0 to 3.3 V.</strong> Sellers offer the same one with other outputs, and more than 3.3 V can damage the ESP32. Pick the 3.3 V option when you order.</div>
+      <div class="notice" data-machine="other"><strong>Measure first.</strong> The sizes below are a Gaggia Classic Pro’s. On another machine, measure the thread for the thermocouple and the hose after the pump before you order.</div>
+      <div class="notice" data-wires="v1"><strong>A version 1 board has no connections for the load cell or the relay.</strong> You can <a href="/wiring">solder their wires to the back</a>, or ask on the <a href={links.discord} rel="noopener">Discord</a> about version 2.</div>
+      {partGroups.map((g) => (
+        <div class="buy" data-group>
+          <h3>{g.title}</h3>
+          <ul>{g.parts.map((p) => (
+            <li data-need={p.need} data-price={p.priceUsd ?? 0}><label><input type="checkbox" value={id(p.name)} /><Image src={p.photo} alt="" width={56} height={56} densities={[1, 2]} /><span><strong>{p.name}</strong>{p.must && <em>{p.must}</em>}{p.detail && <small>{p.detail}</small>}</span><b>{p.priceUsd === undefined ? '–' : p.priceUsd.toFixed(2)}</b></label></li>
+          ))}</ul>
+        </div>
+      ))}
+      <p class="muted small">Guide prices in US dollars, before postage. Listings change, so check the threads, the voltages and the pins before you buy. You also need a soldering iron, a crimp tool, a multimeter, and a computer with Chrome or Edge.</p>
+    </section>
+
+    <section aria-labelledby="wire">
+      <h2 id="wire">Wire it like this</h2>
+      <p>The modules plug into the board, and a few small parts are soldered onto it. These go to the rest of the machine:</p>
+      <ul class="outside">
+        {OUTSIDE.map((o) => (
+          <li data-need={o.need}><Image src={photo[o.name]} alt="" width={72} height={72} densities={[1, 2]} /><div><h3>{o.name}</h3><p data-v2={o.v1 ? '' : undefined}>{o.wires}</p>{o.v1 && <p data-wires="v1">{o.v1}</p>}{o.mains && <p class="mains">{o.mains}</p>}{o.measure && <p class="measure" data-machine="other">{o.measure}</p>}</div></li>
+        ))}
+      </ul>
+      <div class="notice notice-red"><strong>Mains voltage.</strong> The heater, pump and solenoid run on mains, and the boiler is under pressure. Only wire it if you’re confident working with both, and always unplug the machine first.</div>
+      <figure class="plan-wires"><Fragment set:html={diagram.replace(/^<\?xml[^>]*>\s*/, '')} /><figcaption>Your build in the wiring diagram. What’s grey is what you left out. <a href="/wiring">Tap a part to see its wires</a> on the wiring page.</figcaption></figure>
+    </section>
+
+    <section aria-labelledby="do">
+      <h2 id="do">Then do this, in this order</h2>
+      <ol class="todo">
+        <li><h3>Say hello on the Discord</h3><p>Ask if somebody has a spare board they can post. The board’s files are there too, if you’d rather have one made. <a href={links.discord} rel="noopener">Join</a></p></li>
+        <li><h3>Order the parts</h3><p>Check every listing against the list above first. Watch the <a href="/updates">build videos</a> while you wait for the post.</p></li>
+        <li><h3>Check the board before it gets power</h3><p>Every module the right way round, no solder bridges, no short circuits. USB is power too. <a href="/bench-test">The checklist</a></p></li>
+        <li><h3>Put the firmware on the ESP32, and the files on the SD card</h3><p>From your browser. No Arduino IDE needed. <a href="/install">Install</a></p></li>
+        <li data-need="screen"><h3>Put the firmware on the touchscreen</h3><p>The same way. <a href="/screen-install">Flash the touchscreen</a></p></li>
+        <li><h3>Test it on the table, on USB power only</h3><p>Hold the thermocouple in your fingers and watch the number climb. <a href="/bench-test">Bench test</a></p></li>
+        <li><h3>Fit it into the machine</h3><p>Unplugged, with the wiring above. Then go through the list before you plug it in, earth connection first. <a href="/bench-test">Before you plug the machine in</a></p></li>
+        <li data-need="pump"><h3>Let it test itself</h3><p>The new install test tries the pressure with cold water, one bar at a time,<span data-need="relay"> then the 3-way valve,</span> then the heater. Then pull one test shot. <a href="/first-boot">First boot</a></p></li>
+        <li data-lack="pump"><h3>Switch on PID only</h3><p>It’s under Settings, PID. Discreet then looks after the heater and leaves the pump alone. The new install test needs the pump control, so skip that one and watch the temperature climb instead. <a href="/bench-test">First start</a></p></li>
+        <li data-need="relay"><h3>Tell it the relay is there</h3><p>Switch 3-way valve relay fitted on, under Settings, Advanced. Until you do, shots don’t let the pressure go.</p></li>
+        <li data-need="cell"><h3>Calibrate the scale</h3><p>Empty it and tap TARE. Put exactly 400 g on it, wait 3 seconds, and tap CALIBRATE.</p></li>
+        <li data-how="ble"><h3>Switch your Bluetooth scale on</h3><p>One short beep says it’s connected. Nothing to set.</p></li>
+        <li data-how="predict"><h3>Teach it your machine</h3><p>Switch on Use predicted weight, under Settings, Advanced. Then weigh your first 5 cups for it. <a href="/predicted-weight">How that works</a></p></li>
+        <li data-need="pump"><h3>Tell it about your tank</h3><p>It counts the water it pumps and warns you when little is left. The standard Gaggia Classic Evo Pro tank is 2.1 litres. <a href="/set-up">Set it up</a></p></li>
+        <li><h3>Make coffee</h3><p><a href="/read-your-shot">Read your shot</a> says what the graph is telling you.</p></li>
+      </ol>
+    </section>
+  </div>
+</Base>
+<script>import '../scripts/plan.ts';</script>
+<style is:global>
+  .plan-head { padding: 2.2rem 0 1.2rem; } .plan-head h1 { margin-bottom: 0.25em; } .plan-head .lede { font-size: 1.2rem; color: var(--dim); max-width: 46rem; margin: 0; } .plan > section { margin-top: 3rem; } .plan > section > h2 { margin-top: 0; }
+  .plan-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; } .plan-see { position: sticky; top: 84px; background: radial-gradient(80% 80% at 45% 38%, #fff 0%, #f3f5f8 52%, #dfe4eb 100%); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; } .plan-see .b3 { height: min(560px, 66vh); }
+  .plan-sum { position: absolute; left: 1.5rem; top: 1.2rem; margin: 0; pointer-events: none; display: grid; line-height: 1.2; } .plan-sum b { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .plan-sum span { color: var(--dim); font-size: 0.95rem; }
+  .plan-tip { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; margin: 0; background: rgba(255, 255, 255, 0.95); border-radius: 12px; padding: 0.6rem 0.9rem; font-size: 0.95rem; line-height: 1.4; box-shadow: var(--shadow); } .plan-copy { width: 100%; font: inherit; }
+  .plan-pick { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.5rem 1.4rem 1.2rem; } .pick { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--rule); cursor: pointer; } .pick:first-child { border: 0; cursor: default; } .pick strong { font-size: 1.12rem; line-height: 1.25; } .pick p { margin: 0.15rem 0 0; color: var(--dim); font-size: 0.95rem; line-height: 1.4; } .pick > b { font-size: 1.12rem; font-variant-numeric: tabular-nums; white-space: nowrap; } .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .tick { width: 3.1rem; height: 1.8rem; border-radius: 99px; background: #c6cdd5; position: relative; transition: background 0.18s; flex: none; } .tick::after { content: ''; position: absolute; left: 0.2rem; top: 0.2rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: transform 0.18s; } .pick.on .tick, .pick :checked + .tick { background: var(--green); } .pick.on .tick::after, .pick :checked + .tick::after { transform: translateX(1.3rem); } .pick.on .tick { opacity: 0.55; } .pick :focus-visible + .tick { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .pick-how { border: 0; margin: -0.35rem 0 1rem; padding: 0 0 0 4.1rem; display: grid; gap: 0.5rem; } .plan-pick fieldset label { display: flex; gap: 0.6rem; align-items: baseline; cursor: pointer; font-size: 0.97rem; line-height: 1.4; } .plan-pick input[type='radio'] { accent-color: var(--green); width: 1.1rem; height: 1.1rem; flex: none; margin: 0; transform: translateY(0.15rem); } .pick-more { border-top: 1px solid var(--rule); padding-top: 1rem; display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; } .pick-more fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .pick-more legend { font-weight: 650; padding: 0; margin-bottom: 0.3rem; } .pick-more label { margin-top: 0.2rem; } .pick-note { background: #eaf4ea; border-radius: 12px; padding: 0.6rem 0.9rem; margin: 0 0 1rem; font-size: 0.95rem; } .plan [hidden] { display: none !important; }
+  .plan-go { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-top: 1.4rem; } .plan .btn { font: inherit; font-weight: 650; cursor: pointer; } .plan-go p { margin: 0; flex: 1 1 18rem; }
+  .buy { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.4rem 0.5rem; margin-top: 1rem; } .buy h3 { margin: 0 0 0.3rem; } .buy ul, .outside, .todo { list-style: none; margin: 0; padding: 0; } .buy li { border-top: 1px solid var(--rule); } .buy label { display: grid; grid-template-columns: auto 56px minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.6rem 0; cursor: pointer; } .buy input { width: 1.35rem; height: 1.35rem; accent-color: var(--green); margin: 0; } .buy img { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; } .buy small, .buy em { display: block; font-size: 0.88rem; color: var(--dim); font-style: normal; line-height: 1.4; } .buy em { color: #b3301b; font-weight: 700; } .buy b { font-weight: 600; font-variant-numeric: tabular-nums; } .buy :checked ~ span, .buy :checked ~ b, .buy :checked ~ img { opacity: 0.45; } .buy :checked ~ span strong { text-decoration: line-through; }
+  .outside { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); margin-bottom: 1.4rem; } .outside li { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 1.4rem; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 1.1rem; } .outside img { width: 72px; height: 72px; object-fit: contain; } .outside h3 { margin: 0 0 0.25em; } .outside p { margin: 0 0 0.45em; font-size: 0.97rem; line-height: 1.5; } .outside p:last-child { margin: 0; } .outside .mains { border-left: 4px solid var(--red); padding-left: 0.7rem; } .outside .measure { border-left: 4px solid var(--amber); padding-left: 0.7rem; }
+  .plan-wires { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(0.8rem, 2vw, 1.6rem); } .plan-wires [data-off] { opacity: 0.13; } .plan-wires [data-part] { transition: opacity 0.25s; }
+  .todo { counter-reset: todo; } .todo li { counter-increment: todo; position: relative; padding: 0 0 1.5rem 3.4rem; } .todo li::before { content: counter(todo); position: absolute; left: 0; top: -0.1rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 1rem; } .todo li::after { content: ''; position: absolute; left: 1rem; top: 2.3rem; bottom: 0.2rem; width: 2px; background: #cbd2da; } .todo li:last-child::after { display: none; } .todo h3 { margin: 0 0 0.15em; font-size: 1.18rem; } .todo p { margin: 0; max-width: 44rem; }
+  @media (max-width: 859px) { .plan-head { padding: 1.4rem 0 0.8rem; } .plan-top { grid-template-columns: minmax(0, 1fr); gap: 0; } .plan-see { top: 68px; z-index: 3; margin-inline: -1.25rem; border-radius: 0; box-shadow: 0 6px 16px rgba(20, 30, 40, 0.12); } .plan-see .b3 { height: min(33vh, 74vw); } .plan-sum { left: 1.1rem; top: 0.7rem; } .plan-sum span { max-width: 8.4rem; font-size: 0.85rem; } .plan-pick { border-radius: 0 0 var(--radius) var(--radius); padding: 0.3rem 1.1rem 1rem; margin-inline: -0.35rem; } .pick { gap: 0.8rem; } .pick-how { padding-left: 0.2rem; } .plan-wires { display: none; } .buy { padding-inline: 1rem; } .buy label { gap: 0.7rem; grid-template-columns: auto 44px minmax(0, 1fr) auto; } .buy img { width: 44px; height: 44px; } .outside li { grid-template-columns: 56px minmax(0, 1fr); padding: 1rem; gap: 0.9rem; } .outside img { width: 56px; height: 56px; } }
+  @media print { .plan-top, .plan-go, .notice, .b3 { display: none !important; } .plan .buy, .plan .outside li, .plan-wires { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; } .buy img, .outside img { display: none; } .buy label { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0.2rem 0; } .outside li { grid-template-columns: 1fr; } .plan-wires { display: block; } .todo li { break-inside: avoid; } body { font-size: 11pt; } }
+</style>
