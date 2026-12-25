@@ -35,6 +35,7 @@ Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has deci
 - `simulator/` (README.md there): the machine's real firmware and the touchscreen's real program, built to run in a web page, with a pretend boiler, pump and
   coffee. It only reads the two firmware repositories. The built programs are in `public/sim/`, and `src/data/sim.json` says where. After a firmware release: build it again.
 - `src/scripts/sim/`: what drives it on a page (machine, screen, sound, stage). `src/components/Simulator.astro`: the thing itself, one on a page.
+- `src/components/LivePicture.astro`: use it for every picture of the touchscreen in a guide. Its `scene` is one of `src/scripts/sim/scenes.js`: the picture comes alive there when it's tapped.
 - `src/scripts/install/`, `src/components/Installer.astro`: flashing the ESP32 and the touchscreen, filling the SD card and listening to the machine, from the Install, Flash the
   touchscreen and Bench test pages (Chrome and Edge). The files it writes are in `public/firmware/`. **At a release: change `versions` in site.ts, run `node scripts/get-firmware.mjs`
   (it compares them with GitHub's fingerprints), build the simulator again, run the tests.** They write to a pretend ESP32 (`tests/fake-esp32.mjs`), byte for byte.

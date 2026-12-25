@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import LivePicture from '../components/LivePicture.astro';
 import Next from '../components/Next.astro';
 import profiles from '../assets/profiles.png';
 import editor from '../assets/editor.png';
@@ -32,15 +32,15 @@ const example = `{
   <section class="wrap">
     <div class="grid grid-3">
       <figure class="card">
-        <Image src={profiles} alt="The Profiles page, listing saved profiles with a graph of the selected one." widths={[480, 800]} sizes="(min-width: 960px) 350px, 100vw" class="shot" />
+        <LivePicture src={profiles} alt="The Profiles page, listing saved profiles with a graph of the selected one." scene="profiles" what="the Profiles page" sizes="(min-width: 960px) 350px, 100vw" />
         <figcaption>Pick a profile to see its graph.</figcaption>
       </figure>
       <figure class="card">
-        <Image src={editor} alt="The profile editor, with the profile's name, temperature, stop weight and its list of steps." widths={[480, 800]} sizes="(min-width: 960px) 350px, 100vw" class="shot" />
+        <LivePicture src={editor} alt="The profile editor, with the profile's name, temperature, stop weight and its list of steps." scene="editor" what="the profile editor" sizes="(min-width: 960px) 350px, 100vw" />
         <figcaption>The editor: name, temperature, stop weight and steps.</figcaption>
       </figure>
       <figure class="card">
-        <Image src={step} alt="The step panel, setting one step's pressure, time and early-end conditions." widths={[480, 800]} sizes="(min-width: 960px) 350px, 100vw" class="shot" />
+        <LivePicture src={step} alt="The step panel, setting one step's pressure, time and early-end conditions." scene="step" what="one step of a profile" sizes="(min-width: 960px) 350px, 100vw" />
         <figcaption>Editing a single step.</figcaption>
       </figure>
     </div>

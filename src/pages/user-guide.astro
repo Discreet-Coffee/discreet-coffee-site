@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import LivePicture from '../components/LivePicture.astro';
 import { links } from '../data/site';
 import brew from '../assets/brew.png';
 import profiles from '../assets/profiles.png';
@@ -39,7 +39,7 @@ const toc = [
     </nav>
 
     <div class="notice">
-      This guide is for version 2.4.0. Something looks different on yours? <a href="/install#updates">Update it</a>.
+      <strong>The pictures of the touchscreen work.</strong> Tap one and it’s the real program, on that very page, with a pretend machine behind it. The guide is for version 2.4.0. Something looks different on yours? <a href="/install#updates">Update it</a>.
     </div>
 
     <article class="prose">
@@ -47,7 +47,7 @@ const toc = [
       <p>The touchscreen and the web page have the same main pages: <strong>Brew, Controls, Settings and Profiles</strong>. On a phone, tablet or computer on the same Wi-Fi, open <code>http://discreet.local</code>. On the machine's own network, Discreet Coffee, open <code>http://192.168.4.1</code>. Add it to your phone's home screen and it opens like an app.</p>
 
       <h2 id="brew">Brew</h2>
-      <Image src={brew} alt="The Brew page, with the pressure, weight and temperature dials, a live shot graph and the shot timer." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <LivePicture src={brew} alt="The Brew page, with the pressure, weight and temperature dials, a live shot graph and the shot timer." scene="brew" what="the Brew page" />
       <p class="after-img">The page to leave open. The machine's own brew switch starts and stops the shot.</p>
       <ul>
         <li><strong>Live dials</strong> for pressure, weight and temperature, each with its target.</li>
@@ -60,10 +60,10 @@ const toc = [
         <li><strong>A switch on the weight tile</strong> turns all weighing off when you don't want it.</li>
       </ul>
       <p>If the touchscreen loses the machine during a shot, a bar at the top says so. The shot carries on without the screen. The bar also tells you whether it will stop by itself at your weight, or needs switching off by hand. <a href="/troubleshooting#wifi">Why it happens</a>.</p>
-      <Image src={lost} alt="The Brew page during a shot with a bar at the top: Lost contact. The shot is still running and will stop by itself at 36 g." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={lost} alt="The Brew page during a shot with a bar at the top: Lost contact. The shot is still running and will stop by itself at 36 g." scene="lost" what="the Brew page when it loses the machine" />
 
       <h2 id="controls">Controls</h2>
-      <Image src={controls} alt="The Controls page, with dials for brew temperature, pressure, pre-infusion time and pressure, bloom and brew weight." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <LivePicture src={controls} alt="The Controls page, with dials for brew temperature, pressure, pre-infusion time and pressure, bloom and brew weight." scene="controls" what="the Controls page" />
       <p class="after-img">The dials for <strong>Classic</strong>, the everyday shot. Change them and the next shot uses them:</p>
       <ul>
         <li><strong>Brew temperature</strong></li>
@@ -77,12 +77,12 @@ const toc = [
       <h2 id="profiles">Profiles</h2>
       <p>A profile is a saved recipe: a list of steps for the pump to follow, with its own temperature and stop weight.</p>
       <p><a href="/draw-a-profile">Draw one in your browser</a>, see the shot it makes, and save it for your machine.</p>
-      <Image src={profiles} alt="The Profiles page, with the saved profiles listed and a graph of the selected one." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <LivePicture src={profiles} alt="The Profiles page, with the saved profiles listed and a graph of the selected one." scene="profiles" what="the Profiles page" />
       <h3 class="after-img">Use one</h3>
       <p>Open <strong>Profiles</strong> and tap a name to see its graph, then tap <strong>USE THIS</strong>. Every shot follows it until you pick another. The machine remembers your choice when it's switched off. <strong>Classic</strong> and <strong>Maintenance</strong> are always in the list.</p>
       <p>Three starter profiles come on the SD card: Blooming Espresso, Spring Lever and Turbo Shot. Each is set to 90 °C, a middle ground. Try about 93 °C for light roasts and 88 °C for dark.</p>
       <h3>Maintenance</h3>
-      <Image src={maintenance} alt="The question before a shot in Maintenance: the water is only about 30 degrees and the pump is waiting, with Cancel shot and Continue anyway." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={maintenance} alt="The question before a shot in Maintenance: the water is only about 30 degrees and the pump is waiting, with Cancel shot and Continue anyway." scene="maintenance" what="the question in Maintenance" />
       <p>Maintenance keeps the boiler at 30 °C, for cleaning the machine or working on it. A new machine starts in it. If you turn the brew switch on in Maintenance, the pump waits, you hear 2 short beeps, and it asks whether to cancel the shot or carry on.</p>
       <h3>Make or change one</h3>
       <ol>
@@ -93,7 +93,7 @@ const toc = [
         <li>If you like, make a step <strong>end early</strong>, once the pressure or the weight in the cup reaches a number.</li>
         <li>Tap <strong>SAVE</strong>, then <strong>USE THIS</strong>.</li>
       </ol>
-      <Image src={step} alt="Editing one step of a profile: the pump, how it gets there, the pressure, the time and the early ends." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <LivePicture src={step} alt="Editing one step of a profile: the pump, how it gets there, the pressure, the time and the early ends." scene="step" what="one step of a profile" />
       <p class="after-img">You can't change profiles while a shot is running. The templates, and the file format for sharing profiles, are on the <a href="/pressure-profiles">pressure profiles page</a>.</p>
 
       <h2 id="weight">Stopping on weight</h2>
@@ -110,8 +110,7 @@ const toc = [
 
       <h2 id="tank">Water tank</h2>
       <p>There is no sensor in the tank. Discreet counts the water the pump uses, in shots and flushes, and warns you before a shot when little is left: about 0.3 litres, or 3 shots with a flush each. It's an estimate, so still look at the tank now and then.</p>
-      <p><a href="/pull-a-shot?practise=water">Try the low water warning</a> on a pretend machine in your browser.</p>
-      <Image src={tank} alt="The low water question: Cancel shot, Continue with shot, and below them how much is really left: a third, a half or two thirds." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={tank} alt="The low water question: Cancel shot, Continue with shot, and below them how much is really left: a third, a half or two thirds." scene="tank" what="the low water question" />
       <ul>
         <li><strong>Filled it?</strong> Tap <strong>TANK REFILLED</strong> on the Brew page, and confirm. That means full, to the MAX line.</li>
         <li><strong>The warning</strong> comes when you turn the brew switch on, with 2 short beeps, and the pump waits. Check the tank, then tap <strong>CONTINUE WITH SHOT</strong> or <strong>CANCEL SHOT</strong>. No screen or phone to hand? Turn the brew switch off and on again to carry on.</li>
@@ -127,23 +126,22 @@ const toc = [
       <p>Saving settings while steaming puts the machine back in brew mode.</p>
 
       <h2 id="clean">Flushing and cleaning</h2>
-      <Image src={flush} alt="Flush mode on, filling the screen: turn the brew switch on to flush the group head, with a large Stop flush mode button." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <LivePicture src={flush} alt="Flush mode on, filling the screen: turn the brew switch on to flush the group head, with a large Stop flush mode button." scene="flush" what="flush mode" />
       <p class="after-img">Tap <strong>FLUSH</strong>, wait until it says <strong>FLUSH MODE ON</strong>, then turn the brew switch on. The switch now simply runs the pump. There's no profile, no weighing and no 90 second limit, so stay with it. Tap <strong>STOP FLUSH MODE</strong> when you're done.</p>
-      <p><a href="/pull-a-shot?practise=flush">Try a flush</a> on a pretend machine in your browser.</p>
       <p>It's handy for rinsing the group, warming a cup, and backflushing with a blind basket if your machine has a 3-way valve. For backflushing and descaling, follow the instructions for your own machine and cleaning product. Discreet has no automatic descale program.</p>
 
       <h2 id="settings">Settings</h2>
-      <Image src={settings} alt="The Settings page, with the saved brew temperature, steam temperature and brew weight, SAVE, and the ways into PID, Advanced and Wi-Fi." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <LivePicture src={settings} alt="The Settings page, with the saved brew temperature, steam temperature and brew weight, SAVE, and the ways into PID, Advanced and Wi-Fi." scene="settings" what="the Settings page" />
       <p class="after-img">The values the machine starts with every time: <strong>brew temperature, steam temperature and brew weight</strong>. Nothing changes until you tap <strong>SAVE</strong>, then tap again to confirm. <strong>REVERT</strong> throws your changes away.</p>
       <p>From here you also reach PID, Advanced, Wi-Fi and the files on the card, and switch on <strong>dark mode</strong>. The firmware version is at the bottom of the page.</p>
 
       <h2 id="pid">PID</h2>
-      <Image src={pid} alt="The PID page with its starting values, Kp 75, Ki 3 and Kd 40, and the PID only switch." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" />
+      <LivePicture src={pid} alt="The PID page with its starting values, Kp 75, Ki 3 and Kd 40, and the PID only switch." scene="pid" what="the PID page" />
       <p class="after-img">PID is how the machine holds a steady temperature. <strong>Kp</strong> is how hard it reacts, <strong>Ki</strong> clears up a small error that won't go away, and <strong>Kd</strong> slows it down as it gets close. The starting values suit the developer's machine and are a fair place to begin on another. Change one at a time, a little, and give it several minutes.</p>
       <p><strong>PID only</strong> leaves the pump and brew switch alone and just looks after the temperature. The brew switch then works the pump at full power, as on a standard machine.</p>
 
       <h2 id="advanced">Advanced</h2>
-      <Image src={advanced} alt="The Advanced page, with the offsets, graph time, the 3-way valve relay switch, load cell calibration, the OPV test, tank size, predicted weight and the new install test." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={advanced} alt="The Advanced page, with the offsets, graph time, the 3-way valve relay switch, load cell calibration, the OPV test, tank size, predicted weight and the new install test." scene="advanced" what="the Advanced page" />
       <ul>
         <li><strong>Temperature offset</strong>: the difference between the boiler, where the sensor is, and the water at the coffee.</li>
         <li><strong>Weight offset</strong>: grams allowed for the last drips.</li>
@@ -157,7 +155,7 @@ const toc = [
       </ul>
 
       <h2 id="wifi">Wi-Fi, files and updates</h2>
-      <Image src={wifi} alt="The Machine Wi-Fi page: a list of networks with their strength, and which Wi-Fi the machine and the screen are on." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={wifi} alt="The Machine Wi-Fi page: a list of networks with their strength, and which Wi-Fi the machine and the screen are on." scene="wifi" what="the Wi-Fi page" />
       <ul>
         <li><strong>Changing your Wi-Fi.</strong> On the touchscreen, open <strong>Settings, WI-FI, MACHINE WI-FI</strong>, tap your network and type the password. The machine and the screen both move to it, and the page shows which network each one is on. With no touchscreen, open <strong>Settings, WI-FI</strong> on the web page and enter it there. The machine tries it straight away and tells you if it joined.</li>
         <li><strong>Its own Wi-Fi.</strong> If it can't reach yours, the machine starts its own network, Discreet Coffee, and everything carries on working. When your Wi-Fi comes back, it asks before switching.</li>
@@ -180,7 +178,7 @@ const toc = [
       <p>The touchscreen can show your photos while the machine is off. Put JPEG photos on an SD card (FAT32) in the screen. A minute after the machine is switched off, it shows them for 10 seconds each. Tap the screen to get back to the coffee pages.</p>
 
       <h2 id="alerts">Alerts and safety</h2>
-      <Image src={alert} alt="An error message on the touchscreen: E2, too much pressure at the start, with what to check and an OK button." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={alert} alt="An error message on the touchscreen: E2, too much pressure at the start, with what to check and an OK button." scene="alert" what="an alert" />
       <p>If something goes wrong, you hear 2 long beeps, and a message on the screen and web page says what to do. <a href="/beep-codes">The code list</a> covers all of them. The machine also protects itself:</p>
       <ul>
         <li>The heater locks off above 170 °C, or if it isn't heating when it should.</li>

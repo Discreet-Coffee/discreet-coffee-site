@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import LivePicture from '../components/LivePicture.astro';
 import Next from '../components/Next.astro';
-import { Image } from 'astro:assets';
 import { links } from '../data/site';
 import installPressure from '../assets/touchscreen/install.png';
 import installHeater from '../assets/touchscreen/install_heater.png';
@@ -54,12 +54,12 @@ const results = [
       <li>
         <h3>Pressure and valve, with cold water</h3>
         <p>The pressure climbs from 3 to 10 bar, one bar at a time. At each one the pump stops for 2 seconds, and that step passes if the pressure stays put. If it falls, something is leaking. If it keeps climbing, the pump hasn't stopped. Every step gets its own line, with the pressure it held. If the relay is fitted, the machine then clicks the 3-way valve and checks that the pressure goes. It tells you when to turn the brew switch off.</p>
-        <Image src={installPressure} alt="The pressure part of the test. 3 to 8 bar have passed, each with the pressure it held, and the graph shows the pressure climbing and holding at every step." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 600px" class="shot" />
+        <LivePicture src={installPressure} alt="The pressure part of the test. 3 to 8 bar have passed, each with the pressure it held, and the graph shows the pressure climbing and holding at every step." scene="install" what="the pressure part of the test" sizes="(max-width: 800px) 100vw, 600px" />
       </li>
       <li>
         <h3>The heater</h3>
         <p>When the screen says <strong>TURN THE BREW SWITCH OFF</strong>, do that. The boiler then goes to 40, 60, 80 and 90 °C. Each time it has to reach the temperature, peak, and start to come back down, which shows that the heater switches on and off. It takes a few minutes. Stay with the machine and keep the page or the touchscreen open: the test stops by itself if nobody is watching for 5 minutes.</p>
-        <Image src={installHeater} alt="The heater part of the test. All eight pressures, the valve and the first three temperatures have passed, and the boiler is on its way to 90 degrees." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 600px" class="shot" />
+        <LivePicture src={installHeater} alt="The heater part of the test. All eight pressures, the valve and the first three temperatures have passed, and the boiler is on its way to 90 degrees." scene="heater" what="the heater part of the test" sizes="(max-width: 800px) 100vw, 600px" />
       </li>
       <li>
         <h3>Passed?</h3>

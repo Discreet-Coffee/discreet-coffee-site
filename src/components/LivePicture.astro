@@ -1,0 +1,29 @@
+---
+// A picture of the touchscreen that comes alive when it's tapped: the machine's firmware and the touchscreen's own program, at what the picture shows
+// (src/scripts/sim/live.js). scene: one of src/scripts/sim/scenes.js. what: its name, for somebody who can't see the picture.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; alt: string; scene: string; what: string; tour?: boolean; loading?: 'eager' | 'lazy'; sizes?: string; widths?: number[]; class?: string }
+const { src, alt, scene, what, tour = false, loading = 'lazy', sizes = '(max-width: 800px) 100vw, 680px', widths = [480, 800, 1024], class: extra } = Astro.props;
+---
+<figure class:list={['live', extra]} data-scene={scene} data-tour={tour ? '' : undefined}>
+  <div class="live-glass"><Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} /></div>
+  <button type="button" class="live-go" aria-label={`Touch it: ${what}`}><span>Touch it</span></button>
+</figure>
+<script>import '../scripts/sim/live-pictures.ts';</script>
+<style is:global>
+  figure.live { position: relative; margin: 0 0 2.2rem; }
+  .live-glass { position: relative; aspect-ratio: 1024 / 600; border-radius: 14px; overflow: hidden; background: #dfe3e8; box-shadow: var(--shadow); } .live-glass :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; box-shadow: none; } .live-glass canvas { touch-action: none; cursor: pointer; }
+  .live-go { display: none; position: absolute; inset: 0; width: 100%; background: none; border: 0; border-radius: 14px; padding: 0; font: inherit; cursor: pointer; align-items: flex-end; justify-content: center; } .live.ready:not(.on) .live-go { display: flex; }
+  .live-go span { display: flex; align-items: center; gap: 0.6rem; transform: translateY(50%); background: #fff; color: var(--blue-dark); font-weight: 700; font-size: 1rem; border-radius: 99px; padding: 0.5rem 1.15rem 0.5rem 0.95rem; box-shadow: 0 2px 12px rgba(20, 30, 40, 0.28); transition: transform 0.15s; }
+  .live-go span::before { content: ''; box-sizing: border-box; width: 0.95em; height: 0.95em; border-radius: 50%; border: 0.26em solid #bcd9f2; background: var(--blue); } .live.busy .live-go span::before { background: none; border: 0.17em solid #cfdbe6; border-top-color: var(--blue); animation: live-turn 0.8s linear infinite; } @keyframes live-turn { to { transform: rotate(1turn); } }
+  .live-go:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; } @media (hover: hover) { .live-go:hover span { transform: translateY(50%) scale(1.05); } }
+  .live-bar { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.8rem; } .live-bar p { margin: 0; flex: 1; font-size: 0.95rem; line-height: 1.4; color: var(--dim); }
+  .live-brew { font: inherit; font-weight: 700; font-size: 0.95rem; color: #fff; background: linear-gradient(#343c45, #1b2026); border: 0; border-radius: 12px; box-shadow: 0 3px 0 #0c0f12; padding: 0.6rem 1rem; cursor: pointer; flex: none; line-height: 1.25; } .live-brew b { display: inline-block; min-width: 2.4em; margin-left: 0.3rem; color: #aab4be; } .live-brew.on { transform: translateY(2px); box-shadow: 0 1px 0 #0c0f12; } .live-brew.on b { color: #ff8a73; }
+  .live-close { font: inherit; font-size: 0.92rem; color: var(--blue-dark); background: none; border: 0; padding: 0.5rem 0.2rem; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; flex: none; } .live-close[hidden] { display: none; } :is(.live-brew, .live-close):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  /* across the whole phone, on its side */
+  .live-full { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0d1013; color: #fff; overflow: hidden; } .live-full::backdrop { background: #0d1013; }
+  .live-turn { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; align-items: center; justify-content: center; gap: 12px; } .live-turn canvas { flex: none; border-radius: 8px; touch-action: none; }
+  .live-side { width: 104px; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 14px 0; font-size: 13px; } .live-side p { margin: 0; line-height: 1.35; color: #c3cbd3; } .live-side .live-close { color: #fff; background: #39424b; border-radius: 99px; text-decoration: none; padding: 0.6rem; font-weight: 700; font-size: 15px; } .live-side .live-brew { padding: 0.7rem 0.3rem; } .live-side .live-brew b { display: block; margin: 0; }
+  @media (max-width: 759px) { .live-bar { flex-wrap: wrap; } .live-bar p { flex: 1 1 11rem; } } @media print { .live-go { display: none !important; } } @media (prefers-reduced-motion: reduce) { .live-go span { transition: none; } }
+</style>

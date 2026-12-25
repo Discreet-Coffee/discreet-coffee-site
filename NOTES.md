@@ -53,6 +53,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 7 | Home page round the big idea, `llms.txt`, breadcrumbs, security rules (`scripts/security.mjs`), accessibility checked by axe on every page | live 25 Dec |
 | 8 | **Read one of yours** (`/read-your-shot`): drop a shot log from the machine's SD card, see it drawn and explained, compare a few, send a link (`src/scripts/shot/`); and draw a profile for the coffee in that very shot (`coffee.js`) | live 25 Dec |
 | 9 | **Links that show what they are**: a shared profile (`/p/…`), shot (`/s/…`), pretend shot (`/x/…`) or plan (`/b/…`) gets its own words and its own picture in a chat (`src/edge/`, `functions/`) | live 25 Dec |
+| 10 | **The pictures work**: every picture of the touchscreen in the guides comes alive when it's tapped, on that very page; on a phone it fills the screen on its side. The touchscreen page is one big live screen | live 25 Dec |
 
 ## Done, and how it is built
 
@@ -88,6 +89,10 @@ The order changed on 25 December, after walking through every page as three firs
   as the page, writes the words a chat app shows, and draws the picture (`paint.js`: a small painter, 800 x 420, a few ms; `letters.js`: Open Sans's outlines, made by
   `scripts/letters.mjs`). Cloudflare runs functions for nothing up to 100,000 a day, and only these addresses and the contact form use them: the pages themselves don't.
   Somebody who opens such a link goes straight on to the page. The old links (`/draw-a-profile#…`, `/read-your-shot#shot=…`, `/plan#…`) keep working.
+
+- **Live pictures**: `src/components/LivePicture.astro` (a picture and its scene), `src/scripts/sim/scenes.js` (what somebody did to get there: press this, turn the switch on, wait),
+  `src/scripts/sim/live.js` (plays the scene behind the picture in a fraction of a second, then shows it). Buttons are found by their words (`scr_find` in
+  `simulator/screen/screen_web.cpp`), so a new version of the touchscreen that moves a button still works, and one that renames it fails the test (`node simulator/tests/scenes.mjs`).
 
 ## His answers and decisions
 

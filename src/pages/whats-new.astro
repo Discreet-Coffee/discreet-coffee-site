@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import LivePicture from '../components/LivePicture.astro';
 import Next from '../components/Next.astro';
 import { links } from '../data/site';
 import brew from '../assets/touchscreen/brew.png';
@@ -20,7 +20,7 @@ import tank from '../assets/touchscreen/tank.png';
   <div class="narrow">
     <article class="prose">
       <p>Version 2 is a complete rewrite of the original Discreet firmware, with a touchscreen to go with it. Early versions of both have been on GitHub since 5 December 2026. If you've been waiting for one to build with, start here.</p>
-      <Image src={brew} alt="The touchscreen's Brew page during a shot, with pressure, brew weight and temperature gauges, a live graph and the shot timer." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={brew} alt="The touchscreen's Brew page during a shot, with pressure, brew weight and temperature gauges, a live graph and the shot timer." scene="brew" what="the Brew page during a shot" />
 
       <h2 id="safety">On 2.2.1? Please update</h2>
       <p>These are the reasons not to stay on it:</p>
@@ -37,11 +37,11 @@ import tank from '../assets/touchscreen/tank.png';
 
       <h3>A test for new builds</h3>
       <p>The new install test takes a fresh build through its first run. It checks the pressure with cold water, one bar at a time from 3 to 10, clicks the 3-way valve if its relay is fitted, then heats to 40, 60, 80 and 90 °C. Every step gets its own result, and if one fails it says what to look at. The <a href="/first-boot">first boot guide</a> goes through it.</p>
-      <Image src={install} alt="The new install test on the touchscreen, part way through its pressures. 3 to 8 bar have passed, and the graph shows the pressure climbing and holding at every step." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={install} alt="The new install test on the touchscreen, part way through its pressures. 3 to 8 bar have passed, and the graph shows the pressure climbing and holding at every step." scene="install" what="the new install test" />
 
       <h3>A low water warning</h3>
       <p>There's no sensor in the tank. The machine counts the water its pump moves, and when little is left it holds the next shot and asks you to check. Tap <strong>TANK REFILLED</strong> each time you fill up. The first warning may come early: tell it how much is really left and it learns how fast your tank empties. <a href="/user-guide#tank">How it works</a>.</p>
-      <Image src={tank} alt="The low water question on the touchscreen, with Cancel shot and Continue with shot, and buttons to say how much water is really left." widths={[480, 800]} sizes="(max-width: 800px) 100vw, 680px" class="shot" style="margin-bottom:1.6rem" />
+      <LivePicture src={tank} alt="The low water question on the touchscreen, with Cancel shot and Continue with shot, and buttons to say how much water is really left." scene="tank" what="the low water question" />
 
       <h3>Beeps you don't have to count</h3>
       <p>Every code used to have its own number of beeps, up to twelve. There are three signals now: 2 long means something is wrong, 2 short means look at the screen, and 1 short is just to let you know. The touchscreen or your phone shows <a href="/beep-codes">what it is and what to do</a>.</p>

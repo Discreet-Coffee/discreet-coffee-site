@@ -1,6 +1,6 @@
 {
  "machine": "/sim/f4a1d64330/machine.js",
- "screen": "/sim/495dbd16d1/screen.js",
+ "screen": "/sim/47f70bf003/screen.js",
  "firmware": "V2.4.0",
  "touchscreen": "V1.5.0",
  "profiles": {

@@ -1,75 +1,55 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import LivePicture from '../components/LivePicture.astro';
 import { links, files } from '../data/site';
 // drawn by the touchscreen's own code: tests/run_all.sh in the Screen_Discreet repository
 import brew from '../assets/touchscreen/brew.png';
-import controls from '../assets/touchscreen/controls.png';
-import settings from '../assets/touchscreen/settings.png';
-import pid from '../assets/touchscreen/pid.png';
-import advanced from '../assets/touchscreen/advanced.png';
-import profiles from '../assets/touchscreen/profiles.png';
-import editor from '../assets/touchscreen/editor.png';
-import tank from '../assets/touchscreen/tank.png';
-import install from '../assets/touchscreen/install.png';
-import opv from '../assets/touchscreen/opv.png';
-import dark from '../assets/touchscreen/dark.png';
 
-const shots = [
+// each one is a place on the live screen (src/scripts/sim/scenes.js)
+const places = [
   {
-    img: brew, title: 'Brew',
-    alt: 'Brew page with pressure, brew weight and temperature gauges, a live shot graph, the shot timer and Profiles, Tank refilled, Brew, Steam, Tare and Flush buttons.',
+    scene: 'brew', title: 'Brew',
     text: 'Temperature, pressure, weight and the live shot graph, with the shot timer and pump power. Buttons for Profiles, Brew, Steam, Tare and Flush, and one to say you have refilled the tank. During a profile shot, the card shows which step is running.',
   },
   {
-    img: controls, title: 'Controls',
-    alt: 'Controls page with the Classic shot settings.',
+    scene: 'controls', title: 'Controls',
     text: 'The Classic shot settings: brew temperature, pressure, pre-infusion time and pressure, bloom and brew weight. With a profile in use, everything except brew temperature is greyed out, because the profile sets it.',
   },
   {
-    img: settings, title: 'Settings',
-    alt: 'Settings page with the saved temperatures and brew weight, and the ways into PID and Advanced.',
+    scene: 'settings', title: 'Settings',
     text: 'The saved brew temperature, steam temperature and brew weight. Buttons into PID, Advanced and Wi-Fi, and the dark mode switch.',
   },
   {
-    img: pid, title: 'PID',
-    alt: 'PID page with the heater PID values and the PID only switch.',
+    scene: 'pid', title: 'PID',
     text: "The heater's PID values, and the PID only switch for just heating the water.",
   },
   {
-    img: advanced, title: 'Advanced',
-    alt: 'Advanced page with the offsets, graph time, the 3-way valve relay switch, load cell calibration, the OPV test, the tank size, predicted weight and the new install test.',
+    scene: 'advanced', title: 'Advanced',
     text: 'The temperature and weight offsets, the graph time, the 3-way valve relay switch, load cell calibration, the OPV test, the size of the water tank, predicted weight, and the test for a newly built machine.',
   },
   {
-    img: profiles, title: 'Profiles',
-    alt: 'Profiles page listing saved pressure profiles with a graph of the selected one.',
+    scene: 'profiles', title: 'Profiles',
     text: 'Pressure profiles stored on the machine. Pick one to see its graph, then use, edit, copy or delete it, or start a new one from a template.',
   },
   {
-    img: editor, title: 'The profile editor',
-    alt: 'Profile editor with the name, temperature, stop weight, a graph of the pressure, and the steps underneath.',
+    scene: 'editor', title: 'The profile editor',
     text: 'Name, temperature, stop weight and up to 20 steps. The graph changes as you do, and tapping a step opens it.',
   },
   {
-    img: tank, title: 'Low water',
-    alt: 'A card that says Check the water tank, with Cancel shot, Continue with shot, and buttons for how much is really left.',
+    scene: 'tank', title: 'Low water',
     text: 'When the machine counts little water left, the shot waits and the screen asks you to check the tank. <a href="/user-guide#tank">How it works</a>.',
   },
   {
-    img: opv, title: 'The OPV test',
-    alt: 'The OPV test, with its steps on the left and a graph of the pressure rising to 12 bar on the right.',
+    scene: 'opv', title: 'The OPV test',
     text: 'Checks the pressure sensor against your OPV with a live graph, or finds out which OPV you have.',
   },
   {
-    img: install, title: 'The new install test',
-    alt: 'The new install test part way through its pressures. 3 to 8 bar have passed, and the graph shows the pressure climbing and holding at every step.',
+    scene: 'install', title: 'The new install test',
     text: 'For a newly built machine: pressure, then the 3-way valve, then the heater, with a result for every step. <a href="/first-boot">First boot guide</a>.',
   },
   {
-    img: dark, title: 'Dark mode',
-    alt: 'The Brew page in dark mode.',
+    scene: 'dark', title: 'Dark mode',
     text: 'One switch on the Settings page. The screen restarts to change over, which takes a few seconds.',
   },
 ];
@@ -80,19 +60,18 @@ const shots = [
 >
   <PageHead
     title="A 7 inch screen for your machine"
-    lede="The touchscreen runs on a Waveshare ESP32-S3 Touch LCD 7B and talks to the machine over Wi-Fi. You don't need it: the machine's own web page has the same pages."
+    lede="This is the real touchscreen program. Touch it, or pick a page and it goes there. On your machine it runs on a Waveshare ESP32-S3 Touch LCD 7B and talks over Wi-Fi. You don't need one: the machine's own web page has the same pages."
   />
 
-  <section class="wrap">
-    <div class="grid grid-2">
-      {shots.map((s) => (
-        <figure class="card">
-          <Image src={s.img} alt={s.alt} widths={[560, 900]} sizes="(min-width: 700px) 540px, 100vw" class="shot" />
-          <h2 class="h3" style="margin-top:1rem">{s.title}</h2>
-          <p class="muted" style="margin:0" set:html={s.text} />
-        </figure>
-      ))}
+  <section class="wrap tour" aria-label="Every page of the touchscreen">
+    <div class="tour-screen">
+      <LivePicture tour src={brew} scene="brew" what="the touchscreen" loading="eager" widths={[560, 800, 1024]} sizes="(min-width: 960px) 700px, 100vw" alt="The Brew page with pressure, brew weight and temperature gauges, a live shot graph, the shot timer and buttons for Profiles, Tank refilled, Brew, Steam, Tare and Flush." />
     </div>
+    <ol class="tour-list">
+      {places.map((p, i) => (
+        <li><button type="button" data-go={p.scene} aria-current={i === 0 ? 'true' : undefined}>{p.title}<i aria-hidden="true">→</i></button><p set:html={p.text} /></li>
+      ))}
+    </ol>
   </section>
 
   <section class="section narrow">
@@ -117,3 +96,10 @@ const shots = [
     </article>
   </section>
 </Base>
+<style is:global>
+  .tour { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 2.2rem; align-items: start; } .tour-screen { position: sticky; top: 88px; } .tour .live { margin: 0; } .tour .live-glass { border: 14px solid #1b1f24; border-radius: 26px; background: #1b1f24; box-shadow: 0 18px 40px rgba(20, 30, 40, 0.28), inset 0 0 0 1px #000; aspect-ratio: auto; } .tour .live-glass :is(img, canvas) { position: static; display: block; height: auto; aspect-ratio: 1024 / 600; border-radius: 5px; } .tour .live-glass canvas { position: absolute; inset: 0; height: 100%; } .tour .live-go { border-radius: 26px; }
+  .tour-list { list-style: none; margin: 0; padding: 0; } .tour-list li { border-bottom: 1px solid var(--rule); padding: 0.2rem 0 0.9rem; } .tour-list button { font: inherit; font-weight: 700; font-size: 1.12rem; color: var(--blue-dark); background: none; border: 0; border-radius: 10px; padding: 0.55rem 0.7rem; margin: 0 0 0 -0.7rem; cursor: pointer; display: flex; align-items: center; gap: 0.6rem; } .tour-list i { font-style: normal; font-weight: 400; } .tour-list button:hover { background: #e2e9f0; } .tour-list button[aria-current] { color: var(--ink); } .tour-list button[aria-current] i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--green); overflow: hidden; text-indent: 2rem; } .tour-list button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .tour-list p { margin: 0; color: var(--dim); font-size: 0.98rem; }
+  @media (max-width: 959px) { .tour { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } .tour-screen { z-index: 5; top: 68px; margin: 0 -1.25rem; padding: 0.7rem 1.25rem 1.7rem; background: var(--bg); } .tour .live-glass { border-width: 8px; border-radius: 18px; } .tour .live-bar { margin-top: 0.55rem; } .tour .live-bar p { font-size: 0.88rem; } }
+  /* on a phone the screen in the page is for looking at; touching it opens it across the whole phone */
+  @media (max-width: 759px), (max-height: 500px) { .tour .live-bar { display: none; } .tour .live.on canvas { pointer-events: none; } .tour .live.on.ready .live-go { display: flex; } }
+</style>

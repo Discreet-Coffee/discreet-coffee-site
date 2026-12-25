@@ -77,6 +77,15 @@ static void flush(lv_disp_drv_t* drv, const lv_area_t* a, lv_color_t* px) {
   for (int y = a->y1; y <= a->y2; y++) { uint32_t* to = &s_picture[y * W + a->x1]; for (int x = a->x1; x <= a->x2; x++, px++) { const uint32_t v = px->full, r = v >> 11, g = (v >> 5) & 63, b = v & 31; *to++ = 0xff000000u | ((b * 527 + 23) >> 6) << 16 | ((g * 259 + 33) >> 6) << 8 | ((r * 527 + 23) >> 6); } }
   s_changed++; lv_disp_flush_ready(drv);
 }
+// Where on the glass something says this, or ends in it (a button may have a small picture before its words); the n-th that does: a question on top first, then the page under it. The live pictures in the guides press things by their words
+static int s_skip = 0;
+static bool ends(const char* all, const char* with) { const size_t a = strlen(all), w = strlen(with); return a >= w && !strcmp(all + a - w, with); }
+static bool says(lv_obj_t* o, const char* text, lv_area_t* where) {
+  if (lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN)) return false;
+  if (lv_obj_check_type(o, &lv_label_class) && ends(lv_label_get_text(o), text)) { lv_obj_get_coords(o, where); if (lv_area_get_width(where) > 0 && where->x1 >= 0 && where->x2 < W && s_skip-- == 0) return true; }
+  for (uint32_t i = 0; i < lv_obj_get_child_cnt(o); i++) if (says(lv_obj_get_child(o, i), text, where)) return true;
+  return false;
+}
 static void touch(lv_indev_drv_t*, lv_indev_data_t* d) { d->point.x = s_x; d->point.y = s_y; d->state = s_down ? LV_INDEV_STATE_PR : LV_INDEV_STATE_REL; }
 
 extern "C" {
@@ -93,5 +102,7 @@ EMSCRIPTEN_KEEPALIVE void scr_run(int ms) { for (int t = 0; t < ms; t += 5) { s_
 EMSCRIPTEN_KEEPALIVE int scr_changed() { const int n = s_changed; s_changed = 0; return n; }
 EMSCRIPTEN_KEEPALIVE void scr_touch(int x, int y, int down) { s_x = x < 0 ? 0 : x >= W ? W - 1 : x; s_y = y < 0 ? 0 : y >= H ? H - 1 : y; s_down = down; }
 EMSCRIPTEN_KEEPALIVE uint32_t* scr_picture() { return s_picture; }
+// x + y * 1024 of the middle of the words, or -1: it isn't there
+EMSCRIPTEN_KEEPALIVE int scr_find(const char* text, int nth) { lv_area_t a; for (lv_obj_t* from : {lv_layer_top(), lv_scr_act()}) { s_skip = nth; if (says(from, text, &a)) return (a.x1 + a.x2) / 2 + W * ((a.y1 + a.y2) / 2); } return -1; }
 }
 int main() { return 0; }
