@@ -2,3 +2,6 @@
 /discord  https://discord.com/invite/aN7hD7hzYs  302
 /github   https://github.com/Discreet-Coffee      302
 /sitemap.xml  /sitemap-index.xml  301
+# The first cut of the film (24 December 2026): a page left open, or a link to the file, gets the new one
+/video/discreet-2.4.0.mp4 /video/discreet-2.4.0-v2.mp4 302
+/video/discreet-2.4.0-phone.mp4 /video/discreet-2.4.0-v2-phone.mp4 302
