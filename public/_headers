@@ -9,3 +9,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /sim/phone/*
   X-Robots-Tag: noindex
+/firmware/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex

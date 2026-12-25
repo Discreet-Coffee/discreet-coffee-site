@@ -46,8 +46,8 @@ The order changed on 25 December, after walking through every page as three firs
 | 0 | Way back, notes, tests, three visitors' walk through every page, the list of facts | done |
 | 1 | **Pull a shot** (`/pull-a-shot`, and on the home page): the machine, live, and "now break it" | live 25 Dec |
 | 2 | **Plan your build** (`/plan`): pick what you want, get the parts, the price, the wiring and the steps, and try that build. **The board in 3D** on the wiring page | live 25 Dec |
-| 3 | **Install from our own page**: flash the ESP32 and the touchscreen, and write the SD card, with one button each (`/install`) | next |
-| 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link | |
+| 3 | **Install from our own page**: flash the ESP32 and the touchscreen, and write the SD card, with one button each (`/install`, `/screen-install`); the bench test page listens to the machine | live 25 Dec |
+| 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link | next |
 | 5 | **Today's bag**: a daily dial-in game with a result to share | |
 | 6 | The guides use the live machine: practise the install test, flushing, low water. Hear the beeps, type in a code. Ticks that stay | |
 | 7 | Home page round the big idea; search and AI answers, speed, security, access, what builders see afterwards | |
@@ -60,6 +60,9 @@ The order changed on 25 December, after walking through every page as three firs
   with only those pieces: `/pull-a-shot?build=pressure,scale`). Which part belongs to which wish: `need` in `src/data/parts.ts`.
 - **The live board**: `src/scripts/board/` (`parts.js` and `shapes.js` are the release film's models, `board.js` is the camera, the light, the hands and the wires), its facts in
   `src/data/board.ts` (a test compares its pins with the firmware's `pins.h`), its still pictures from `simulator/art/board.mjs`. It is version 2 of the board.
+
+- **Installing**: CLAUDE.md says where. Tried on a pretend ESP32 that speaks the chip's own protocol, **not yet on a real one**: Skorch, plug one in and press the button (a spare
+  ESP32 will do; it forgets whatever was on it). The way by hand is still under every button.
 
 ## His answers and decisions
 

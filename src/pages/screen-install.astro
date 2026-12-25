@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { Image } from 'astro:assets';
 import { links, files } from '../data/site';
+import Installer from '../components/Installer.astro';
 import board from '../assets/screen-flash/flash_1_board.png';
 import connect from '../assets/screen-flash/flash_2_connect.png';
 import port from '../assets/screen-flash/flash_3_port.png';
@@ -15,31 +16,37 @@ const howTo = {
   name: 'Flash the Discreet touchscreen firmware from your browser',
   step: [
     { '@type': 'HowToStep', name: 'Plug in the screen', text: 'Set the switch on the back of the Waveshare ESP32-S3 Touch LCD 7B to UART1 and plug a USB-C cable into the UART1 port.' },
-    { '@type': 'HowToStep', name: 'Connect', text: 'Open esptool-js in Chrome or Edge, click Connect and pick the screen’s USB serial port.' },
-    { '@type': 'HowToStep', name: 'Program', text: 'Set Flash Address to 0x0, choose the screen’s full flash file, tick Erase all and click Program.' },
+    { '@type': 'HowToStep', name: 'Put the firmware on it', text: 'Open this page in Chrome or Edge, press the button and pick the screen’s port, usually USB Single Serial.' },
   ],
 };
 ---
 <Base
   title="Flash the touchscreen firmware"
-  description="Flash the Discreet touchscreen firmware onto a Waveshare ESP32-S3 Touch LCD 7B from your browser with esptool-js. No Arduino IDE needed, about two minutes."
+  description="Flash the Discreet touchscreen firmware onto a Waveshare ESP32-S3 Touch LCD 7B from your browser. One button, no Arduino IDE needed, about two minutes."
   jsonLd={howTo}
 >
   <PageHead
     title="Flash the touchscreen"
-    lede="No Arduino IDE needed: you flash the screen from your browser."
+    lede="No Arduino IDE needed. This page puts the firmware on it for you."
   />
 
   <div class="narrow">
     <ol class="steps">
       <li>
         <h2 class="h3">Plug in the screen</h2>
-        <p>You need <strong>Chrome or Edge</strong> on a computer, a USB-C data cable, and the file <a href={links.screenFullFlash} rel="noopener"><code>{files.screenFullFlash}</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new screen.</p>
+        <p>You need <strong>Chrome or Edge</strong> on a computer, and a USB-C cable that carries data.</p>
         <p>On the back of the board, slide the small switch to <strong>UART1</strong> (top left in the photo). Plug the USB cable into the port marked <strong>UART1</strong> (bottom right), not the one marked USB.</p>
         <Image class="faq-img" src={board} alt="The back of the Waveshare ESP32-S3 Touch LCD 7B, with the UART2/UART1 switch and the UART1 USB-C port circled in red." widths={[480, 960, 1300]} sizes="(max-width: 800px) 100vw, 560px" />
       </li>
       <li>
-        <h2 class="h3">Connect</h2>
+        <h2 class="h3">Put the firmware on it</h2>
+        <Installer kind="screen" />
+        <p>Nothing in the file holds Wi-Fi details: the screen joins the machine's own network, <strong>Discreet Coffee</strong>, by itself, and you choose your Wi-Fi on the screen under <strong>Settings, WI-FI</strong>.</p>
+        <p class="muted small">If no port appears at all, your computer may need a driver for the screen's USB chip, the <strong>CH343</strong>. Most Windows 10 and 11 computers, Macs and Linux work without one (the port may then be called &ldquo;USB Serial Device&rdquo;). If yours doesn't, install the CH343 driver (CH343SER) from the chip maker, <a href="https://www.wch-ic.com/" rel="noopener">WCH</a>, then try again.</p>
+        <p class="muted small">This is new. If it doesn't work for you, do it by hand as below, and please tell us on the <a href={links.discord} rel="noopener">Discord</a> what it said.</p>
+        <details class="by-hand">
+        <summary>Or do it by hand, with esptool-js</summary>
+        <p>You need the file <a href={links.screenFullFlash} rel="noopener"><code>{files.screenFullFlash}</code></a>. Use the file with <strong>full_flash_at_0x0</strong> in its name, not the <code>_app.bin</code>: that one is only for updates over Wi-Fi and won't start on a new screen.</p>
         <p>Open <a href={links.esptool} rel="noopener">esptool-js</a>. Under <strong>Program</strong>, leave <strong>Baudrate</strong> on 921600 and click <strong>Connect</strong>.</p>
         <Image class="faq-img" src={connect} alt="The esptool-js page with Baudrate 921600 under Program, and the Connect button." widths={[480, 960, 1261]} sizes="(max-width: 800px) 100vw, 560px" />
         <p>Pick the screen's port, usually <strong>USB Single Serial</strong>, and click <strong>Connect</strong>.</p>
@@ -53,27 +60,24 @@ Stub running...
 Changing baudrate to 921600
 Changed</code></pre>
         <p class="muted small">If it doesn't connect, check the switch is on UART1 and the cable is in the UART1 port, and try a different cable (some USB-C cables only charge).</p>
-        <p class="muted small">If no port appears at all, your computer may need a driver for the screen's USB chip, the <strong>CH343</strong>. Most Windows 10 and 11 computers, Macs and Linux work without one (the port may then be called &ldquo;USB Serial Device&rdquo;). If yours doesn't, install the CH343 driver (CH343SER) from the chip maker, <a href="https://www.wch-ic.com/" rel="noopener">WCH</a>, then try again.</p>
-      </li>
-      <li>
-        <h2 class="h3">Program</h2>
-        <p>Set <strong>Flash Address</strong> to <code>0x0</code>. Click <strong>Choose file</strong> and pick the full flash file you downloaded. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
+        <p>Then set <strong>Flash Address</strong> to <code>0x0</code>. Click <strong>Choose file</strong> and pick the full flash file you downloaded. Leave Flash Mode, Flash Frequency and Flash Size on <strong>keep</strong>, tick <strong>Erase all</strong>, and click <strong>Program</strong>.</p>
         <Image class="faq-img" src={program} alt="esptool-js connected to an ESP32-S3: Flash Address 0x0, the screen's full flash file chosen, Flash Mode, Frequency and Size on keep, Erase all ticked, and the Program button." widths={[480, 960, 1408]} sizes="(max-width: 800px) 100vw, 560px" />
         <p>It erases the chip first (a few seconds), then writes the file, counting up to 100%. It's done when it says:</p>
         <pre><code>Hash of data verified.
 Leaving...
 Hard resetting via RTS pin...</code></pre>
-        <p>The screen restarts with the Discreet firmware. Nothing in the file holds Wi-Fi details: the screen joins the machine's own network, <strong>Discreet Coffee</strong>, by itself, and you choose your Wi-Fi on the screen under <strong>Settings, WI-FI</strong>.</p>
+        <p>The screen restarts with the Discreet firmware.</p>
+        </details>
       </li>
     </ol>
 
     <article class="prose" style="margin-top:1.4rem">
       <h2>Updates</h2>
-      <p>To update, do the same again with the file from the <a href={links.screenRelease} rel="noopener">latest screen release</a>. The screen forgets its Wi-Fi, so choose it again afterwards. Update <a href="/install#updates">the machine</a> at the same time: they belong together.</p>
+      <p>To update, do the same again: this page always has the <a href={links.screenRelease} rel="noopener">latest screen release</a>. The screen forgets its Wi-Fi, so choose it again afterwards. Update <a href="/install#updates">the machine</a> at the same time: they belong together.</p>
       <p>More about the screen's pages on the <a href="/touchscreen">touchscreen page</a>. The machine itself is flashed the same way: see <a href="/install">Install</a>.</p>
 
       <h2>Stuck?</h2>
-      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Paste what the esptool-js page showed.</p>
+      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Paste what it said under Details.</p>
     </article>
   </div>
   <Next />

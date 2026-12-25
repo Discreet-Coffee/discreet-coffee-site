@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { links } from '../data/site';
+import Installer from '../components/Installer.astro';
 
 const look = [
   'Every module is the right way round, and matches the labels on the board.',
@@ -54,6 +55,8 @@ const first = [
 
       <h2 id="usb-power">2. On the bench, on USB power</h2>
       <p>With the <a href="/install">firmware installed</a> and the SD card pushed in, power the ESP32 from a USB cable only. Leave the 12 V supply and all mains wiring disconnected. Nothing should get hot. If something does, or smells, pull the plug.</p>
+      <p>In Chrome or Edge this page can listen to it over the same cable, and tell you what it found: the SD card, its Wi-Fi, the load cell, or what's wrong.</p>
+      <Installer kind="listen" />
       <div class="table-wrap">
         <table class="stack">
           <thead><tr><th>Try this</th><th>You should see</th><th>If not</th></tr></thead>
@@ -85,3 +88,4 @@ const first = [
   </div>
   <Next />
 </Base>
+<script>import '../scripts/ticks.ts';</script>

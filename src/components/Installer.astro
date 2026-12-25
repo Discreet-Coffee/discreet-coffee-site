@@ -1,0 +1,39 @@
+---
+// One button that does a step of the installing from the page itself (src/scripts/install/): kind="machine" or "screen" writes the firmware over USB,
+// "card" fills the SD card, "listen" says what an ESP32 on a USB cable is telling us. Where a browser can't, it says so and points to the way by hand.
+import firmware from '../data/firmware.json';
+import { links } from '../data/site';
+interface Props { kind: 'machine' | 'screen' | 'card' | 'listen' }
+const { kind } = Astro.props;
+const T = {
+  machine: { go: `Put ${firmware.machine.version} on the ESP32`, first: 'Plug the ESP32 in by USB. Your browser then asks which port it is: pick the one with CH340, CP210 or USB in its name.', steps: ['Connect', 'Make room', 'Write', 'Check', 'Start'], can: 'serial' },
+  screen: { go: `Put ${firmware.screen.version} on the touchscreen`, first: 'With the cable in the UART1 port, press the button. Your browser then asks which port it is: usually USB Single Serial.', steps: ['Connect', 'Make room', 'Write', 'Check', 'Start'], can: 'serial' },
+  card: { go: 'Choose the SD card', first: 'Put the card in this computer. Press the button, pick the card itself, not a folder on it, and say yes when your browser asks.', steps: [], can: 'showDirectoryPicker' },
+  listen: { go: 'Listen to the ESP32', first: 'Plug the ESP32 in by USB. This starts it again and tells you what it says, in plain words.', steps: [], can: 'serial' },
+}[kind];
+const NAMES = ['connect', 'room', 'write', 'check', 'start'];
+---
+<div class="inst" data-kind={kind} data-can={T.can}>
+  <div class="inst-ask">
+    <button class="btn btn-blue" type="button" data-go>{T.go}</button>
+    <p>{T.first}</p>
+  </div>
+  {T.steps.length > 0 && <ol class="inst-steps" hidden>{T.steps.map((s, i) => <li data-step={NAMES[i]}>{s}</li>)}</ol>}
+  <div class="inst-bar" hidden><i></i></div>
+  <p class="inst-says" role="status" hidden></p>
+  <ul class="inst-heard" hidden></ul>
+  <details class="inst-log" hidden><summary>Details</summary><pre tabindex="0"></pre><button class="btn" type="button" data-copy>Copy the details</button></details>
+  <p class="inst-no" hidden><strong>This needs Chrome or Edge on a computer.</strong> {kind === 'listen' ? 'This browser can’t talk to USB.' : 'Open this page there, or do it by hand as below.'}</p>
+  <noscript><p>This button needs JavaScript. You can also do it by hand, as below, or ask on the <a href={links.discord}>Discord</a>.</p></noscript>
+</div>
+<script>import '../scripts/install/face.ts';</script>
+<style is:global>
+  .inst { background: #f3f6f9; border-radius: var(--radius-sm); padding: 1.2rem 1.3rem; margin: 0.4rem 0 1.2rem; box-shadow: inset 0 0 0 1px var(--rule); } .inst [hidden] { display: none !important; } .inst .btn { font: inherit; font-weight: 650; cursor: pointer; } .inst-ask { display: grid; gap: 0.8rem; justify-items: start; } .inst-ask p { margin: 0; color: var(--dim); font-size: 0.97rem; } .inst-ask .btn-blue { font-size: 1.08rem; padding: 0.95rem 1.6rem; } .inst.busy .inst-ask { display: none; } .inst-no { margin: 0; } .inst.cannot .inst-ask { display: none; }
+  .inst-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; margin: 0 0 0.9rem; padding: 0; } .inst-steps li { margin: 0; color: #7b8590; display: flex; gap: 0.45rem; align-items: center; } .inst-steps li::before { content: ''; width: 0.95rem; height: 0.95rem; border-radius: 50%; box-shadow: inset 0 0 0 2px #b9c1ca; box-sizing: border-box; flex: none; } .inst-steps li.now { color: var(--ink); font-weight: 700; } .inst-steps li.now::before { box-shadow: none; border: 3px solid var(--blue); border-top-color: transparent; animation: instturn 0.9s linear infinite; } .inst-steps li.done { color: var(--green-dark); } .inst-steps li.done::before { box-shadow: none; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.7 2.7L12 5.6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / cover; } .inst.stopped .inst-steps li.now::before { animation: none; border: 0; background: var(--red); } @keyframes instturn { to { transform: rotate(1turn); } }
+  .inst-bar { height: 0.85rem; background: #d9dfe6; border-radius: 99px; overflow: hidden; margin: 0 0 0.9rem; } .inst-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2f86cf, var(--blue)); border-radius: 99px; transition: width 0.25s; } .inst.good .inst-bar i { background: var(--green); } .inst.stopped .inst-bar i { background: #9aa4ae; }
+  .inst-says { margin: 0; font-size: 1.05rem; font-weight: 550; } .inst.stopped .inst-says { color: #a32c17; } .inst.good .inst-says { color: var(--green-dark); } .inst-says + .btn, .inst-more { margin-top: 0.8rem; } .inst-more { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .inst .inst-heard { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.35rem; } .inst-heard li { margin: 0; padding: 0.45rem 0.8rem 0.45rem 2.1rem; background: #fff; border-radius: 10px; position: relative; font-size: 0.97rem; } .inst-heard li::before { content: ''; position: absolute; left: 0.85rem; top: 0.95rem; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #9aa4ae; } .inst-heard .good::before { background: var(--green); } .inst-heard .bad::before { background: var(--red); }
+  .inst-log { margin-top: 0.9rem; font-size: 0.93rem; } .inst-log summary { cursor: pointer; color: var(--blue-dark); } .inst-log pre { max-height: 15rem; overflow: auto; margin: 0.6rem 0; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .by-hand { margin: 0 0 1rem; } .by-hand > summary { cursor: pointer; font-weight: 650; color: var(--blue-dark); padding: 0.3rem 0; } .by-hand[open] > summary { margin-bottom: 0.7rem; }
+  @media (prefers-reduced-motion: reduce) { .inst-steps li.now::before { animation: none; } .inst-bar i { transition: none; } }
+</style>

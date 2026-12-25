@@ -1,0 +1,6 @@
+// Keeps the ticks of a page's checklists in this browser, so that somebody can go away and come back to them.
+const boxes = [...document.querySelectorAll<HTMLInputElement>('.checklist input')], KEY = 'discreetTicks' + location.pathname; let on: string[] = []; try { on = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { /* none kept */ }
+const name = (b: HTMLInputElement) => (b.parentElement?.textContent || '').trim().slice(0, 60), keep = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes.filter((b) => b.checked).map(name))); } catch { /* not kept */ } show(); };
+const again = document.createElement('p'); again.className = 'muted small ticks'; const words = document.createElement('span'), clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear them'; clear.className = 'as-link'; clear.onclick = () => { boxes.forEach((b) => { b.checked = false; }); keep(); }; again.append(words, ' ', clear);
+const show = () => { const n = boxes.filter((b) => b.checked).length; again.hidden = !n; words.textContent = `${n} of ${boxes.length} ticked. Your ticks stay in this browser.`; };
+boxes.forEach((b) => { b.checked = on.includes(name(b)); b.addEventListener('change', keep); }); boxes[0]?.closest('ul')?.after(again); show();

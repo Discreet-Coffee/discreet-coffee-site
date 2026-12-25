@@ -1,0 +1,11 @@
+// Brings the published firmware to the site, so that the Install pages can write it straight from the browser (GitHub's own files can't be read by a page).
+// After a release: change `versions` in src/data/site.ts, then: node scripts/get-firmware.mjs     It takes the files from the two GitHub releases, compares
+// them with GitHub's fingerprints, puts them in public/firmware/ and writes src/data/firmware.json. Then delete the old version's files there.
+import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url';
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), site = fs.readFileSync(path.join(root, 'src/data/site.ts'), 'utf8'), [, machine, screen] = site.match(/versions = \{ machine: '([\d.]+)', screen: '([\d.]+)' \}/), out = path.join(root, 'public/firmware'); fs.mkdirSync(out, { recursive: true });
+const get = async (repo, tag, name) => {
+  const r = await (await fetch(`https://api.github.com/repos/Discreet-Coffee/${repo}/releases/tags/v${tag}`)).json(), a = r.assets?.find((x) => x.name === name); if (!a) throw new Error(`no ${name} in ${repo} v${tag}`); const b = Buffer.from(await (await fetch(a.browser_download_url)).arrayBuffer()), sha256 = createHash('sha256').update(b).digest('hex');
+  if (b.length !== a.size || a.digest !== 'sha256:' + sha256) throw new Error(name + ' is not what GitHub says it is'); fs.writeFileSync(path.join(out, name), b); console.log(name, b.length, 'bytes, fingerprint right'); return { file: '/firmware/' + name, size: b.length, sha256 };
+};
+const list = { machine: { version: machine, ...(await get('Discreet_v2.0', machine, `Discreet_V${machine}_full_flash_at_0x0.bin`)) }, card: { version: machine, ...(await get('Discreet_v2.0', machine, `Discreet_V${machine}_sdcard.zip`)) }, screen: { version: screen, ...(await get('Screen_Discreet', screen, `Screen_Discreet_V${screen}_full_flash_at_0x0.bin`)) } };
+fs.writeFileSync(path.join(root, 'src/data/firmware.json'), JSON.stringify(list, null, 1) + '\n'); const keep = Object.values(list).map((x) => path.basename(x.file)); for (const f of fs.readdirSync(out)) if (!keep.includes(f)) console.log('old, delete it when the new one is live:', 'public/firmware/' + f);

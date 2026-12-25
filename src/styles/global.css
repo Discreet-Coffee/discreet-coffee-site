@@ -301,3 +301,5 @@ table.parts th:nth-child(4) { width: 110px; }
 
 /* The three prices on the home page */
 .price { font-size: 2.1rem; font-weight: 800; line-height: 1; margin: 0 0 0.6rem; color: var(--blue); }
+/* a button that looks like a link */
+.as-link { font: inherit; color: var(--blue-dark); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
