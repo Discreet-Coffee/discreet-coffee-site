@@ -101,3 +101,11 @@ So that Skorch can say "change 14". Newest stage last. Words that were already o
 77. At the end of Set it up: **You’ve built one.** "Show the others. A photo of the inside helps the next person with the same machine. Then draw a profile of your own." **Show it on the Discord**
 78. Page not found: "Or pull a shot while you’re here."
 79. For AI assistants, `/llms.txt`: what Discreet is, what it costs, the licence, that there's no list of machines, that it's not a Gaggia product, and a list of the pages.
+
+## Read one of yours (25 December 2026)
+
+80. "Drop a shot log here, or a few to compare. It’s drawn, and you’re told what it shows. The files stay in your browser." **Choose the files**, **Show me one of the developer’s**
+81. "They’re on the machine’s SD card: shotlog_1.csv and so on. It saves every shot while Learning is on, under Settings, Advanced, on the Predicted weight tile. No log? Pull a shot here and see its graph."
+82. What it can say: "33 seconds: where most people start. From here, trust your taste more than the clock." "First drops after 7 seconds. By the end it poured about 2.1 grams a second." "The first drops took 15 seconds. That’s long. A fine grind, more coffee or a longer soak all do that. …" "The pressure let go after 18 seconds. The water found a crack through the coffee, and it ran faster from there. Break up the clumps, level the coffee and tamp it flat." "The pump was flat out and got no further than 6.6 bar. The water runs through too easily. Grind finer. …" "The weight jumped after 15 seconds. Something touched the cup or the scale. Keep still while it pours." "2.0 grams came after the pump stopped. Weight offset is for these last drips. If your cups come out heavy or light, set it to about 2 (Settings, Advanced)." "Predicted weight was 1.8 grams over. Within about 5 is normal." "There was no scale in this shot. …" and the five by time ("a bit quick", "a bit slow" and so on, as on Pull a shot)
+83. **Copy a link to this shot**, **Save the picture**. "Can’t explain it? Paste the link in the Discord. It opens this same graph for everybody."
+84. When it isn't a shot: "That’s a pump test, not a shot." "That’s a pressure and OPV test, not a shot." "That’s a new install test, not a shot." "That isn’t a shot log. Look for a file called shotlog_ and a number, on the machine’s SD card."

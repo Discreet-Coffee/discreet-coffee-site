@@ -51,7 +51,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 5 | **Today's bag** (`/todays-bag`): a daily dial-in game with a result to share | live 25 Dec |
 | 6 | The guides use the live machine: `/pull-a-shot?practise=install`, `flush`, `water`, `steam`; `?break=tank` and so on from the codes page. A button for every code, and the beeps to hear | live 25 Dec |
 | 7 | Home page round the big idea, `llms.txt`, breadcrumbs, security rules (`scripts/security.mjs`), accessibility checked by axe on every page | live 25 Dec |
-| 8 | **Drop your own shot**: a shot log from the machine's SD card, drawn and read on `/read-your-shot` | next |
+| 8 | **Read one of yours** (`/read-your-shot`): drop a shot log from the machine's SD card, see it drawn and explained, compare a few, send a link (`src/scripts/shot/`) | live 25 Dec |
 
 ## Done, and how it is built
 

@@ -24,6 +24,20 @@ const signs = [
     lede="The live graph shows how the water got through your coffee. Here's what to look for, with real shots from the developer's machine."
   />
 
+  <section class="wrap drop" id="drop" aria-labelledby="drop-head">
+    <div class="drop-ask">
+      <div><h2 id="drop-head">Read one of yours</h2><p>Drop a shot log here, or a few to compare. It’s drawn, and you’re told what it shows. The files stay in your browser.</p></div>
+      <div class="btn-row"><label class="btn btn-blue" tabindex="0">Choose the files<input type="file" accept=".csv,text/csv" multiple class="sr" tabindex="-1" /></label><button class="btn" type="button" data-example>Show me one of the developer’s</button></div>
+      <p class="muted small drop-where">They’re on the machine’s SD card: <code>shotlog_1.csv</code> and so on. It saves every shot while Learning is on, under Settings, Advanced, on the Predicted weight tile. No log? <a href="/pull-a-shot">Pull a shot here</a> and see its graph.</p>
+    </div>
+    <p class="drop-wrong" role="alert" hidden></p>
+    <div class="drop-shot" hidden>
+      <div class="drop-tabs" role="group" aria-label="Your shots"></div>
+      <figure class="drop-graph"></figure>
+      <div class="drop-says"><h2 class="h3" tabindex="-1"></h2><ol></ol><div class="btn-row"><button class="btn btn-blue" type="button" data-link>Copy a link to this shot</button><button class="btn" type="button" data-save>Save the picture</button></div><p class="muted small">Can’t explain it? Paste the link in the <a href={links.discord} rel="noopener">Discord</a>. It opens this same graph for everybody.</p></div>
+    </div>
+  </section>
+
   <div class="narrow">
     <article class="prose">
       <h2>One shot, second by second</h2>
@@ -65,8 +79,15 @@ const signs = [
       <p>They're all on the <strong>Controls</strong> page, and the next shot uses them. When you find something you like, save the temperature and weight under <strong>Settings</strong>, or build the whole shot as a <a href="/pressure-profiles">pressure profile</a>.</p>
 
       <h2>Want to compare shots?</h2>
-      <p>With <a href="/predicted-weight">predicted weight's Learning</a> switched on, the machine saves every shot to the SD card as <code>shotlog_N.csv</code>. It opens in any spreadsheet. Got one you can't explain? Bring it to the <a href={links.discord} rel="noopener">Discord</a>.</p>
+      <p>With <a href="/predicted-weight">predicted weight's Learning</a> switched on, the machine saves every shot to the SD card as <code>shotlog_N.csv</code>. Drop a few at the top of this page to compare them. They also open in any spreadsheet. Got one you can't explain? Bring it to the <a href={links.discord} rel="noopener">Discord</a>.</p>
     </article>
   </div>
   <Next to={{ href: '/pressure-profiles', label: 'Pressure profiles' }} />
 </Base>
+<script>import '../scripts/shot/page.ts';</script>
+<style is:global>
+  .drop { margin-bottom: 1.6rem; } .drop [hidden] { display: none; } .drop .btn { font: inherit; font-weight: 650; cursor: pointer; } .drop-ask { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.5rem 1.7rem 1.3rem; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 0.15s; } .drop.over .drop-ask { box-shadow: inset 0 0 0 4px #3aa7f5; } .drop-ask h2 { margin: 0 0 0.2em; } .drop-ask p { color: #d3d9df; margin: 0; } .drop-ask .btn-row { margin: 1rem 0 0.9rem; } .drop-ask .btn:not(.btn-blue) { background: #39424b; color: #fff; } .drop-ask a { color: #9ccdf5; } .drop-ask code { background: #39424b; color: #fff; } .drop-ask :is(.btn:focus-visible, .btn:focus-within) { outline: 3px solid #fff; outline-offset: 2px; }
+  .drop-wrong { background: #fdeeeb; border-radius: var(--radius-sm); padding: 0.8rem 1.2rem; margin: 1rem 0 0; } .drop-shot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.2rem 1.8rem; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.3rem 1.5rem; margin-top: 1rem; align-items: start; } .drop-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.45rem; } .drop-tabs:empty { display: none; } .drop-tabs button { font: inherit; font-size: 0.92rem; border: 0; border-radius: 99px; padding: 0.35rem 0.9rem; background: var(--chip); color: var(--ink); cursor: pointer; } .drop-tabs button[aria-pressed='true'] { background: var(--ink); color: #fff; } .drop-graph svg { display: block; width: 100%; height: auto; }
+  .drop-says h2 { font-size: 1.5rem; outline: 0; } .drop-says ol { list-style: none; margin: 0; padding: 0; counter-reset: see; } .drop-says li { counter-increment: see; position: relative; padding: 0 0 0.9rem 2.2rem; } .drop-says li::before { content: counter(see); position: absolute; left: 0; top: 0.1rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; } .drop-says li.good::before { background: var(--green); } .drop-says li.do::before { background: #a85608; } .drop-says strong { display: block; } .drop-says .btn-row { margin: 0.4rem 0 0.9rem; }
+  @media (max-width: 859px) { .drop-shot { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1rem; } }
+</style>
