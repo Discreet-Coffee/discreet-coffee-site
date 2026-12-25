@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import LivePicture from '../components/LivePicture.astro';
-import { links } from '../data/site';
+import { links, versions } from '../data/site';
 import brew from '../assets/brew.png';
 import profiles from '../assets/profiles.png';
 import step from '../assets/step.png';
@@ -39,7 +39,7 @@ const toc = [
     </nav>
 
     <div class="notice">
-      <strong>The pictures of the touchscreen work.</strong> Tap one and it’s the real program, on that very page, with a pretend machine behind it. The guide is for version 2.4.0. Something looks different on yours? <a href="/install#updates">Update it</a>.
+      <strong>The pictures of the touchscreen work.</strong> Tap one and it’s the real program, on that very page, with a pretend machine behind it. The guide is for version {versions.machine}. Something looks different on yours? <a href="/install#updates">Update it</a>.
     </div>
 
     <article class="prose">

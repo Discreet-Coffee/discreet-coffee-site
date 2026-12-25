@@ -9,8 +9,8 @@ const groups = sections.map((s) => ({ title: s.title, rows: s.rows.filter((r) =>
   <div class="api-ask">
     <label for="api-what">Ask it</label>
     <select id="api-what">{groups.map((g) => <optgroup label={g.title}>{g.rows.map((r) => <option value={r.a} data-body={r.b}>{r.a}</option>)}</optgroup>)}</select>
-    <label for="api-body" class="api-with">Send with it</label>
-    <textarea id="api-body" rows="2" spellcheck="false" class="api-with"></textarea>
+    <label for="api-body" class="api-with" hidden>Send with it</label>
+    <textarea id="api-body" rows="2" spellcheck="false" class="api-with" hidden></textarea>
     <div class="btn-row"><button class="btn btn-blue" type="button" data-send>Send</button><button class="btn" type="button" data-brew aria-pressed="false">Brew switch: off</button></div>
     <label class="api-keep"><input type="checkbox" data-keep /> Keep asking, 4 times a second</label>
   </div>

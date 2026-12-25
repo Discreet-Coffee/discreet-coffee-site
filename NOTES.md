@@ -59,6 +59,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 13 | The plan and the wiring on paper, a feed of new versions (`src/data/releases.ts`), and the 3D board no longer cut off at the edge | live 25 Dec |
 | 14 | **Ask the firmware**: every request of the web API can be tried on `/developers` (`src/components/ApiTry.astro`, `src/scripts/api.ts`). The Guides page is a list instead of 24 cards | live 25 Dec |
 | 15 | **Dial in your own bag** (`/dial-in`): from somebody's own shots, the next setting for their grinder. Any machine. `src/scripts/dial/` | live 25 Dec |
+| 16 | The seven profiles shown with the shot each makes; the same profile gives everybody the same shot; no page jumps any more when its scripts arrive | live 25 Dec |
 
 ## Done, and how it is built
 

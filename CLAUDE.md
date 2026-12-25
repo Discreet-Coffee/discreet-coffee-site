@@ -65,5 +65,5 @@ Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has deci
   to use, change and share for your own machine, not to sell or use in a business without asking. Say "free".
 - The site stands on its own: never copy another project's wording, layout or pictures, and never name one.
 - Features not in the public release carry a "Next release" tag (`grep -rn "Next release\|next release\|next: true" src`).
-  At a release, take the tags off, and change the version in the note at the top of `user-guide.astro`.
+  At a release, take the tags off. All the steps of a release: README.md.
 - Navigation: Why, Features, Build (in build order), User guide, Help. `wiki.astro` lists every guide in the same order.

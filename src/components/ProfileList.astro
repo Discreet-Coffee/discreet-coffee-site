@@ -1,0 +1,29 @@
+---
+// The seven profiles to start from, each with what it asks for (light) and the shot the real firmware made of it (src/data/pulled.json, made by simulator/art/asked.mjs)
+import { STARTS } from '../scripts/profile/starts.js';
+import { isOff, long, toCode } from '../scripts/profile/model.js';
+import pulled from '../data/pulled.json';
+// Skorch's words for the four templates, and the same for the three on the card
+const WORDS: Record<string, string> = { Blooming: 'A bloom, then 10 bar declining to 7.', Lever: '9 bar, declining to 6, like a lever machine.', Turbo: '6 bar for a fast shot with a long ratio.', Simple: 'Pre-infusion, then 9 bar.', 'Blooming Espresso': 'A 30 second bloom, then 9 bar declining to 6.', 'Spring Lever': 'A 10 second soak, then 9 bar declining to 5.5.', 'Turbo Shot': '6 bar all the way, to 50 grams.' };
+const W = 300, H = 120, L = 26, R = W - 6, T = 8, B = H - 20;
+const cards = STARTS.map((p: any, i: number) => {
+  const s = (pulled as any)[p.name], end = Math.max(30, Math.ceil((Math.max(s.seconds, Math.min(long(p), s.seconds + 4)) + 1) / 10) * 10), X = (t: number) => L + Math.min(t, end) / end * (R - L), Y = (b: number) => B - b / 12 * (B - T); let t = 0, b = 0, d = '';
+  p.steps.forEach((q: any, k: number) => { if (t >= end) return; const to = isOff(q) ? 0 : q.pressureBar, slope = !isOff(q) && q.transition === 'ramp'; d += `${k ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(k || slope ? b : to).toFixed(1)}`; if (!slope) d += `L${X(t).toFixed(1)} ${Y(to).toFixed(1)}`; const z = Math.min(t + q.seconds, end); const at = slope ? b + (to - b) * (z - t) / q.seconds : to; d += `L${X(z).toFixed(1)} ${Y(at).toFixed(1)}`; t += q.seconds; b = to; });
+  return { p, code: toCode(p), from: i < 4 ? 'Template' : 'On the SD card', words: WORDS[p.name], s, plan: d, real: s.points.filter((q: number[]) => q[0] <= Math.min(end, s.seconds + 0.5)).map((q: number[], k: number) => `${k ? 'L' : 'M'}${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join(''), bars: [0, 6, 12].map((v) => [Y(v), v]), times: [0, ...(end > 60 ? [30, 60] : end > 40 ? [20, 40] : [10, 20, 30])].filter((v) => v <= end).map((v) => [X(v), v]) };
+});
+---
+<ul class="seven">
+  {cards.map((c) => (
+    <li>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.p.name}: the pressure, second by second`}>
+        {c.bars.map(([y, v]) => <Fragment><path d={`M${L} ${y}H${R}`} class="rule" /><text x={L - 5} y={y + 4} text-anchor="end">{v}</text></Fragment>)}{c.times.map(([x, v]) => <text x={x} y={H - 4} text-anchor="middle">{v}{v ? '' : ' s'}</text>)}
+        <path d={c.plan} class="plan" /><path d={c.real} class="real" />
+      </svg>
+      <div><h3>{c.p.name}</h3><p>{c.words}</p><p class="muted small">{c.from}. Here: {Math.round(c.s.seconds)} seconds, {c.s.grams.toFixed(0)} grams.</p><p><a href={`/draw-a-profile#${c.code}`}>Open {c.p.name}</a></p></div>
+    </li>
+  ))}
+</ul>
+<style>
+  .seven { list-style: none; margin: 1.2rem 0 1.6rem; padding: 0; } .seven li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0.4rem 1.6rem; align-items: center; padding: 1.1rem 0; margin: 0; border-top: 1px solid var(--rule); } .seven h3 { margin: 0; } .seven p { margin: 0 0 0.45rem; font-size: 0.97rem; } .seven .small { font-size: 0.86rem; } svg { display: block; width: 100%; height: auto; } text { font: 11px var(--font); fill: var(--dim); } path { fill: none; stroke-linejoin: round; } .rule { stroke: var(--rule); } .plan { stroke: #b9d6ed; stroke-width: 6; stroke-linecap: round; } .real { stroke: var(--blue); stroke-width: 2.2; }
+  @media (max-width: 600px) { .seven li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem 1rem; padding: 0.8rem 0; } text { font-size: 17px; } }
+</style>

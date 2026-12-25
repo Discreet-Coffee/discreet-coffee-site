@@ -29,15 +29,21 @@ Every page is one file in `src/pages/`; its name is its address (`wiring.astro` 
 Build with `npm run build` before every push: pushing to `main` puts the site live within a minute
 or two (Cloudflare runs the same build; a failed build leaves the old site up).
 
-**Point the downloads at a new release.** Change the two numbers in `versions` in
-`src/data/site.ts`: the links and the file names on the pages follow. Then change the `status`
-banner text under them, and the version in the note at the top of `user-guide.astro`. Publish the
-GitHub Releases first, or the download links lead nowhere.
+**Put a new release on the site.** In this order:
+
+1. Publish the two GitHub Releases first, or the download links lead nowhere.
+2. `src/data/site.ts`: the two numbers in `versions`, and the `status` banner under them. The links, the file names and the version in the user guide follow.
+3. `src/data/releases.ts`: a line at the top, for the feed. And the page `src/pages/whats-new.astro`.
+4. `node scripts/get-firmware.mjs` fetches the files that the Install page writes, and compares them with GitHub's fingerprints.
+5. Build the pretend machine again from the released code (`simulator/README.md`), then `node simulator/tests/scenes.mjs` (do the live pictures still find
+   their buttons?) and `node simulator/art/asked.mjs` (the shot on the features page).
+6. Take off the "Next release" tags (`grep -rn "next: true" src`), and look for anything the release changes in the guides.
+7. Build, run the tests (`tests/README.md`), push.
 
 **Add a page.** Copy a short page such as `src/pages/faq.astro` to a new name. Give it its own
 `title` and a `description` of about 150 to 160 characters (search engines show it). Add it to the
-navigation in `src/data/site.ts` if it should be in the menu, and to `src/pages/wiki.astro` if it
-is a guide.
+navigation in `src/data/site.ts` if it should be in the menu, and to `src/data/guides.ts` (the
+Guides page and `/llms.txt` are made from it). The search finds it by itself.
 
 **Change the beep codes.** Edit `src/data/beeps.ts`, and the machine repository's
 `docs/beep_cheat_sheet.html` the same way.

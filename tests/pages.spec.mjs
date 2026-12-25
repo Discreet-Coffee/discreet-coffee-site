@@ -11,3 +11,6 @@ for (const p of PAGES) test(`page ${p}`, async ({ page }) => {
   await page.addStyleTag({ content: 'html { font-size: 200% } body { font-size: 34px }' }); await page.waitForTimeout(120); w = await page.evaluate(wide); expect(w.page, 'sideways with large letters: ' + w.over.join(', ')).toBeLessThanOrEqual(1);
   expect(bad).toEqual([]);
 });
+// A page mustn't shrink or grow much when its scripts arrive: on a slow phone that's under somebody's thumb.
+for (const p of PAGES) test(`${p} stays put when its scripts arrive`, async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'the same page everywhere'); const before = await context.newPage(); await before.route(/_astro\/.*\.js/, (r) => r.abort()); await before.addInitScript(() => { try { sessionStorage.setItem('again' + location.pathname, Date.now()); } catch { /* no storage */ } }); await before.goto(p); await before.waitForTimeout(400); const a = await before.evaluate(() => document.body.scrollHeight); await before.close(); await page.goto(p); await page.waitForTimeout(p === '/draw-a-profile' || p === '/todays-bag' ? 2500 : 900); const b = await page.evaluate(() => document.body.scrollHeight); expect(Math.abs(b - a), `${a} before, ${b} after`).toBeLessThan(70); });

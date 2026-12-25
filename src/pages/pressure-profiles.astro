@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import LivePicture from '../components/LivePicture.astro';
+import ProfileList from '../components/ProfileList.astro';
 import Next from '../components/Next.astro';
 import profiles from '../assets/profiles.png';
 import editor from '../assets/editor.png';
@@ -63,15 +64,9 @@ const example = `{
       </ul>
       <p>The machine checks every profile before it uses it. If one is refused, the screen says why, for example "step 3: pressure must be 1 to 12 bar". Overpressure, the no-pressure check and the 90 second limit stay on, whatever the profile says.</p>
 
-      <h2>Templates</h2>
-      <p>New profiles can start from four templates:</p>
-      <ul>
-        <li><strong>Blooming</strong>: a bloom, then 10 bar declining to 7.</li>
-        <li><strong>Lever</strong>: 9 bar, declining to 6, like a lever machine.</li>
-        <li><strong>Turbo</strong>: 6 bar for a fast shot with a long ratio.</li>
-        <li><strong>Simple</strong>: pre-infusion, then 9 bar.</li>
-      </ul>
-      <p>Three ready-made profiles also come on the SD card: <strong>Blooming Espresso</strong>, <strong>Spring Lever</strong> and <strong>Turbo Shot</strong>. Copy one to try your own version of it.</p>
+      <h2 id="seven">Seven to start from</h2>
+      <p>Four are templates in the machine's editor, and three come on its SD card. The light line is what the profile asks for. The strong one is the shot the real firmware made of it, on a pretend machine with an ordinary grind. Where it runs ahead, a step ended early, because it had reached its pressure.</p>
+      <ProfileList />
       <p><strong>Classic</strong> is always there too. It uses the pre-infusion, bloom and pressure settings from the Controls page. So is <strong>Maintenance</strong>, at 30 °C, for working on the machine.</p>
 
       <h2>The file format</h2>
