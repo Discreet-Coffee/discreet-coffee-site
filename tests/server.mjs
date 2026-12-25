@@ -10,13 +10,14 @@ let redirects = [], headers = [], readAt = ''; const read = () => {            /
 };
 const fits = (rule, p) => new RegExp('^' + rule.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(p);
 const real = globalThis.fetch; globalThis.fetch = async (u, o) => String(u).startsWith('https://api.resend.com/') ? (emails.push(JSON.parse(o.body)), new Response(emails.at(-1).subject.includes('FAIL') ? 'no' : '{"id":"pretend"}', { status: emails.at(-1).subject.includes('FAIL') ? 500 : 200 })) : real(u, o);
-const contact = await import('../functions/api/contact.js');
+const contact = await import('../functions/api/contact.js'), shared = Object.fromEntries(await Promise.all(['p', 's', 'x', 'b'].map(async (k) => [k, await import(`../functions/${k}/[[path]].js`)])));
 process.on('uncaughtException', (e) => console.error(String(e)));            // (while the site is being built again, files come and go)
 http.createServer(async (q, a) => { try {
   read();
-  const url = new URL(q.url, `http://localhost:${port}`), p = decodeURIComponent(url.pathname); const send = (code, type, body, more = {}) => { const h = { 'Content-Type': type, ...more }; for (const [rule, list] of headers) if (fits(rule, p)) for (const [k, v] of list) h[k] = v; a.writeHead(code, h); a.end(body); };
+  const url = new URL(q.url, `http://localhost:${port}`), p = (() => { try { return decodeURIComponent(url.pathname); } catch { return url.pathname; } })(); const send = (code, type, body, more = {}) => { const h = { 'Content-Type': type, ...more }; for (const [rule, list] of headers) if (fits(rule, p)) for (const [k, v] of list) h[k] = v; a.writeHead(code, h); a.end(body); };
   if (p === '/__emails') return send(200, 'application/json', JSON.stringify(emails)); if (p === '/__forget') { emails.length = 0; return send(200, 'text/plain', 'ok'); }
   if (p === '/api/contact') { const chunks = []; for await (const c of q) chunks.push(c); const request = new Request(url, { method: q.method, headers: q.headers, body: ['GET', 'HEAD'].includes(q.method) ? undefined : Buffer.concat(chunks), duplex: 'half' }), r = await (q.method === 'POST' ? contact.onRequestPost : contact.onRequest)({ request, env: { RESEND_API_KEY: 'pretend', CONTACT_TO: 'owner@example.com' } }); a.writeHead(r.status, Object.fromEntries(r.headers)); return a.end(Buffer.from(await r.arrayBuffer())); }
+  const link = /^\/([psxb])\//.exec(url.pathname); if (link) { const r = await shared[link[1]].onRequest({ request: new Request(url, { method: q.method, headers: q.headers }), env: {} }); a.writeHead(r.status, Object.fromEntries(r.headers)); return a.end(Buffer.from(await r.arrayBuffer())); }
   const r = redirects.find(([f]) => f === p); if (r) { a.writeHead(Number(r[2] || 302), { Location: r[1] }); return a.end(); }
   let f = path.join(dist, p); if (!f.startsWith(dist)) return send(403, 'text/plain', 'no'); if (p.endsWith('.html') && p !== '/') { a.writeHead(308, { Location: p.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/' }); return a.end(); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); else if (!fs.existsSync(f)) f += '.html'; if (!fs.existsSync(f)) return send(404, T['.html'], fs.readFileSync(path.join(dist, '404.html')));

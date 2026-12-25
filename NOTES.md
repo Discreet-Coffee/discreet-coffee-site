@@ -52,6 +52,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 6 | The guides use the live machine: `/pull-a-shot?practise=install`, `flush`, `water`, `steam`; `?break=tank` and so on from the codes page. A button for every code, and the beeps to hear | live 25 Dec |
 | 7 | Home page round the big idea, `llms.txt`, breadcrumbs, security rules (`scripts/security.mjs`), accessibility checked by axe on every page | live 25 Dec |
 | 8 | **Read one of yours** (`/read-your-shot`): drop a shot log from the machine's SD card, see it drawn and explained, compare a few, send a link (`src/scripts/shot/`); and draw a profile for the coffee in that very shot (`coffee.js`) | live 25 Dec |
+| 9 | **Links that show what they are**: a shared profile (`/p/…`), shot (`/s/…`), pretend shot (`/x/…`) or plan (`/b/…`) gets its own words and its own picture in a chat (`src/edge/`, `functions/`) | live 25 Dec |
 
 ## Done, and how it is built
 
@@ -82,6 +83,11 @@ The order changed on 25 December, after walking through every page as three firs
   every one of those shots again to within a second (a test does it, on his computer only: the logs aren't in here).
 - The shot is offered ("See the shot") once the firmware itself says it's over. Until 25 December, 17:45, the offer was lost if somebody took more than 2.5 seconds to turn the brew
   switch off. Only one test in forty showed it, because tests are quick: when a test fails once and passes the next time, find out why before pushing.
+
+- **Links that show what they are**: everything is in the address, nothing is kept. `functions/p|s|x|b/[[path]].js` call `src/edge/share.js`, which reads the address with the same code
+  as the page, writes the words a chat app shows, and draws the picture (`paint.js`: a small painter, 800 x 420, a few ms; `letters.js`: Open Sans's outlines, made by
+  `scripts/letters.mjs`). Cloudflare runs functions for nothing up to 100,000 a day, and only these addresses and the contact form use them: the pages themselves don't.
+  Somebody who opens such a link goes straight on to the page. The old links (`/draw-a-profile#…`, `/read-your-shot#shot=…`, `/plan#…`) keep working.
 
 ## His answers and decisions
 

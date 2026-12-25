@@ -113,3 +113,10 @@ So that Skorch can say "change 14". Newest stage last. Words that were already o
 86. On Draw a profile, at the end: "Got a shot log from your own machine? Drop it on Read your shot, and draw with your own coffee."
 87. On Pull a shot, how real is it: "Give it the coffee from any of the developer’s sixteen logged shots, and it pulls that shot again to within about a second. It can take the coffee from your own logs too." and in the note at the top "The coffee is the one from that 33 second shot: the grinder at 14 is how it was."
 88. Under the machine: "The last drips are falling." "FLUSH MODE is on: the brew switch simply runs the pump. Tap STOP FLUSH MODE when you’re done." "The machine is testing itself. Follow it on the screen."
+
+## Links that show what they are (25 December 2026)
+
+89. Pasted in a chat, a link to a profile, a shot or a plan now shows its own name, words and picture. A profile: "Slow Lever: a pressure profile. 90 °C. A soak at 3 bar for 8 seconds, or until it reaches 3 bar. Up to 9 bar over 6 seconds. … Open it to see the shot it makes, change it, or put it on your own machine."
+90. A shot from a log: "A shot of 33 seconds, 36.4 grams. 33 seconds: where most people start. First drops after 7 seconds. … Open it to see the graph and what it shows."
+91. A shot from the pretend machine: "27 seconds, 36.4 grams, on the pretend machine. The grinder at 14. Pulled by Discreet’s real firmware, running in a web browser. The coffee is pretend. Open it and pull your own." Whoever opens it sees: "Somebody sent you their shot: 27 seconds, 36.4 grams, with the grinder at 14. Now pull yours. Theirs stays on your graph, in grey."
+92. A plan: "A plan for a Discreet build. Steady temperature, pressure control and a scale built in. Open it for the parts, the price, the wiring and the steps, or change it into your own." On its picture: Steady temperature, Pressure control and profiles, Stops at your weight, with a scale built in (or: with a Bluetooth scale, or: worked out from the pump), Lets the pressure go when the shot is done, The touchscreen.

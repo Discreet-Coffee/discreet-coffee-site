@@ -28,7 +28,7 @@ all<HTMLInputElement>('.buy input').forEach((b) => { b.checked = got.has(b.value
 addEventListener('hashchange', () => { const b = read(location.hash.slice(1)); if (b && write(b) !== write(now)) { now = b; set(now); show(); } });
 $('[data-print]').addEventListener('click', () => print());
 $('[data-copy]').addEventListener('click', async (e) => {
-  const b = e.currentTarget as HTMLElement, things = all('.buy li').filter((l) => !l.hidden).length, words = `My Discreet plan: ${say(now)}. ${things} parts, about ${$('[data-total]').textContent}. https://discreetcoffee.co.uk/plan#${write(now)}`;
+  const b = e.currentTarget as HTMLElement, things = all('.buy li').filter((l) => !l.hidden).length, words = `My Discreet plan: ${say(now)}. ${things} parts, about ${$('[data-total]').textContent}. https://discreetcoffee.co.uk/b/${write(now).replace(/,/g, '+')}`;
   try { await navigator.clipboard.writeText(words); b.textContent = 'Copied: paste it anywhere'; } catch { const t = document.createElement('textarea'); t.value = words; t.readOnly = true; t.className = 'plan-copy'; t.setAttribute('aria-label', 'Your plan, to copy'); b.after(t); t.select(); } setTimeout(() => { b.textContent = 'Copy my plan'; }, 2600);
 });
 set(now); show(); root.classList.add('ready');

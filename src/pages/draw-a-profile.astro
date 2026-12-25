@@ -2,7 +2,7 @@
 // "Draw a pressure profile": drag the line, and the real firmware pulls the shot on the pretend machine as you go. src/scripts/profile/ does it.
 import Base from '../layouts/Base.astro';
 import { links } from '../data/site';
-import { STARTS } from '../scripts/profile/model.js';
+import { STARTS } from '../scripts/profile/starts.js';
 const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Draw a pressure profile', url: 'https://discreetcoffee.co.uk/draw-a-profile', applicationCategory: 'DesignApplication', operatingSystem: 'Any, in a web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Draw an espresso pressure profile and see the shot it makes, run by the real Discreet firmware on a pretend machine. Save it for your machine or share it by link.' };
 ---
 <Base title="Draw a pressure profile and see the espresso shot it makes" description="A free espresso pressure profile editor. Drag the line and watch the shot change as the real firmware runs it. Save the file for your machine, or share a link." jsonLd={ld} ogImage="/og-draw-a-profile.jpg">

@@ -39,6 +39,8 @@ Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has deci
   touchscreen and Bench test pages (Chrome and Edge). The files it writes are in `public/firmware/`. **At a release: change `versions` in site.ts, run `node scripts/get-firmware.mjs`
   (it compares them with GitHub's fingerprints), build the simulator again, run the tests.** They write to a pretend ESP32 (`tests/fake-esp32.mjs`), byte for byte.
 - `src/pages/plan.astro`, `src/scripts/plan.ts`, `src/scripts/build.ts`: the planner. `src/scripts/board/`, `src/data/board.ts`: the 3D board.
+- `functions/{p,s,x,b}/`, `src/edge/`: links to a profile, a shot or a plan that show their own words and picture in a chat (Cloudflare Pages Functions, like the contact form).
+- `src/scripts/shot/`: reads a shot log (Read your shot), and the coffee in it.
 - `tests/` (README.md there): every page and every journey, in Chrome, Safari's engine and Firefox. Run them before every push.
 
 ## Rules

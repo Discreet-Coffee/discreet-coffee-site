@@ -1,13 +1,5 @@
 // A pressure profile, as the machine keeps it (docs: /pressure-profiles, "The file format"): its templates, its short form for a link, and what it does in words.
-import sim from '../../data/sim.json';
-const step = (pressureBar, seconds, more = {}) => ({ pressureBar, transition: 'jump', seconds, ...more }), off = (seconds, more = {}) => ({ pump: 'off', seconds, ...more });
-// the four templates of the machine's own editor (sdcard/app.js, template()), and the three profiles that come on its SD card
-export const STARTS = [
-  { name: 'Simple', temperatureC: 90, stopAtWeightG: 36, atWeight: 'dump', steps: [step(3, 8, { name: 'Pre-infusion' }), step(9, 30)] },
-  { name: 'Lever', temperatureC: 90, stopAtWeightG: 36, atWeight: 'dump', steps: [step(3, 8, { name: 'Pre-infusion', untilPressureBar: 3 }), step(9, 6, { name: 'Peak', transition: 'ramp' }), step(6, 25, { name: 'Decline', transition: 'ramp' })] },
-  { name: 'Blooming', temperatureC: 90, stopAtWeightG: 36, atWeight: 'rampDown', steps: [step(3, 8, { name: 'Pre-infusion', untilPressureBar: 3 }), off(5, { name: 'Bloom' }), step(10, 5, { transition: 'ramp' }), step(7, 5, { transition: 'ramp' })] },
-  { name: 'Turbo', temperatureC: 90, stopAtWeightG: 45, atWeight: 'dump', steps: [step(6, 30)] }, ...Object.values(sim.profiles),
-];
+export const step = (pressureBar, seconds, more = {}) => ({ pressureBar, transition: 'jump', seconds, ...more }), off = (seconds, more = {}) => ({ pump: 'off', seconds, ...more });
 // used until the firmware has said what its own are (/api/limits)
 export const LIMITS = { maxSteps: 20, minBar: 1, maxBar: 12, maxStepS: 90, minUntilBar: 0.5, maxWeightG: 100, nameMaxLength: 40 };
 export const copy = (p) => JSON.parse(JSON.stringify(p)), isOff = (s) => s.pump === 'off', long = (p) => p.steps.reduce((a, s) => a + s.seconds, 0);
@@ -23,6 +15,9 @@ export function fromCode(code) {
     const steps = list.split(',').map((x) => { const m = x.match(/^(?:x|([\d.]+)([jr]))(\d+)(?:b([\d.]+))?(?:g([\d.]+))?$/); if (!m) throw 0; const o = m[1] ? step(between(+m[1], L.minBar, L.maxBar), between(+m[3], 1, L.maxStepS), { transition: m[2] === 'r' ? 'ramp' : 'jump' }) : off(between(+m[3], 1, L.maxStepS)); if (m[4]) o.untilPressureBar = between(+m[4], L.minUntilBar, L.maxBar); if (m[5]) o.untilWeightG = between(+m[5], 1, L.maxWeightG); return o; }); between(steps.length, 1, L.maxSteps);
     return { name: cleanName(decodeURIComponent(name).replace(/_/g, ' ')) || 'Shared profile', temperatureC: between(+t, 0, 100), stopAtWeightG: between(+g, 0, L.maxWeightG), atWeight: how === 'fall' ? 'rampDown' : 'dump', steps }; } catch { return null; }
 }
+// the same as an address, for a link that shows what it is when it's shared (src/edge/share.js): "Blooming_Espresso/90-45-fall/3.5j8-x30-9r4-6r25"
+export const toPath = (p) => { const [name, t, g, how, list] = toCode(p).split(';'); return `${name}/${t}-${g}-${how}/${list.replace(/,/g, '-')}`; };
+export const fromPath = (path) => { const [name, how, list, more] = String(path || '').split('/'); return list && more === undefined ? fromCode(`${name};${how.replace(/-/g, ';')};${list.replace(/-/g, ',')}`) : null; };
 const n = (x) => String(Math.round(x * 10) / 10), secs = (s) => `${s} second${s === 1 ? '' : 's'}`;
 /** what it does, in a few short sentences */
 export function inWords(p) {
