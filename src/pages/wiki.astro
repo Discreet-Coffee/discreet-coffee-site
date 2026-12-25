@@ -18,16 +18,10 @@ import { groups } from '../data/guides';
     <button class="find-field" type="button" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg><span>A code, a part, a word…</span></button>
     {groups.map((g) => (
       <section>
-        <h2 id={g.id}>{g.title}</h2>
-        <p class="muted">{g.intro}</p>
-        <div class="grid grid-3">
-          {g.pages.map((p) => (
-            <a class="card wiki-link" href={p.href}>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </a>
-          ))}
-        </div>
+        <div class="guide-head"><h2 id={g.id}>{g.title}</h2><p class="muted">{g.intro}</p></div>
+        <ul class="guide-list">
+          {g.pages.map((p) => <li><a href={p.href}><h3>{p.title}</h3><p>{p.text}</p></a></li>)}
+        </ul>
       </section>
     ))}
     <p class="muted small" style="margin-top:1.4rem">Stuck? Ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>

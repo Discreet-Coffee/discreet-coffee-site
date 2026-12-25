@@ -38,6 +38,8 @@ import { links } from '../data/site';
       <p>A scale is still better, and always wins: with a Bluetooth scale connected, or the load cell fitted, the shot uses
         the real weight.</p>
 
+      <p><a href="/pull-a-shot?build=pressure,predicted,release">Pull a shot with no scale</a> on the pretend machine. The firmware works the weight out from the pump, and stops by itself.</p>
+
       <h2>Switch it on</h2>
       <ol>
         <li>Go to <strong>Settings &gt; Advanced</strong>, on the touchscreen or the web page.</li>
@@ -96,7 +98,7 @@ import { links } from '../data/site';
         pump numbers.</p>
 
       <h2>Stuck?</h2>
-      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. Your <code>shotlog_N.csv</code> files help others see what is going on.</p>
+      <p>Ask on the <a href={links.discord} rel="noopener">Discord</a>. <a href="/read-your-shot">Drop a <code>shotlog_N.csv</code> on Read your shot</a> first: it says what it shows, and gives you a link to paste there.</p>
     </article>
   </div>
   <Next to={{ href: '/user-guide', label: 'User guide' }} />

@@ -5,8 +5,8 @@ export const groups = [
     pages: [
       { href: '/pull-a-shot', title: 'Pull a shot', text: 'Try the real firmware and touchscreen in your browser, before you build anything.' },
       { href: '/why-discreet', title: 'Why Discreet', text: 'What it is, what it isn\'t, and which parts you need for the features you want.' },
-      { href: '/features', title: 'Features', text: 'Everything it can do, in one list.' },
-      { href: '/touchscreen', title: 'Touchscreen', text: 'A look around the optional 7 inch screen.' },
+      { href: '/features', title: 'Features', text: 'Ask for a shot, see what it does when something goes wrong, and the whole list.' },
+      { href: '/touchscreen', title: 'Touchscreen', text: 'The real program of the optional 7 inch screen, to touch.' },
     ],
   },
   {
@@ -27,9 +27,9 @@ export const groups = [
   {
     id: 'use', title: 'Use', intro: 'Now make coffee.',
     pages: [
-      { href: '/user-guide', title: 'User guide', text: 'Every page and every feature, and where to find it.' },
+      { href: '/user-guide', title: 'User guide', text: 'Every page and every feature. The pictures work: tap one.' },
       { href: '/todays-bag', title: 'Today\'s bag', text: 'A new pretend coffee every day, and five shots to find its grind.' },
-      { href: '/read-your-shot', title: 'Read your shot', text: 'What the live graph tells you, with real shots, and what to change.' },
+      { href: '/read-your-shot', title: 'Read your shot', text: 'What the graph tells you. Drop a shot of your own, and it’s explained.' },
       { href: '/draw-a-profile', title: 'Draw a profile', text: 'Drag the line, see the shot it makes, and save it for your machine or share it.' },
       { href: '/pressure-profiles', title: 'Pressure profiles', text: 'How profiles work, the templates, and the file format.' },
       { href: '/predicted-weight', title: 'Predicted weight', text: 'Stop on weight with no scale, and teach it your machine.' },
@@ -41,7 +41,7 @@ export const groups = [
       { href: '/troubleshooting', title: 'Troubleshooting', text: 'Find your symptom and what to check first.' },
       { href: '/beep-codes', title: 'Beeps and codes', text: 'What the beeps and every code mean, and what to do.' },
       { href: '/faq', title: 'FAQ', text: 'Short answers to common questions.' },
-      { href: '/developers', title: 'For developers', text: 'The web API, and how the code is laid out.' },
+      { href: '/developers', title: 'For developers', text: 'The web API, with the real firmware to try it on, and how the code is laid out.' },
     ],
   },
 ];

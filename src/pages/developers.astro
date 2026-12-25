@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import ApiTry from '../components/ApiTry.astro';
 import { links, versions } from '../data/site';
 
 // From web_api.h, web_api.cpp, control.cpp and web_files.cpp in Discreet_v2.0.
@@ -60,16 +61,6 @@ const statusExample = `{
   "lastRestart": "switched on",
   "firmware": "V${versions.machine}"
 }`;
-const curl = `# read everything
-curl http://discreet.local/api/status
-
-# zero the scale
-curl -X POST http://discreet.local/api/command \\
-  -H "Content-Type: application/json" -d '{"command":"tare"}'
-
-# one second more bloom
-curl -X POST http://discreet.local/api/adjust \\
-  -H "Content-Type: application/json" -d '{"parameter":"bloomS","delta":1}'`;
 ---
 <Base
   title="Developer guide and web API"
@@ -87,7 +78,8 @@ curl -X POST http://discreet.local/api/adjust \\
 
     <article class="prose">
       <h2>Try it</h2>
-      <pre tabindex="0"><code>{curl}</code></pre>
+      <p>The machine here is a pretend one. The firmware that answers is the real one, so ask it anything.</p>
+      <ApiTry sections={sections} example={statusExample} />
 
       <h2>Every address</h2>
       <p>The base is <code>http://discreet.local</code>, or the machine's IP address. Except for a file upload, requests with a body take JSON.</p>
@@ -122,9 +114,7 @@ curl -X POST http://discreet.local/api/adjust \\
         commands from a page on any other address, so no website can control it behind your back. Scripts, apps and other
         devices are not affected.</p>
 
-      <h2>What the status looks like</h2>
-      <p>Shortened here. The real one has more fields, and new versions may add others, so ignore any you don't know.</p>
-      <pre tabindex="0"><code>{statusExample}</code></pre>
+      <p>New versions may add fields to an answer, so ignore any you don't know.</p>
 
       <h2>When something is refused</h2>
       <p>Errors come back as <code>{'{"error": "why"}'}</code>, in words you can show to people. The file addresses answer errors in plain text instead.</p>

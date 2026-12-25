@@ -57,6 +57,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 11 | **The features page**: ask for a shot (a shape and a weight, pulled by the real firmware), see it pour, what happens when something goes wrong, and the old list folded up | live 25 Dec |
 | 12 | **Search**: every heading, question and code of the site, from the magnifying glass in the header or the / key. Every question has its own address, to link to on the Discord | live 25 Dec |
 | 13 | The plan and the wiring on paper, a feed of new versions (`src/data/releases.ts`), and the 3D board no longer cut off at the edge | live 25 Dec |
+| 14 | **Ask the firmware**: every request of the web API can be tried on `/developers` (`src/components/ApiTry.astro`, `src/scripts/api.ts`). The Guides page is a list instead of 24 cards | live 25 Dec |
 
 ## Done, and how it is built
 

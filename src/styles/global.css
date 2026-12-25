@@ -275,7 +275,8 @@ table.parts th:nth-child(4) { width: 110px; }
 .wiki-link h3 { margin: 0 0 0.3em; color: var(--blue-dark); }
 .wiki-link p { margin: 0; }
 .wiki-link .eyebrow { margin-bottom: 0.4rem; }
-.guides section + section { margin-top: 2.4rem; }
+.guides section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 0.8rem 2.4rem; } .guides section + section { margin-top: 2.6rem; } .guide-head p { margin: 0; } .guide-list { list-style: none; margin: 0; padding: 0.3rem 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; } .guide-list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 0.1rem 1.4rem; align-items: baseline; padding: 0.7rem 1.5rem; text-decoration: none; color: var(--ink); } .guide-list li + li a { border-top: 1px solid var(--rule); } .guide-list h3 { margin: 0; font-size: 1.06rem; color: var(--blue-dark); } .guide-list p { margin: 0; color: var(--dim); font-size: 0.98rem; } .guide-list a:hover { background: #f1f7fc; } .guide-list a:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+@media (max-width: 859px) { .guides section { grid-template-columns: minmax(0, 1fr); } .guide-list a { grid-template-columns: minmax(0, 1fr); padding: 0.65rem 1.15rem; } }
 .guides h2 { margin: 0 0 0.15em; }
 .toc { padding: 1rem 1.3rem; margin-bottom: 1.2rem; }
 .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
