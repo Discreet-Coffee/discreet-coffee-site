@@ -48,8 +48,8 @@ The order changed on 25 December, after walking through every page as three firs
 | 2 | **Plan your build** (`/plan`): pick what you want, get the parts, the price, the wiring and the steps, and try that build. **The board in 3D** on the wiring page | live 25 Dec |
 | 3 | **Install from our own page**: flash the ESP32 and the touchscreen, and write the SD card, with one button each (`/install`, `/screen-install`); the bench test page listens to the machine | live 25 Dec |
 | 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link (`/draw-a-profile`) | live 25 Dec |
-| 5 | **Today's bag**: a daily dial-in game with a result to share | next |
-| 6 | The guides use the live machine: practise the install test, flushing, low water. Hear the beeps, type in a code. Ticks that stay | |
+| 5 | **Today's bag** (`/todays-bag`): a daily dial-in game with a result to share | live 25 Dec |
+| 6 | next: the guides use the live machine: practise the install test, flushing, low water. Hear the beeps, type in a code. Ticks that stay | |
 | 7 | Home page round the big idea; search and AI answers, speed, security, access, what builders see afterwards | |
 
 ## Done, and how it is built
@@ -67,6 +67,10 @@ The order changed on 25 December, after walking through every page as three firs
 - **Drawing a profile**: `src/scripts/profile/` (`model.js` the profile, its link and its words; `run.js` a whole shot in about 10 ms on the real firmware; `pad.js` the drawing;
   `page.ts` the rest). The templates are the machine's own (a test compares them with its `app.js`). The machine's web page has no way to load a profile file: only the SD card
   or its API. Something for a later firmware.
+
+- **Today's bag**: `src/scripts/bag/` (`bag.js` makes the day's bag from its number, 1 = 25 December 2026: never change its lists or numbers, or everybody's bag of the day changes;
+  `pull.js` one shot; `page.ts` the game). A test wins every bag of the next 400 days. An idea that needs his Cloudflare login: how everybody did today, kept in a free database.
+- `src/components/MachinePicture.astro` and `src/scripts/sim/picture.js`: the machine's drawing, used by the simulator and the game.
 
 ## His answers and decisions
 

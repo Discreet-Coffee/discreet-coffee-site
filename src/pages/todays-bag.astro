@@ -1,0 +1,46 @@
+---
+// "Today's bag": a new pretend coffee every day, the same for everybody, and five shots to find its grind. src/scripts/bag/ does it.
+import Base from '../layouts/Base.astro';
+import MachinePicture from '../components/MachinePicture.astro';
+import { links } from '../data/site';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Today’s bag', url: 'https://discreetcoffee.co.uk/todays-bag', applicationCategory: 'GameApplication', operatingSystem: 'Any, in a web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'A daily espresso puzzle: a new coffee every day, one grinder and five shots to get 36 grams in 30 seconds.' };
+---
+<Base title="Today's bag: a daily espresso puzzle" description="A new coffee every day, one grinder and five shots. Can you get 36 grams in 30 seconds? A free daily puzzle that teaches you to dial in espresso." jsonLd={ld} ogImage="/og-todays-bag.jpg">
+  <div class="wrap bag" id="bag">
+    <header class="bag-head"><h1>Today’s bag</h1><p class="lede">A new coffee every day, the same for everybody. Find its grind: <strong>36 grams in 30 seconds</strong>, give or take 2. You’ve got five shots. The number in each dot is the grinder setting you used.</p></header>
+    <div class="bag-table">
+      <div class="bag-coffee"><div class="bag-art" aria-hidden="true"></div><div><h2 class="bag-name">&nbsp;</h2><p class="bag-says"></p></div></div>
+      <div class="bag-machine"><div class="sim-scene"><MachinePicture /></div></div>
+      <div class="bag-play">
+        <div class="bag-lanes" role="list" aria-label="Your shots"><div class="bag-zone" aria-hidden="true"><span>28 to 32</span></div>{[1, 2, 3, 4, 5].map((n) => <div class="lane" role="listitem"><b>{n}</b><span class="track"><i></i></span><em></em></div>)}<div class="bag-axis" aria-hidden="true">{[10, 20, 30, 40, 50].map((t) => <span style={`left:${(t - 8) / 50 * 100}%`}>{t} s</span>)}</div></div>
+        <p class="bag-tell" role="status">Fetching the machine…</p>
+        <div class="bag-hands"><div class="bag-grind"><label for="bag-grind">Grinder <output>14</output></label><input id="bag-grind" type="range" min="1" max="30" value="14" /><div aria-hidden="true"><span>finer, slower</span><span>coarser, faster</span></div></div><button class="btn btn-green" type="button" data-pull disabled>Pull the shot</button></div>
+        <div class="bag-end" hidden>
+          <div class="btn-row"><button class="btn btn-blue" type="button" data-share>Share it</button><a class="btn" href={links.discord} rel="noopener">Compare on the Discord</a></div>
+          <dl class="bag-stats"><div><dt>Played</dt><dd data-s="played"></dd></div><div><dt>Dialled in</dt><dd data-s="won"></dd></div><div><dt>In a row</dt><dd data-s="row"></dd></div><div><dt>Best</dt><dd data-s="best"></dd></div></dl>
+          <p class="muted small"><span data-next></span> <button class="as-link" type="button" data-old>Practise on another bag</button></p>
+        </div>
+      </div>
+    </div>
+    <section class="prose" aria-labelledby="how">
+      <h2 id="how">Why this is worth five minutes</h2>
+      <p>Every new bag of beans needs its own grind. Too coarse and the water runs through. Too fine and it struggles. This is that hunt, without wasting any coffee: one thing to change, and the time to tell you which way.</p>
+      <p>The shots are pulled by Discreet’s real firmware on a pretend machine. The bags are pretend too: their names, their pictures and how they pour are made up by the day’s number. On a real machine you’d taste it as well, and trust that more than the clock.</p>
+      <p><a href="/read-your-shot">How to read a shot</a>, or <a href="/pull-a-shot">try the whole machine</a>.</p>
+      <noscript><p><strong>The puzzle needs JavaScript.</strong></p></noscript>
+    </section>
+  </div>
+</Base>
+<script>import '../scripts/bag/page.ts';</script>
+<style is:global>
+  .bag-head { padding: 2.2rem 0 1.1rem; } .bag-head h1 { margin-bottom: 0.2em; } .bag-head .lede { font-size: 1.2rem; color: var(--dim); max-width: 46rem; margin: 0; } .bag-head strong { color: var(--ink); } .bag [hidden] { display: none !important; } .bag .btn { font: inherit; font-weight: 650; cursor: pointer; } .bag .prose { margin-top: 1.6rem; }
+  .bag-table { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.86fr) minmax(0, 1.5fr); gap: clamp(1rem, 2.4vw, 2.2rem); align-items: center; background: radial-gradient(90% 90% at 40% 34%, #fff 0%, #f5f7f9 46%, #dfe4eb 100%); border-radius: 30px; box-shadow: var(--shadow); padding: clamp(1rem, 2.6vw, 2.2rem); }
+  .bag-coffee { text-align: center; } .bag-art { max-width: 210px; margin: 0 auto 0.6rem; min-height: 220px; } .bag-art svg { display: block; width: 100%; height: auto; } .bag-name { font-size: 1.3rem; margin: 0 0 0.2em; } .bag-says { color: var(--dim); margin: 0; font-size: 0.98rem; } .bag-machine .sim-machine { max-width: 330px; }
+  .bag-lanes { position: relative; display: grid; gap: 0.5rem; padding: 1.9rem 0 1.7rem; --z: calc(1.6rem + (100% - 1.6rem - 4.4rem) * 0.4); } .lane { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 4.4rem; align-items: center; height: 2.1rem; position: relative; z-index: 1; } .lane b { color: #98a2ac; font-variant-numeric: tabular-nums; } .lane em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; } .lane.now b, .lane.done b { color: var(--ink); } .track { position: relative; height: 8px; border-radius: 9px; background: rgba(120, 135, 150, 0.22); } .track i { position: absolute; left: 0; top: 50%; width: 28px; height: 28px; margin: -14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #9aa6b2, 0 2px 6px rgba(20, 40, 60, 0.3); opacity: 0; font: 750 13px/28px var(--font); text-align: center; color: var(--ink); font-variant-numeric: tabular-nums; } .lane.now .track i, .lane.done .track i { opacity: 1; }
+  .lane.done.hit .track i, .lane.done.spot .track i { background: var(--green); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--green); } .lane.done.near .track i { background: #f0c63c; box-shadow: 0 0 0 3px #a37b00; } .lane.done.fast .track i { background: #f08a24; box-shadow: 0 0 0 3px #a85608; } .lane.done.slow .track i { background: #7fbdf0; box-shadow: 0 0 0 3px #16588f; }
+  .bag-zone { position: absolute; top: 0; bottom: 1.2rem; left: calc(1.6rem + (100% - 6rem) * 0.4); width: calc((100% - 6rem) * 0.08); background: rgba(52, 133, 58, 0.17); border-radius: 8px; } .bag-zone span { position: absolute; top: 0.15rem; left: 50%; transform: translateX(-50%); font-size: 0.8rem; font-weight: 650; color: var(--green-dark); white-space: nowrap; } .bag-axis { position: absolute; bottom: 0; left: 1.6rem; right: 4.4rem; height: 1.2rem; font-size: 0.8rem; color: var(--dim); } .bag-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .bag-tell { font-size: 1.14rem; font-weight: 600; min-height: 3.2em; margin: 0.4rem 0 0.8rem; background: #fff; border-radius: var(--radius-sm); padding: 0.7rem 1.1rem; box-shadow: var(--shadow); display: flex; align-items: center; } .bag-hands { display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; } .bag-grind { flex: 1 1 13rem; min-width: 0; } .bag-grind label { display: flex; justify-content: space-between; font-weight: 650; } .bag-grind output { font-variant-numeric: tabular-nums; font-size: 1.2rem; } .bag-grind input { width: 100%; accent-color: var(--blue); height: 1.8rem; cursor: pointer; } .bag-grind div { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--dim); } .bag-hands .btn { font-size: 1.1rem; padding: 1rem 1.7rem; } .bag-hands .btn:disabled { opacity: 0.45; cursor: default; }
+  .bag-stats { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0 0 0.8rem; } .bag-stats div { display: flex; flex-direction: column-reverse; } .bag-stats dt { color: var(--dim); font-size: 0.85rem; } .bag-stats dd { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; } .bag-end .btn-row { margin: 0.4rem 0 1.1rem; } .bag :is(button, input):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  @media (max-width: 1000px) { .bag-table { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); } .bag-coffee { grid-column: 1; grid-row: 1; } .bag-machine { display: none; } }
+  @media (max-width: 759px) { .bag-head { padding: 1.3rem 0 0.8rem; } .bag-head .lede { font-size: 1.08rem; } .bag-table { grid-template-columns: minmax(0, 1fr); padding: 0.9rem 1rem 1.2rem; gap: 0.4rem; margin-inline: -0.5rem; border-radius: 24px; } .bag-coffee { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.9rem; align-items: center; text-align: left; grid-row: auto; } .bag-art { margin: 0; min-height: 0; } .bag-lanes { gap: 0.25rem; } .lane { height: 1.9rem; } .bag-hands .btn { flex: 1 1 100%; } }
+</style>

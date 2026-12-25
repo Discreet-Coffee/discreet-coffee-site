@@ -1,0 +1,24 @@
+---
+// The drawing of the machine: an empty glass that fills, the coffee that pours, the brew light and its little screen (src/scripts/sim/picture.js moves them).
+import machine from '../assets/sim/machine.webp';
+import cup from '../assets/sim/cup.webp';
+import lamp from '../assets/sim/brew-on.webp';
+import art from '../data/sim-art.json';
+interface Props { lazy?: boolean }
+const { lazy = false } = Astro.props, pc = (v: number, of: number) => `${(v / of * 100).toFixed(3)}%`, box = ([x, y, w, h]: number[]) => `left:${pc(x, art.w)};top:${pc(y, art.h)};width:${pc(w, art.w)};height:${pc(h, art.h)}`;
+---
+<div class="sim-machine" style={`aspect-ratio:${art.w}/${art.h}`}>
+  <img src={machine.src} width={art.w} height={art.h} alt="A drawing of the developer's machine, a black Gaggia Classic with the Discreet touchscreen on top and an empty glass under the coffee." loading={lazy ? 'lazy' : 'eager'} fetchpriority={lazy ? 'auto' : 'high'} />
+  <canvas class="sim-mini" width="512" height="300" aria-hidden="true"></canvas>
+  <img class="sim-lamp" src={lamp.src} alt="" style={box(art.lamp)} />
+  <div class="sim-cup" style={box(art.cup)} aria-hidden="true"><i style={`background-image:url(${cup.src})`}></i><i style={`background-image:url(${cup.src})`}></i></div>
+  <svg class="sim-pour" viewBox={`0 0 ${art.w} ${art.h}`} aria-hidden="true"><defs><linearGradient id="pour" x1="0" x2="1"><stop offset="0" stop-color="#3e1c0a" /><stop offset=".55" stop-color="#683614" /><stop offset="1" stop-color="#3e1c0a" /></linearGradient></defs><g class="sim-stream"></g></svg>
+  <slot />
+</div>
+<style is:global>
+  .sim-machine { position: relative; width: 100%; max-width: 400px; margin-inline: auto; -webkit-mask: linear-gradient(#000 94%, transparent); mask: linear-gradient(#000 94%, transparent); }
+  .sim-machine > img, .sim-machine > div, .sim-machine > svg, .sim-machine > button { position: absolute; } .sim-machine > img:first-child, .sim-pour { inset: 0; width: 100%; height: 100%; max-width: none; }
+  .sim-mini { position: absolute; left: 0; top: 0; width: 512px; height: 300px; transform-origin: 0 0; opacity: 0; transition: opacity 0.5s; } .on > .sim-scene .sim-mini { opacity: 1; }
+  .sim-cup i { position: absolute; inset: 0; background-size: 600% 500%; background-position: 0 0; } .sim-cup i + i { opacity: 0; }
+  .sim-lamp { opacity: 0; transition: opacity 0.12s; max-width: none; pointer-events: none; } .sim-stream { transition: opacity 0.25s; opacity: 0; } .sim-pour { pointer-events: none; }
+</style>

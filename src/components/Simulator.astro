@@ -1,9 +1,7 @@
 ---
 // The pretend machine, ready to switch on: the drawing with its live screen and filling glass, the touchscreen (or the phone page), and the
 // controls a person has. What it does is in src/scripts/sim/. One on a page.
-import machine from '../assets/sim/machine.webp';
-import cup from '../assets/sim/cup.webp';
-import lamp from '../assets/sim/brew-on.webp';
+import MachinePicture from './MachinePicture.astro';
 import brew from '../assets/touchscreen/brew.png';
 import { Image, getImage } from 'astro:assets';
 import art from '../data/sim-art.json';
@@ -15,14 +13,9 @@ const poster = await getImage({ src: brew, width: 1024, format: 'webp' });
 ---
 <div class="sim" data-view="screen">
   <button class="sim-close" type="button">Close</button>
-  <div class="sim-scene"><div class="sim-machine" style={`aspect-ratio:${art.w}/${art.h}`}>
-    <img src={machine.src} width={art.w} height={art.h} alt="A drawing of the developer's machine, a black Gaggia Classic with the Discreet touchscreen on top and an empty glass under the coffee." loading={lazy ? 'lazy' : 'eager'} fetchpriority={lazy ? 'auto' : 'high'} />
-    <canvas class="sim-mini" width="512" height="300" aria-hidden="true"></canvas>
-    <img class="sim-lamp" src={lamp.src} alt="" style={box(art.lamp)} />
-    <div class="sim-cup" style={box(art.cup)} aria-hidden="true"><i style={`background-image:url(${cup.src})`}></i><i style={`background-image:url(${cup.src})`}></i></div>
-    <svg class="sim-pour" viewBox={`0 0 ${art.w} ${art.h}`} aria-hidden="true"><defs><linearGradient id="pour" x1="0" x2="1"><stop offset="0" stop-color="#3e1c0a" /><stop offset=".55" stop-color="#683614" /><stop offset="1" stop-color="#3e1c0a" /></linearGradient></defs><g class="sim-stream"></g></svg>
+  <div class="sim-scene"><MachinePicture lazy={lazy}>
     <button class="sim-switch" type="button" data-brew aria-pressed="false" style={box(sw)}><span class="sr">Brew switch, on the machine</span></button>
-  </div></div>
+  </MachinePicture></div>
   <div class="sim-side">
     <div class="sim-views" role="group" aria-label="What to look at">
       <button type="button" data-view="screen" aria-pressed="true">Touchscreen</button><button type="button" data-view="phone" aria-pressed="false">Your phone</button>
@@ -45,11 +38,6 @@ const poster = await getImage({ src: brew, width: 1024, format: 'webp' });
 
 <style is:global>
   .sim { position: relative; display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: clamp(1rem, 2.6vw, 2.4rem); align-items: center; background: radial-gradient(90% 80% at 62% 34%, #fff 0%, #f5f7f9 46%, #e1e6ec 100%); border-radius: 30px; box-shadow: var(--shadow); padding: clamp(1rem, 2.6vw, 2.2rem); }
-  .sim-machine { position: relative; width: 100%; max-width: 400px; margin-inline: auto; -webkit-mask: linear-gradient(#000 94%, transparent); mask: linear-gradient(#000 94%, transparent); }
-  .sim-machine > img, .sim-machine > div, .sim-machine > svg, .sim-machine > button { position: absolute; } .sim-machine > img:first-child, .sim-pour { inset: 0; width: 100%; height: 100%; max-width: none; }
-  .sim-mini { position: absolute; left: 0; top: 0; width: 512px; height: 300px; transform-origin: 0 0; opacity: 0; transition: opacity 0.5s; } .sim.on .sim-mini { opacity: 1; }
-  .sim-cup i { position: absolute; inset: 0; background-size: 600% 500%; background-position: 0 0; } .sim-cup i + i { opacity: 0; }
-  .sim-lamp { opacity: 0; transition: opacity 0.12s; max-width: none; pointer-events: none; } .sim-stream { transition: opacity 0.25s; opacity: 0; } .sim-pour { pointer-events: none; }
   .sim-switch { border: 0; background: none; cursor: pointer; border-radius: 10px; padding: 0; } .sim-switch::after { content: ''; position: absolute; inset: 0; border-radius: 10px; box-shadow: 0 0 0 3px rgba(58, 167, 245, 0.95), 0 0 24px 6px rgba(58, 167, 245, 0.5); opacity: 0; } .sim.on .sim-switch[aria-pressed='false']::after { animation: simhere 2.4s ease-in-out infinite; } .sim.brewed .sim-switch::after { animation: none !important; } .sim-switch:hover::after, .sim-switch:focus-visible::after { opacity: 1; animation: none !important; }
   @keyframes simhere { 0%, 100% { opacity: 0; } 50% { opacity: 0.85; } }
   .sim-side { min-width: 0; display: grid; gap: 0.9rem; }

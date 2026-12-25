@@ -71,3 +71,14 @@ So that Skorch can say "change 14". Newest stage last. Words that were already o
 56. **What is real, and what isn’t.** "The firmware is: the same code as in the machine checks your profile, drives the pump and stops the shot. The boiler, the pump and the coffee are a small model that follows shots logged on the developer’s machine. It shows you how a profile behaves. It can’t taste it." and "Every coffee and grinder is different, so expect your own graph to differ."
 57. Pressure profiles page: **Try it here first.** "Drag a line, and see the shot it makes. The real firmware runs it on a pretend machine in your browser. Then save the file for your own machine, or send somebody the link."
 58. On Pull a shot: "The profile is ….", **Back to Classic**
+
+## Today's bag (25 December 2026)
+
+59. Menu: **Try it**, with Pull a shot, Draw a profile and Today's bag under it. (It was "Pull a shot".)
+60. **Today’s bag.** "A new coffee every day, the same for everybody. Find its grind: 36 grams in 30 seconds, give or take 2. You’ve got five shots. The number in each dot is the grinder setting you used."
+61. The bags' names are made from two lists of words, such as Long Compass, Sleepy Garden and Midnight Tram (`src/scripts/bag/bag.js`). They're pretend.
+62. How they pour: "It pours steadily, all the way." "It drinks a lot before the first drop." "It drips early." "It gives way as the shot goes on, and speeds up." "It tightens up as the shot goes on, and slows down."
+63. As you play: "Set the grinder and pull your first shot." "21.3 seconds at 30: too fast. Go finer. 4 shots left." "29.6 seconds. Spot on, in 3." "31.2 seconds. Dialled in with your first shot." "24.8 seconds, and the bag is empty. Your nearest was 26.0. It wanted the grinder at about 24."
+64. At the end: **Share it**, **Compare on the Discord**, Played, Dialled in, In a row, Best, "The next bag comes in 8 hours and 24 minutes." **Practise on another bag** ("No points for this one, only practice.")
+65. What it shares: "Today’s bag, no. 1: Long Compass", the squares, "3 of 5, 29.6 seconds" or "the bag won. Nearest: 26.0 seconds"
+66. **Why this is worth five minutes.** "Every new bag of beans needs its own grind. Too coarse and the water runs through. Too fine and it struggles. This is that hunt, without wasting any coffee: one thing to change, and the time to tell you which way." and "The bags are pretend too: their names, their pictures and how they pour are made up by the day’s number. On a real machine you’d taste it as well, and trust that more than the clock."
