@@ -50,6 +50,7 @@ export const nav: NavItem[] = [
       { href: '/pull-a-shot', label: 'Pull a shot' },
       { href: '/draw-a-profile', label: 'Draw a profile' },
       { href: '/todays-bag', label: 'Today\'s bag' },
+      { href: '/dial-in', label: 'Dial in your own bag' },
     ],
   },
   { href: '/why-discreet', label: 'Why Discreet' },

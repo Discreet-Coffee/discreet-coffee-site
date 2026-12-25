@@ -1,0 +1,47 @@
+---
+// "Dial in your own bag": from two shots on, the setting your own grinder needs. src/scripts/dial/ does it.
+import Base from '../layouts/Base.astro';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Dial in your own bag', url: 'https://discreetcoffee.co.uk/dial-in', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any, in a web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Type in how your espresso shots went, and it works out your next grinder setting from them.' };
+---
+<Base title="Espresso dial-in calculator: your next grinder setting" description="Tell it how two shots went, and it works out the grinder setting for your coffee. For any espresso machine and any grinder. Free, and nothing leaves your browser." jsonLd={ld} ogImage="/og-dial-in.jpg">
+  <div class="wrap dial" id="dial">
+    <header class="page-head"><h1>Dial in your own bag</h1><p class="lede">Tell it how your shots went. From the second one on, it works out the setting your grinder needs. Any machine, any grinder.</p></header>
+    <div class="dial-table">
+      <div class="dial-in">
+        <div class="dial-aim"><label>I want <input name="aimG" inputmode="decimal" autocomplete="off" value="36" aria-label="Grams in the cup" /> grams</label> <label>in <input name="aimS" inputmode="decimal" autocomplete="off" value="30" aria-label="Seconds" /> seconds.</label></div>
+        <fieldset class="dial-way"><legend>On my grinder, bigger is</legend><label><input type="radio" name="way" value="1" checked /> coarser</label><label><input type="radio" name="way" value="-1" /> finer</label></fieldset>
+        <form class="dial-shot" novalidate>
+          <label>Grinder at<input name="x" inputmode="decimal" autocomplete="off" /></label><label>Grams out<input name="g" inputmode="decimal" autocomplete="off" value="36" /></label><label>Seconds<input name="s" inputmode="decimal" autocomplete="off" /></label>
+          <button class="btn btn-green" type="submit">What next?</button>
+          <p class="dial-wrong" role="alert" hidden></p>
+        </form>
+        <table class="dial-list" hidden><caption class="sr">Your shots</caption><thead class="sr"><tr><th>Shot</th><th>Grinder</th><th>Grams</th><th>Seconds</th><th>Remove</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dial-out">
+        <div class="dial-next" role="status" tabindex="-1"><b>Pull a shot</b><p>Weigh what’s in the cup, look at the clock, and put it in here. Any machine, any grinder.</p></div>
+        <figure class="dial-graph" hidden></figure>
+      </div>
+      <div class="dial-more" hidden><label>What’s the coffee? <input name="name" autocomplete="off" maxlength="60" placeholder="so you know it next time" /></label><div class="btn-row"><button class="btn" type="button" data-copy>Copy my shots</button><button class="btn" type="button" data-new>Start a new bag</button></div></div>
+    </div>
+    <div class="dial-old" hidden><h2>Your other bags</h2><ul></ul></div>
+    <section class="prose">
+      <h2>How it works it out</h2>
+      <p>Equal steps on a grinder change the time by about equal parts. Two shots are enough to see how much a step does on yours, and a third usually lands. If a cup came out heavier or lighter than you wanted, it allows for that first.</p>
+      <p>We let it dial in 200 pretend coffees by itself. With a decent first step, about three in four were right by the third shot, and all of them got there. Your coffee is real, so taste it as well.</p>
+      <p>Change one thing at a time: the same dose in the basket, the same tamp, and only the grinder in between. It’s easier when every shot stops at the same weight. A machine with <a href="/features">Discreet</a> in it does that by itself.</p>
+      <p>No coffee to hand? <a href="/todays-bag">Practise on today’s bag</a>. What you type here stays in your browser.</p>
+      <noscript><p><strong>The sums need JavaScript.</strong></p></noscript>
+    </section>
+  </div>
+</Base>
+<script>import '../scripts/dial/page.ts';</script>
+<style is:global>
+  .dial .page-head { padding-left: 0; padding-right: 0; } .dial [hidden] { display: none !important; } .dial .btn { font: inherit; font-weight: 650; cursor: pointer; } .dial-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.4rem 2.6rem; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.8rem 2rem; align-items: start; }
+  .dial input:not([type=radio]) { font: inherit; font-weight: 700; border: 2px solid var(--rule); border-radius: 12px; background: #fff; color: var(--ink); padding: 0.5rem 0.6rem; min-width: 0; } .dial input:focus-visible { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 3px #cfe5f6; } .dial-aim { font-size: 1.12rem; line-height: 2.6; } .dial-aim label { display: inline-block; max-width: 100%; } .dial .dial-aim input { width: 3.4em; text-align: center; margin: 0 0.2em; line-height: 1.3; padding: 0.35rem; }
+  .dial-way { border: 0; margin: 0.5rem 0 1.3rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; color: var(--dim); } .dial-way legend { float: left; padding: 0; margin: 0 0.5rem 0 0; } .dial-way label { display: flex; gap: 0.4rem; align-items: center; color: var(--ink); } .dial-way input { accent-color: var(--blue); width: 1.15rem; height: 1.15rem; }
+  .dial-shot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5.6rem, 100%), 1fr)); gap: 0.8rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; align-items: end; } .dial-shot label { min-width: 0; overflow-wrap: anywhere; display: grid; gap: 0.35rem; font-weight: 650; font-size: 0.95rem; } .dial .dial-shot input:not([type=radio]) { width: 100%; font-size: 1.5rem; text-align: center; padding: 0.45rem 0.3rem; } .dial-shot button { grid-column: 1 / -1; justify-self: start; } .dial-wrong { grid-column: 1 / -1; margin: 0; background: #fdeeeb; border-radius: 12px; padding: 0.7rem 1rem; }
+  .dial-list { width: 100%; border-collapse: collapse; margin: 1.3rem 0 0; } .dial-list td { border-top: 1px solid var(--rule); padding: 0.45rem 0.3rem; } .dial-list td:first-child { color: var(--dim); width: 2rem; } .dial-list td:nth-child(2) { font-weight: 700; } .dial-list td:last-child { text-align: right; }
+  .dial-next { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.3rem 1.6rem 1.4rem; outline: 0; scroll-margin-top: 84px; } .dial-next b { display: block; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; margin: 0 0 0.35rem; } .dial-next p { margin: 0; color: #dce2e8; } .dial-next[data-kind='there'] { background: var(--green); } .dial-next[data-kind='there'] p { color: #fff; } .dial-graph { margin: 1.1rem 0 0; } .dial-graph svg { display: block; width: 100%; height: auto; }
+  .dial-more { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; justify-content: space-between; align-items: center; } .dial-more label { font-weight: 650; } .dial-more input { width: min(18rem, 100%); font-weight: 500 !important; margin-left: 0.4rem; } .dial-more .btn-row { margin: 0; } .dial-old { margin: 1.8rem 0 0; } .dial-old h2 { font-size: 1.3rem; margin: 0 0 0.4em; } .dial-old ul { margin: 0; padding-left: 1.2rem; } .dial .prose { margin: 2.2rem 0 3rem; }
+  @media (max-width: 859px) { .dial-table { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 1.1rem; } .dial-out { order: -1; } .dial-next { padding: 1.1rem 1.2rem; } .dial-more input { margin: 0.3rem 0 0; width: 100%; } .dial-more label { width: 100%; } }
+</style>

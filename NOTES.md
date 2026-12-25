@@ -58,6 +58,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 12 | **Search**: every heading, question and code of the site, from the magnifying glass in the header or the / key. Every question has its own address, to link to on the Discord | live 25 Dec |
 | 13 | The plan and the wiring on paper, a feed of new versions (`src/data/releases.ts`), and the 3D board no longer cut off at the edge | live 25 Dec |
 | 14 | **Ask the firmware**: every request of the web API can be tried on `/developers` (`src/components/ApiTry.astro`, `src/scripts/api.ts`). The Guides page is a list instead of 24 cards | live 25 Dec |
+| 15 | **Dial in your own bag** (`/dial-in`): from somebody's own shots, the next setting for their grinder. Any machine. `src/scripts/dial/` | live 25 Dec |
 
 ## Done, and how it is built
 
@@ -101,6 +102,10 @@ The order changed on 25 December, after walking through every page as three firs
 - **Search**: `scripts/find.mjs` reads the finished pages after every build, gives every heading and question an id, and writes `dist/find.json`; `src/scripts/find.ts` is the box. New pages are in
   it by themselves. Words that mean the same: `SAME` in find.ts. What people type and what they should get: the table in `tests/find.spec.mjs`.
 - **The features page**: `src/components/AskForAShot.astro`, `src/scripts/ask.ts`; the shot that stands there at first is `src/data/asked.json` (`node simulator/art/asked.mjs` after a new firmware).
+
+- **Dial in your own bag**: `src/scripts/dial/dial.js` is the sum (two shots give how much a step does; half of a shot's time goes with its weight, checked on his sixteen logs),
+  `page.ts` the page. A test lets it dial in 200 of the pretend bags by itself. The page says "about three in four by the third shot": the test holds it to 72 percent or more.
+- Sharing pictures: `node tests/og.mjs` (the words, a picture, and `--card` if all of the picture has to be seen). Every tool has its own in `public/og-*.jpg`.
 
 ## His answers and decisions
 
