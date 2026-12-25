@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Beeps from '../components/Beeps.astro';
 import { errors, headsUps, waiting } from '../data/beeps';
-import { links } from '../data/site';
 import CodeList from '../components/CodeList.astro';
 const SEE = { E1: 'tank', E2: 'pressure', E3: 'sensor', E6: 'heat', E8: 'blind', H3: 'cup', H9: 'power' };
 ---
@@ -71,12 +70,13 @@ const SEE = { E1: 'tank', E2: 'pressure', E3: 'sensor', E6: 'heat', E8: 'blind',
       <h2 id="older">Firmware older than V2.4.0?</h2>
       <p>There the short beeps were a count. 2 long beeps and then 3 short ones was error E3. 1 short beep and then a long one was heads-up H1. The codes in the tables are the same. <a href="/install">Update when you can</a>.</p>
       <p>No beeps, but something isn't right? Try <a href="/troubleshooting">troubleshooting by symptom</a>.</p>
-      <p class="muted small">A printable A4 version is in the <a href={`${links.firmware}/blob/main/docs/beep_cheat_sheet.html`} rel="noopener">firmware repository</a>.</p>
+      <p class="code-print"><button class="btn" type="button" data-print>Print the codes</button> <span class="muted">Two sheets of A4, for next to the machine.</span></p>
     </article>
   </section>
 </Base>
 <script>
   import { Sound } from '../scripts/sim/sound.js';
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
   // hear the three signals: the machine's own lengths (kBeepLongMs, kBeepShortMs and kBeepGapMs in its config.h)
   let sound: any = null; const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
   document.querySelectorAll<HTMLButtonElement>('[data-hear]').forEach((b) => b.addEventListener('click', async () => { sound ??= new Sound(); sound.start(); sound.set(true); await wait(120); for (const c of b.dataset.hear!) { sound.beep(true); await wait(c === 'L' ? 700 : 150); sound.beep(false); await wait(200); } }));
@@ -87,4 +87,7 @@ const SEE = { E1: 'tank', E2: 'pressure', E3: 'sensor', E6: 'heat', E8: 'blind',
 <style is:global>
   .code-find { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.3rem 1.4rem 1.4rem; margin-bottom: 1.1rem; } .code-find h2 { margin: 0 0 0.8rem; font-size: 1.3rem; } .code-keys { display: flex; flex-wrap: wrap; gap: 0.45rem; } .code-keys span { flex-basis: 100%; height: 0; } .code-keys a { min-width: 3.1rem; text-align: center; padding: 0.5rem 0.5rem; border-radius: 11px; background: #39424b; color: #fff; text-decoration: none; font-weight: 700; font-variant-numeric: tabular-nums; } .code-keys a:hover { background: #4a545e; color: #fff; } .code-keys a[aria-current] { background: var(--blue); } .code-find :focus-visible { outline: 3px solid #fff; outline-offset: 2px; } .code-found { margin-top: 1rem; } .code-found .code-card { color: var(--ink); box-shadow: none; }
   .hear { font: 600 0.85rem/1 var(--font); border: 0; border-radius: 99px; padding: 0.45rem 0.8rem; background: var(--chip); color: var(--ink); cursor: pointer; margin-left: 0.5rem; vertical-align: 0.1em; } .hear:hover { background: #d6dade; } .hear:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .code-print .btn { font: inherit; font-weight: 650; cursor: pointer; } html:not(.js) .code-print { display: none; }
+  /* two sheets of A4, for next to the machine */
+  @media print { @page { size: A4; margin: 11mm; } html { font-size: 8.6pt; } .page-head { padding: 0 !important; } .page-head h1 { font-size: 17pt; margin: 0 0 2pt; } .page-head .lede { font-size: 10pt; margin: 0 0 6pt; max-width: none; } .code-find, .hear, .code-card .see, .code-card.old, .code-print, #no-touchscreen, #no-touchscreen + p, #older, #older ~ p { display: none !important; } .wrap { max-width: none !important; width: 100% !important; padding: 0 !important; margin-left: 0 !important; margin-right: 0 !important; } .grid-3 { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 6pt !important; } .grid-3 .card { padding: 5pt 8pt !important; border: 1px solid #999; border-radius: 6pt; } .grid-3 .card p, .prose > p { margin: 0; font-size: 8.6pt; line-height: 1.32; } .grid-3 .card h2 { margin: 2pt 0 !important; font-size: 11pt; } .section-tight, .prose { padding: 0 !important; margin: 0 !important; } .prose h2 { font-size: 12.5pt; margin: 8pt 0 4pt !important; break-after: avoid; } .codes { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 5pt !important; margin: 0 0 4pt !important; } .code-card { padding: 4pt 7pt !important; background: none !important; box-shadow: none !important; border: 1px solid #999; border-radius: 6pt; break-inside: avoid; } .code-card h3 { font-size: 10pt !important; margin: 0 0 1pt !important; } .code-card h3 b { font-size: 12pt !important; } .code-card p { margin: 0 0 1pt !important; font-size: 8.6pt !important; line-height: 1.32; } .prose table { font-size: 8.6pt; } .prose :is(td, th) { padding: 2pt 5pt !important; } }
 </style>
