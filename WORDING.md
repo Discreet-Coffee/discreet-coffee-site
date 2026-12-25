@@ -57,3 +57,17 @@ So that Skorch can say "change 14". Newest stage last. Words that were already o
 45. Bench test: "In Chrome or Edge this page can listen to it over the same cable, and tell you what it found: the SD card, its Wi-Fi, the load cell, or what's wrong." "This is what it says. Leave it running and try things: touch the wires, press the load cell."
 46. What it understands, in words: "It found the SD card." "Its own Wi-Fi is on. Join “Discreet Coffee” (password discreetcoffee) and open http://192.168.4.1." "Its 5 V dipped too low and it restarted. Try another USB cable or port, and check the 5 V and GND joints." and about 15 more (`src/scripts/install/listen.js`)
 47. Under the bench test's lists: "3 of 20 ticked. Your ticks stay in this browser." **Clear them**
+
+## Draw a pressure profile (25 December 2026)
+
+48. Menu: **Draw a profile**. Page: **Draw a pressure profile.** "Drag the dots. As you go, the real firmware pulls the shot on a pretend machine, and you see what ends up in the glass."
+49. **Start from** the machine's four templates and the three profiles on its SD card
+50. What the shot came to: "31 seconds, 39 grams in the glass. First drops after 5 seconds. It poured about 1.5 grams a second." "Step 1 moved on after 5 seconds, at 3 bar." "It hit the 90 second limit with … grams in the glass. Ask for more pressure, less in the glass, or grind coarser." "The machine won’t take it: …" (then the firmware's own reason)
+51. Steps: **Jump** ("It goes straight to this pressure and holds it."), **Ramp** ("It gets to this pressure little by little, over the whole step."), **Pump off** ("The pump rests and the water soaks in."), **Pressure**, **Time**, **Move on early at**, **or at**, **Add a step after it**, **Remove it**
+52. **The whole shot:** Temperature, Stop at, **Let the pressure go**, **Let it fall by itself**, **Your grinder.** "The grinder isn’t part of the profile. Turn it to see how the same profile copes with finer or coarser coffee."
+53. **Keep it:** Name, **Copy a link to it**, **Save the file**, **Put it on the SD card**, **Pull it on the machine.** "On your own machine, put the file in the profiles folder of the SD card. It’s then on the Profiles page. Made one you like? Show us on the Discord."
+54. The profile in words, made from its steps: "A soak at 3 bar for 10 seconds. Up to 9 bar over 3 seconds. Down to 5.5 bar over 30 seconds. It stops at 36 grams and lets the pressure fall by itself."
+55. When somebody opens your link: "Somebody sent you a profile: …"
+56. **What is real, and what isn’t.** "The firmware is: the same code as in the machine checks your profile, drives the pump and stops the shot. The boiler, the pump and the coffee are a small model that follows shots logged on the developer’s machine. It shows you how a profile behaves. It can’t taste it." and "Every coffee and grinder is different, so expect your own graph to differ."
+57. Pressure profiles page: **Try it here first.** "Drag a line, and see the shot it makes. The real firmware runs it on a pretend machine in your browser. Then save the file for your own machine, or send somebody the link."
+58. On Pull a shot: "The profile is ….", **Back to Classic**

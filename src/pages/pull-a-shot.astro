@@ -50,6 +50,7 @@ const BREAKS = [
   import { play } from '../scripts/sim/breaks.js';
   import { read, write, say, machineFor } from '../scripts/build';
   import bare from '../assets/sim/bare.webp';
+  import { fromCode, tidy, toCode, inWords } from '../scripts/profile/model.js';
   const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root), $ = (s: string, p: ParentNode = document) => p.querySelector<HTMLElement>(s)!;
   const yours = $('.yours'), list: any[] = []; let picked: any = null;
   const show = (s: any, focus = false) => { picked = s; const v = verdict(s); $('#yours').textContent = v.title; $('.yours-text').textContent = `${s.grams.toFixed(1)} grams in the glass, on ${s.profile} with the grinder at ${s.notch}. ${v.text}`; $('.yours-graph').innerHTML = chart(s); yours.hidden = false; $('.yours-shots').innerHTML = list.length > 1 ? list.map((x, i) => `<li><button type="button" data-shot="${i}" class="${verdict(x).mark}" aria-pressed="${x === s}"><b>${Math.round(x.seconds)} s</b> grind ${x.notch}</button></li>`).join('') : ''; if (focus) $('#yours').focus({ preventScroll: true }); };
@@ -62,7 +63,8 @@ const BREAKS = [
   const accidents = JSON.parse($('#breaks').textContent!), says = $('.break-says'); document.querySelectorAll<HTMLElement>('[data-break]').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('[data-break]').forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); play(stage, b.dataset.break!, accidents[b.dataset.break!], says); }));
   try { const kept = JSON.parse(sessionStorage.getItem('discreetShot') || 'null'); if (kept) { sessionStorage.removeItem('discreetShot'); list.push(kept); show(kept); stage.grind(kept.notch); if (location.hash === '#yours') requestAnimationFrame(() => yours.scrollIntoView({ block: 'center' })); } } catch { /* no shot came along */ }
   // a machine with only the pieces somebody picked in the planner (/pull-a-shot?build=pressure,scale)
-  const want = new URLSearchParams(location.search), mine = read(want.get('build')), note = $('.my-build');
+  const want = new URLSearchParams(location.search), mine = read(want.get('build')), note = $('.my-build'), drawn = fromCode(want.get('profile'));
+  if (drawn) { const back = () => { note.hidden = true; stage.setup = null; }; stage.setup = { settings: { profile: drawn.name }, world: '', profiles: { [drawn.name + '.json']: tidy(drawn) } }; $('span', note).textContent = `The profile is ${drawn.name}. ${inWords(drawn)}`; const a = $('a', note) as HTMLAnchorElement; a.href = '/draw-a-profile#' + toCode(drawn); note.hidden = false; $('button', note).textContent = 'Back to Classic'; $('button', note).addEventListener('click', () => { back(); if (stage.machine) stage.fresh(); }); root.addEventListener('fullmachine', back); }
   if (mine) {
     const img = $('.sim-machine img', root) as HTMLImageElement, whole = img.src; stage.setup = machineFor(mine); if (!mine.screen) { root.dataset.bare = '1'; img.src = bare.src; stage.show('phone'); }
     $('span', note).textContent = `Your plan: ${say(mine)}.${mine.weight && mine.how === 'ble' ? ' The scale under the glass stands in for your Bluetooth one.' : ''}`; ($('a', note) as HTMLAnchorElement).href = '/plan#' + write(mine); note.hidden = false;

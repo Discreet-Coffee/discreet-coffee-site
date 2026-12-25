@@ -47,8 +47,8 @@ The order changed on 25 December, after walking through every page as three firs
 | 1 | **Pull a shot** (`/pull-a-shot`, and on the home page): the machine, live, and "now break it" | live 25 Dec |
 | 2 | **Plan your build** (`/plan`): pick what you want, get the parts, the price, the wiring and the steps, and try that build. **The board in 3D** on the wiring page | live 25 Dec |
 | 3 | **Install from our own page**: flash the ESP32 and the touchscreen, and write the SD card, with one button each (`/install`, `/screen-install`); the bench test page listens to the machine | live 25 Dec |
-| 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link | next |
-| 5 | **Today's bag**: a daily dial-in game with a result to share | |
+| 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link (`/draw-a-profile`) | live 25 Dec |
+| 5 | **Today's bag**: a daily dial-in game with a result to share | next |
 | 6 | The guides use the live machine: practise the install test, flushing, low water. Hear the beeps, type in a code. Ticks that stay | |
 | 7 | Home page round the big idea; search and AI answers, speed, security, access, what builders see afterwards | |
 
@@ -63,6 +63,10 @@ The order changed on 25 December, after walking through every page as three firs
 
 - **Installing**: CLAUDE.md says where. Tried on a pretend ESP32 that speaks the chip's own protocol, **not yet on a real one**: Skorch, plug one in and press the button (a spare
   ESP32 will do; it forgets whatever was on it). The way by hand is still under every button.
+
+- **Drawing a profile**: `src/scripts/profile/` (`model.js` the profile, its link and its words; `run.js` a whole shot in about 10 ms on the real firmware; `pad.js` the drawing;
+  `page.ts` the rest). The templates are the machine's own (a test compares them with its `app.js`). The machine's web page has no way to load a profile file: only the SD card
+  or its API. Something for a later firmware.
 
 ## His answers and decisions
 

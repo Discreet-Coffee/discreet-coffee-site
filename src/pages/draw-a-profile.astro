@@ -1,0 +1,68 @@
+---
+// "Draw a pressure profile": drag the line, and the real firmware pulls the shot on the pretend machine as you go. src/scripts/profile/ does it.
+import Base from '../layouts/Base.astro';
+import { links } from '../data/site';
+import { STARTS } from '../scripts/profile/model.js';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Draw a pressure profile', url: 'https://discreetcoffee.co.uk/draw-a-profile', applicationCategory: 'DesignApplication', operatingSystem: 'Any, in a web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Draw an espresso pressure profile and see the shot it makes, run by the real Discreet firmware on a pretend machine. Save it for your machine or share it by link.' };
+---
+<Base title="Draw a pressure profile and see the espresso shot it makes" description="A free espresso pressure profile editor. Drag the line and watch the shot change as the real firmware runs it. Save the file for your machine, or share a link." jsonLd={ld} ogImage="/og-draw-a-profile.jpg">
+  <div class="wrap draw" id="draw">
+    <header class="draw-head"><h1>Draw a pressure profile</h1><p class="lede">Drag the dots. As you go, the real firmware pulls the shot on a pretend machine, and you see what ends up in the glass.</p></header>
+    <p class="draw-sent" hidden></p>
+    <div class="draw-starts" data-may-scroll role="group" aria-label="Start from"><span>Start from</span>{STARTS.map((p, i) => <button type="button" data-start={i}>{p.name}</button>)}</div>
+    <div class="draw-board">
+      <div class="pad"></div>
+      <p class="draw-says" role="status">Fetching the machine…</p>
+      <p class="draw-key" aria-hidden="true"><i class="k1"></i>what you ask for <i class="k2"></i>the pressure <i class="k3"></i>the weight</p>
+    </div>
+    <div class="draw-under">
+      <section class="draw-step" aria-labelledby="step-head">
+        <h2 id="step-head">Steps</h2>
+        <div class="draw-chips" role="group" aria-label="The steps"></div>
+        <div class="draw-one">
+          <div class="seg" role="group" aria-label="What the pump does"><button type="button" data-how="jump">Jump</button><button type="button" data-how="ramp">Ramp</button><button type="button" data-how="off">Pump off</button></div>
+          <p class="seg-says"></p>
+          <div class="num" data-num="pressureBar"><span>Pressure</span><div><button type="button" data-d="-1" aria-label="Less pressure">−</button><output></output><button type="button" data-d="1" aria-label="More pressure">+</button></div></div>
+          <div class="num" data-num="seconds"><span>Time</span><div><button type="button" data-d="-1" aria-label="Shorter">−</button><output></output><button type="button" data-d="1" aria-label="Longer">+</button></div></div>
+          <div class="num" data-num="untilPressureBar"><span>Move on early at</span><div><button type="button" data-d="-1" aria-label="Move on at a lower pressure">−</button><output></output><button type="button" data-d="1" aria-label="Move on at a higher pressure">+</button></div></div>
+          <div class="num" data-num="untilWeightG"><span>or at</span><div><button type="button" data-d="-1" aria-label="Move on at a lower weight">−</button><output></output><button type="button" data-d="1" aria-label="Move on at a higher weight">+</button></div></div>
+        </div>
+        <div class="btn-row"><button class="btn" type="button" data-add>Add a step after it</button><button class="btn" type="button" data-remove>Remove it</button></div>
+      </section>
+      <section class="draw-whole" aria-labelledby="whole-head">
+        <h2 id="whole-head">The whole shot</h2>
+        <div class="num" data-num="temperatureC"><span>Temperature</span><div><button type="button" data-d="-1" aria-label="Cooler">−</button><output></output><button type="button" data-d="1" aria-label="Hotter">+</button></div></div>
+        <div class="num" data-num="stopAtWeightG"><span>Stop at</span><div><button type="button" data-d="-1" aria-label="Stop at a lower weight">−</button><output></output><button type="button" data-d="1" aria-label="Stop at a higher weight">+</button></div></div>
+        <div class="seg" role="group" aria-label="At that weight"><button type="button" data-end="dump">Let the pressure go</button><button type="button" data-end="rampDown">Let it fall by itself</button></div>
+        <div class="draw-grind"><label for="draw-grind">Your grinder <output>14</output></label><input id="draw-grind" type="range" min="1" max="30" value="14" /><div aria-hidden="true"><span>finer</span><span>coarser</span></div></div>
+        <p class="muted small">The grinder isn’t part of the profile. Turn it to see how the same profile copes with finer or coarser coffee.</p>
+      </section>
+      <section class="draw-out" aria-labelledby="out-head">
+        <h2 id="out-head">Keep it</h2>
+        <label class="draw-name">Name<input type="text" maxlength="40" spellcheck="false" autocomplete="off" /></label>
+        <p class="draw-words"></p>
+        <div class="btn-row"><button class="btn btn-blue" type="button" data-link>Copy a link to it</button><button class="btn" type="button" data-file>Save the file</button><button class="btn" type="button" data-card hidden>Put it on the SD card</button><a class="btn" href="/pull-a-shot" data-pull>Pull it on the machine</a></div>
+        <p class="muted small draw-how">On your own machine, put the file in the <code>profiles</code> folder of the SD card. It’s then on the Profiles page. Made one you like? <a href={links.discord} rel="noopener">Show us on the Discord</a>.</p>
+      </section>
+    </div>
+    <section class="prose" aria-labelledby="real">
+      <h2 id="real">What is real, and what isn’t</h2>
+      <p>The firmware is: the same code as in the machine checks your profile, drives the pump and stops the shot. The boiler, the pump and the coffee are a small model that follows shots logged on the developer’s machine. It shows you how a profile behaves. It can’t taste it.</p>
+      <p>Every coffee and grinder is different, so expect your own graph to differ. That’s what the grinder above is for. More about <a href="/pressure-profiles">how profiles work</a>, and how to <a href="/read-your-shot">read your shot</a>.</p>
+      <noscript><p><strong>The drawing needs JavaScript.</strong> You can still write a profile by hand: <a href="/pressure-profiles">the file format is here</a>.</p></noscript>
+    </section>
+  </div>
+</Base>
+<script>import '../scripts/profile/page.ts';</script>
+<style is:global>
+  .draw-head { padding: 2.2rem 0 1rem; } .draw-head h1 { margin-bottom: 0.25em; } .draw-head .lede { font-size: 1.2rem; color: var(--dim); max-width: 46rem; margin: 0; } .draw [hidden] { display: none !important; } .draw .btn { font: inherit; font-weight: 650; cursor: pointer; } .draw-sent { background: #eaf4ea; border-radius: var(--radius-sm); padding: 0.7rem 1.1rem; }
+  .draw-starts { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.9rem; } .draw-starts span { color: var(--dim); margin-right: 0.3rem; font-size: 0.95rem; } .draw-starts button, .draw-chips button { font: inherit; font-size: 0.93rem; font-weight: 550; border: 0; border-radius: 999px; padding: 0.35rem 0.9rem; background: #fff; box-shadow: 0 0 0 1px #cfd6de; color: var(--ink); cursor: pointer; } .draw-starts button:hover, .draw-chips button:hover { box-shadow: 0 0 0 2px var(--blue); } .draw-chips button[aria-pressed='true'] { background: var(--blue); color: #fff; box-shadow: none; }
+  .draw-board { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 0.9rem 0.9rem; } .pad { position: relative; min-height: 392px; user-select: none; -webkit-user-select: none; } .pad-svg { display: block; width: 100%; overflow: visible; }
+  .pad-knob { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border: 0; background: none; padding: 0; touch-action: none; cursor: grab; } .pad-knob.held { cursor: grabbing; z-index: 3; } .pad-knob::before { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3.5px var(--blue), 0 2px 6px rgba(20, 40, 60, 0.35); transition: transform 0.12s; } .pad-knob.on::before { background: var(--blue); } .pad-knob:hover::before, .pad-knob.held::before { transform: scale(1.25); } .pad-knob:focus-visible { outline: 0; } .pad-knob:focus-visible::before { box-shadow: 0 0 0 3.5px var(--blue), 0 0 0 8px rgba(26, 120, 194, 0.35); } .pad-stop::before { box-shadow: 0 0 0 3.5px var(--green), 0 2px 6px rgba(20, 40, 60, 0.35); } .pad-stop { cursor: ns-resize; }
+  .pad-knob::after { content: attr(data-says); position: absolute; left: 50%; bottom: 41px; transform: translateX(-50%); background: var(--ink); color: #fff; font: 600 0.8rem/1 var(--font); padding: 0.35rem 0.55rem; border-radius: 7px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s; } .pad-knob.held::after, .pad-knob:hover::after, .pad-knob:focus-visible::after, .pad-knob.on::after { opacity: 1; } .pad-knob.low::after { bottom: auto; top: 41px; } .pad-knob.left::after, .pad-stop::after { left: auto; right: 6px; transform: none; } .pad-stop:not(.held):not(:hover):not(:focus-visible)::after { opacity: 0; }
+  .draw-says { margin: 0.6rem 0 0; font-size: 1.2rem; font-weight: 650; min-height: 1.7em; padding: 0 0.3rem; } .draw-says.bad { color: #a32c17; } .draw-says small { display: block; font-size: 0.95rem; font-weight: 500; color: var(--dim); } .draw-key { margin: 0.3rem 0 0; padding: 0 0.3rem; font-size: 0.88rem; color: var(--dim); display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: center; } .draw-key i { width: 1.4rem; height: 3px; border-radius: 2px; background: var(--blue); margin-left: 0.6rem; } .draw-key i:first-child { margin-left: 0; } .draw-key .k1 { height: 7px; opacity: 0.3; } .draw-key .k3 { background: var(--green); }
+  .draw-under { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin: 1.1rem 0 2.6rem; align-items: start; } .draw-under section { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 1.4rem; } .draw-under h2 { font-size: 1.2rem; margin: 0 0 0.7rem; } .draw-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; } .draw-under .btn-row { margin: 1rem 0 0; gap: 0.5rem; } .draw-under .btn { padding: 0.65rem 1.1rem; }
+  .seg { display: flex; flex-wrap: wrap; background: var(--chip); border-radius: 12px; padding: 3px; gap: 3px; } .seg button { flex: 1 1 auto; font: inherit; font-size: 0.93rem; font-weight: 600; border: 0; background: none; color: var(--ink); padding: 0.5rem 0.4rem; border-radius: 9px; cursor: pointer; } .seg button[aria-pressed='true'] { background: #fff; box-shadow: 0 1px 4px rgba(20, 30, 40, 0.2); } .seg-says { font-size: 0.9rem; color: var(--dim); margin: 0.5rem 0 0.4rem; } .num { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.6rem; padding: 0.35rem 0; } .num span { font-size: 0.97rem; } .num div { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; min-width: 0; max-width: 100%; } .num output { text-align: center; min-width: min(4.6rem, 26vw); padding: 0 0.2rem; font-weight: 700; font-variant-numeric: tabular-nums; } .num button { font: 700 1.3rem/1 var(--font); width: min(2.6rem, 15vw); height: min(2.6rem, 15vw); border-radius: 50%; border: 0; background: var(--chip); color: var(--ink); cursor: pointer; } .num button:hover { background: #d6dade; } .draw-whole .seg { margin: 0.5rem 0 1rem; } .draw :is(.seg, .num, .draw-starts, .draw-chips) button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .draw-grind label { display: flex; justify-content: space-between; font-weight: 600; } .draw-grind input { width: 100%; accent-color: var(--blue); height: 1.6rem; cursor: pointer; } .draw-grind div { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--dim); } .draw-whole p { margin: 0.6rem 0 0; } .draw-name { display: grid; gap: 0.3rem; font-weight: 600; } .draw-name input { font: inherit; font-weight: 500; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid #c4cbd3; min-width: 0; } .draw-words { margin: 0.9rem 0 0; } .draw-how { margin: 0.9rem 0 0; }
+  @media (max-width: 959px) { .draw-under { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 759px) { .draw-head { padding: 1.4rem 0 0.8rem; } .draw-board { margin-inline: -0.75rem; padding: 0.8rem 0.4rem; } .draw-starts { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.25rem; padding: 0.2rem 1.25rem 0.4rem; scrollbar-width: none; } .draw-starts button { white-space: nowrap; flex: none; } .draw-starts span { flex: none; } }
+</style>

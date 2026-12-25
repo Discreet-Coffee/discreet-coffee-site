@@ -52,6 +52,7 @@ export const nav: NavItem[] = [
       { href: '/features', label: 'What it does' },
       { href: '/touchscreen', label: 'Touchscreen' },
       { href: '/pressure-profiles', label: 'Pressure profiles' },
+      { href: '/draw-a-profile', label: 'Draw a profile' },
       { href: '/predicted-weight', label: 'Predicted weight' },
       { href: '/whats-new', label: 'What\'s new' },
     ],

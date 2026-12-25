@@ -51,7 +51,7 @@ export class Stage {
     })());
   }
   async #machineOn(o) {
-    const m = await Machine.on({ boiler: 88.5, ...o, settings: { ...this.setup?.settings, ...o.settings }, world: [`grind=${grindOf(this.notch).toFixed(4)}&basket=${this.e.basket.value}`, this.setup?.world, o.world].filter(Boolean).join('&') }); m.hear = (on) => this.sound.beep(on); m.onShot = (s) => { s.notch = this.notch; s.profile = this.profileName; this.root.dispatchEvent(new CustomEvent('shot', { detail: s })); }; this.machine = m; window.discreet = { machine: m, stage: this }; this.pressed(m.brewing); this.state = null; this.first = 0; this.vented = false;
+    const m = await Machine.on({ boiler: 88.5, ...o, settings: { ...this.setup?.settings, ...o.settings }, profiles: { ...this.setup?.profiles, ...o.profiles }, world: [`grind=${grindOf(this.notch).toFixed(4)}&basket=${this.e.basket.value}`, this.setup?.world, o.world].filter(Boolean).join('&') }); m.hear = (on) => this.sound.beep(on); m.onShot = (s) => { s.notch = this.notch; s.profile = this.profileName; this.root.dispatchEvent(new CustomEvent('shot', { detail: s })); }; this.machine = m; window.discreet = { machine: m, stage: this }; this.pressed(m.brewing); this.state = null; this.first = 0; this.vented = false;
   }
   async #screenOn() { if (this.screen) return; this.screen = await Screen.on(this.e.big, (method, path, body) => this.machine ? this.machine.ask(method, path, body) : { code: 0, text: '' }, { ownWifi: () => this.machine?.ownWifi ?? 0 }); this.screen.listen(); }
   /** An empty glass, coffee in the basket, everything back as it was: a new machine, unless this one is only between shots */
