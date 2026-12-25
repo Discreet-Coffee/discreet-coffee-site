@@ -1,0 +1,25 @@
+---
+// "The last drips": what weight offset does, on the last seconds of five real-firmware shots (src/data/drips.json, made by simulator/art/drips.mjs)
+import drips from '../data/drips.json';
+const W = 560, H = 300, L = 44, R = W - 16, T = 14, B = H - 34, X = (s: number) => L + (s - 20) / 16 * (R - L), Y = (g: number) => B - (g - 22) / 18 * (B - T);
+const line = (d: any) => d.points.filter((p: number[]) => p[0] <= 36).map((p: number[], i: number) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('');
+const says = (d: any) => `The pump stopped at ${d.at.toFixed(1)} grams, and ${(d.cup - d.at).toFixed(1)} more fell after that.`;
+---
+<div class="drips" id="drips" data-at="0">
+  <div class="drips-hand"><label for="drips-offset">Weight offset <output>0 g</output></label><input id="drips-offset" type="range" min="0" max="4" step="1" value="0" /><div aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="The weight in the cup in the last seconds of a shot, for five weight offsets. With no offset it ends about 2 grams over the 36 asked for, with 2 grams of offset almost on it.">
+    {[24, 28, 32, 36, 40].map((g) => <g><path d={`M${L} ${Y(g)}H${R}`} class={g === 36 ? 'aim' : 'rule'} /><text x={L - 7} y={Y(g) + 5} text-anchor="end" class={g === 36 ? 'aim' : ''}>{g}{g === 40 ? ' g' : ''}</text></g>)}{[20, 24, 28, 32, 36].map((s) => <text x={X(s)} y={H - 8} text-anchor={s === 36 ? 'end' : 'middle'}>{s}{s === 20 ? ' s' : ''}</text>)}<text x={L + 8} y={Y(36) - 8} class="aim">asked for: 36 g</text>
+    {drips.map((d) => <g data-o={d.offset}><path d={line(d)} class="cup" /><path d={`M${X(d.stop)} ${T}V${B}`} class="stop" /><circle cx={X(d.stop)} cy={Y(d.at)} r="5.5" /><text x={X(d.stop) - 7} y={T + 12} text-anchor="end" class="note">pump off</text><text x={R} y={Y(d.cup) + (d.cup > 36 ? -10 : 22)} text-anchor="end" class="end">{d.cup.toFixed(1)} g</text></g>)}
+  </svg>
+  <p class="drips-says" role="status"><b>{drips[0].cup.toFixed(1)} grams in the cup.</b> <span>{says(drips[0])}</span></p>
+  <script type="application/json" id="drips-words" set:html={JSON.stringify(drips.map((d) => [`${d.cup.toFixed(1)} grams in the cup.`, says(d)]))} />
+</div>
+<script>
+  const box = document.getElementById('drips')!, words = JSON.parse(document.getElementById('drips-words')!.textContent!), hand = box.querySelector('input')!; const set = () => { box.dataset.at = hand.value; box.querySelector('output')!.textContent = hand.value + ' g'; box.querySelector('.drips-says b')!.textContent = words[+hand.value][0]; box.querySelector('.drips-says span')!.textContent = words[+hand.value][1]; }; hand.addEventListener('input', set); set();
+</script>
+<style>
+  .drips { margin: 1.2rem 0 1.6rem; } .drips-hand label { display: flex; justify-content: space-between; font-weight: 700; } .drips-hand output { color: var(--green); } .drips-hand input { width: 100%; accent-color: var(--green); height: 1.8rem; cursor: pointer; margin: 0; } .drips-hand div { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--dim); padding: 0 0.3rem; } html:not(.js) .drips-hand { display: none; }
+  svg { display: block; width: 100%; height: auto; margin-top: 0.8rem; } text { font: 14px var(--font); fill: var(--dim); } .rule { stroke: var(--rule); } path.aim { stroke: var(--green); stroke-dasharray: 5 5; } text.aim { fill: #2c7a31; font-weight: 600; } .cup { fill: none; stroke: #c3d3c5; stroke-width: 1.8; } .stop, circle, .note, .end { visibility: hidden; } .stop { stroke: var(--ink); stroke-dasharray: 2 4; } circle { fill: var(--ink); } .note { fill: var(--ink); } .end { fill: var(--ink); font-weight: 700; font-size: 17px; }
+  .drips[data-at='0'] [data-o='0'] *, .drips[data-at='1'] [data-o='1'] *, .drips[data-at='2'] [data-o='2'] *, .drips[data-at='3'] [data-o='3'] *, .drips[data-at='4'] [data-o='4'] * { visibility: visible; } .drips[data-at='0'] [data-o='0'] .cup, .drips[data-at='1'] [data-o='1'] .cup, .drips[data-at='2'] [data-o='2'] .cup, .drips[data-at='3'] [data-o='3'] .cup, .drips[data-at='4'] [data-o='4'] .cup { stroke: var(--green); stroke-width: 3.4; }
+  .drips-says { margin: 0.5rem 0 0; font-size: 1.05rem; } @media (max-width: 600px) { text { font-size: 19px; } .end { font-size: 23px; } }
+</style>

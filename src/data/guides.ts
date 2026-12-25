@@ -33,6 +33,7 @@ export const groups = [
       { href: '/read-your-shot', title: 'Read your shot', text: 'What the graph tells you. Drop a shot of your own, and it’s explained.' },
       { href: '/draw-a-profile', title: 'Draw a profile', text: 'Drag the line, see the shot it makes, and save it for your machine or share it.' },
       { href: '/pressure-profiles', title: 'Pressure profiles', text: 'How profiles work, the templates, and the file format.' },
+      { href: '/brew-by-weight', title: 'Brew by weight', text: 'A load cell, a Bluetooth scale or no scale at all, and what weight offset does.' },
       { href: '/predicted-weight', title: 'Predicted weight', text: 'Stop on weight with no scale, and teach it your machine.' },
     ],
   },

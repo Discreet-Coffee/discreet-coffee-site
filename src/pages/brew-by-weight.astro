@@ -1,0 +1,45 @@
+---
+// Three ways to weigh the cup, and what weight offset does. The facts are the user guide's, the troubleshooting page's and the parts list's.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Next from '../components/Next.astro';
+import ShotTimes from '../components/ShotTimes.astro';
+import LastDrips from '../components/LastDrips.astro';
+import { costOf } from '../data/parts';
+const usd = (n: number) => `$${Math.round(n)}`;
+---
+<Base title="Brew by weight on a Gaggia Classic: three ways" description="Stop your espresso at the weight you want: a load cell under the cup for about $2, a Bluetooth scale, or no scale at all. What each needs, and how to set it.">
+  <PageHead title="Stop at the weight you want" lede="Set the grams, turn the brew switch on, and watch. When the cup has what you asked for, Discreet stops the pump. There are three ways to weigh it, and one needs no scale." />
+  <div class="narrow">
+    <article class="prose">
+      <h2 id="why">The clock can’t tell you</h2>
+      <p>The same settings can take 25 seconds or 41, depending on the grind and the beans. By weight, what ends up in the cup is the same.</p>
+      <ShotTimes />
+
+      <h2 id="ways">Three ways to weigh it</h2>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead><tr><th>Way</th><th>What it costs</th><th>Good to know</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Way"><strong>A load cell</strong>, built in under the cup, with a small HX711 board</td><td data-label="What it costs">About {usd(costOf('cell'))}</td><td data-label="Good to know">It’s always there. Calibrate it once, with exactly 400 g. A version 1 board needs <a href="/wiring#modify-version-1">a few extra wires</a>. The mount for the drip tray is still being tested.</td></tr>
+            <tr><td data-label="Way"><strong>A Bluetooth scale</strong> on the drip tray</td><td data-label="What it costs">Nothing, if you have one that uses the KP2048B protocol</td><td data-label="Good to know">Switch it on and it connects by itself, with 1 short beep. While it’s connected, it’s the one that counts.</td></tr>
+            <tr><td data-label="Way"><strong>No scale</strong>: <a href="/predicted-weight">predicted weight</a> works it out from the pump</td><td data-label="What it costs">Nothing, but it needs the pressure release relay (about {usd(costOf('relay'))})</td><td data-label="Good to know">Usually within about 5 g, once it has learnt from your first 5 shots.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="drips-head">The last drips</h2>
+      <p>The pump stops, and a little more falls into the cup. <strong>Weight offset</strong> (Settings, Advanced) stops the pump that much sooner. Slide it, and watch the last seconds of the shot. It’s the real firmware, on a pretend machine.</p>
+      <LastDrips />
+      <p>On your own machine: if your cups come out 2 grams heavy, add 2. A <a href="/read-your-shot">shot log</a> tells you how much came after the pump stopped.</p>
+
+      <h2 id="knock">Knock the cup, and it says so</h2>
+      <p>If the weight does something coffee can’t do, the machine doesn’t trust it for the rest of that shot. You hear 2 short beeps, the weight dial says NO WEIGHT STOP, and you turn the brew switch off yourself. If predicted weight is on, it takes over instead. The next shot is back to normal. <a href="/pull-a-shot?break=cup">See it happen</a>.</p>
+
+      <h2 id="need">What you need for it</h2>
+      <p>To stop the pump, Discreet has to control it, so it goes with the pressure control. Add the pressure release relay and it lets the pressure go as well. Get the parts, the price and the wiring for:</p>
+      <div class="btn-row"><a class="btn btn-blue" href="/plan#pressure,scale,release">A load cell</a><a class="btn btn-blue" href="/plan#pressure,bluetooth,release">A Bluetooth scale</a><a class="btn btn-blue" href="/plan#pressure,predicted,release">No scale</a></div>
+    </article>
+  </div>
+  <Next to={{ href: '/predicted-weight', label: 'Predicted weight' }} />
+</Base>

@@ -60,6 +60,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 14 | **Ask the firmware**: every request of the web API can be tried on `/developers` (`src/components/ApiTry.astro`, `src/scripts/api.ts`). The Guides page is a list instead of 24 cards | live 25 Dec |
 | 15 | **Dial in your own bag** (`/dial-in`): from somebody's own shots, the next setting for their grinder. Any machine. `src/scripts/dial/` | live 25 Dec |
 | 16 | The seven profiles shown with the shot each makes; the same profile gives everybody the same shot; no page jumps any more when its scripts arrive | live 25 Dec |
+| 17 | **Brew by weight** (`/brew-by-weight`): which way to weigh, and what weight offset does, to slide (`src/components/LastDrips.astro`, `simulator/art/drips.mjs`) | live 25 Dec |
 
 ## Done, and how it is built
 

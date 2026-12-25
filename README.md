@@ -36,7 +36,7 @@ or two (Cloudflare runs the same build; a failed build leaves the old site up).
 3. `src/data/releases.ts`: a line at the top, for the feed. And the page `src/pages/whats-new.astro`.
 4. `node scripts/get-firmware.mjs` fetches the files that the Install page writes, and compares them with GitHub's fingerprints.
 5. Build the pretend machine again from the released code (`simulator/README.md`), then `node simulator/tests/scenes.mjs` (do the live pictures still find
-   their buttons?) and `node simulator/art/asked.mjs` (the shot on the features page).
+   their buttons?) `node simulator/art/asked.mjs` (the shots on the features and the pressure profiles page) and `node simulator/art/drips.mjs` (brew by weight).
 6. Take off the "Next release" tags (`grep -rn "next: true" src`), and look for anything the release changes in the guides.
 7. Build, run the tests (`tests/README.md`), push.
 
