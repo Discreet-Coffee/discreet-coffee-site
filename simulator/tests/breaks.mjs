@@ -1,0 +1,13 @@
+// What the firmware does when things go wrong: node breaks.mjs
+import { machine } from './kit.mjs'; const say = (what, m, from) => { const s = m.status(), a = m.alerts(); console.log(what.padEnd(34), '|', s.shotState.padEnd(13), '| beeps', m.beeps(from).padEnd(4), '| cup', s.weightG.toFixed(1), 'g, pump', s.pumpPower, '|', a.active.map((x) => x.code + ': ' + x.title + ' / ' + x.advice).join(' ; ') || 'no error', '|', a.events.slice(-2).map((e) => e.kind + ' ' + e.code + ' ' + e.title).join(' ; '), s.maintenanceAsk ? '| ASKS: maintenance' : '', s.tank.ask ? '| ASKS: tank' : ''); };
+const ready = async (o) => { const m = await machine(o); m.run(8000); return m; };
+let m = await ready(), t = m.v(0); m.set('basket=blind'); m.set('switch=1'); let top = 0; for (let i = 0; i < 200; i++) { m.run(50); top = Math.max(top, m.v(3)); } say('blind basket, 10 s (top ' + top.toFixed(1) + ' bar)', m, t); for (let i = 0; i < 85; i++) m.run(1000); say('  ... 95 s', m, t);
+m = await ready(); t = m.v(0); m.set('thermo=0'); m.run(3000); say('temperature sensor pulled out', m, t); console.log('   heater', m.v(6)); m.set('thermo=1'); m.run(8000); say('  ... and back in', m, t);
+m = await ready(); t = m.v(0); m.set('tank=0'); m.set('switch=1'); m.run(9000); say('empty tank', m, t);
+m = await ready({ files: { 'tank.json': JSON.stringify({ countedG: 1900, rate: 1, offsetG: 0, table: 0 }) } }); t = m.v(0); m.set('switch=1'); m.run(3000); say('little water left (counted 1900)', m, t); console.log('   tank', JSON.stringify(m.status().tank));
+m = await ready(); t = m.v(0); m.set('switch=1'); m.run(17000); m.set('knock=60'); m.run(400); m.set('knock=0'); m.run(3000); say('cup knocked at 17 s', m, t); for (let i = 0; i < 80; i++) m.run(1000); say('  ... left on', m, t);
+m = await ready(); m.set('switch=1'); m.run(15000); const card = m.card(); let n = await machine({ card, boiler: m.v(5), tank: m.v(8), world: 'switch=1' }); n.run(6000); say('power cut in mid-shot, switch on', n, 0); n.set('switch=0'); n.run(1500); n.set('switch=1'); n.run(6000); say('  ... switch off and on', n, 0);
+m = await ready(); t = m.v(0); m.set('boiler=176'); m.run(9000); say('boiler at 176', m, t); console.log('   heater', m.v(6));
+m = await ready({ settings: { profile: 'Maintenance' }, boiler: 30 }); t = m.v(0); m.set('switch=1'); m.run(3000); say('shot in Maintenance', m, t);
+m = await ready(); t = m.v(0); m.set('scale=0'); m.set('switch=1'); m.run(9000); say('scale unplugged before a shot', m, t);
+m = await ready(); t = m.v(0); m.set('grind=0.06'); m.set('switch=1'); for (let i = 0; i < 95; i++) m.run(1000); say('ground to dust', m, t);

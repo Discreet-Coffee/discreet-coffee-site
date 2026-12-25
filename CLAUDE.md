@@ -28,6 +28,15 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
   messages through Resend, using `RESEND_API_KEY` and `CONTACT_TO` set in Cloudflare (Settings >
   Variables and secrets). Never put the key or the owner's email address in the repo.
 
+## The big build (December 2026)
+
+Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has decided. `WORDING.md` numbers every new sentence, so he can say "change 14".
+
+- `simulator/` (README.md there): the machine's real firmware and the touchscreen's real program, built to run in a web page, with a pretend boiler, pump and
+  coffee. It only reads the two firmware repositories. The built programs are in `public/sim/`, and `src/data/sim.json` says where. After a firmware release: build it again.
+- `src/scripts/sim/`: what drives it on a page (machine, screen, sound, stage). `src/components/Simulator.astro`: the thing itself, one on a page.
+- `tests/` (README.md there): every page and every journey, in Chrome, Safari's engine and Firefox. Run them before every push.
+
 ## Rules
 
 - Commits: a short subject saying what changed ("fix: ...", "feat: ...", "docs: ..."), and a body

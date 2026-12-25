@@ -1,0 +1,11 @@
+# Cloudflare Pages reads this file. The simulator's programs are in folders named after what is in them, so a browser can keep them for good
+/sim/*/machine.js
+  Cache-Control: public, max-age=31536000, immutable
+/sim/*/machine.wasm
+  Cache-Control: public, max-age=31536000, immutable
+/sim/*/screen.js
+  Cache-Control: public, max-age=31536000, immutable
+/sim/*/screen.wasm
+  Cache-Control: public, max-age=31536000, immutable
+/sim/phone/*
+  X-Robots-Tag: noindex

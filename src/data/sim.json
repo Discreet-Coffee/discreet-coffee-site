@@ -1,0 +1,71 @@
+{
+ "machine": "/sim/c82a74e6fc/machine.js",
+ "screen": "/sim/495dbd16d1/screen.js",
+ "firmware": "V2.4.0",
+ "touchscreen": "V1.5.0",
+ "profiles": {
+  "Blooming Espresso.json": {
+   "name": "Blooming Espresso",
+   "temperatureC": 90,
+   "stopAtWeightG": 45,
+   "atWeight": "rampDown",
+   "steps": [
+    {
+     "pressureBar": 3.5,
+     "transition": "jump",
+     "seconds": 8
+    },
+    {
+     "pump": "off",
+     "seconds": 30
+    },
+    {
+     "pressureBar": 9,
+     "transition": "ramp",
+     "seconds": 4
+    },
+    {
+     "pressureBar": 6,
+     "transition": "ramp",
+     "seconds": 25
+    }
+   ]
+  },
+  "Spring Lever.json": {
+   "name": "Spring Lever",
+   "temperatureC": 90,
+   "stopAtWeightG": 36,
+   "atWeight": "rampDown",
+   "steps": [
+    {
+     "pressureBar": 3,
+     "transition": "jump",
+     "seconds": 10
+    },
+    {
+     "pressureBar": 9,
+     "transition": "ramp",
+     "seconds": 3
+    },
+    {
+     "pressureBar": 5.5,
+     "transition": "ramp",
+     "seconds": 30
+    }
+   ]
+  },
+  "Turbo Shot.json": {
+   "name": "Turbo Shot",
+   "temperatureC": 90,
+   "stopAtWeightG": 50,
+   "atWeight": "dump",
+   "steps": [
+    {
+     "pressureBar": 6,
+     "transition": "jump",
+     "seconds": 25
+    }
+   ]
+  }
+ }
+}

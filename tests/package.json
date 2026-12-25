@@ -1,0 +1,8 @@
+{
+  "name": "discreet-coffee-site-tests",
+  "private": true,
+  "description": "Tests of the website, kept apart from it so that Cloudflare never installs them. See README.md.",
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "^1.57.0" }
+}

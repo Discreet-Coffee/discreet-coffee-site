@@ -6,6 +6,7 @@ import { costs } from '../data/parts';
 import filmStart from '../assets/film_poster.jpg';
 import phone from '../assets/phone_brew.png';
 import dark from '../assets/brew_dark.png';
+import Simulator from '../components/Simulator.astro';
 
 const poster = await getImage({ src: filmStart, width: 1280, format: 'webp' });
 
@@ -39,11 +40,11 @@ const jsonLd = {
           choose the pieces you want and build it in yourself.
         </p>
         <div class="btn-row">
-          <a class="btn btn-blue" href="/why-discreet">Is it for you?</a>
+          <a class="btn btn-blue" href="#try">Pull a shot</a>
           <a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a>
-          <a class="btn" href={links.github} rel="noopener">GitHub</a>
+          <a class="btn" href="/why-discreet">Is it for you?</a>
         </div>
-        <p class="muted small" style="margin-top:1rem">New: <a href="/whats-new">Discreet 2.4.0 and touchscreen 1.5.0</a></p>
+        <p class="muted small" style="margin-top:1rem">New: <a href="/whats-new">Discreet 2.4.0 and touchscreen 1.5.0</a>, free on <a href={links.github} rel="noopener">GitHub</a></p>
       </div>
       <figure class="film">
         <video id="film" class="shot" width="1920" height="1080" poster={poster.src} muted loop playsinline controls tabindex="0" preload="none" aria-label="A one minute film of Discreet: the touchscreen on the machine, a shot with its temperature, pressure and weight, the pressure profiles, the phone page, dark mode, what is new in 2.4.0, the parts slotting into the circuit board, and the photo frame.">
@@ -52,6 +53,13 @@ const jsonLd = {
         </video>
       </figure>
     </div>
+  </section>
+
+  <section class="section-tight wrap" id="try" aria-labelledby="try-head">
+    <h2 id="try-head" style="margin-top:0">Try it before you build it</h2>
+    <p class="lede-2">This is the real firmware and the real touchscreen, running in your browser. Only the boiler, the pump and the coffee are pretend. Switch it on and pull a shot.</p>
+    <Simulator lazy />
+    <p class="after-sim">Then <a href="/pull-a-shot#break">try to break it</a>: let the tank run dry, or cut the power in the middle of a shot.</p>
   </section>
 
   <section class="section-tight wrap">
@@ -111,6 +119,12 @@ const jsonLd = {
 </Base>
 
 <script>
+  import { Stage, verdict } from '../scripts/sim/stage.js';
+  // The live machine. A shot pulled here goes along to its own page, with its graph
+  const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root);
+  root.addEventListener('brew', () => root.classList.add('brewed'), { once: true });
+  root.addEventListener('shot', (e) => { const s = (e as CustomEvent).detail, v = verdict(s); stage.holding = true; stage.say(matchMedia('(max-width: 759px)').matches ? v.title + '.' : `${v.title}. ${v.text}`, 'See the shot', () => { try { sessionStorage.setItem('discreetShot', JSON.stringify(s)); } catch { /* it starts without it */ } location.href = '/pull-a-shot#yours'; }); });
+
   // The film at the top plays silently while it's on the screen (browsers only allow sound after a tap). Its music is on the speaker in the browser's own bar.
   const film = document.querySelector<HTMLVideoElement>('#film');
   if (film) {

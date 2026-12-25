@@ -44,6 +44,7 @@ export const status =
 // The top menu. An item with children shows them in a drop-down (and on its own page).
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 export const nav: NavItem[] = [
+  { href: '/pull-a-shot', label: 'Pull a shot' },
   { href: '/why-discreet', label: 'Why Discreet' },
   {
     href: '/features', label: 'Features',

@@ -1,0 +1,83 @@
+---
+// The pretend machine, ready to switch on: the drawing with its live screen and filling glass, the touchscreen (or the phone page), and the
+// controls a person has. What it does is in src/scripts/sim/. One on a page.
+import machine from '../assets/sim/machine.webp';
+import cup from '../assets/sim/cup.webp';
+import lamp from '../assets/sim/brew-on.webp';
+import brew from '../assets/touchscreen/brew.png';
+import { Image, getImage } from 'astro:assets';
+import art from '../data/sim-art.json';
+interface Props { lazy?: boolean }      // lazy: further down a page, so its pictures can wait
+const { lazy = false } = Astro.props;
+const pc = (v: number, of: number) => `${(v / of * 100).toFixed(3)}%`, box = ([x, y, w, h]: number[]) => `left:${pc(x, art.w)};top:${pc(y, art.h)};width:${pc(w, art.w)};height:${pc(h, art.h)}`;
+const xs = art.brew.map((p) => p[0]), ys = art.brew.map((p) => p[1]), sw = [Math.min(...xs) - 8, Math.min(...ys) - 8, Math.max(...xs) - Math.min(...xs) + 16, Math.max(...ys) - Math.min(...ys) + 16];
+const poster = await getImage({ src: brew, width: 1024, format: 'webp' });
+---
+<div class="sim" data-view="screen">
+  <button class="sim-close" type="button">Close</button>
+  <div class="sim-scene"><div class="sim-machine" style={`aspect-ratio:${art.w}/${art.h}`}>
+    <img src={machine.src} width={art.w} height={art.h} alt="A drawing of the developer's machine, a black Gaggia Classic with the Discreet touchscreen on top and an empty glass under the coffee." loading={lazy ? 'lazy' : 'eager'} fetchpriority={lazy ? 'auto' : 'high'} />
+    <canvas class="sim-mini" width="512" height="300" aria-hidden="true"></canvas>
+    <img class="sim-lamp" src={lamp.src} alt="" style={box(art.lamp)} />
+    <div class="sim-cup" style={box(art.cup)} aria-hidden="true"><i style={`background-image:url(${cup.src})`}></i><i style={`background-image:url(${cup.src})`}></i></div>
+    <svg class="sim-pour" viewBox={`0 0 ${art.w} ${art.h}`} aria-hidden="true"><defs><linearGradient id="pour" x1="0" x2="1"><stop offset="0" stop-color="#3e1c0a" /><stop offset=".55" stop-color="#683614" /><stop offset="1" stop-color="#3e1c0a" /></linearGradient></defs><g class="sim-stream"></g></svg>
+    <button class="sim-switch" type="button" data-brew aria-pressed="false" style={box(sw)}><span class="sr">Brew switch, on the machine</span></button>
+  </div></div>
+  <div class="sim-side">
+    <div class="sim-views" role="group" aria-label="What to look at">
+      <button type="button" data-view="screen" aria-pressed="true">Touchscreen</button><button type="button" data-view="phone" aria-pressed="false">Your phone</button>
+      <button type="button" class="sim-sound" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path class="waves" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><path class="cross" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /></svg>Sound</button>
+    </div>
+    <div class="sim-glass">
+      <div class="sim-screen"><canvas width="1024" height="600" role="img" aria-label="The machine's touchscreen, live. The same pages are in the phone view, which works with a keyboard and a screen reader." style={`background-image:url(${poster.src})`}></canvas></div>
+      <div class="sim-phone"><iframe title="The machine's own web page, live" loading="lazy"></iframe></div>
+      <button class="sim-start btn btn-green" type="button">Switch it on</button>
+    </div>
+    <p class="sim-says" role="status">This is the real firmware and the real touchscreen. Switch it on, then use them.</p>
+    <div class="sim-hands">
+      <button class="sim-brew" type="button" data-brew aria-pressed="false"><span>Brew switch</span><b>OFF</b></button>
+      <div class="sim-grind"><label for="sim-grind">Grinder <output data-grind-says for="sim-grind">14</output></label><input id="sim-grind" type="range" min="1" max="30" value="14" step="1" data-grind /><div class="ends" aria-hidden="true"><span>finer</span><span>coarser</span></div></div>
+      <label class="sim-basket">In the portafilter<select data-basket><option value="coffee">Coffee</option><option value="blind">Blind basket</option><option value="none">Nothing: it’s out</option></select></label>
+      <button class="btn sim-again" type="button" data-again>Clean glass</button>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sim { position: relative; display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: clamp(1rem, 2.6vw, 2.4rem); align-items: center; background: radial-gradient(90% 80% at 62% 34%, #fff 0%, #f5f7f9 46%, #e1e6ec 100%); border-radius: 30px; box-shadow: var(--shadow); padding: clamp(1rem, 2.6vw, 2.2rem); }
+  .sim-machine { position: relative; width: 100%; max-width: 400px; margin-inline: auto; -webkit-mask: linear-gradient(#000 94%, transparent); mask: linear-gradient(#000 94%, transparent); }
+  .sim-machine > img, .sim-machine > div, .sim-machine > svg, .sim-machine > button { position: absolute; } .sim-machine > img:first-child, .sim-pour { inset: 0; width: 100%; height: 100%; max-width: none; }
+  .sim-mini { position: absolute; left: 0; top: 0; width: 512px; height: 300px; transform-origin: 0 0; opacity: 0; transition: opacity 0.5s; } .sim.on .sim-mini { opacity: 1; }
+  .sim-cup i { position: absolute; inset: 0; background-size: 600% 500%; background-position: 0 0; } .sim-cup i + i { opacity: 0; }
+  .sim-lamp { opacity: 0; transition: opacity 0.12s; max-width: none; pointer-events: none; } .sim-stream { transition: opacity 0.25s; opacity: 0; } .sim-pour { pointer-events: none; }
+  .sim-switch { border: 0; background: none; cursor: pointer; border-radius: 10px; padding: 0; } .sim-switch::after { content: ''; position: absolute; inset: 0; border-radius: 10px; box-shadow: 0 0 0 3px rgba(58, 167, 245, 0.95), 0 0 24px 6px rgba(58, 167, 245, 0.5); opacity: 0; } .sim.on .sim-switch[aria-pressed='false']::after { animation: simhere 2.4s ease-in-out infinite; } .sim.brewed .sim-switch::after { animation: none !important; } .sim-switch:hover::after, .sim-switch:focus-visible::after { opacity: 1; animation: none !important; }
+  @keyframes simhere { 0%, 100% { opacity: 0; } 50% { opacity: 0.85; } }
+  .sim-side { min-width: 0; display: grid; gap: 0.9rem; }
+  .sim-views { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; } .sim-views button { font: inherit; font-size: 0.95rem; font-weight: 600; border: 0; border-radius: 999px; padding: 0.45rem 1rem; background: transparent; color: var(--dim); cursor: pointer; display: inline-flex; gap: 0.4rem; align-items: center; } .sim-views button:hover { background: var(--chip); color: var(--ink); } .sim-views button[data-view][aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .sim-sound { margin-left: auto; } .sim-sound .waves { display: none; } .sim-sound[aria-pressed='true'] { color: var(--blue-dark) !important; } .sim-sound[aria-pressed='true'] .waves { display: inline; } .sim-sound[aria-pressed='true'] .cross { display: none; }
+  .sim-glass { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+  .sim-screen { width: 100%; max-width: max(430px, calc((100dvh - 21.5rem) * 1.62)); background: linear-gradient(160deg, #333435, #141517); border-radius: 24px; padding: 4.2% 5%; box-shadow: inset 0 0 0 1.5px rgba(169, 183, 198, 0.5), 0 2px 5px rgba(15, 25, 35, 0.3), 0 30px 60px rgba(15, 25, 35, 0.22); }
+  .sim-screen canvas { display: block; width: 100%; aspect-ratio: 1024 / 600; touch-action: none; cursor: pointer; background: #000 center / cover; border-radius: 2px; }
+  .sim-phone { display: none; width: min(390px, 100%); height: clamp(400px, calc(100dvh - 21.5rem), 690px); border-radius: 44px; background: #0a0d11; padding: 12px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 30px 60px rgba(15, 25, 35, 0.3); } .sim-phone iframe { width: 100%; height: 100%; border: 0; border-radius: 33px; background: #eef0f6; display: block; }
+  .sim[data-view='phone'] .sim-screen { display: none; } .sim[data-view='phone'] .sim-phone { display: block; }
+  .sim-start { max-width: 100%; position: absolute; font: inherit; font-size: 1.25rem; font-weight: 700; padding: 1rem 2.2rem; cursor: pointer; box-shadow: 0 10px 34px rgba(20, 60, 25, 0.45); } .sim-start::before { content: ''; width: 0.95em; height: 0.95em; border: 3px solid currentColor; border-top-color: transparent; border-radius: 50%; margin-right: 0.3em; box-sizing: border-box; background: linear-gradient(currentColor, currentColor) 50% 0 / 3px 45% no-repeat; } .sim-start.busy::before { animation: simspin 0.8s linear infinite; background: none; } @keyframes simspin { to { transform: rotate(1turn); } }
+  .sim.on:not(.left) .sim-start { opacity: 0; pointer-events: none; transition: opacity 0.4s 0.5s; } .sim:not(.on) .sim-screen canvas { filter: brightness(0.62); } .sim-screen canvas { transition: filter 0.6s 0.5s; }
+  .sim-says { margin: 0; min-height: 3.2em; font-size: 1.12rem; line-height: 1.45; font-weight: 550; display: flex; align-items: center; background: #fff; border-radius: var(--radius-sm); padding: 0.7rem 1.1rem; box-shadow: var(--shadow); }
+  .sim-hands { display: flex; flex-wrap: wrap; gap: 0.9rem 1.2rem; align-items: center; } .sim-hands > * { min-width: 0; max-width: 100%; } .sim-grind { flex: 1 1 11rem; }
+  .sim-brew { font: inherit; border: 0; cursor: pointer; display: grid; gap: 0.1rem; justify-items: center; min-width: 8.6rem; padding: 0.75rem 1.2rem 0.7rem; border-radius: 16px; color: #fff; background: linear-gradient(#2b3138, #1a1e23); box-shadow: inset 0 0 0 2px #454d56, 0 5px 0 #0e1114, 0 9px 18px rgba(20, 30, 40, 0.3); transition: transform 0.08s, box-shadow 0.08s; } .sim-brew span { font-weight: 650; font-size: 0.98rem; } .sim-brew b { font-size: 0.85rem; letter-spacing: 0.1em; color: #a9b4bf; } .sim-brew b::before { content: ''; display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: #5a1512; margin-right: 0.45em; } .sim-brew[aria-pressed='true'] { transform: translateY(4px); box-shadow: inset 0 0 0 2px #454d56, 0 1px 0 #0e1114, 0 3px 8px rgba(20, 30, 40, 0.3); } .sim-brew[aria-pressed='true'] b { color: #ffb08a; } .sim-brew[aria-pressed='true'] b::before { background: #ff4a24; box-shadow: 0 0 10px 2px rgba(255, 74, 36, 0.7); }
+  .sim-grind label { display: flex; justify-content: space-between; font-weight: 650; } .sim-grind output { font-variant-numeric: tabular-nums; } .sim-grind input { width: 100%; margin: 0.35rem 0 0.1rem; accent-color: var(--blue); height: 1.6rem; cursor: pointer; } .sim-grind .ends { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--dim); }
+  .sim-basket { font-size: 0.85rem; color: var(--dim); display: grid; gap: 0.2rem; } .sim-basket select { max-width: 100%; font: inherit; font-size: 1rem; color: var(--ink); padding: 0.55rem 0.7rem; border-radius: 12px; border: 1px solid #c4cbd3; background: #fff; } .sim-again { font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; } .sim-close { display: none; }
+  .sim :is(button, select, input, canvas):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  @media (max-width: 1000px) and (min-width: 760px) { .sim { grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr); } }
+  /* a phone: a picture and a button. Switched on, it fills the screen, with the machine at the top and its own web page under it */
+  @media (max-width: 759px) {
+    .sim { grid-template-columns: minmax(0, 1fr); padding: 0; overflow: hidden; gap: 0; } .sim-views button[data-view] { display: none; }
+    .sim:not(.full) .sim-machine { max-width: 300px; margin-bottom: -40%; padding-top: 1rem; } .sim:not(.full) .sim-side { position: relative; z-index: 2; padding: 5.5rem 1.1rem 1.2rem; background: linear-gradient(transparent, rgba(225, 230, 236, 0.96) 5rem); } .sim:not(.full) :is(.sim-phone, .sim-screen, .sim-hands, .sim-views, .sim-says) { display: none !important; } .sim:not(.full) .sim-start { position: static; width: 100%; opacity: 1; pointer-events: auto; }
+    .sim.full { position: fixed; inset: 0; z-index: 50; border-radius: 0; display: grid; grid-template-rows: 30dvh minmax(0, 1fr); align-items: stretch; overflow: hidden; background: #dfe4ea; } .sim.full .sim-scene { position: relative; overflow: hidden; }
+    .sim.full .sim-machine { position: absolute; left: 50%; bottom: 0; width: max(100vw, calc(30dvh * 1.42)); max-width: none; transform: translate(-54%, 4.6%); -webkit-mask: none; mask: none; } .sim.full .sim-close { display: block; position: absolute; z-index: 4; right: 0.7rem; top: 0.7rem; font: inherit; font-weight: 650; border: 0; border-radius: 999px; padding: 0.45rem 1rem; background: rgba(255, 255, 255, 0.92); color: var(--ink); box-shadow: var(--shadow); }
+    .sim.full .sim-side { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(20, 30, 40, 0.2); position: relative; z-index: 2; } .sim.full .sim-says { order: -1; border-radius: 20px 20px 0 0; box-shadow: none; font-size: 0.98rem; min-height: 3.9em; padding: 0.55rem 1rem; } .sim-says button { font: inherit; font-weight: 700; color: #fff; background: var(--blue); border: 0; border-radius: 999px; padding: 0.4rem 0.95rem; margin-left: 0.8rem; flex: none; cursor: pointer; } .sim-says { justify-content: space-between; } .sim.full .sim-glass { place-items: stretch; min-height: 0; } .sim.full .sim-phone { display: block; width: 100%; height: 100%; border-radius: 0; padding: 0; box-shadow: none; } .sim.full .sim-phone iframe { border-radius: 0; } .sim.full .sim-start { display: none; }
+    .sim.full .sim-views { position: absolute; top: calc(-30dvh + 0.7rem); left: 0.7rem; z-index: 3; } .sim.full .sim-sound { background: rgba(255, 255, 255, 0.92) !important; margin: 0; } .sim.full .sim-hands { flex-wrap: nowrap; padding: 0.6rem 0.9rem calc(0.8rem + env(safe-area-inset-bottom)); gap: 0.8rem; border-top: 1px solid var(--rule); background: #f5f7f9; } .sim.full :is(.sim-basket, .sim-again) { display: none; } .sim.full .sim-brew { min-width: 7.4rem; padding: 0.6rem 0.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sim *, .sim *::after, .sim *::before { animation: none !important; transition: none !important; } .sim.on .sim-switch[aria-pressed='false']::after { opacity: 0.7; } }
+</style>

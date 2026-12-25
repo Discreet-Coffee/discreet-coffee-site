@@ -1,0 +1,19 @@
+// "Now break it": seven accidents. Each is only what a person or a broken part does; what comes back is the firmware's own answer, in its own words.
+const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let turn = 0;
+export async function play(stage, id, { what }, says) {
+  const mine = ++turn, gone = () => mine !== turn, until = async (test, max = 40000) => { for (const t0 = performance.now(); performance.now() - t0 < max && !gone(); await wait(50)) if (stage.machine && test(stage.machine, stage.now)) return true; return false; };
+  says.innerHTML = `<p>${what}</p><p class="muted">Watch the machine.</p>`; stage.telling = true; stage.e.basket.value = 'coffee'; await stage.fresh({ world: `grind=${(0.19).toFixed(3)}&basket=${id === 'blind' ? 'blind' : 'coffee'}` }); if (gone()) return; stage.telling = true; stage.root.classList.add('brewed'); stage.say(what); if (!matchMedia('(max-width: 759px)').matches) stage.see();
+  await until((m) => m.time > 3500); await wait(700); if (gone()) return; const m = stage.machine, from = m.time; let seen = null; const answer = (code) => until((x) => { const a = x.get('/api/alerts'); seen = a?.events.filter((e) => e.code === code).at(-1) ?? a?.active.find((e) => e.code === code); return !!seen; });
+  const brewing = async (s) => { stage.brew(true); stage.speed = 3; await until((x) => x.shot?.seconds > s); stage.speed = 1; };
+  let code = '';
+  if (id === 'tank') { m.set('tank=0'); stage.brew(true); await answer(code = 'E1'); }
+  if (id === 'sensor') { m.set('thermo=0'); await answer(code = 'E3'); }
+  if (id === 'pressure') { m.set('sensor=4095'); stage.brew(true); await answer(code = 'E2'); }
+  if (id === 'heat') { for (let c = 92; c <= 178 && !gone(); c += 1.5) { m.set('boiler=' + c); await wait(45); } await answer(code = 'E6'); }
+  if (id === 'cup') { await brewing(15); m.set('knock=-' + (180 + m.grams).toFixed(0)); await wait(1700); m.set('knock=0'); await answer(code = 'H3'); }
+  if (id === 'power') { await brewing(13); if (!gone()) await stage.powerCut(); await answer(code = 'H9'); }
+  if (id === 'blind') { stage.e.basket.value = 'blind'; stage.brew(true); await until((x) => x.shot?.seconds > 1); stage.speed = 14; await answer(code = 'E8'); stage.speed = 1; }
+  if (gone()) return; const x = stage.machine, two = code[0] === 'E' ? 'l' : 's'; const after = { tank: 'It gave up after 4 seconds, so the pump can’t run dry for long.', sensor: 'The heater went off the moment it couldn’t see the temperature.', pressure: 'It stopped the shot. It would rather lose a coffee than trust a reading like that.', heat: 'It locks the heater off until the machine has been switched off. A relay that is stuck on won’t listen, which is why the machine’s own thermostat and thermal fuse must stay in place.', cup: 'The shot carries on, but this one won’t stop by itself any more: turn the brew switch off by hand.', power: 'The pump stays off. It waits for you to turn the brew switch off and on again, so it can never start by itself.', blind: 'Nothing got through, and after 90 seconds it stopped by itself and let the pressure go.' }[id];
+  if (!seen) { says.innerHTML = '<p>That took too long. Try it again.</p>'; stage.telling = false; return; }
+  says.innerHTML = `<p class="code"><small><span class="beeps" aria-hidden="true"><i class="${two}"></i><i class="${two}"></i></span> ${two === 'l' ? '2 long beeps' : '2 short beeps'}</small>${code}: ${seen.title}</p><p>${seen.advice || ''}</p><p class="muted">${after}</p><p><button class="btn" type="button">Put it right</button></p>`; const mend = () => { turn++; stage.telling = false; stage.fresh(); says.innerHTML = '<p class="muted">Mended. Pick another, or pull a shot.</p>'; }; stage.say(`${code}. ${seen.title}. ${after}`, 'Put it right', mend); says.querySelector('button').onclick = mend;
+}

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Simulator from '../components/Simulator.astro';
+import { links } from '../data/site';
+import sim from '../data/sim.json';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pull a shot', url: 'https://discreetcoffee.co.uk/pull-a-shot', applicationCategory: 'SimulationApplication', operatingSystem: 'Any, in a web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'An espresso machine simulator that runs the real Discreet firmware and touchscreen in your browser.' };
+const BREAKS = [
+  ['tank', 'Let the tank run dry', 'The tank is empty, and you pull a shot.'], ['sensor', 'Pull out the temperature sensor', 'The thermocouple comes off its board while the machine is heating.'], ['power', 'Cut the power in the middle of a shot', 'The plug comes out and goes straight back in, with the brew switch still on.'], ['cup', 'Lift the glass off the scale', 'Halfway through the shot, somebody picks up the glass to look.'],
+  ['pressure', 'Break the pressure sensor', 'The sensor fails and reads full pressure, whatever is really happening.'], ['heat', 'Overheat the boiler', 'The heater’s relay has stuck on, and the boiler has gone far too hot.'], ['blind', 'Leave the blind basket in', 'You forgot to swap it after cleaning, so no water can get through. Speeded up.'],
+];
+---
+<Base title="Pull a shot: an espresso machine simulator with real firmware" description="Pull an espresso in your browser. This simulator runs Discreet's real firmware and touchscreen: change the grind, try a pressure profile, and break things safely." jsonLd={ld} ogImage="/og-pull-a-shot.jpg">
+  <div class="wrap pull">
+    <header class="pull-head"><h1>Pull a shot</h1><p class="lede">This is Discreet’s real firmware and its real touchscreen, running in your browser. Only the boiler, the pump and the coffee are pretend.</p></header>
+    <Simulator />
+
+    <section class="yours" aria-labelledby="yours" hidden>
+      <div class="yours-words"><h2 id="yours" tabindex="-1"></h2><p class="yours-text"></p><ul class="yours-shots" aria-label="Your shots so far"></ul>
+        <div class="btn-row"><button class="btn btn-blue" type="button" data-share>Share this shot</button><button class="btn" type="button" data-save>Save the picture</button></div></div>
+      <figure class="yours-graph"></figure>
+    </section>
+
+    <section class="breaks" aria-labelledby="break">
+      <h2 id="break">Now break it</h2>
+      <p class="muted">You wouldn’t want to find out what your own machine does when something goes wrong. Find out on this one.</p>
+      <div class="break-grid">
+        <ul>{BREAKS.map(([id, title]) => <li><button type="button" data-break={id}>{title}</button></li>)}</ul>
+        <div class="break-says" role="status"><p class="muted">Pick an accident. What the machine does about it is not a script: it’s the firmware making up its own mind.</p></div>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="real">
+      <h2 id="real">How real is it?</h2>
+      <p>The program is firmware {sim.firmware.slice(1)}, the same code that goes on the ESP32 in a real machine, and touchscreen {sim.touchscreen.slice(1)}. The phone view is the web page that comes on the SD card. Every number, message and beep is theirs.</p>
+      <p>The boiler, the pump, the coffee, the water tank and the scale are a small model. It follows shots logged on the developer’s machine: how much water goes in before the first drops, what the pump moves at each pressure, how fast the boiler warms. It’s good enough to show you how the machine behaves. It can’t tell you how the coffee tastes, and it says nothing about your own machine’s parts.</p>
+      <p>Nothing you do here leaves your browser. Reload the page and it’s a new machine.</p>
+      <p class="muted small">Inside it, besides Discreet’s own code: LVGL, ArduinoJson and the Arduino PID library. <a href="/sim/LICENSES.txt">Their licences</a>.</p>
+      <h2>Want one in your kitchen?</h2>
+      <p>You build it yourself, into a machine you already own. The parts come to about $56 for temperature control only, or about $154 for everything on this page, before postage. The code is free.</p>
+      <div class="btn-row"><a class="btn btn-blue" href="/why-discreet">Is it for you?</a><a class="btn" href="/hardware">The parts</a><a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a></div>
+    </section>
+  </div>
+  <script type="application/json" id="breaks" set:html={JSON.stringify(Object.fromEntries(BREAKS.map(([id, title, what]) => [id, { title, what }])))} />
+</Base>
+
+<script>
+  import { Stage, verdict } from '../scripts/sim/stage.js';
+  import { chart, card } from '../scripts/sim/chart.js';
+  import { play } from '../scripts/sim/breaks.js';
+  const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root), $ = (s: string, p: ParentNode = document) => p.querySelector<HTMLElement>(s)!;
+  const yours = $('.yours'), list: any[] = []; let picked: any = null;
+  const show = (s: any, focus = false) => { picked = s; const v = verdict(s); $('#yours').textContent = v.title; $('.yours-text').textContent = `${s.grams.toFixed(1)} grams in the glass, on ${s.profile} with the grinder at ${s.notch}. ${v.text}`; $('.yours-graph').innerHTML = chart(s); yours.hidden = false; $('.yours-shots').innerHTML = list.length > 1 ? list.map((x, i) => `<li><button type="button" data-shot="${i}" class="${verdict(x).mark}" aria-pressed="${x === s}"><b>${Math.round(x.seconds)} s</b> grind ${x.notch}</button></li>`).join('') : ''; if (focus) $('#yours').focus({ preventScroll: true }); };
+  root.addEventListener('brew', () => root.classList.add('brewed'), { once: true });
+  root.addEventListener('shot', (e) => { const s = (e as CustomEvent).detail; if (stage.telling) return; list.push(s); if (list.length > 8) list.shift(); show(s); const v = verdict(s); stage.holding = true; stage.say(matchMedia('(max-width: 759px)').matches ? v.title + '.' : `${v.title}. ${v.text}`, 'See the shot', () => { stage.leave(); requestAnimationFrame(() => { $('.yours').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#yours').focus({ preventScroll: true }); }); }); });
+  $('.yours-shots').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-shot]'); if (b) show(list[+b.dataset.shot!]); });
+  const save = async () => { const blob = await card(picked, verdict(picked)), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-discreet-shot.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  $('[data-save]').addEventListener('click', save);
+  $('[data-share]').addEventListener('click', async (e) => { const text = `I pulled a ${Math.round(picked.seconds)} second shot on a real espresso controller, in my browser.`, url = 'https://discreetcoffee.co.uk/pull-a-shot', b = e.currentTarget as HTMLElement; const file = new File([await card(picked, verdict(picked))], 'my-discreet-shot.png', { type: 'image/png' }); try { if (navigator.canShare?.({ files: [file] })) return void await navigator.share({ text, url, files: [file] }); if (navigator.share) return void await navigator.share({ text, url }); } catch { return; } try { await navigator.clipboard.writeText(`${text} ${url}`); b.textContent = 'Copied: paste it anywhere'; } catch { save(); } setTimeout(() => { b.textContent = 'Share this shot'; }, 2600); });
+  const accidents = JSON.parse($('#breaks').textContent!), says = $('.break-says'); document.querySelectorAll<HTMLElement>('[data-break]').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('[data-break]').forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); play(stage, b.dataset.break!, accidents[b.dataset.break!], says); }));
+  try { const kept = JSON.parse(sessionStorage.getItem('discreetShot') || 'null'); if (kept) { sessionStorage.removeItem('discreetShot'); list.push(kept); show(kept); stage.grind(kept.notch); if (location.hash === '#yours') requestAnimationFrame(() => yours.scrollIntoView({ block: 'center' })); } } catch { /* no shot came along */ }
+  const want = new URLSearchParams(location.search); if (want.has('grind')) stage.grind(Math.max(1, Math.min(30, +want.get('grind')! || 14)));
+</script>
+
+<style is:global>
+  .pull-head { padding: 2.2rem 0 1.4rem; } .pull-head h1 { margin-bottom: 0.25em; } .pull-head .lede { font-size: 1.2rem; color: var(--dim); max-width: 46rem; margin: 0; }
+  .pull > section { margin-top: 2.6rem; } .pull .btn { font: inherit; font-weight: 650; cursor: pointer; } .pull :is(ul, li, button) { min-width: 0; max-width: 100%; }
+  .yours { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1.6rem 2.4rem; align-items: center; } .yours[hidden] { display: none; } .yours h2 { margin: 0 0 0.4em; outline: 0; } .yours-text { font-size: 1.1rem; } .yours-graph { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; } .yours-graph svg { display: block; width: 100%; height: auto; }
+  .yours-shots { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1rem; } .yours-shots button { font: inherit; font-size: 0.92rem; border: 2px solid transparent; border-radius: 999px; padding: 0.3rem 0.85rem; background: var(--chip); color: var(--ink); cursor: pointer; } .yours-shots .good { background: #dff0e0; } .yours-shots .fast { background: #fde9c8; } .yours-shots .slow { background: #dcebf8; } .yours-shots [aria-pressed='true'] { border-color: var(--ink); }
+  .break-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1.2rem 2.4rem; align-items: start; } .break-grid ul { list-style: none; margin: 0; padding: 0; } .break-grid li + li { border-top: 1px solid #cfd5dc; } .break-grid li button { font: inherit; font-size: 1.1rem; font-weight: 600; text-align: left; width: 100%; border: 0; background: none; color: var(--blue-dark); padding: 0.75rem 0.4rem; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; } .break-grid li button::after { content: '→'; color: var(--dim); transition: transform 0.15s; } .break-grid li button:hover { color: var(--blue-darker); } .break-grid li button:hover::after { transform: translateX(4px); } .break-grid li button[aria-current] { color: var(--ink); } .break-grid li button[aria-current]::after { content: '●'; color: var(--red); font-size: 0.8em; align-self: center; }
+  .break-says { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1.4rem 1.6rem; min-height: 15rem; display: grid; align-content: center; } .break-says p { margin: 0 0 0.8em; } .break-says p:last-child { margin: 0; } .break-says .muted { color: #c3cad1; } .break-says .code { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.3em; } .break-says .code small { display: block; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; color: #ffb08a; margin-bottom: 0.4rem; } .break-says .beeps .l, .break-says .beeps .s { background: #ffb08a; }
+  @media (max-width: 759px) { .yours, .break-grid { grid-template-columns: 1fr; } .pull-head { padding: 1.4rem 0 1rem; } .break-says { min-height: 0; } }
+</style>
