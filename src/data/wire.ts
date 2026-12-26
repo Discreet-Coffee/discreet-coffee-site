@@ -1,16 +1,17 @@
 // "Wire it into the machine" (src/pages/wire-it-in.astro): what is said at each step, about each thing you can tap, and every lead in a table.
 // From Skorch's own words and photos of 26 December 2026. What moves, and where to, is src/scripts/wire/story.js: keep the two in the same order.
+import { links } from './site';
 export interface Step { title: string; text: string[]; note?: string; picture: string }
 export const steps: Step[] = [
   { title: 'Before you touch anything', picture: 'The machine with its top off and its sides see-through: the boiler in the middle, the pump standing behind it and the switches at the front. Next to it, on a green mat, are the board with the pump dimmer, the SSR and the LED driver, with their leads.',
     text: ['Pull the plug out of the wall and let the machine cool. Then take its top off. The sides are only see-through here, so you can look in.', 'On the mat are the three parts that get mains: the SSR for the heater, the dimmer (a triac) for the pump, which sits on the board, and the LED driver, which makes 12 V for the board.'],
-    note: 'Nothing gets cut. Every plug comes off one place and goes on another, so it can all go back. Take a photo before you pull anything.' },
+    note: '**Nothing gets cut.** Every plug comes off one place and goes on another, so it can all go back. Take a photo before you pull anything.' },
   { title: 'The heater’s two plugs go to the SSR', picture: 'The two plugs that were on the brew thermostat, on the side of the boiler, now sit on the ends of the SSR’s two orange leads.',
     text: ['Pull the two plugs off the brew thermostat, on the side of the boiler. Push them onto the SSR’s two leads. It doesn’t matter which goes on which.', 'From now on the SSR switches the heater.'],
-    note: 'Leave the steam thermostat, on top of the boiler, and the thermal fuse connected. They are what stops the boiler if the SSR ever fails.' },
+    note: '**Leave the steam thermostat, on top of the boiler, and the thermal fuse connected.** They are what stops the boiler if the SSR ever fails.' },
   { title: 'The pump’s live goes into the dimmer', picture: 'Seen from behind: the live plug has come off the pump and sits on the end of the dimmer’s yellow L lead.',
     text: ['Pull the live plug off the pump. Push it onto the dimmer’s L lead, the yellow one here.'],
-    note: 'Which one is the live? Leave the plug out of the wall, and switch the on/off and the brew switch on. Set a multimeter to beep, and hold it between the L pin, where the mains lead goes into the machine, and each of the pump’s plugs. The live one beeps. Then switch both off again. If neither beeps, ask on the Discord first.' },
+    note: '**Which one is the live?** This can go in any machine, so the live could be either one. If you’re unsure, please ask on the [Discord](' + links.discord + ') or do your own research.' },
   { title: 'The dimmer’s output goes to the pump', picture: 'The dimmer’s white OUT lead is pushed onto the pump, on the prong where the live was.',
     text: ['Push the dimmer’s OUT lead, the white one, onto the pump where the live was.', 'The pump now only gets what the dimmer lets through.'] },
   { title: 'The neutral goes straight through', picture: 'The neutral plug from the pump sits on the dimmer’s blue N lead. A second blue lead, joined to the first, goes from there back onto the pump.',
@@ -19,7 +20,7 @@ export const steps: Step[] = [
     text: ['From the front, the on/off switch is the left one. Pull the two plugs off its top two prongs, and slide the LED driver’s two jumper plugs on instead. It doesn’t matter which goes where.', 'A jumper plug has a prong of its own on its back. The two plugs you took off go on those.', 'The machine works as before, and the board now starts when you switch it on.'] },
   { title: 'Two plugs into the board', picture: 'The SSR’s red and black pair is plugged into the board, and next to it the LED driver’s red and black pair.',
     text: ['The SSR’s plug goes into the heater relay connection, the LED driver’s plug into 12 V in. Red is +, black is −.'],
-    note: 'This side is low voltage, but + and − have to be the right way round.' },
+    note: '**+ and − have to be the right way round,** even though this side is low voltage.' },
   { title: 'Switch it on', picture: 'Everything connected: orange leads from the SSR, yellow, white and blue leads from the dimmer and white leads from the LED driver run over the edge into the machine.',
     text: ['That’s all of it. Try the switches here, and see where the power goes.'] },
 ];

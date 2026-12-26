@@ -22,7 +22,8 @@ exactly what the machine would do. Everything else on the site hangs on that.
 - **Only this repository changes.** The machine's and the touchscreen's code (Discreet_v2.0, Screen_Discreet) is read and copied, never edited.
 - His earlier rules are in CLAUDE.md: a framework, not a kit; no list of machines; board files stay on the Discord; no mains voltage,
   Hz or countries; free, never "open source"; nothing copied from others and no other project named; no cards with icon badges;
-  no "not tested yet" list on the site (25 December 2026).
+  no "not tested yet" list on the site (25 December 2026); no boxes with a coloured stripe or a pastel background; no advice on finding
+  out which mains wire is which (both 26 December 2026).
 - Must stay: the name, logo, colours, headline and mission.
 - Ask first only for: money, a price, legal terms, logo or colours, deleting a page or data, emailing anyone, sending details to a company.
 - Every existing address keeps working. Nothing with a monthly cost. Never submit a form on the live site.
@@ -63,6 +64,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 17 | **Brew by weight** (`/brew-by-weight`): which way to weigh, and what weight offset does, to slide (`src/components/LastDrips.astro`, `simulator/art/drips.mjs`) | live 25 Dec |
 | 18 | The dial-in helper on the home page, the codes on two sheets of paper, every page checked on tablets and wide screens | live 25 Dec |
 | 19 | **Wire it into the machine** (`/wire-it-in`), asked for by Skorch on 26 Dec: his machine in 3D with its top off, and every plug on its way from where it was to where it goes | on a branch, he looks first (mains wiring) |
+| 20 | No more boxes: what to know and what to watch out for is large type and a line, on every page. For mains the line is a wire that switches on | live 26 Dec |
 
 ## Done, and how it is built
 
@@ -111,19 +113,23 @@ The order changed on 25 December, after walking through every page as three firs
   `page.ts` the page. A test lets it dial in 200 of the pretend bags by itself. The page says "about three in four by the third shot": the test holds it to 72 percent or more.
 - Sharing pictures: `node tests/og.mjs` (the words, a picture, and `--card` if all of the picture has to be seen). Every tool has its own in `public/og-*.jpg`.
 
+**Notes** (stage 20). `src/components/Note.astro`, the styles under "Something to know" in global.css. Three weights: a hairline and black type; red type for what can break something; a glowing
+wire for what can hurt somebody (one a page, two at most, or it stops meaning anything). The wire is lit without scripts and when less movement is asked for. A few in a row go in `<div class="notes">`.
+
 **Wire it into the machine** (stage 19). `src/scripts/wire/`: `machine.js` is his machine (outside from the film's model, inside from Gaggia's service manual for the 2019 machine: brew
 thermostat on the left of the boiler, steam thermostat on top at the back, pump upright behind the boiler with its prongs to the rear, switch prongs to the back), `parts.js` the SSR, the LED
 driver, the connectors, the wires and the mat from his photos, `story.js` who goes where and when (one time line, T: 1 is the open machine, then a whole number for each step), `scene.js` draws
 it, `mount.js` is the page's side. The words are `src/data/wire.ts`, in the same order as the story. `tests/wire.spec.mjs` checks that every plug ends up on what the words say, and that nothing
 moves in somebody else's step. The still pictures (for no scripts, no 3D and paper): `node simulator/art/wire.mjs <three.js> <ffmpeg>`, again after every change to the drawing.
-The machine's own wires have the colours of Gaggia's drawing, but the page doesn't say which colour is the live: that differs, so people measure it. The measuring only works after step 1: before that the
-heater joins the two sides, and a multimeter beeps on both. That the steam switch goes round the brew thermostat, and so round the SSR, is the same in all three of Gaggia's drawings.
+The machine's own wires have the colours of Gaggia's drawing, but the page doesn't say which one is the live, or how to find out: it can be either, and
+Skorch wants no advice on it (26 December). That the steam switch goes round the brew thermostat, and so round the SSR, is the same in all three of Gaggia's drawings.
 
 ## His answers and decisions
 
 - 25 Dec: yes to "Pull a shot" with an unchanged copy of the firmware ("carry on with everything, just only change website code").
 - 25 Dec, evening: yes to a sentence on the privacy page about Cloudflare's visitor counter.
 - 26 Dec: asked for the wiring inside the machine as something to watch and go through, with his photos and how each plug goes. That page is the one exception to "no step-by-step guide".
+- 26 Dec: no more striped boxes anywhere ("extremely obvious this website was built by Claude"): something basic but very elegant instead, as Apple or Google would. And no advice on which wire is the live.
 - Questions sent on 25 December and not answered yet: is the board still "a few weeks" away; may the site say how many people are on the
   Discord; are the guide prices still right. Until then: as they are, no number, yes.
 

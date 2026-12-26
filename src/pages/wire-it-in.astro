@@ -1,6 +1,7 @@
 ---
 // Wiring Discreet into the machine: which plug comes off where, and what it goes on. The live 3D drawing is WireIn.astro, its words are src/data/wire.ts.
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import WireIn from '../components/WireIn.astro';
 import Next from '../components/Next.astro';
@@ -15,12 +16,11 @@ import driver from '../assets/wire/leads-driver.jpg';
   <PageHead title="Wire it into the machine" lede="Which plugs come off inside the machine, and what each one goes on. Go through it step by step, or drag to look round." />
   <section class="wrap" aria-label="Step by step"><WireIn /></section>
   <div class="narrow">
-    <div class="notice notice-red" style="margin-top:1.8rem"><strong>Mains voltage.</strong> The heater, the pump and the switches run on mains, and the boiler is under pressure. Only do this if you’re confident working with both, and always unplug the machine first.</div>
+    <Note tone="live" lead="Mains voltage.">The heater, the pump and the switches run on mains, and the boiler is under pressure. Only do this if you’re confident working with both, and always unplug the machine first.</Note>
     <article class="prose">
       <h2 id="before">Before you pull a plug off</h2>
       <ul>
-        <li><strong>This is a Gaggia Classic,</strong> the machine Discreet was made on. Yours may have its parts in other places and wires in other colours. Take photos first, and follow each wire to where it goes.</li>
-        <li><strong>Have a multimeter ready.</strong> In step 2 it finds which of the pump’s two wires is the live. The colours differ from machine to machine.</li>
+        <li><strong>This is a Gaggia Classic,</strong> the machine Discreet was made on. Yours may have its parts in other places and wires in other colours. Take photos first. Unsure about a wire? Ask on the <a href={links.discord} rel="noopener">Discord</a> or do your own research before you touch it.</li>
         <li><strong>Leave nothing bare</strong> that could touch the machine or another wire.</li>
         <li><strong>The colours of our leads don’t matter.</strong> L, N and OUT are printed on the dimmer. Follow those.</li>
       </ul>
