@@ -63,7 +63,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 16 | The seven profiles shown with the shot each makes; the same profile gives everybody the same shot; no page jumps any more when its scripts arrive | live 25 Dec |
 | 17 | **Brew by weight** (`/brew-by-weight`): which way to weigh, and what weight offset does, to slide (`src/components/LastDrips.astro`, `simulator/art/drips.mjs`) | live 25 Dec |
 | 18 | The dial-in helper on the home page, the codes on two sheets of paper, every page checked on tablets and wide screens | live 25 Dec |
-| 19 | **Wire it into the machine** (`/wire-it-in`), asked for by Skorch on 26 Dec: his machine in 3D with its top off, and every plug on its way from where it was to where it goes | on a branch, he looks first (mains wiring) |
+| 19 | **Wire it into the machine** (`/wire-it-in`), asked for by Skorch on 26 Dec: his machine in 3D with its top off, and every plug on its way from where it was to where it goes | live 26 Dec, after he had looked at it ("it looks really good") |
 | 20 | No more boxes: what to know and what to watch out for is large type and a line, on every page. For mains the line is a wire that switches on | live 26 Dec |
 
 ## Done, and how it is built
