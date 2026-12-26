@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { links } from '../data/site';
@@ -36,9 +37,7 @@ import quickMillPippa from '../assets/machines/quick-mill-pippa.jpg';
       <p>Show us on the <a href={links.discord} rel="noopener">Discord</a>. A photo of the inside helps the next person with the same machine.</p>
     </article>
 
-    <div class="notice notice-red">
-      <strong>Mains voltage.</strong> With the lid off, mains connections are within reach and the boiler can be hot and under pressure. Always unplug the machine first.
-    </div>
+    <Note tone="live" lead="Mains voltage.">With the lid off, mains connections are within reach and the boiler can be hot and under pressure. Always unplug the machine first.</Note>
   </div>
   <Next to={{ href: '/hardware', label: 'Parts list' }} />
 </Base>

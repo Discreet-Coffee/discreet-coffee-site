@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { Image } from 'astro:assets';
@@ -33,14 +34,9 @@ const howTo = {
   />
 
   <div class="narrow">
-    {status && (
-      <div class="notice">
-        <strong>Current release.</strong> {status} <a href={links.release} rel="noopener">Release notes and downloads</a>.
-      </div>
-    )}
-
-    <div class="notice">
-      <strong>Is the ESP32 already on its board, with the modules plugged in?</strong> Do the <a href="/bench-test#before-power">checks before power</a> first. USB is power too, and a module the wrong way round can be damaged by it.
+    <div class="notes">
+      {status && <Note lead="Current release.">{status}{' '}<a href={links.release} rel="noopener">Release notes and downloads</a>.</Note>}
+      <Note lead="Is the ESP32 already on its board?">With the modules plugged in, do the <a href="/bench-test#before-power">checks before power</a> first. USB is power too, and a module the wrong way round can be damaged by it.</Note>
     </div>
 
     <ol class="steps">

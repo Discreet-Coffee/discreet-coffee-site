@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import LivePicture from '../components/LivePicture.astro';
 import Next from '../components/Next.astro';
@@ -25,9 +26,7 @@ const results = [
   />
 
   <div class="narrow">
-    <div class="notice">
-      <strong>Do the <a href="/bench-test">bench test and first start checklists</a> first.</strong> This guide assumes the boiler is full, nothing leaks and there are no errors.
-    </div>
+    <Note lead="Bench test first.">Do the <a href="/bench-test">bench test and first start checklists</a> before this. The guide assumes the boiler is full, nothing leaks and there are no errors.</Note>
 
     <article class="prose">
       <h2>Know your OPV</h2>
@@ -66,9 +65,7 @@ const results = [
         <p>Take the blind basket out, then tap <strong>SWITCH TO CLASSIC</strong>. If something fails, the test says what to check, and the boiler goes back to 30 °C.</p>
       </li>
     </ol>
-    <div class="notice">
-      <strong>This test is new.</strong> So far it has passed on one machine, the developer's. Stay next to yours while it runs, and switch off at the wall if anything looks, sounds or smells wrong. Please <a href="/contact?reason=bug">tell us how it went</a>.
-    </div>
+    <Note lead="This test is new.">So far it has passed on one machine, the developer's. Stay next to yours while it runs, and switch off at the wall if anything looks, sounds or smells wrong. Please <a href="/contact?reason=bug">tell us how it went</a>.</Note>
 
     <h2>2. A test shot</h2>
     <ol class="steps">

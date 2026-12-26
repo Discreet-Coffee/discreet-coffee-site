@@ -63,6 +63,10 @@ Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has deci
 - No mains voltage, Hz or countries anywhere on the site (Skorch, 2026-12-24): getting the right mains to 12 V LED driver is up to the
   builder. The low voltages (3.3 V, 5 V, 12 V) and the mains safety warnings stay.
 - The PCB files stay on the Discord on purpose: say so, never put them here.
+- **No boxes with a coloured stripe or a pastel background, and no pastel pills** (Skorch, 2026-12-26: "everyone knows that that's what Claude uses").
+  Something to know or to watch out for is a `<Note lead="…">` (`src/components/Note.astro`): a line, the point in large letters, the rest next to it. `tone="live"`
+  for what can hurt somebody: the line is a wire with the power on. `tests/notes.spec.mjs` looks for the old kind on every page.
+- **No advice on finding out which mains wire is which** (Skorch, 2026-12-26: "because then we can be liable for issues"). Say: ask on the Discord or do your own research.
 - **Never call Discreet open source** (Skorch, 2026-12-23). From 2.4.0 the code is non-commercial (PolyForm Noncommercial): free
   to use, change and share for your own machine, not to sell or use in a business without asking. Say "free".
 - The site stands on its own: never copy another project's wording, layout or pictures, and never name one.

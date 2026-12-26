@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { Image } from 'astro:assets';
@@ -36,20 +37,12 @@ const gpio = [
       <p>The load cell mount for the drip tray is still being tested. It will be shown in a future <a href="/updates">build video</a>.</p>
     </article>
 
-    <div class="notice notice-red">
-      <strong>Mains voltage.</strong> An espresso machine runs on mains power and has a boiler under pressure. Only wire one up if you're confident working with both, and always unplug the machine first. The machine's own thermal fuse and steam thermostat should stay in place.
-    </div>
+    <Note tone="live" lead="Mains voltage.">An espresso machine runs on mains power and has a boiler under pressure. Only wire one up if you're confident working with both, and always unplug the machine first. The machine's own thermal fuse and steam thermostat should stay in place.</Note>
 
-    <div class="notice notice-red">
-      <strong>The pressure sensor's output must be 3.3 V.</strong> Get the 0 to 1.2 MPa (12 bar) one with a <strong>0 to 3.3 V output</strong>. Sellers offer the same sensor with other outputs (0.5 to 4.5 V, 0 to 5 V, 1 to 5 V), so pick the 3.3 V option when you order. Any other output gives wrong pressure readings, and more than 3.3 V can damage the ESP32.
-    </div>
-
-    <div class="notice">
-      <strong>A version 2 PCB is on the way,</strong> ready in a few weeks. The current version 1 PCB has <strong>no connections for the load cell or the pressure release solenoid (relay)</strong>, so to use either of those on a version 1 board you'll need to <a href="/wiring#modify-version-1">modify it</a>.
-    </div>
-
-    <div class="notice">
-      <strong>Check every listing before you buy.</strong> Products change all the time, and the same name can come with different threads, voltages or pin layouts. Check the threads in particular: the pressure sensor and the hose barb fitting it screws into must match.
+    <div class="notes">
+      <Note tone="red" lead="The pressure sensor's output must be 3.3 V.">Get the 0 to 1.2 MPa (12 bar) one with a <strong>0 to 3.3 V output</strong>. Sellers offer the same sensor with other outputs (0.5 to 4.5 V, 0 to 5 V, 1 to 5 V), so pick the 3.3 V option when you order. Any other output gives wrong pressure readings, and more than 3.3 V can damage the ESP32.</Note>
+      <Note lead="A version 2 PCB is on the way.">It's ready in a few weeks. The current version 1 PCB has <strong>no connections for the load cell or the pressure release solenoid (relay)</strong>, so to use either of those on a version 1 board you'll need to <a href="/wiring#modify-version-1">modify it</a>.</Note>
+      <Note lead="Check every listing before you buy.">Products change all the time, and the same name can come with different threads, voltages or pin layouts. Check the threads in particular: the pressure sensor and the hose barb fitting it screws into must match.</Note>
     </div>
 
     {partGroups.map((g) => (
@@ -76,9 +69,7 @@ const gpio = [
 
     <article class="prose">
       <h2>The Discreet PCB</h2>
-      <div class="notice">
-        <strong>A version 2 PCB is on the way,</strong> ready in a few weeks. The current version 1 PCB has <strong>no connections for the load cell or the pressure release solenoid (relay)</strong>, so to use either of those on a version 1 board you'll need to <a href="/wiring#modify-version-1">modify it</a>.
-      </div>
+      <Note lead="A version 2 PCB is on the way.">It's ready in a few weeks. The current version 1 PCB has <strong>no connections for the load cell or the pressure release solenoid (relay)</strong>, so to use either of those on a version 1 board you'll need to <a href="/wiring#modify-version-1">modify it</a>.</Note>
       <p>The modules plug straight into the Discreet PCB and connect through the board, with no cables between them. A few small parts (the screw terminals, buzzer, transistor and capacitor) are soldered directly onto it.</p>
       <Image class="faq-img" src={pcbPhoto} alt="The Discreet PCB with the ESP32, micro SD card adapter, MAX6675 thermocouple module, AC dimmer module and power converter plugged in, plus screw terminals, a buzzer and a transistor soldered on." widths={[480, 884]} sizes="(max-width: 800px) 100vw, 560px" />
       <h3>Getting one</h3>

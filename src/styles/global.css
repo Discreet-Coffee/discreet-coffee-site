@@ -5,6 +5,8 @@
   --ink: #1d2329;
   --dim: #5d6670;
   --rule: #dde1e6;
+  --line: #c9d0d8;   /* a hairline that has to show on the grey page too */
+  --wire: linear-gradient(90deg, #c52f17, #ff7a2f 30%, #e2452c 60%, #ff9a4d 85%, #c52f17); --glow: 0 0 14px 1px rgba(255, 105, 45, 0.5), 0 0 34px 4px rgba(255, 105, 45, 0.22);
   /* On blue, green and red there is white text, so these are a little darker than the touchscreen's:
      every pair here has at least 4.5:1 contrast (WCAG AA), links on the grey page included. */
   --blue: #1a78c2;
@@ -123,13 +125,29 @@ a code { color: var(--blue-darker); }
 .prose ul, .prose ol { padding-left: 1.3rem; margin: 0 0 1em; }
 .prose li { margin-bottom: 0.35em; }
 
-.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 999px; }
-.tag-green { background: #e5f3e6; color: #2c7a31; }
-.tag-red { background: #fce8e4; color: #b3301b; }
-.tag-amber { background: #fbf1dc; color: var(--amber); }
+/* a word in its own colour: no pill round it */
+.tag { display: inline-block; font-size: 1.36rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.022em; }
+.tag-green { color: var(--green-dark); } .tag-red { color: var(--red); } .tag-amber { color: var(--amber); } :is(h2, h3, p, li) > .tag { font-size: inherit; letter-spacing: inherit; }
 
-.notice { border-left: 5px solid var(--amber); background: #fdf6e6; padding: 1rem 1.2rem; border-radius: var(--radius-sm); margin: 1.2rem 0; }
-.notice-red { border-color: var(--red); background: #fdeeeb; }
+/* Something to know or to watch out for (Note.astro). No boxes: a line, the point in large letters, and the rest next to it. */
+.note { position: relative; display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 0.35rem 2.2rem; margin: 2.2rem 0; padding: 1.35rem 0 1.45rem; border-block: 1px solid var(--line); font-size: 1.02rem; line-height: 1.55; color: var(--dim); }
+.note[hidden] { display: none; }
+.note-lead { margin: 0; font-size: 1.36rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.022em; color: var(--ink); text-wrap: balance; } .note-red .note-lead { color: var(--red); } .note-green .note-lead { color: var(--green-dark); }
+.note-text { min-width: 0; } .note-text strong { color: var(--ink); font-weight: 650; } :is(.note-live, .note-red) .note-text { color: #434b54; }
+.notes { margin: 2.2rem 0; border-bottom: 1px solid var(--line); } .notes > .note { margin: 0; border-bottom: 0; } .notes:not(:has(> .note:not([hidden]))) { display: none; }
+/* For what can hurt somebody the line is a wire with the power on. It switches on as it comes into view (.on), once. */
+.note-live { border: 0; padding: 1.75rem 0 0; margin-block: 2.9rem 2.6rem; container-type: inline-size; } .note-live .note-lead { font-size: clamp(1.75rem, 3.4vw, 2.25rem); line-height: 1.08; letter-spacing: -0.032em; }
+.note-live::before, .note-live::after { content: ''; position: absolute; left: 0; border-radius: 3px; }
+.note-live::before { right: 0; top: 0; height: 3px; background: var(--wire); box-shadow: var(--glow); clip-path: inset(-3rem -3rem -3rem -3rem); }
+.note-live::after { top: -1px; width: 5.5rem; height: 5px; background: linear-gradient(90deg, transparent, #fff 60%, #fff 80%, transparent); box-shadow: 0 0 18px 2px rgba(255, 200, 150, 0.9); transform: translateX(calc(62cqw - 2.75rem)); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .note-live:not(.on)::before { clip-path: inset(-3rem 100% -3rem -3rem); } .js .note-live:not(.on)::after { opacity: 0; transform: none; }
+  .note-live.on::before { animation: wire-on 1.4s linear backwards; } .note-live.on::after { animation: spark 2.8s linear backwards; }
+}
+@keyframes wire-on { from { clip-path: inset(-3rem 100% -3rem -3rem); } to { clip-path: inset(-3rem -3rem -3rem -3rem); } }
+/* the spark is the front of it; then it is gone, and a glint stays where it rests */
+@keyframes spark { 0% { opacity: 0; transform: translateX(-3.4rem); } 5%, 47% { opacity: 1; } 50% { opacity: 0; transform: translateX(calc(100cqw - 5.5rem)); } 51% { opacity: 0; transform: translateX(calc(62cqw - 2.75rem)); } 100% { opacity: 1; transform: translateX(calc(62cqw - 2.75rem)); } }
+@media (max-width: 700px) { .note { grid-template-columns: minmax(0, 1fr); } }
 
 /* Hero */
 .hero { padding: 3.5rem 0 2.5rem; }
@@ -257,7 +275,6 @@ table.parts th:nth-child(4) { width: 110px; }
 .faq-img { display: block; width: 100%; max-width: 560px; height: auto; margin: 1rem auto 0.2rem; border-radius: var(--radius-sm); }
 
 /* Contact form */
-.notice-green { border-color: var(--green); background: #ecf7ed; }
 .contact-form { display: grid; gap: 1rem; }
 .contact-form label { display: grid; gap: 0.35rem; font-weight: 600; }
 .contact-form input, .contact-form select, .contact-form textarea {
@@ -294,7 +311,7 @@ table.parts th:nth-child(4) { width: 110px; }
 .after-steps { margin-top: 1.4rem; }
 .after-img { margin-top: 1rem; }
 .faq details p:last-child { margin-bottom: 0; }
-@media print { .site-header, .site-footer, .toc, .skip, .find-field { display: none !important; } body { background: #fff; } .card, .prose, .notice { box-shadow: none !important; } }
+@media print { .site-header, .site-footer, .toc, .skip, .find-field { display: none !important; } body { background: #fff; } .card, .prose { box-shadow: none !important; } .note { break-inside: avoid; } .note-live::before { box-shadow: none; } .note-live::after { display: none; } }
 
 /* The way on, at the foot of a page (Next.astro) */
 .next { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: space-between; margin-top: 1.6rem; }

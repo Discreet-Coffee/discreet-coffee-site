@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import { links, site } from '../data/site';
 import { costs } from '../data/parts';
@@ -74,9 +75,7 @@ const pick = [
           </ul>
         </div>
       </div>
-      <div class="notice notice-red">
-        <strong>Please take this part seriously.</strong> An espresso machine puts mains electricity, water, heat and pressure in one small box. If you don't understand what a wire does, don't change it. Ask a qualified electrician.
-      </div>
+      <Note tone="live" lead="Please take this part seriously.">An espresso machine puts mains electricity, water, heat and pressure in one small box. If you don't understand what a wire does, don't change it. Ask a qualified electrician.</Note>
 
       <h2>Free, and staying that way</h2>
       <p>The machine firmware and the touchscreen code are both on GitHub, where you can read every line. Use them, change them and share them, free, for your own machine. The one thing you can't do is <strong>make money from them</strong> without asking: from version 2.4.0 the licence is non-commercial.</p>

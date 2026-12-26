@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
 
@@ -16,12 +17,8 @@ const reasons = ['Group buy', 'PCB', 'Help with a build', 'Report a bug', 'Other
   />
 
   <div class="narrow">
-    <div id="contactSent" class="notice notice-green" hidden>
-      <strong>Thanks, your message has been sent.</strong> You'll get a reply at the email address you gave.
-    </div>
-    <div id="contactError" class="notice notice-red" hidden>
-      <strong>Your message didn't send.</strong> <span id="contactErrorText"></span>
-    </div>
+    <Note id="contactSent" tone="green" lead="Thanks, your message has been sent." hidden>You'll get a reply at the email address you gave.</Note>
+    <Note id="contactError" tone="red" lead="Your message didn't send." hidden><span id="contactErrorText"></span></Note>
 
     <form class="prose contact-form" method="post" action="/api/contact">
       <label>Your name
@@ -35,11 +32,9 @@ const reasons = ['Group buy', 'PCB', 'Help with a build', 'Report a bug', 'Other
           {reasons.map((r) => <option>{r}</option>)}
         </select>
       </label>
-      <div id="bugHint" class="notice" hidden>
-        <strong>Reporting a bug?</strong> Please include: the machine firmware version (bottom of the web page's Settings
+      <Note lead="Reporting a bug?" id="bugHint" hidden>Please include: the machine firmware version (bottom of the web page's Settings
         or Defaults tab), the touchscreen version if you have one, what happened and what you expected, the <em>Last restart</em> line if there is one, and any code it shows, like E3 or H1. Don't include your Wi-Fi password.
-        Have a GitHub account? You can also report it on GitHub: <a href={`${links.firmware}/issues/new/choose`} rel="noopener">machine</a> or <a href={`${links.screen}/issues/new/choose`} rel="noopener">touchscreen</a>.
-      </div>
+        Have a GitHub account? You can also report it on GitHub: <a href={`${links.firmware}/issues/new/choose`} rel="noopener">machine</a> or <a href={`${links.screen}/issues/new/choose`} rel="noopener">touchscreen</a>.</Note>
       <label>Message
         <textarea name="message" required maxlength="5000" rows="7"></textarea>
       </label>
