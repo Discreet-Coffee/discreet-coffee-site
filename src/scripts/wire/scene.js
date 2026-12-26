@@ -22,6 +22,8 @@ export const VIEWS = [
   { at: [-222, 242, 22], yaw: -36, pitch: 50, w: 226, h: 200, show: { board: 0, ssr: 0, driver: 0, signal: 0, supply: 0 } },
   { at: [-114, 222, 6], yaw: -60, pitch: 33, w: 520, h: 392 },
 ];
+/** how much of a step goes by before anything moves in it: the camera has to be there first */
+const WAIT = VIEWS.map((v, i) => i && v.at.every((x, j) => x === VIEWS[i - 1].at[j]) ? 0.05 : 0.27), waitAt = (T) => (T < 1 ? 0 : WAIT[clamp(Math.floor(T), 0, 7)]);
 const KEYS = ['below', 'boiler', 'thermostat', 'pump', 'pipes', 'switches', 'loom', 'board', 'ssr', 'driver', 'heat', 'live', 'out', 'neutral', 'power', 'signal', 'supply'];
 /** the names in the picture: at which steps, on what (a plug, or a place), and to which side of it */
 export const LABELS = [
@@ -70,8 +72,8 @@ export class Wiring {
 
   // ---- where everything is at this moment
   #pose() {
-    const T = this.T, k = clamp(Math.floor(T), 0, 7), u = T - k, now = {}, open = smooth(T), h = this.machine; h.housing.see(mix(1, 0.1, open)); h.lid.see(1 - smooth((T - 0.45) / 0.5)); h.lid.group.position.y = 95 * smooth(T / 0.95);
-    for (const [n, p] of Object.entries(PLUGS)) { now[n] = poseAt(p, T); this.plugs[n].position.copy(now[n].at); this.plugs[n].quaternion.copy(now[n].q); } for (const [n, c] of Object.entries(CABLES)) this.cables[n].run(cableAt(c, T, now)); this.now = now;
+    const T = this.T, k = clamp(Math.floor(T), 0, 7), u = T - k, now = {}, open = smooth(T), h = this.machine, wait = waitAt(T), A = (this.act = k + (wait ? clamp((u - wait) / (1 - wait)) : u)); h.housing.see(mix(1, 0.1, open)); h.lid.see(1 - smooth((T - 0.45) / 0.5)); h.lid.group.position.y = 95 * smooth(T / 0.95);
+    for (const [n, p] of Object.entries(PLUGS)) { now[n] = poseAt(p, A); this.plugs[n].position.copy(now[n].at); this.plugs[n].quaternion.copy(now[n].q); } for (const [n, c] of Object.entries(CABLES)) this.cables[n].run(cableAt(c, A, now)); this.now = now;
     const a = VIEWS[clamp(k - 1, 0, 7)], b = VIEWS[clamp(k, 0, 7)], x = k === 0 ? 1 : smooth(u / 0.3), ghost = (v, q) => (v.show ? v.show[q] ?? GHOST : 0), thin = (q) => mix(a.thin?.[q] ?? 1, b.thin?.[q] ?? 1, x); h.edges.see(smooth(open * 2) * thin('edges')); for (const q of KEYS) { const g = this.picked ? (q === this.picked ? 0 : GHOST) : mix(ghost(a, q), ghost(b, q), x); const o = thin(q); for (const f of this.fades[q]) { f.ghost = g; f.see(o); } }
     const turn = (p, q) => mix(p, q, x); this.view = { at: V(...[0, 1, 2].map((i) => turn(a.at[i], b.at[i]))), yaw: turn(a.yaw, b.yaw), pitch: turn(a.pitch, b.pitch), w: turn(a.w, b.w), h: turn(a.h, b.h) };
   }
@@ -107,7 +109,7 @@ export class Wiring {
   // ---- time
   #tick(t) {
     if (!this.seen) { this.going = false; return; } const dt = this.last ? Math.min(60, t - this.last) : 16; if (this.last && !this.slow) { this.late = Math.max(0, (this.late || 0) + (t - this.last > 70 ? 1 : -0.5)); if (this.late > 9) { this.slow = true; this.#size(); } } this.last = t; let busy = false, shapes = false;
-    if (this.T !== this.to) { const far = Math.abs(this.to - this.T), way = this.to - (this.played ?? this.T), one = way > 0 && way <= 1.001, speed = one ? (this.to <= 1 ? 1 / 2300 : 1 / 5200) : Math.max(far, 0.7) / 700; this.T = far <= speed * dt ? this.to : this.T + Math.sign(this.to - this.T) * speed * dt; busy = shapes = true; }
+    if (this.T !== this.to) { const far = Math.abs(this.to - this.T), way = this.to - (this.played ?? this.T), one = way > 0 && way <= 1.001, speed = one ? (this.to <= 1 ? 1 / 2300 : (1 - waitAt(this.T)) / 4900) : Math.max(far, 0.7) / 700; this.T = far <= speed * dt ? this.to : this.T + Math.sign(this.to - this.T) * speed * dt; busy = shapes = true; }
     if (this.T !== this.posed || this.picked !== this.pickedThen) { this.#pose(); this.posed = this.T; this.pickedThen = this.picked; busy = shapes = true; this.onTime?.(this.T, this.step); }
     for (const [k, to] of [['round', this.toRound], ['tip', this.toTip]]) { const was = this[k]; this[k] = this.calm || Math.abs(to - was) < 0.02 ? to : was + (to - was) * (1 - Math.exp(-dt / 90)); if (this[k] !== was) busy = true; } let flows = false; for (const k of ['on', 'heat', 'brew']) { const to = this.want[k] ? 1 : 0, was = this.flow[k]; this.flow[k] = this.calm ? to : clamp(was + (to - was > 0 ? 1 : -1) * dt / 350, Math.min(was, to), Math.max(was, to)); if (this.flow[k] !== was) busy = true; if (this.flow[k] > 0 && !this.calm) flows = true; } if (flows || busy) this.#power(dt);
     if (busy || flows) { this.count = 0; this.moved = t; this.#frame(shapes); } else if (this.count < (this.slow ? 12 : STILL)) { if (!this.count) { this.#cast(true); this.#frame(true); } for (let k = 0; k < (this.slow ? 1 : this.small ? 2 : 3) && this.count < STILL; k++) this.#add(); this.#show(smooth(clamp(this.count / 14))); } else { this.going = false; this.box.dataset.still = '1'; return; } this.box.dataset.still = ''; requestAnimationFrame((n) => this.#tick(n));
@@ -126,9 +128,10 @@ export class Wiring {
   #frame(shadows) { if (shadows && this.count === 0 && this.T !== this.to) this.#cast(false); this.#look(0, 0); this.#shine(-1, 1); this.gl.shadowMap.needsUpdate = shadows || !this.lit; this.lit = true; this.gl.setRenderTarget(this.live); this.gl.clear(); this.gl.render(this.scene, this.camera); this.#show(0); this.#words(); const d = this.drew; this.drew = null; d?.(); }
   #add() { const i = this.count, g = this.gl; this.lit = false; this.#look(halton(i + 1, 2) - 0.5, halton(i + 1, 3) - 0.5); this.#shine((i * 25) % STILL, STILL); g.setRenderTarget(this.one); g.clear(); g.render(this.scene, this.camera); this.quad.material = this.adder; this.adder.blendAlpha = 1 / (i + 1); g.autoClear = false; g.setRenderTarget(this.sum); if (!i) g.clear(); g.render(this.flat, this.eye); g.autoClear = true; this.count++; }
   #show(x) { this.quad.material = this.shown; this.shown.uniforms.x.value = x; this.gl.setRenderTarget(null); this.gl.render(this.flat, this.eye); }
+  /** a name fades in when its step has come to rest, a plug's as soon as the plug moves. One that is in both steps stays, as long as the camera does. */
   #words() {
-    const T = this.T, here = Math.round(T) - 1, near = 1 - clamp((Math.abs(T - Math.round(T)) - 0.02) / 0.12), taken = []; for (const l of this.labels) {
-      const moving = l.plug && T > l.on[0] && T < l.on.at(-1) + 1.02, on = moving ? clamp((T - l.on[0]) / 0.06) : l.on.includes(here) && !(this.small && l.small === false) && T >= 0.9 ? near : 0; if (on < 0.01) { l.b.style.opacity = 0; continue; } if (l.plug) l.v.set(0, -8, 0).applyQuaternion(this.now[l.plug].q).add(this.now[l.plug].at); else l.v.set(...l.at); l.v.project(this.camera);
+    const T = this.T, k = clamp(Math.floor(T), 0, 7), going = T !== k, here = Math.round(T) - 1, near = 1 - clamp((Math.abs(T - Math.round(T)) - 0.02) / 0.12), still = waitAt(T) < 0.1, taken = []; for (const l of this.labels) {
+      const was = l.on.includes(k - 1), will = l.on.includes(k); let on = T < 0.9 || (this.small && l.small === false) ? 0 : going && was && will && still ? 1 : going && l.plug && will ? clamp((this.act - k) / 0.06) : l.on.includes(here) ? near : 0; if (on < 0.01) { l.b.style.opacity = 0; continue; } if (l.plug) l.v.set(0, -8, 0).applyQuaternion(this.now[l.plug].q).add(this.now[l.plug].at); else l.v.set(...l.at); l.v.project(this.camera); on *= clamp((1.1 - Math.max(Math.abs(l.v.x), Math.abs(l.v.y))) / 0.1); if (on < 0.01) { l.b.style.opacity = 0; continue; }        // what isn't in the picture has no name in it
       const w = l.b.offsetWidth, h = l.b.offsetHeight, x = clamp((l.v.x + 1) * this.w / 2 + (l.plug ? 12 : -w / 2), 4, Math.max(4, this.w - w - 4)); let y = clamp((1 - l.v.y) * this.h / 2 - (l.plug ? h / 2 : l.under ? -10 : h + 6), 4, this.h - h - 4); for (const [a, b, c, d] of taken) if (x < c && x + w > a && y < d && y + h > b) y = b - h - 3 > 4 ? b - h - 3 : d + 3; taken.push([x, y, x + w, y + h]); l.b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; l.b.style.opacity = on; }
   }
 }

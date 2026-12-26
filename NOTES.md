@@ -122,6 +122,7 @@ The machine's own wires have the colours of Gaggia's drawing, but the page doesn
 
 - 25 Dec: yes to "Pull a shot" with an unchanged copy of the firmware ("carry on with everything, just only change website code").
 - 25 Dec, evening: yes to a sentence on the privacy page about Cloudflare's visitor counter.
+- 26 Dec: asked for the wiring inside the machine as something to watch and go through, with his photos and how each plug goes. That page is the one exception to "no step-by-step guide".
 - Questions sent on 25 December and not answered yet: is the board still "a few weeks" away; may the site say how many people are on the
   Discord; are the guide prices still right. Until then: as they are, no number, yes.
 

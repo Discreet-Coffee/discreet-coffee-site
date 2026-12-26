@@ -57,6 +57,7 @@ Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has deci
 - The owner prefers targeted edits over rewrites, and to talk a design through before building it.
 - Discreet is a **framework**, not a kit (Skorch, 2026-12-22). Developed on a Gaggia Classic Pro, but never say
   which machines will or won't work, and no compatibility table. No step-by-step build guide: the YouTube videos are it.
+  One exception, asked for by him (2026-12-26): `wire-it-in.astro`, which plugs come off in his own machine and what they go on.
   `other-machines.astro` (Skorch, 2026-12-24) shows it in other machines: only ones somebody has really fitted, a photo with what is
   where, and no promise for that model.
 - No mains voltage, Hz or countries anywhere on the site (Skorch, 2026-12-24): getting the right mains to 12 V LED driver is up to the

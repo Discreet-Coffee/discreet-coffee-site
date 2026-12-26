@@ -3,7 +3,7 @@
 export interface Step { title: string; text: string[]; note?: string; picture: string }
 export const steps: Step[] = [
   { title: 'Before you touch anything', picture: 'The machine with its top off and its sides see-through: the boiler in the middle, the pump standing behind it and the switches at the front. Next to it, on a green mat, are the board with the pump dimmer, the SSR and the LED driver, with their leads.',
-    text: ['Pull the plug out of the wall and let the machine cool. Then take its top off. The sides are only see-through here, so you can look in.', 'On the mat are the three parts that get mains: the SSR for the heater, the dimmer for the pump, which sits on the board, and the LED driver, which makes 12 V for the board.'],
+    text: ['Pull the plug out of the wall and let the machine cool. Then take its top off. The sides are only see-through here, so you can look in.', 'On the mat are the three parts that get mains: the SSR for the heater, the dimmer (a triac) for the pump, which sits on the board, and the LED driver, which makes 12 V for the board.'],
     note: 'Nothing gets cut. Every plug comes off one place and goes on another, so it can all go back. Take a photo before you pull anything.' },
   { title: 'The heater’s two plugs go to the SSR', picture: 'The two plugs that were on the brew thermostat, on the side of the boiler, now sit on the ends of the SSR’s two orange leads.',
     text: ['Pull the two plugs off the brew thermostat, on the side of the boiler. Push them onto the SSR’s two leads. It doesn’t matter which goes on which.', 'From now on the SSR switches the heater.'],
