@@ -7,6 +7,7 @@ import filmStart from '../assets/film_poster.jpg';
 import phone from '../assets/phone_brew.png';
 import dark from '../assets/brew_dark.png';
 import Simulator from '../components/Simulator.astro';
+import InstallFilm from '../components/InstallFilm.astro';
 import profilePicture from '../assets/home/profile.svg?raw';
 import dialPicture from '../assets/home/dial.svg?raw';
 import boardPicture from '../assets/board/all.webp';
@@ -85,6 +86,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
 
   <section class="section-tight wrap">
     <h2 style="margin-top:0">How a build goes</h2>
+    <p class="lede-2">Here’s a whole one in 2 minutes 10. The circuit board goes together, everything goes into the machine, and the touchscreen comes on.</p>
+    <InstallFilm />
+    <p style="margin:1.1rem 0 2.2rem">You can also <a href="/wire-it-in">go through it step by step</a>, at your own speed.</p>
     <div class="grid grid-4 rows">
       <a class="card wiki-link" href="/plan"><p class="eyebrow">1. Decide</p><h3>Pick your pieces</h3><p>Temperature only, or the lot. Get the parts, the price and the wiring for just those.</p></a>
       <a class="card wiki-link" href="/wiki#build"><p class="eyebrow">2. Build</p><h3>Parts, wiring, firmware</h3><p>Order it, wire it, and install it from your browser with one button.</p></a>

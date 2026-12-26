@@ -264,6 +264,7 @@ table.parts th:nth-child(4) { width: 110px; }
 .yt-play { position: absolute; inset: 50% auto auto 50%; width: 72px; height: 50px; transform: translate(-50%, -50%); background: var(--red); border-radius: 12px; transition: transform 0.15s; }
 .yt-play::after { content: ''; position: absolute; left: 29px; top: 15px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { transform: translate(-50%, -50%) scale(1.08); }
+.update-film { margin: 0 0 1em; } .update-film :is(.watch, .watch-film) { border-radius: var(--radius-sm); box-shadow: none; }
 
 /* Wiki page */
 .wiki { display: grid; gap: 1.1rem; }

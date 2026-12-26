@@ -233,3 +233,11 @@ The words in the old boxes are the same, except where the first ones now have to
 158. The row of chapters: Start, Heater, Temperature, Pump, Pressure, Relay, Power, Plugs, Scale, Touchscreen, Switch it on.
 159. The planner, at the touchscreen: "It only needs 5 V, in the socket marked POWER on its back (not the one with just − and +, that's for a battery)." The board, at 5 V out: "Spare 5 V for other parts, such as the touchscreen."
 160. When you tap the syringe: "Thermal paste. It carries the heat of the boiler to the sensor. It has to be rated for 200 °C or more."
+
+## The install film (26 December 2026)
+
+161. Home page, under "How a build goes": "Here’s a whole one in 2 minutes 10. The circuit board goes together, everything goes into the machine, and the touchscreen comes on." Then the film, and: "You can also go through it step by step, at your own speed."
+162. Wire it in, under the warning about mains: **Or watch it in one go.** "2 minutes 10, from the bare machine to the touchscreen coming on. The circuit board goes together first. After that it’s the same steps as above." Under the film: "With music, no voice. The warm-up at the end is sped up."
+163. Build videos, at the top: **Fitting Discreet, from start to finish.** "The whole job, drawn in 3D. The modules go into the circuit board, everything goes into a Gaggia Classic step by step, and the touchscreen comes on. This is Discreet 2.4.0 with touchscreen 1.5.0. The warm-up at the end is sped up."
+164. Wiring, at the old build video: "For version 2, there’s the whole job in two minutes, drawn in 3D."
+165. FAQ, "Is there a step-by-step build guide?" It said "Not for a particular machine", which wasn't true any more. Now: "For a Gaggia Classic you can go through the wiring step by step in 3D, or watch the whole job in two minutes. Every machine is different, so in another one use it for ideas. There are also guides for the parts, firmware, bench test and first boot."

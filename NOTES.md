@@ -64,6 +64,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 17 | **Brew by weight** (`/brew-by-weight`): which way to weigh, and what weight offset does, to slide (`src/components/LastDrips.astro`, `simulator/art/drips.mjs`) | live 25 Dec |
 | 18 | The dial-in helper on the home page, the codes on two sheets of paper, every page checked on tablets and wide screens | live 25 Dec |
 | 19 | **Wire it into the machine** (`/wire-it-in`), asked for by Skorch on 26 Dec: his machine in 3D with its top off, and every plug on its way from where it was to where it goes | live 26 Dec, after he had looked at it ("it looks really good") |
+| 22 | The install film on the home page, on Wire it in and first on Build videos | live 26 Dec |
 | 21 | Wire it in, the other sections: the temperature sensor, the tee and the pressure sensor, the relay, the scale and the touchscreen, with a row of chapters | live 26 Dec |
 | 20 | No more boxes: what to know and what to watch out for is large type and a line, on every page. For mains the line is a wire that switches on | live 26 Dec |
 
@@ -113,6 +114,11 @@ The order changed on 25 December, after walking through every page as three firs
 - **Dial in your own bag**: `src/scripts/dial/dial.js` is the sum (two shots give how much a step does; half of a shot's time goes with its weight, checked on his sixteen logs),
   `page.ts` the page. A test lets it dial in 200 of the pretend bags by itself. The page says "about three in four by the third shot": the test holds it to 72 percent or more.
 - Sharing pictures: `node tests/og.mjs` (the words, a picture, and `--card` if all of the picture has to be seen). Every tool has its own in `public/og-*.jpg`.
+
+**The install film** (stage 22). 2 minutes 10: the bare machine, the circuit board going together, the 13 steps of the wiring, the lid back on, and the touchscreen coming on. Made in the workspace
+(`tools/promo_video/install`) out of this site's own wiring scene, for Skorch to post. He asked for it on the site too ("can you put it all live"). `src/data/film.ts` has the names of the files and what is in it,
+`src/components/InstallFilm.astro` shows it: only the still (`src/assets/install_film.jpg`) loads with the page, the film comes when somebody presses play, with its sound. Phones get the 720p file, which is the
+same one he puts on Discord. The end of it speeds up the warm-up, and the pages say so. A change to the wiring scene doesn't change the film: that has to be drawn again.
 
 **The other sections** (stage 21, all asked for on 26 Dec): the temperature sensor (`sensor`, `forks`), the tee and the pressure sensor (`tee`, `gauge`), the pressure release relay (`valve`), the plugs (`plugs`), the scale
 (`scale`) and the touchscreen (`screen`). The steps go by name (ORDER in `story.js`), so a new one is: a name there, a view in `scene.js`, the words in `src/data/wire.ts`, new stills, and its line in `tests/wire.spec.mjs`.

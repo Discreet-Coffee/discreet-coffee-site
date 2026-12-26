@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
+import InstallFilm from '../components/InstallFilm.astro';
 import { links } from '../data/site';
 import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
 import thumbIntro from '../assets/updates/g4uoNDZneng.jpg';
@@ -11,6 +12,10 @@ import thumbBluetooth from '../assets/updates/reddit_bluetooth.jpg';
 
 // Newest first. Video headings are our own (the YouTube titles name other projects).
 const updates = [
+  {
+    kind: 'film', title: 'Fitting Discreet, from start to finish', date: 'December 2026', length: '2 min', url: '/wire-it-in',
+    text: 'The whole job, drawn in 3D. The modules go into the circuit board, everything goes into a Gaggia Classic step by step, and the touchscreen comes on. This is Discreet 2.4.0 with touchscreen 1.5.0. The warm-up at the end is sped up.',
+  },
   {
     kind: 'reddit', title: 'The new touchscreen and a load cell in the drip tray', length: '3 min', thumb: thumbScreen, pos: '35%',
     url: 'https://www.reddit.com/r/gaggiaclassic/comments/1y57wj2/not_so_discreet_mod_project_update/',
@@ -35,7 +40,7 @@ const updates = [
 ---
 <Base
   title="Build videos and project updates"
-  description="Videos and project updates for the Discreet Gaggia Classic mod: the build guide, the first look, Bluetooth scale brew by weight and the new touchscreen."
+  description="Videos of the Discreet Gaggia Classic mod: the whole installation in two minutes, the build guide, the first look, brew by weight and the new touchscreen."
 >
   <PageHead
     title="Build videos"
@@ -45,8 +50,9 @@ const updates = [
   <div class="narrow updates">
     {updates.map((u) => (
       <article class="card update">
-        <p class="update-meta">{u.kind === 'video' ? `YouTube · ${u.date} · ${u.length}` : `Reddit video · ${u.length}`}</p>
+        <p class="update-meta">{u.kind === 'film' ? `Film · ${u.date} · ${u.length}` : u.kind === 'video' ? `YouTube · ${u.date} · ${u.length}` : `Reddit video · ${u.length}`}</p>
         <h2>{u.title}</h2>
+        {u.kind === 'film' && <div class="update-film"><InstallFilm sizes="(min-width: 800px) 710px, 86vw" /></div>}
         {u.kind === 'video' && (
           <button class="yt" type="button" data-id={u.id} aria-label={`Play video: ${u.title}`}>
             <Image src={u.thumb} alt="" widths={[480, 760]} sizes="(max-width: 800px) 100vw, 760px" />
@@ -60,8 +66,8 @@ const updates = [
           </a>
         )}
         <p>{u.text}</p>
-        <a class="btn" href={u.kind === 'video' ? `https://www.youtube.com/watch?v=${u.id}` : u.url} rel="noopener">
-          {u.kind === 'video' ? 'Watch on YouTube' : 'Watch on Reddit'}
+        <a class="btn" href={u.kind === 'video' ? `https://www.youtube.com/watch?v=${u.id}` : u.url} rel={u.kind === 'film' ? undefined : 'noopener'}>
+          {u.kind === 'film' ? 'Go through it step by step' : u.kind === 'video' ? 'Watch on YouTube' : 'Watch on Reddit'}
         </a>
       </article>
     ))}

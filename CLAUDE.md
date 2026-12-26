@@ -24,6 +24,7 @@ Static site built with Astro, hosted on Cloudflare Pages. Pushing to `main` depl
 - `public/`: copied as is. `_redirects` holds the short links (`/discord`, `/github`).
 - `public/video/`: the film at the top of the home page, one for computers and a smaller one for phones; `src/assets/film_poster.jpg`
   is its first picture. Made in the workspace (`tools/promo_video`). Give a new film a new file name, or visitors may see the old one.
+  The install film is there too (`src/data/film.ts`, `src/components/InstallFilm.astro`): on the home page, Wire it in and Build videos. No file there may be over 25 MB: Cloudflare won't take it.
 - `functions/api/contact.js`: the contact form handler (a Cloudflare Pages Function). It emails
   messages through Resend, using `RESEND_API_KEY` and `CONTACT_TO` set in Cloudflare (Settings >
   Variables and secrets). Never put the key or the owner's email address in the repo.

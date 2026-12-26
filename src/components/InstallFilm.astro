@@ -1,0 +1,39 @@
+---
+// The install film (src/data/film.ts). Only the still loads with the page: the film comes when somebody presses play, with its music. Without scripts it's the browser's own player.
+import { Image, getImage } from 'astro:assets';
+import { film } from '../data/film';
+import still from '../assets/install_film.jpg';
+interface Props { sizes?: string }
+const { sizes = '(min-width: 1180px) 1120px, 94vw' } = Astro.props;
+const poster = await getImage({ src: still, width: 1280, format: 'webp' });
+const video = `<video class="watch-film" width="1920" height="1080" controls playsinline tabindex="0" preload="none" poster="${poster.src}" aria-label="${film.name}. ${film.about}"><source src="${film.phone}" type="video/mp4" media="(max-width: 700px)"><source src="${film.computer}" type="video/mp4"></video>`;
+---
+<div class="watch-box">
+  <button class="watch" type="button" aria-label="Play the film: Discreet going into the machine, 2 minutes 10, with music">
+    <Image src={still} alt="" widths={[480, 760, 1120, 1600]} sizes={sizes} loading="lazy" />
+    <span class="watch-play" aria-hidden="true"></span>
+  </button>
+  <template set:html={video} />
+  <noscript set:html={video} />
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.watch-box').forEach((box) => {
+    const b = box.querySelector<HTMLButtonElement>('.watch')!, made = box.querySelector('template')!;
+    b.addEventListener('click', () => {
+      const v = document.importNode(made.content, true).querySelector('video')!;
+      v.poster = b.querySelector('img')!.currentSrc || v.poster;                      // the still that is there already, so nothing flashes
+      b.replaceWith(v); v.focus({ preventScroll: true }); v.play().catch(() => { /* its own play button is there */ });
+    });
+  });
+</script>
+<style is:global>
+  .watch, .watch-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); background: #e9edf2; overflow: hidden; }
+  .watch { position: relative; cursor: pointer; } .watch img { display: block; width: 100%; height: 100%; object-fit: cover; } .watch-film { background: #000; }
+  .watch-play { position: absolute; inset: 0; margin: auto; width: clamp(58px, 9%, 96px); aspect-ratio: 1; border-radius: 50%; background: rgba(29, 35, 41, 0.88); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); transition: transform 0.18s, background 0.18s; }
+  .watch-play::after { content: ''; position: absolute; inset: 31% 27% 31% 39%; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .watch:hover .watch-play, .watch:focus-visible .watch-play { transform: scale(1.07); background: var(--ink); }
+  .watch:focus-visible, .watch-film:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  html:not(.js) .watch { display: none; }
+  @media (prefers-reduced-motion: reduce) { .watch-play { transition: none; } }
+  @media print { .watch-play { display: none; } }
+</style>
