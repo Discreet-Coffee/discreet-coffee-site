@@ -116,7 +116,8 @@ thermostat on the left of the boiler, steam thermostat on top at the back, pump 
 driver, the connectors, the wires and the mat from his photos, `story.js` who goes where and when (one time line, T: 1 is the open machine, then a whole number for each step), `scene.js` draws
 it, `mount.js` is the page's side. The words are `src/data/wire.ts`, in the same order as the story. `tests/wire.spec.mjs` checks that every plug ends up on what the words say, and that nothing
 moves in somebody else's step. The still pictures (for no scripts, no 3D and paper): `node simulator/art/wire.mjs <three.js> <ffmpeg>`, again after every change to the drawing.
-The machine's own wires have the colours of Gaggia's drawing, but the page doesn't say which colour is the live: that differs, so people have to find out.
+The machine's own wires have the colours of Gaggia's drawing, but the page doesn't say which colour is the live: that differs, so people measure it. The measuring only works after step 1: before that the
+heater joins the two sides, and a multimeter beeps on both. That the steam switch goes round the brew thermostat, and so round the SSR, is the same in all three of Gaggia's drawings.
 
 ## His answers and decisions
 

@@ -20,7 +20,7 @@ import driver from '../assets/wire/leads-driver.jpg';
       <h2 id="before">Before you pull a plug off</h2>
       <ul>
         <li><strong>This is a Gaggia Classic,</strong> the machine Discreet was made on. Yours may have its parts in other places and wires in other colours. Take photos first, and follow each wire to where it goes.</li>
-        <li><strong>Find out which of the pump’s two wires is the live,</strong> before you take them off.</li>
+        <li><strong>Have a multimeter ready.</strong> In step 2 it finds which of the pump’s two wires is the live. The colours differ from machine to machine.</li>
         <li><strong>Leave nothing bare</strong> that could touch the machine or another wire.</li>
         <li><strong>The colours of our leads don’t matter.</strong> L, N and OUT are printed on the dimmer. Follow those.</li>
       </ul>
@@ -36,6 +36,7 @@ import driver from '../assets/wire/leads-driver.jpg';
       <div class="table-wrap"><table class="stack"><thead><tr><th>Lead</th><th>On its end</th><th>What it goes on</th></tr></thead><tbody>{leads.map(([a, b, c]) => <tr><td data-label="Lead"><strong>{a}</strong></td><td data-label="On its end">{b}</td><td data-label="What it goes on">{c}</td></tr>)}</tbody></table></div>
       <p>The connectors are on the <a href="/hardware">parts list</a>. For the pressure release relay, the sensors and every pin of the board, see <a href="/wiring">Wiring</a>.</p>
       <h2 id="after">When it’s all in</h2>
+      <p><strong>Leave the machine’s own steam switch off.</strong> It goes round the SSR and heats the boiler without Discreet. For steam, tap STEAM on the touchscreen or the web page.</p>
       <p>Go through the list <a href="/bench-test#before-mains">before you plug the machine in</a>, the earth connection first. If something doesn’t look like this in your machine, ask on the <a href={links.discord} rel="noopener">Discord</a> before you switch it on. A photo helps.</p>
     </article>
   </div>
