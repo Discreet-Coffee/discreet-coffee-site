@@ -135,16 +135,16 @@ a code { color: var(--blue-darker); }
 .note-lead { margin: 0; font-size: 1.36rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.022em; color: var(--ink); text-wrap: balance; } .note-red .note-lead { color: var(--red); } .note-green .note-lead { color: var(--green-dark); }
 .note-text { min-width: 0; } .note-text strong { color: var(--ink); font-weight: 650; } :is(.note-live, .note-red) .note-text { color: #434b54; }
 .notes { margin: 2.2rem 0; border-bottom: 1px solid var(--line); } .notes > .note { margin: 0; border-bottom: 0; } .notes:not(:has(> .note:not([hidden]))) { display: none; }
-/* For what can hurt somebody the line is a wire with the power on. It switches on as it comes into view (.on), once. */
-.note-live { border: 0; padding: 1.75rem 0 0; margin-block: 2.9rem 2.6rem; container-type: inline-size; } .note-live .note-lead { font-size: clamp(1.75rem, 3.4vw, 2.25rem); line-height: 1.08; letter-spacing: -0.032em; }
+/* For what can hurt somebody the line is a wire with the power on. It is a line like the others until it comes into view (.on); then it switches on, once. */
+.note-live { border-bottom: 0; padding: 1.75rem 0 0; margin-block: 2.9rem 2.6rem; container-type: inline-size; } .note-live .note-lead { font-size: clamp(1.75rem, 3.4vw, 2.25rem); line-height: 1.08; letter-spacing: -0.032em; }
 .note-live::before, .note-live::after { content: ''; position: absolute; left: 0; border-radius: 3px; }
-.note-live::before { right: 0; top: 0; height: 3px; background: var(--wire); box-shadow: var(--glow); clip-path: inset(-3rem -3rem -3rem -3rem); }
-.note-live::after { top: -1px; width: 5.5rem; height: 5px; background: linear-gradient(90deg, transparent, #fff 60%, #fff 80%, transparent); box-shadow: 0 0 18px 2px rgba(255, 200, 150, 0.9); transform: translateX(calc(62cqw - 2.75rem)); }
+.note-live::before { right: 0; top: -2px; height: 3px; background: var(--wire); box-shadow: var(--glow); clip-path: inset(-3rem -3rem -3rem -3rem); }
+.note-live::after { top: -3px; width: 5.5rem; height: 5px; background: linear-gradient(90deg, transparent, #fff 60%, #fff 80%, transparent); box-shadow: 0 0 18px 2px rgba(255, 200, 150, 0.9); transform: translateX(calc(62cqw - 2.75rem)); }
 @media (prefers-reduced-motion: no-preference) {
-  .js .note-live:not(.on)::before { clip-path: inset(-3rem 100% -3rem -3rem); } .js .note-live:not(.on)::after { opacity: 0; transform: none; }
+  .js .note-live:not(.on)::before { clip-path: inset(-3rem calc(100% + 3rem) -3rem -3rem); } .js .note-live:not(.on)::after { opacity: 0; transform: none; }
   .note-live.on::before { animation: wire-on 1.4s linear backwards; } .note-live.on::after { animation: spark 2.8s linear backwards; }
 }
-@keyframes wire-on { from { clip-path: inset(-3rem 100% -3rem -3rem); } to { clip-path: inset(-3rem -3rem -3rem -3rem); } }
+@keyframes wire-on { from { clip-path: inset(-3rem 100% -3rem 0); } to { clip-path: inset(-3rem -3rem -3rem -3rem); } }
 /* the spark is the front of it; then it is gone, and a glint stays where it rests */
 @keyframes spark { 0% { opacity: 0; transform: translateX(-3.4rem); } 5%, 47% { opacity: 1; } 50% { opacity: 0; transform: translateX(calc(100cqw - 5.5rem)); } 51% { opacity: 0; transform: translateX(calc(62cqw - 2.75rem)); } 100% { opacity: 1; transform: translateX(calc(62cqw - 2.75rem)); } }
 @media (max-width: 700px) { .note { grid-template-columns: minmax(0, 1fr); } }
@@ -311,7 +311,7 @@ table.parts th:nth-child(4) { width: 110px; }
 .after-steps { margin-top: 1.4rem; }
 .after-img { margin-top: 1rem; }
 .faq details p:last-child { margin-bottom: 0; }
-@media print { .site-header, .site-footer, .toc, .skip, .find-field { display: none !important; } body { background: #fff; } .card, .prose { box-shadow: none !important; } .note { break-inside: avoid; } .note-live::before { box-shadow: none; } .note-live::after { display: none; } }
+@media print { .site-header, .site-footer, .toc, .skip, .find-field { display: none !important; } body { background: #fff; } .card, .prose { box-shadow: none !important; } .note { break-inside: avoid; } .js .note-live::before { box-shadow: none; clip-path: none; animation: none; } .note-live::after { display: none; } }
 
 /* The way on, at the foot of a page (Next.astro) */
 .next { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: space-between; margin-top: 1.6rem; }
