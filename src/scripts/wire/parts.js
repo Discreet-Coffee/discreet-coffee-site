@@ -1,6 +1,6 @@
 // What Discreet adds, and what is on the ends of its wires: drawn from Skorch's photos of 26 December 2026. Millimetres, as in machine.js.
 // A connector points along its own y: its mouth or the foot of its prong is at 0, its wire comes out at the other end. Its flat side faces z.
-import { THREE, Kit, V, rounded, soft, turned, prong, print, sheet, outline, seeThrough, X, Y, Z, neg } from './machine.js';
+import { THREE, Kit, V, rounded, soft, turned, prong, thread, print, sheet, outline, seeThrough, X, Y, Z, neg } from './machine.js';
 import { mainBoard, build, BH } from '../board/parts.js';
 
 export const TOP = 232;                                                      // the top of the mat
@@ -23,6 +23,13 @@ export function piggyback(color) { const g = new THREE.Group(), k = new Kit(); k
 /** the green plug for the board: black is −, red is + */
 export function greenPlug() { const g = new THREE.Group(), k = new Kit(); k.add(block(6.2, 4.0, -0.2, 5.6), GREEN, 'satin').add(sleeve(8.4, 7.4, -9.5, 0, 8.4, 7.4), GREEN, 'satin'); for (const s of [-1.27, 1.27]) { turned(k, [[0, 0], [1.15, 0], [1.15, 0.12], [0, 0.12]], V(s * 1.5, -4.6, 3.66), Z, METAL, 'metal', 16); k.add(new THREE.BoxGeometry(1.8, 0.4, 0.05).translate(s * 1.5, -4.6, 3.8), '#54585b', 'matt'); } return k.done(g); }
 export const GREEN_WIRES = [V(-1.27, -9.4, 0), V(1.27, -9.4, 0)];
+/** the K-type sensor: a small hollow bolt with the wire coming out of its back. Its thread points along y */
+export function sensor() { const g = new THREE.Group(), k = new Kit(), at = V(0, 0, 0), back = neg(Y), C = '#c9b98f'; thread(k, 2, 8, C); turned(k, [[0, 0], [4.05, 0], [4.05, 3.6], [0, 3.6]], at, back, C, 'metal', 6); turned(k, [[0, 3.6], [2.7, 3.6], [2.7, 8.6], [2.2, 9.4], [0, 9.4]], at, back, C, 'metal', 24); return k.done(g); }
+/** a fork that goes under a screw: the middle of its slot is at 0, and it slides in along y. Its flat side faces z */
+export function fork(color) { const g = new THREE.Group(), k = new Kit(), s = new THREE.Shape(rounded([[-1.4, -7], [1.4, -7], [1.4, -4.6], [3.1, -2.6], [3.1, 2.6], [1.65, 2.6], [1.65, -1.5], [-1.65, -1.5], [-1.65, 2.6], [-3.1, 2.6], [-3.1, -2.6], [-1.4, -4.6]], [0, 0, 0.6, 0.8, 0.5, 0.5, 1.5, 1.5, 0.5, 0.5, 0.8, 0.6], 4).map((p) => new THREE.Vector2(...p))); k.add(new THREE.ExtrudeGeometry(s, { depth: 0.7, bevelEnabled: false }).translate(0, 0, -0.35), METAL, 'metal'); turned(k, [[0, 0], [2.2, 0], [2.2, 6.4], [1.7, 8], [0, 8]], V(0, -6, 0), neg(Y), color, 'satin', 20); return k.done(g); }
+/** the black sleeve where the sensor's braided wire becomes two */
+export const SPLIT = { red: V(1, 7.4, 0), blue: V(-1, 7.4, 0) };
+export function split() { const g = new THREE.Group(), k = new Kit(); turned(k, [[0, -8], [2.1, -8], [2.35, -7], [2.35, 6.4], [1.9, 7.6], [0, 7.6]], V(0, 0, 0), Y, '#1d1f22', 'satin', 20); return k.done(g); }
 
 // ---------------------------------------------------------------- the parts themselves ----
 const label = (g, w, d, y, k, draw, at = V(0, 0, 0)) => { const m = sheet(outline({ w, d, r: 0.8 }), w, d, print(w, d, k, draw), 0, null, '#3a3a3a'); m.position.set(at.x, y, at.z); g.add(m); };
@@ -51,17 +58,21 @@ const spot = (x, y, z) => V(x, y, z).applyAxisAngle(Y, BOARD.turn).add(BOARD.at)
 /** where the board's plugs go in, and where the dimmer's three wires start (its mains side is under it, at its end) */
 export const SOCKET = { ssr: spot(-39.5, 3.3, deep(35.07)), in12: spot(-39.5, 3.3, deep(48.87)) };
 export const DIMMER = { n: spot(-31.6, 7.9, deep(78.31) - 5), l: spot(-31.6, 7.9, deep(78.31)), out: spot(-31.6, 7.9, deep(78.31) + 5) };
+/** the thermocouple board, plugged in: face down, so its two screws are under it. FORK: where the forks go, and which way they slide in, on the board itself (lying face up) */
+export const MAX = { at: spot(-2.85, 11.8, deep(59.33)), q: new THREE.Quaternion().setFromAxisAngle(Y, BOARD.turn).multiply(new THREE.Quaternion().setFromAxisAngle(X, -Math.PI)) };
+export const FORK = { red: { at: V(-9.6, 7.05, 3.5), to: X, flat: Y }, blue: { at: V(-9.6, 7.05, -3.5), to: X, flat: Y } };
+/** { board, max }: everything that stays, and the thermocouple board, which comes out for its two wires */
 export async function wholeBoard(picture, breathe) {
-  const g = new THREE.Group(), feet = new Kit(); g.add(mainBoard(picture)); let card, sd; for (const p of await build(breathe)) { if (p.name === 'card') { card = p; continue; } if (p.turn) p.g.setRotationFromAxisAngle(p.turn === 'x' ? X : Z, -Math.PI); p.g.position.copy(p.at); if (p.name === 'sd') sd = p; g.add(p.g); } card.g.position.set(0, 1.7, -15.4); sd.g.add(card.g); for (const x of [-36, 36]) for (const z of [-39, 39]) feet.cyl(x, z, 3, -5, -1.6, '#e8e8e4', 'satin'); feet.done(g); g.position.copy(BOARD.at); g.rotation.y = BOARD.turn; return g;
+  const g = new THREE.Group(), feet = new Kit(); g.add(mainBoard(picture)); let card, sd, max; for (const p of await build(breathe)) { if (p.name === 'card') { card = p; continue; } if (p.name === 'max') { max = p.g; continue; } if (p.turn) p.g.setRotationFromAxisAngle(p.turn === 'x' ? X : Z, -Math.PI); p.g.position.copy(p.at); if (p.name === 'sd') sd = p; g.add(p.g); } card.g.position.set(0, 1.7, -15.4); sd.g.add(card.g); for (const x of [-36, 36]) for (const z of [-39, 39]) feet.cyl(x, z, 3, -5, -1.6, '#e8e8e4', 'satin'); feet.done(g); g.position.copy(BOARD.at); g.rotation.y = BOARD.turn; return { board: g, max };
 }
 
 // ---------------------------------------------------------------- a wire that can move ----
 const N = 52, S = 8, up = V(0, 1, 0);
-const flowing = (m) => { const u = { flow: { value: 0 }, time: { value: 0 }, ghost: { value: 0 }, page: { value: new THREE.Color('#eceff3') } }; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('void main() {', 'attribute float along; varying float vAlong; void main() { vAlong = along;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform float flow, time, ghost; uniform vec3 page; varying float vAlong; void main() {').replace('#include <dithering_fragment>', '#include <dithering_fragment>\n float s = fract(vAlong / 17. - time); float d = smoothstep(.0, .16, s) * (1. - smoothstep(.34, .5, s)); gl_FragColor.rgb = mix(gl_FragColor.rgb, page, ghost); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1., .97, .72), d * abs(flow));'); }; m.customProgramCacheKey = () => 'flowing'; return u; };
+const flowing = (m, braid) => { const u = { flow: { value: 0 }, time: { value: 0 }, ghost: { value: 0 }, braid: { value: braid }, page: { value: new THREE.Color('#eceff3') } }; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('void main() {', 'attribute float along; attribute vec2 round; varying float vAlong; varying vec2 vRound; void main() { vAlong = along; vRound = round;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform float flow, time, ghost, braid; uniform vec3 page; varying float vAlong; varying vec2 vRound; void main() {').replace('#include <dithering_fragment>', '#include <dithering_fragment>\n if (braid > 0.) { float a = atan(vRound.y, vRound.x) * 3.; float w = sin(vAlong * 2.6 + a) * sin(vAlong * 2.6 - a); gl_FragColor.rgb *= 1. + braid * w; }\n float s = fract(vAlong / 17. - time); float d = smoothstep(.0, .16, s) * (1. - smoothstep(.34, .5, s)); gl_FragColor.rgb = mix(gl_FragColor.rgb, page, ghost); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1., .97, .72), d * abs(flow));'); }; m.customProgramCacheKey = () => 'flowing'; return u; };
 export class Cable {
-  constructor(color, r = 1.5) {
-    this.r = r; const g = this.geometry = new THREE.BufferGeometry(), n = (N + 1) * S, idx = []; for (const [k, s] of [['position', 3], ['normal', 3], ['along', 1]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(n * s), s).setUsage(THREE.DynamicDrawUsage)); for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) { const a = i * S + j, b = i * S + (j + 1) % S; idx.push(a, b, a + S, b, b + S, a + S); } g.setIndex(idx);
-    const m = new THREE.MeshPhongMaterial({ color, specular: '#3c3c3c', shininess: 40 }); this.u = flowing(m); this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.castShadow = this.mesh.receiveShadow = true;
+  constructor(color, r = 1.5, braid = 0) {
+    this.r = r; const g = this.geometry = new THREE.BufferGeometry(), n = (N + 1) * S, idx = []; for (const [k, s] of [['position', 3], ['normal', 3], ['along', 1], ['round', 2]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(n * s), s).setUsage(THREE.DynamicDrawUsage)); for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) { const a = i * S + j, b = i * S + (j + 1) % S; idx.push(a, b, a + S, b, b + S, a + S); } g.setIndex(idx); const o = g.attributes.round.array; for (let i = 0; i < n; i++) { const a = (i % S) / S * Math.PI * 2; o[i * 2] = Math.cos(a); o[i * 2 + 1] = Math.sin(a); }
+    const m = new THREE.MeshPhongMaterial({ color, specular: '#3c3c3c', shininess: 40 }); this.u = flowing(m, braid); this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.castShadow = this.mesh.receiveShadow = true;
   }
   get ghost() { return this.u.ghost.value; } set ghost(x) { this.u.ghost.value = x; }
   see(x) { if (x === this.seen) return; this.seen = x; this.mesh.visible = x > 0.004; seeThrough(this.mesh.material, x); this.mesh.castShadow = x > 0.5; this.mesh.renderOrder = x < 0.995 ? 4 : 0; }

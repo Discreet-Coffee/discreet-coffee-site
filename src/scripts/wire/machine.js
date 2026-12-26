@@ -82,10 +82,16 @@ function boiler() {
   slab(k, rounded([[-11, 60], [-5, 41], [5, 41], [11, 60], [5, 79], [-5, 79]], 4), 279, 287, '#9b958b', 'metal'); for (const z of [45, 75]) k.cyl(0, z, 4.3, 287, 291.5, STEEL, 'metal').cyl(0, z, 2.1, 291.5, 291.7, '#5d6165', 'matt'); rod(k, V(0, 294, 60), V(64, 294, 57), 6.4, '#96907f', 'metal', 32); k.add(new THREE.SphereGeometry(6.4, 20, 14).translate(0, 294, 60), '#96907f', 'metal'); rod(k, V(40, 296, 58), V(40, 308, 55), 7.4, '#aeb2b5', 'metal', 6); hose(k, [[40, 306, 55], [40, 318, 49], [48, 318, 41], [56, 290, 40], [62, 240, 46], [70, 196, 60]], 2.7, STEEL, 'metal'); rod(k, V(62, 294, 57), V(80, 294, 55), 8.6, DARK, 'satin'); rod(k, V(74, 294, 55.6), V(77, 294, 55.4), 20, DARK, 'satin', 40);
   // the steam thermostat, and the thermal fuse in its sleeve: both stay connected
   turned(k, [[0, 276], [8.6, 276], [8.6, 283], [0, 283]], V(0, 0, 38), Y, BRASS, 'metal', 6); turned(k, [[0, 283], [7.3, 283], [7.3, 295], [6.6, 296], [0, 296]], V(0, 0, 38), Y, DARK, 'satin'); rod(k, V(-14, 285.5, 45), V(-14, 285.5, 77), 2.3, CREAM, 'satin'); k.block(-14, 61, 9, 5, 279, 282.6, STEEL, 'metal');
-  k.done(g); return g;
+  // the hole that the brew thermostat is in, and later the sensor
+  turned(k, [[0, 0], [5.4, 0], [5.4, 0.35], [0, 0.35]], HOLE.at, HOLE.out, '#d3d6d8', 'metal'); turned(k, [[0, 0.3], [2.1, 0.3], [2.1, 0.45], [0, 0.45]], HOLE.at, HOLE.out, '#1b1d20', 'matt', 20); k.done(g); return g;
 }
-function brewThermostat() {                                                  // the one whose place the SSR takes
-  const g = new THREE.Group(), k = new Kit(), at = V(-27, 243, 61), out = neg(X); turned(k, [[0, 0], [8.4, 0], [8.4, 5], [0, 5]], at, out, STEEL, 'metal'); turned(k, [[0, 5], [9.2, 5], [9.2, 9.6], [0, 9.6]], at, out, BRASS, 'metal', 6); turned(k, [[0, 9.6], [7.8, 9.6], [7.8, 20.4], [7.2, 21], [0, 21]], at, out, DARK, 'satin'); prong(k, PRONG.brew1); prong(k, PRONG.brew2); return k.done(g);
+/** where the brew thermostat screws in, on the left of the boiler; `out` points away from it */
+export const HOLE = { at: V(-27, 243, 61), out: neg(X), flat: Y };
+/** a thread along y, from 0 on: ridges on a rod */
+export const thread = (k, r, long, color) => { rod(k, V(0, 0, 0), V(0, long, 0), r * 0.74, color, 'metal', 20); for (let y = 0.9; y < long - 0.4; y += 1.05) turned(k, [[r * 0.7, y - 0.42], [r, y - 0.08], [r, y + 0.08], [r * 0.7, y + 0.42]], V(0, 0, 0), Y, color, 'metal', 20); return k; };
+/** the brew thermostat, whose place the SSR takes. Its foot is at 0 and its thread points along y; its two prongs are at its back */
+export function brewThermostat() {
+  const g = new THREE.Group(), k = new Kit(), at = V(0, 0, 0), out = neg(Y); turned(k, [[0, 0], [8.4, 0], [8.4, 5], [0, 5]], at, out, STEEL, 'metal'); turned(k, [[0, 5], [9.2, 5], [9.2, 9.6], [0, 9.6]], at, out, BRASS, 'metal', 6); turned(k, [[0, 9.6], [7.8, 9.6], [7.8, 20.4], [7.2, 21], [0, 21]], at, out, DARK, 'satin'); thread(k, 2, 7.5, BRASS); for (const s of [-1, 1]) prong(k, { at: V(s * 6.4, -21, 0), out, flat: Z }); return k.done(g);
 }
 function pump() {
   const g = new THREE.Group(), k = new Kit(), x = -12, z = -22, W = '#ece9dd'; k.block(x, z, 38, 44, 208, 260, '#1d2024', 'satin'); for (const y of [206, 260.4]) k.block(x, z, 44, 46, y, y + 1.8, STEEL, 'metal'); for (const s of [-1, 1]) k.box(x + s * 21.1 - 0.9, x + s * 21.1 + 0.9, 206, 262, z - 23, z + 23, STEEL, 'metal');
@@ -112,6 +118,6 @@ function loom() {                                                            // 
   for (const [x, y, c, way] of [[-4.85, 309.5, '#7a5138', [V(-14, 318, 66), V(-52, 334, 68), L(58)]], [4.85, 309.5, '#8f949b', [V(-4, 323, 64), V(-50, 334, 60), L(48)]], [24.15, 309.5, '#c9762f', [V(14, 325, 64), V(-44, 335, 56), L(44)]], [33.85, 309.5, '#2a2c30', [V(26, 328, 62), V(-38, 336, 50), L(38)]], [-33.85, 299, '#e9e9e4', [V(-44, 296, 68), V(-68, 300, 66), V(-74, 322, 62)]], [-24.15, 299, '#2a2c30', [V(-34, 291, 68), V(-66, 288, 60), V(-76, 320, 56)]]]) stays(k, V(x, y, 96), neg(Z), Y, c, way, true); return k.done(g);
 }
 
-/** the whole machine: { root, parts: { housing, edges, lid, below, boiler, thermostat, pump, pipes, switches, loom } }, each of them fadeable */
-export function coffeeMachine() { const root = new THREE.Group(), parts = {}; for (const [n, f] of Object.entries({ below, boiler, thermostat: brewThermostat, pump, pipes, switches, loom, edges, housing, lid })) { parts[n] = fadeable(f()); root.add(parts[n].group); } return { root, parts }; }
+/** the whole machine: { root, parts: { housing, edges, lid, below, boiler, pump, pipes, switches, loom } }, each of them fadeable. The brew thermostat comes out, so it is one of the plugs in story.js */
+export function coffeeMachine() { const root = new THREE.Group(), parts = {}; for (const [n, f] of Object.entries({ below, boiler, pump, pipes, switches, loom, edges, housing, lid })) { parts[n] = fadeable(f()); root.add(parts[n].group); } return { root, parts }; }
 export { THREE, Kit, print, sheet, outline, LOOM, X, Y, Z, neg };

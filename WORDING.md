@@ -212,3 +212,9 @@ The words in the old boxes are the same, except where the first ones now have to
 143. First boot: "Bench test first. Do the bench test and first start checklists before this. The guide assumes the boiler is full, nothing leaks and there are no errors."
 144. Install: "Is the ESP32 already on its board? With the modules plugged in, do the checks before power first."
 145. Bench test: "Switch off at the wall at once if… you smell burning, the RCD trips, water reaches the electronics, or the temperature sails past the target and keeps climbing."
+
+## Wire it in: the temperature sensor (26 December 2026)
+
+146. **The sensor goes where the thermostat was.** "The brew thermostat has nothing left to do. Unscrew it from the side of the boiler. Screw the K-type sensor into the same hole. From now on it tells the board how hot the boiler is." Under it: "Keep the thermostat. It goes back in if you ever want the machine as it was."
+147. **Its two wires go on the thermocouple board.** "The thermocouple board (MAX6675) plugs in face down, so take it out first. Put the two forks under its screws, red to + and blue to −, and plug it back in." Under it: "Does the reading fall when it should rise? Then swap the two wires." (The last was on the site already, in the planner.)
+148. The first step now ends: "The braided wire is the temperature sensor." The Heater switch at the end: "the sensor tells the board how hot the boiler is, the board tells the SSR over the red and black pair, and the SSR switches the heater." Two lines in the table of leads.

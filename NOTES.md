@@ -64,6 +64,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 17 | **Brew by weight** (`/brew-by-weight`): which way to weigh, and what weight offset does, to slide (`src/components/LastDrips.astro`, `simulator/art/drips.mjs`) | live 25 Dec |
 | 18 | The dial-in helper on the home page, the codes on two sheets of paper, every page checked on tablets and wide screens | live 25 Dec |
 | 19 | **Wire it into the machine** (`/wire-it-in`), asked for by Skorch on 26 Dec: his machine in 3D with its top off, and every plug on its way from where it was to where it goes | live 26 Dec, after he had looked at it ("it looks really good") |
+| 21 | Wire it in, the other sections, one at a time: the temperature sensor first | live 26 Dec |
 | 20 | No more boxes: what to know and what to watch out for is large type and a line, on every page. For mains the line is a wire that switches on | live 26 Dec |
 
 ## Done, and how it is built
@@ -112,6 +113,11 @@ The order changed on 25 December, after walking through every page as three firs
 - **Dial in your own bag**: `src/scripts/dial/dial.js` is the sum (two shots give how much a step does; half of a shot's time goes with its weight, checked on his sixteen logs),
   `page.ts` the page. A test lets it dial in 200 of the pretend bags by itself. The page says "about three in four by the third shot": the test holds it to 72 percent or more.
 - Sharing pictures: `node tests/og.mjs` (the words, a picture, and `--card` if all of the picture has to be seen). Every tool has its own in `public/og-*.jpg`.
+
+**The other sections** (stage 21, asked for on 26 Dec, one at a time, and he looks at each before the next one). Done: the temperature sensor (steps `sensor` and `forks`). To come, in this order unless he says otherwise:
+the pressure sensor (cut the hose from the pump to the boiler, a tee, another bit of hose, the sensor on it, its plug into the board), the touchscreen (on the bench, into 5 V out), the pressure release relay (one wire
+off the 3-way valve, through the relay, normally closed), the scale (on the bench, into its connector). The steps go by name (ORDER in `story.js`), so a new one is: a name there, a view in `scene.js`, the words in
+`src/data/wire.ts`, new stills, and its line in `tests/wire.spec.mjs`.
 
 **Notes** (stage 20). `src/components/Note.astro`, the styles under "Something to know" in global.css. Three weights: a hairline and black type; red type for what can break something; a glowing
 wire for what can hurt somebody (one a page, two at most, or it stops meaning anything). The wire is lit without scripts and when less movement is asked for. A few in a row go in `<div class="notes">`.

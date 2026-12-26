@@ -1,8 +1,8 @@
 // Wiring Discreet into the machine, as something to watch, turn round and take back. story.js says what goes where; this draws it.
 // While it moves it is drawn once a frame. As soon as it is still, many pictures with the light from everywhere are added up (as on the 3D board, ../board/board.js).
-import { coffeeMachine, fadeable, V, THREE, Kit } from './machine.js';
-import { mat, ssr, ledDriver, wholeBoard, machinePlug, female, male, piggyback, greenPlug, Cable, SSR, DRIVER, BOARD, LAMP as LIGHT, TOP } from './parts.js';
-import { PLUGS, CABLES, poseAt, cableAt, smooth } from './story.js';
+import { coffeeMachine, brewThermostat, fadeable, V, THREE, Kit } from './machine.js';
+import { mat, ssr, ledDriver, wholeBoard, machinePlug, female, male, piggyback, greenPlug, sensor, fork, split, Cable, SSR, DRIVER, BOARD, LAMP as LIGHT, TOP } from './parts.js';
+import { ORDER, LAST, PLUGS, CABLES, poseAt, cableAt, smooth } from './story.js';
 import { fine, SKIN } from '../board/shapes.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -12,25 +12,31 @@ const LAMP = 0.36, SKY = 0.36, AMBIENT = 0.37, FROM = V(-0.62, 1, 0.12).normaliz
 
 // ---------------------------------------------------------------- for each step: what it is seen from, and what is in question (`show`: 0 is in full colour, the rest fades). `thin`: what would be in the way.
 // `at`, w, h: what has to be in the picture, millimetres
-export const VIEWS = [
-  { at: [-112, 196, 10], yaw: -47, pitch: 27, w: 590, h: 445 },
-  { at: [-112, 276, 60], yaw: -76, pitch: 35, w: 236, h: 222, show: { thermostat: 0, ssr: 0, heat: 0, boiler: 0.35 } },
-  { at: [-86, 276, -46], yaw: -130, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, live: 0 } },
-  { at: [-86, 276, -46], yaw: -130, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, out: 0, live: 0.35 } },
-  { at: [-86, 276, -46], yaw: -128, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, neutral: 0, live: 0.45, out: 0.35 } },
-  { at: [-42, 318, 84], yaw: -160, pitch: 40, w: 116, h: 94, show: { switches: 0, driver: 0, power: 0 }, thin: { heat: 0.07, loom: 0.07, live: 0, out: 0, neutral: 0, pipes: 0.3, edges: 0.22 } },
-  { at: [-222, 242, 22], yaw: -36, pitch: 50, w: 226, h: 200, show: { board: 0, ssr: 0, driver: 0, signal: 0, supply: 0 } },
-  { at: [-114, 222, 6], yaw: -60, pitch: 33, w: 520, h: 392 },
-];
+const FROM_STEP = {
+  open: { at: [-112, 196, 10], yaw: -47, pitch: 27, w: 590, h: 445 },
+  heater: { at: [-112, 276, 60], yaw: -76, pitch: 35, w: 236, h: 222, show: { thermostat: 0, ssr: 0, heat: 0, boiler: 0.35 } },
+  sensor: { at: [-84, 272, 63], yaw: -70, pitch: 31, w: 146, h: 138, show: { thermostat: 0, temp: 0, boiler: 0.25 }, thin: { heat: 0.22, loom: 0.5 } },
+  forks: { at: [-204, 257, -34], yaw: -28, pitch: 44, w: 112, h: 92, show: { temp: 0, max: 0, board: 0.12 } },
+  live: { at: [-86, 276, -46], yaw: -130, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, max: 0, live: 0 } },
+  out: { at: [-86, 276, -46], yaw: -130, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, max: 0, out: 0, live: 0.35 } },
+  neutral: { at: [-86, 276, -46], yaw: -128, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, max: 0, neutral: 0, live: 0.45, out: 0.35 } },
+  power: { at: [-42, 318, 84], yaw: -160, pitch: 40, w: 116, h: 94, show: { switches: 0, driver: 0, power: 0 }, thin: { heat: 0.07, temp: 0.07, loom: 0.07, live: 0, out: 0, neutral: 0, pipes: 0.3, edges: 0.22 } },
+  dc: { at: [-222, 242, 22], yaw: -36, pitch: 50, w: 226, h: 200, show: { board: 0, max: 0, ssr: 0, driver: 0, signal: 0, supply: 0 } },
+  done: { at: [-114, 222, 6], yaw: -60, pitch: 33, w: 520, h: 392 },
+};
+export const VIEWS = ORDER.map((n) => FROM_STEP[n]);
 /** how much of a step goes by before anything moves in it: the camera has to be there first */
-const WAIT = VIEWS.map((v, i) => i && v.at.every((x, j) => x === VIEWS[i - 1].at[j]) ? 0.05 : 0.27), waitAt = (T) => (T < 1 ? 0 : WAIT[clamp(Math.floor(T), 0, 7)]);
-const KEYS = ['below', 'boiler', 'thermostat', 'pump', 'pipes', 'switches', 'loom', 'board', 'ssr', 'driver', 'heat', 'live', 'out', 'neutral', 'power', 'signal', 'supply'];
-/** the names in the picture: at which steps, on what (a plug, or a place), and to which side of it */
+const WAIT = VIEWS.map((v, i) => i && v.at.every((x, j) => x === VIEWS[i - 1].at[j]) ? 0.05 : 0.27), waitAt = (T) => (T < 1 ? 0 : WAIT[clamp(Math.floor(T), 0, LAST - 1)]);
+/** a step where more happens takes longer */
+const LONG = { sensor: 1.25, forks: 1.4 };
+const KEYS = ['below', 'boiler', 'thermostat', 'pump', 'pipes', 'switches', 'loom', 'board', 'max', 'temp', 'ssr', 'driver', 'heat', 'live', 'out', 'neutral', 'power', 'signal', 'supply'];
+/** the names in the picture: at which steps, and on what: a place, or a plug (`from`: where on it). under: below it. beside: the other one of a pair, so that each name is on its own side */
 export const LABELS = [
-  { text: 'Boiler', at: [0, 262, 86], on: [0], small: false }, { text: 'Pump', at: [-14, 300, -46], on: [0, 2, 3, 4] }, { text: 'Brew thermostat', at: [-46, 243, 61], on: [0], small: false }, { text: 'Brew thermostat', at: [-44, 238, 61], on: [1], under: true }, { text: 'On/off switch', at: [-29, 316, 108], on: [0], small: false }, { text: 'On/off switch: the left one, from the front', at: [-29, 340, 117], on: [5] }, { text: 'jumper plug', plug: 'jump1', on: [5] },
-  { text: 'SSR', at: [-192, 256, 62], on: [0, 1, 6] }, { text: 'Pump dimmer', at: [-191, 256, -68], on: [0, 2, 3, 4] }, { text: 'LED driver', at: [-212, 234, 128], on: [0, 6], under: true }, { text: 'ESP32 board', at: [-248, 260, -80], on: [0, 6], small: false },
-  { text: 'live', plug: 'live', on: [2, 3] }, { text: 'L', plug: 'inL', on: [2] }, { text: 'OUT', plug: 'out', on: [3, 4] }, { text: 'neutral', plug: 'neutral', on: [4] }, { text: 'N', plug: 'inN', on: [4] },
-];
+  { text: 'Boiler', at: [0, 262, 86], on: ['open'], small: false }, { text: 'Pump', at: [-14, 300, -46], on: ['open', 'live', 'out', 'neutral'] }, { text: 'Brew thermostat', at: [-46, 243, 61], on: ['open'], small: false }, { text: 'Brew thermostat', at: [-44, 238, 61], on: ['heater'], under: true }, { text: 'Brew thermostat', plug: 'thermostat', on: ['sensor'] }, { text: 'K-type sensor', plug: 'sensor', on: ['sensor'] },
+  { text: 'Thermocouple board', plug: 'max', from: [15, 2, 0], on: ['forks'] }, { text: 'red: +', plug: 'forkR', beside: 'forkB', on: ['forks'] }, { text: 'blue: −', plug: 'forkB', beside: 'forkR', on: ['forks'] }, { text: 'On/off switch', at: [-29, 316, 108], on: ['open'], small: false }, { text: 'On/off switch: the left one, from the front', at: [-29, 340, 117], on: ['power'] }, { text: 'jumper plug', plug: 'jump1', on: ['power'] },
+  { text: 'SSR', at: [-192, 256, 62], on: ['open', 'heater', 'dc'] }, { text: 'Pump dimmer', at: [-191, 256, -68], on: ['open', 'live', 'out', 'neutral'] }, { text: 'LED driver', at: [-212, 234, 128], on: ['open', 'dc'], under: true }, { text: 'ESP32 board', at: [-248, 260, -80], on: ['open', 'dc'], small: false }, { text: 'Temperature sensor', at: [-316, 233, 126], on: ['open'], small: false, under: true },
+  { text: 'live', plug: 'live', on: ['live', 'out'] }, { text: 'L', plug: 'inL', on: ['live'] }, { text: 'OUT', plug: 'out', on: ['out', 'neutral'] }, { text: 'neutral', plug: 'neutral', on: ['neutral'] }, { text: 'N', plug: 'inN', on: ['neutral'] },
+].map((l) => ({ ...l, on: l.on.map((n) => ORDER.indexOf(n)) }));
 
 /** everything that stands still in a group, in as few pieces as it goes: a phone draws it three times a frame */
 function melt(g) { g.updateMatrixWorld(true); const back = g.matrixWorld.clone().invert(), by = new Map(), skins = new Set(Object.values(SKIN)), old = []; g.traverse((m) => { if (m.isMesh && skins.has(m.material) && m.geometry.attributes.color) { const c = m.geometry.clone().applyMatrix4(back.clone().multiply(m.matrixWorld)); if (!by.has(m.material)) by.set(m.material, []); by.get(m.material).push(c); old.push(m); } }); for (const m of old) m.removeFromParent(); for (const [s, l] of by) { const m = new THREE.Mesh(mergeGeometries(l), s); m.castShadow = m.receiveShadow = true; g.add(m); } return g; }
@@ -39,16 +45,16 @@ export class Wiring {
   /** box: the element it fills, with a canvas in it. picture: what is printed on the board. onPick(key): somebody tapped something. onTime(T, step): it moved */
   static async on(box, { art, onPick, onTime, time = 0 }) {
     const i = new Image(); i.src = art; await i.decode(); const breathe = () => new Promise((r) => setTimeout(r)); fine.k = matchMedia('(max-width: 759px)').matches ? 0.36 : 0.52;
-    const machine = coffeeMachine(); await breathe(); const board = melt(await wholeBoard(i, breathe)), w = new Wiring(box, machine, board, { onPick, onTime, time }); await breathe(); w.#pose(); w.#shine(-1, 1); w.#look(0, 0); await w.gl.compileAsync?.(w.scene, w.camera); const first = new Promise((r) => { w.drew = r; }); w.count = 0; w.seen = true; w.wake(); await first; return w;
+    const machine = coffeeMachine(); await breathe(); const all = await wholeBoard(i, breathe), board = { board: melt(all.board), max: melt(all.max) }, w = new Wiring(box, machine, board, { onPick, onTime, time }); await breathe(); w.#pose(); w.#shine(-1, 1); w.#look(0, 0); await w.gl.compileAsync?.(w.scene, w.camera); const first = new Promise((r) => { w.drew = r; }); w.count = 0; w.seen = true; w.wake(); await first; return w;
   }
-  constructor(box, machine, board, { onPick, onTime, time }) {
+  constructor(box, machine, { board, max }, { onPick, onTime, time }) {
     this.box = box; this.canvas = box.querySelector('canvas'); this.small = matchMedia('(max-width: 759px)').matches; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; this.onPick = onPick; this.onTime = onTime;
     const gl = this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: false, powerPreference: 'high-performance' }); gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.shadowMap.autoUpdate = false; gl.setClearColor(0, 0);
     this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(26, 1, 60, 5200); this.T = this.to = time; this.round = this.tip = this.toRound = this.toTip = 0; this.flow = { on: 0, heat: 0, brew: 0 }; this.want = { on: false, heat: false, brew: false }; this.clock = 0; this.picked = null;
     // the machine, the mat, the parts on it, and every plug and wire
-    this.machine = machine.parts; this.scene.add(machine.root, mat()); this.fades = {}; for (const k of ['below', 'boiler', 'thermostat', 'pump', 'pipes', 'switches', 'loom']) this.#own(k, [this.machine[k]]); const put = (k, g, at) => { if (at) g.position.copy(at); this.scene.add(g); this.#own(k, [fadeable(g)]); return g; }; this.board = put('board', board); this.ssr = put('ssr', ssr(), SSR.at); put('driver', ledDriver(), DRIVER.at);
-    const make = { machine: () => machinePlug(), male: (p) => male(p.color), female: (p) => female(p.color), jumper: (p) => piggyback(p.color), green: () => greenPlug() }, set = Object.fromEntries(Object.values(CABLES).filter((c) => typeof c.b === 'string').map((c) => [c.b, c.set])); this.plugs = {}; this.cables = {};
-    for (const [n, p] of Object.entries(PLUGS)) { const g = (this.plugs[n] = make[p.kind](p)); this.scene.add(g); this.#own(set[n], [fadeable(g)]); } for (const [n, c] of Object.entries(CABLES)) { const w = (this.cables[n] = new Cable(c.color, c.r)); w.geometry.boundingSphere = new THREE.Sphere(MIDDLE.clone(), 900); w.set = c.set; this.scene.add(w.mesh); this.#own(c.set, [w]); }
+    this.machine = machine.parts; this.scene.add(machine.root, mat()); this.fades = {}; for (const k of ['below', 'boiler', 'pump', 'pipes', 'switches', 'loom']) this.#own(k, [this.machine[k]]); const put = (k, g, at) => { if (at) g.position.copy(at); this.scene.add(g); this.#own(k, [fadeable(g)]); return g; }; this.board = put('board', board); this.ssr = put('ssr', ssr(), SSR.at); put('driver', ledDriver(), DRIVER.at);
+    const make = { machine: () => machinePlug(), male: (p) => male(p.color), female: (p) => female(p.color), jumper: (p) => piggyback(p.color), green: () => greenPlug(), thermostat: () => brewThermostat(), sensor: () => sensor(), split: () => split(), fork: (p) => fork(p.color), max: () => { const g = new THREE.Group(); max.position.set(0, 0, 0); max.rotation.set(0, 0, 0); return g.add(max); } }, set = Object.fromEntries(Object.values(CABLES).filter((c) => typeof c.b === 'string').map((c) => [c.b, c.set])); this.plugs = {}; this.cables = {};
+    for (const [n, p] of Object.entries(PLUGS)) { const g = (this.plugs[n] = make[p.kind](p)); this.scene.add(g); this.#own(p.set ?? set[n], [fadeable(g)]); } for (const [n, c] of Object.entries(CABLES)) { const w = (this.cables[n] = new Cable(c.color, c.r, c.braid)); w.geometry.boundingSphere = new THREE.Sphere(MIDDLE.clone(), 900); w.set = c.set; this.scene.add(w.mesh); this.#own(c.set, [w]); }
     // lights that come on at the end: the SSR's lamp, the ESP32, and the boiler as it warms up
     const glow = (r, color, at, to) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); m.position.copy(at); m.renderOrder = 6; to.add(m); return m; }; this.lamps = [glow(1.7, '#ff4433', LIGHT, this.ssr), glow(5, '#7a1210', LIGHT, this.ssr)]; this.led = [glow(1.0, '#ff5544', V(22.5 - 3, 15, -6), board), glow(3.4, '#6a1410', V(22.5 - 3, 15, -6), board)]; this.warm = new THREE.Mesh(new THREE.CylinderGeometry(33, 38, 92, 40, 1, true).translate(0, 240, 60), new THREE.MeshBasicMaterial({ color: '#ff7a2a', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.NormalBlending })); this.warm.renderOrder = 6; this.scene.add(this.warm);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ color: '#2a3644', opacity: 0.34, transparent: true, depthWrite: false })); floor.receiveShadow = true; floor.renderOrder = -1; this.scene.add(floor);
@@ -60,21 +66,23 @@ export class Wiring {
 
   // ---- what the page can ask of it
   /** to a step (0 is the open machine); jump: without playing it */
-  go(step, jump = false) { this.to = clamp(step + 1, 0, 8); this.toRound = this.toTip = 0; if (jump || this.calm) this.T = this.to; this.played = this.T; this.wake(); }
+  go(step, jump = false) { this.to = clamp(step + 1, 0, LAST); this.toRound = this.toTip = 0; if (jump || this.calm) this.T = this.to; this.played = this.T; this.wake(); }
   /** to a moment: 1.5 is halfway through the first step */
-  scrub(T) { this.to = this.T = clamp(T, 0, 8); this.wake(); }
+  scrub(T) { this.to = this.T = clamp(T, 0, LAST); this.wake(); }
   turn(round, tip) { this.toRound = clamp(round, -200, 200); if (tip !== undefined) this.toTip = clamp(tip, -40, 50); this.wake(); }
   /** the switches at the end: { on, heat, brew } */
   power(want) { this.want = { ...want }; this.wake(); }
   pick(key) { this.picked = key; this.wake(); }
-  get step() { return clamp(Math.round(this.T) - 1, 0, 7); }
+  get step() { return clamp(Math.round(this.T) - 1, 0, LAST - 1); }
+  /** the steps by name, in their order */
+  get order() { return ORDER; }
   wake() { this.moved = performance.now(); if (!this.going && this.seen) { this.going = true; this.last = 0; requestAnimationFrame((t) => this.#tick(t)); } }
 
   // ---- where everything is at this moment
   #pose() {
-    const T = this.T, k = clamp(Math.floor(T), 0, 7), u = T - k, now = {}, open = smooth(T), h = this.machine, wait = waitAt(T), A = (this.act = k + (wait ? clamp((u - wait) / (1 - wait)) : u)); h.housing.see(mix(1, 0.1, open)); h.lid.see(1 - smooth((T - 0.45) / 0.5)); h.lid.group.position.y = 95 * smooth(T / 0.95);
+    const T = this.T, k = clamp(Math.floor(T), 0, LAST - 1), u = T - k, now = {}, open = smooth(T), h = this.machine, wait = waitAt(T), A = (this.act = k + (wait ? clamp((u - wait) / (1 - wait)) : u)); h.housing.see(mix(1, 0.1, open)); h.lid.see(1 - smooth((T - 0.45) / 0.5)); h.lid.group.position.y = 95 * smooth(T / 0.95);
     for (const [n, p] of Object.entries(PLUGS)) { now[n] = poseAt(p, A); this.plugs[n].position.copy(now[n].at); this.plugs[n].quaternion.copy(now[n].q); } for (const [n, c] of Object.entries(CABLES)) this.cables[n].run(cableAt(c, A, now)); this.now = now;
-    const a = VIEWS[clamp(k - 1, 0, 7)], b = VIEWS[clamp(k, 0, 7)], x = k === 0 ? 1 : smooth(u / 0.3), ghost = (v, q) => (v.show ? v.show[q] ?? GHOST : 0), thin = (q) => mix(a.thin?.[q] ?? 1, b.thin?.[q] ?? 1, x); h.edges.see(smooth(open * 2) * thin('edges')); for (const q of KEYS) { const g = this.picked ? (q === this.picked ? 0 : GHOST) : mix(ghost(a, q), ghost(b, q), x); const o = thin(q); for (const f of this.fades[q]) { f.ghost = g; f.see(o); } }
+    const a = VIEWS[clamp(k - 1, 0, LAST - 1)], b = VIEWS[k], x = k === 0 ? 1 : smooth(u / 0.3), ghost = (v, q) => (v.show ? v.show[q] ?? GHOST : 0), thin = (q) => mix(a.thin?.[q] ?? 1, b.thin?.[q] ?? 1, x); h.edges.see(smooth(open * 2) * thin('edges')); for (const q of KEYS) { const g = this.picked ? (q === this.picked ? 0 : GHOST) : mix(ghost(a, q), ghost(b, q), x); const o = thin(q); for (const f of this.fades[q]) { f.ghost = g; f.see(o); } }
     const turn = (p, q) => mix(p, q, x); this.view = { at: V(...[0, 1, 2].map((i) => turn(a.at[i], b.at[i]))), yaw: turn(a.yaw, b.yaw), pitch: turn(a.pitch, b.pitch), w: turn(a.w, b.w), h: turn(a.h, b.h) };
   }
 
@@ -109,7 +117,7 @@ export class Wiring {
   // ---- time
   #tick(t) {
     if (!this.seen) { this.going = false; return; } const dt = this.last ? Math.min(60, t - this.last) : 16; if (this.last && !this.slow) { this.late = Math.max(0, (this.late || 0) + (t - this.last > 70 ? 1 : -0.5)); if (this.late > 9) { this.slow = true; this.#size(); } } this.last = t; let busy = false, shapes = false;
-    if (this.T !== this.to) { const far = Math.abs(this.to - this.T), way = this.to - (this.played ?? this.T), one = way > 0 && way <= 1.001, speed = one ? (this.to <= 1 ? 1 / 2300 : (1 - waitAt(this.T)) / 4900) : Math.max(far, 0.7) / 700; this.T = far <= speed * dt ? this.to : this.T + Math.sign(this.to - this.T) * speed * dt; busy = shapes = true; }
+    if (this.T !== this.to) { const far = Math.abs(this.to - this.T), way = this.to - (this.played ?? this.T), one = way > 0 && way <= 1.001, speed = one ? (this.to <= 1 ? 1 / 2300 : (1 - waitAt(this.T)) / 4900 / (LONG[ORDER[clamp(Math.floor(this.T), 0, LAST - 1)]] ?? 1)) : Math.max(far, 0.7) / 700; this.T = far <= speed * dt ? this.to : this.T + Math.sign(this.to - this.T) * speed * dt; busy = shapes = true; }
     if (this.T !== this.posed || this.picked !== this.pickedThen) { this.#pose(); this.posed = this.T; this.pickedThen = this.picked; busy = shapes = true; this.onTime?.(this.T, this.step); }
     for (const [k, to] of [['round', this.toRound], ['tip', this.toTip]]) { const was = this[k]; this[k] = this.calm || Math.abs(to - was) < 0.02 ? to : was + (to - was) * (1 - Math.exp(-dt / 90)); if (this[k] !== was) busy = true; } let flows = false; for (const k of ['on', 'heat', 'brew']) { const to = this.want[k] ? 1 : 0, was = this.flow[k]; this.flow[k] = this.calm ? to : clamp(was + (to - was > 0 ? 1 : -1) * dt / 350, Math.min(was, to), Math.max(was, to)); if (this.flow[k] !== was) busy = true; if (this.flow[k] > 0 && !this.calm) flows = true; } if (flows || busy) this.#power(dt);
     if (busy || flows) { this.count = 0; this.moved = t; this.#frame(shapes); } else if (this.count < (this.slow ? 12 : STILL)) { if (!this.count) { this.#cast(true); this.#frame(true); } for (let k = 0; k < (this.slow ? 1 : this.small ? 2 : 3) && this.count < STILL; k++) this.#add(); this.#show(smooth(clamp(this.count / 14))); } else { this.going = false; this.box.dataset.still = '1'; return; } this.box.dataset.still = ''; requestAnimationFrame((n) => this.#tick(n));
@@ -117,7 +125,7 @@ export class Wiring {
   /** where the power goes: light running along the wires it is in */
   #power(dt) {
     const f = this.flow, C = this.cables, run = (n, x, speed) => { const u = C[n].u; u.flow.value = x; u.time.value = (u.time.value + dt / 1000 * speed) % 1000; }; this.clock += dt; const pulse = 0.62 + 0.38 * Math.sin(this.clock / 90); run('jump1', f.on, 1.5); run('jump2', f.on, -1.5); run('power1', f.on, 1.5); run('power2', f.on, -1.5); run('dc2p', f.on, 1); run('dc2m', f.on, -1);
-    const h = f.heat * f.on, b = f.brew * f.on; run('dc1p', h, 1); run('dc1m', h, -1); run('ssr1', h, 1.8); run('heat1', h, -1.8); run('ssr2', h, -1.8); run('heat2', h, 1.8); run('live', b, 1.8); run('inL', b, -1.8); run('out', b * pulse, 1.8); run('link', b, -1.8); run('inN', b * 0.6, 1.8); run('neutral', b, -1.8);
+    const h = f.heat * f.on, b = f.brew * f.on; run('dc1p', h, 1); run('dc1m', h, -1); run('ssr1', h, 1.8); run('heat1', h, -1.8); run('ssr2', h, -1.8); run('heat2', h, 1.8); run('temp', h * 0.8, -0.7); run('live', b, 1.8); run('inL', b, -1.8); run('out', b * pulse, 1.8); run('link', b, -1.8); run('inN', b * 0.6, 1.8); run('neutral', b, -1.8);
     this.led[0].material.opacity = f.on; this.led[1].material.opacity = f.on * 0.55; this.lamps[0].material.opacity = h; this.lamps[1].material.opacity = h * 0.6; this.warm.material.opacity = h * (0.2 + 0.05 * Math.sin(this.clock / 420)); const s = b * 0.35; this.machine.pump.group.position.set(s * Math.sin(this.clock / 9), s * Math.sin(this.clock / 7), 0);
   }
   /** on a phone the board only throws its own shadows once everything is still */
@@ -130,9 +138,9 @@ export class Wiring {
   #show(x) { this.quad.material = this.shown; this.shown.uniforms.x.value = x; this.gl.setRenderTarget(null); this.gl.render(this.flat, this.eye); }
   /** a name fades in when its step has come to rest, a plug's as soon as the plug moves. One that is in both steps stays, as long as the camera does. */
   #words() {
-    const T = this.T, k = clamp(Math.floor(T), 0, 7), going = T !== k, here = Math.round(T) - 1, near = 1 - clamp((Math.abs(T - Math.round(T)) - 0.02) / 0.12), still = waitAt(T) < 0.1, taken = []; for (const l of this.labels) {
-      const was = l.on.includes(k - 1), will = l.on.includes(k); let on = T < 0.9 || (this.small && l.small === false) ? 0 : going && was && will && still ? 1 : going && l.plug && will ? clamp((this.act - k) / 0.06) : l.on.includes(here) ? near : 0; if (on < 0.01) { l.b.style.opacity = 0; continue; } if (l.plug) l.v.set(0, -8, 0).applyQuaternion(this.now[l.plug].q).add(this.now[l.plug].at); else l.v.set(...l.at); l.v.project(this.camera); on *= clamp((1.1 - Math.max(Math.abs(l.v.x), Math.abs(l.v.y))) / 0.1); if (on < 0.01) { l.b.style.opacity = 0; continue; }        // what isn't in the picture has no name in it
-      const w = l.b.offsetWidth, h = l.b.offsetHeight, x = clamp((l.v.x + 1) * this.w / 2 + (l.plug ? 12 : -w / 2), 4, Math.max(4, this.w - w - 4)); let y = clamp((1 - l.v.y) * this.h / 2 - (l.plug ? h / 2 : l.under ? -10 : h + 6), 4, this.h - h - 4); for (const [a, b, c, d] of taken) if (x < c && x + w > a && y < d && y + h > b) y = b - h - 3 > 4 ? b - h - 3 : d + 3; taken.push([x, y, x + w, y + h]); l.b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; l.b.style.opacity = on; }
+    const T = this.T, k = clamp(Math.floor(T), 0, LAST - 1), going = T !== k, here = Math.round(T) - 1, near = 1 - clamp((Math.abs(T - Math.round(T)) - 0.02) / 0.12), still = waitAt(T) < 0.1, taken = []; for (const l of this.labels) {
+      const was = l.on.includes(k - 1), will = l.on.includes(k); let on = T < 0.9 || (this.small && l.small === false) ? 0 : going && was && will && still ? 1 : going && l.plug && will ? clamp((this.act - k) / 0.06) : l.on.includes(here) ? near : 0; if (on < 0.01) { l.b.style.opacity = 0; continue; } const spot = (n, from = [0, -8, 0]) => l.v.set(...from).applyQuaternion(this.now[n].q).add(this.now[n].at).project(this.camera), other = l.beside ? spot(l.beside).x : -9; if (l.plug) spot(l.plug, l.from); else l.v.set(...l.at).project(this.camera); on *= clamp((1.1 - Math.max(Math.abs(l.v.x), Math.abs(l.v.y))) / 0.1); if (on < 0.01) { l.b.style.opacity = 0; continue; }        // what isn't in the picture has no name in it
+      const w = l.b.offsetWidth, h = l.b.offsetHeight, x = clamp((l.v.x + 1) * this.w / 2 + (l.plug ? (l.v.x < other ? -w - 12 : 12) : -w / 2), 4, Math.max(4, this.w - w - 4)); let y = clamp((1 - l.v.y) * this.h / 2 - (l.plug ? h / 2 : l.under ? -10 : h + 6), 4, this.h - h - 4); for (const [a, b, c, d] of taken) if (x < c && x + w > a && y < d && y + h > b) y = b - h - 3 > 4 ? b - h - 3 : d + 3; taken.push([x, y, x + w, y + h]); l.b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; l.b.style.opacity = on; }
   }
 }
 export { THREE };
