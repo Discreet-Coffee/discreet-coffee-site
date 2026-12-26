@@ -116,8 +116,10 @@ The order changed on 25 December, after walking through every page as three firs
 
 **The other sections** (stage 21, all asked for on 26 Dec): the temperature sensor (`sensor`, `forks`), the tee and the pressure sensor (`tee`, `gauge`), the pressure release relay (`valve`), the plugs (`plugs`), the scale
 (`scale`) and the touchscreen (`screen`). The steps go by name (ORDER in `story.js`), so a new one is: a name there, a view in `scene.js`, the words in `src/data/wire.ts`, new stills, and its line in `tests/wire.spec.mjs`.
-From him: the hose from the pump to the boiler is cut, tee, another bit of hose, sensor; one wire off the 3-way valve through the relay, normally closed. Not from him, but drawn like his other leads because he has none for it:
-what is on the ends of the relay's leads (a prong on COM, a spade on NC, purple), and that the touchscreen's lead has a USB-C plug on it. The parts are drawn from the photos in the parts list; the cup is just a cup.
+From him: the hose from the pump to the boiler is cut, tee, another bit of hose, sensor; one wire off the 3-way valve through the relay, normally closed. The touchscreen gets its 5 V through the 2-pin socket on its back (his words
+and three photos of the plug). There are two such sockets: POWER (GND, 5V) and one with only − and +, which is for a 3.7 V battery. The maker's page calls POWER an output; the circuit diagram (J9) shows it on the same
+5 V line as the USB port, with nothing in between, so it works as an input. Not from him, but drawn like his other leads because he has none for it: what is on the ends of the relay's leads (a prong on COM, a spade on
+NC, purple). The parts are drawn from the photos in the parts list; the cup is just a cup.
 Wires that lie still aren't worked out again (`way` in scene.js), or a phone couldn't keep up with 45 of them.
 
 **Notes** (stage 20). `src/components/Note.astro`, the styles under "Something to know" in global.css. Three weights: a hairline and black type; red type for what can break something; a glowing

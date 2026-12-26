@@ -34,7 +34,7 @@ export const onBoard: OnBoard[] = [
     pins: [ground('relay:0'), five('relay:1'), { pin: 'SIG', to: 'GPIO 27', color: C.a, from: 'relay:2', end: 'D27' }] },
   { key: 'ssr', name: 'Heater relay connection', label: 'Heater relay', side: 'left', need: 'base', part: 'Solid state relay', what: 'Goes to the solid state relay (SSR) that switches the heater.', how: 'On its mains side the relay takes the two wires of the old thermostat. Keep the steam thermostat and the thermal fuse in the heater’s circuit.',
     pins: [{ pin: '−', to: 'the transistor', color: C.a, from: 'ssr:0', end: 'transistor:0' }, { ...five('ssr:1'), pin: '+' }], also: [{ from: 'transistor:1', to: 'resistor:1', color: C.b }, { from: 'resistor:0', to: 'D13', color: C.b }] },
-  { key: 'out5', name: '5 V out', label: '5 V out', side: 'left', need: 'base', what: 'Spare 5 V for other parts.', how: 'A version 1 board doesn’t have this connection.',
+  { key: 'out5', name: '5 V out', label: '5 V out', side: 'left', need: 'base', what: 'Spare 5 V for other parts, such as the touchscreen.', how: 'A version 1 board doesn’t have this connection.',
     pins: [{ ...ground('out5:0'), pin: '−' }, { ...five('out5:1'), pin: '+' }] },
   { key: 'in12', name: '12 V in', label: '12 V in', side: 'left', need: 'base', part: 'LED driver, mains to 12 V', what: 'Comes from the LED driver, which makes 12 V from the mains.', how: 'It feeds the converter, and the converter feeds everything else.',
     pins: [{ pin: '−', to: 'GND', color: C.minus, from: 'in12:0', end: 'buck:0' }, { pin: '+', to: '12 V, to the converter', color: C.c, from: 'in12:1', end: 'buck:1' }] },

@@ -40,9 +40,9 @@ export const steps: Step[] = [
   { chapter: 'Scale', for: 'brewing by weight', title: 'The scale plugs in', picture: 'A cup of coffee on the scale, a load cell between two plates. Four thin wires go from it to the small HX711 board, and four from there to the first connection of the Discreet board.',
     text: ['The load cell’s four wires go to its own little board, the HX711. From there four go to the load cell connection: GND, DT, SCK and VCC.', 'It belongs under your cup. The mount for the drip tray is still being tested.'],
     note: '**Version 1 of the board has no connection for the scale or the relay.** [You can add them](/wiring#modify-version-1).' },
-  { chapter: 'Touchscreen', for: 'the touchscreen', title: 'The touchscreen gets its 5 V', picture: 'The touchscreen lies next to the board. Its black lead goes to the 5 V out connection.',
-    text: ['Its lead goes into 5 V out: red to +, black to −.', 'That’s all it needs. It talks to the machine over Wi-Fi.'],
-    note: '**No 5 V out?** Version 1 of the board doesn’t have it. Give the touchscreen a 5 V supply of its own.' },
+  { chapter: 'Touchscreen', for: 'the touchscreen', title: 'The touchscreen gets its 5 V', picture: 'The touchscreen lies on its face, with its circuit board up. A red and black lead goes from the socket marked POWER to the 5 V out connection of the Discreet board.',
+    text: ['Turn the touchscreen over. The white 2-pin plug goes into the socket marked POWER: red to 5V, black to GND.', 'The other end goes into 5 V out on the board: red to +, black to −. That’s all it needs. It talks to the machine over Wi-Fi.', 'No 5 V out on your board (version 1)? Then give it a 5 V supply of its own.'],
+    note: '**Not the socket with only − and +.** That one is for a battery, and 5 V doesn’t belong in it.' },
   { chapter: 'Switch it on', title: 'Switch it on', picture: 'Everything connected: the leads run over the edge into the machine, and the scale and the touchscreen are plugged into the board.',
     text: ['That’s all of it. Try the switches here, and see where the power goes.'] },
 ];
@@ -98,5 +98,6 @@ export const leads = [
   ['SSR, − and +', 'A green 2-pin plug', 'The heater relay connection on the board'],
   ['LED driver, − and +', 'A green 2-pin plug', '12 V in on the board'],
   ['HX711: GND, DT, SCK and VCC', 'A green 4-pin plug', 'The load cell connection on the board'],
-  ['Touchscreen, − and +', 'A green 2-pin plug', '5 V out on the board'],
+  ['Touchscreen, at the screen', 'A white 2-pin plug (HY2.0), on a lead that comes with the screen', 'The socket marked POWER on its back: red to 5V, black to GND'],
+  ['Touchscreen, at the board', 'A green 2-pin plug', '5 V out: red to +, black to −'],
 ];

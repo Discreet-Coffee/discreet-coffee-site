@@ -1,12 +1,12 @@
 // What goes where, and when: the way Skorch does it (his words of 26 December 2026). Time T: 0 the machine as it is, 1 its top is off, and then one whole number for each step.
 // ORDER is the order of the steps. The same order: VIEWS in scene.js (what each is seen from) and steps in src/data/wire.ts (the words). To put one in between: add its name here, and one in each of those.
 import { V, PRONG, HOLE, RED_HOSE, LOOM, X, Y, Z, neg } from './machine.js';
-import { TOP, SSR, DRIVER, DIMMER, SOCKET, BACK_PRONG, greenWire, MAX, FORK, SPLIT, TEE, RELAY, HX, USB, RED, BLUE, YELLOW, ORANGE, WHITE, INK, GREEN } from './parts.js';
+import { TOP, SSR, DRIVER, DIMMER, SOCKET, BACK_PRONG, greenWire, MAX, FORK, SPLIT, TEE, RELAY, HX, FACE_UP, FACE_DOWN, POWER as POWER_IN, WHITE_WIRES, RED, BLUE, YELLOW, ORANGE, WHITE, INK, GREEN } from './parts.js';
 import { THREE } from '../board/shapes.js';
 
 export const ORDER = ['open', 'heater', 'sensor', 'forks', 'live', 'out', 'neutral', 'tee', 'gauge', 'valve', 'power', 'plugs', 'scale', 'screen', 'done'], LAST = ORDER.length;
 /** when a step begins: it plays from there to the next whole number */
-const [, HEATER, SENSOR, FORKS, LIVE, OUT, NEUTRAL, CUT, GAUGE, VALVE, POWER, PLUGS_IN, CELL, LCD] = ORDER.map((_, i) => i);
+const [, HEATER, SENSOR, FORKS, LIVE, OUT, NEUTRAL, CUT, GAUGE, VALVE, POWER, PLUGS_IN, CELL, LCD, DONE] = ORDER.map((_, i) => i);
 
 const clamp = (x) => Math.max(0, Math.min(1, x)); export const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 /** where something is and which way it looks: `to` is where its mouth or its prong points, `flat` where its flat side faces */
@@ -79,9 +79,9 @@ export const PLUGS = {
   board1: { kind: 'green', tail: 9.4, way: [[PLUGS_IN + 0.48, ready(-234, 3)], [PLUGS_IN + 0.62, socket(SOCKET.ssr, 9)], [PLUGS_IN + 0.7, socket(SOCKET.ssr)]] },
   board2: { kind: 'green', tail: 9.4, way: [[PLUGS_IN + 0.72, ready(-216, 4, 0.06)], [PLUGS_IN + 0.86, socket(SOCKET.in12, 9)], [PLUGS_IN + 0.95, socket(SOCKET.in12)]] },
   cellP: { kind: 'green', n: 4, set: 'cell', tail: 9.4, way: [[CELL + 0.3, ready(-278, 8)], [CELL + 0.62, socket(SOCKET.cell, 9), V(-272, TOP + 24, -8)], [CELL + 0.84, socket(SOCKET.cell)]] },
-  usbP: { kind: 'usb', set: 'screen', tail: 23, way: [[LCD + 0.02, pose(V(-352, TOP + 3.4, -66), dir(-1, 0, 0.1), Y)], [LCD + 0.24, on(USB, 16), V(-392, TOP + 60, -62)], [LCD + 0.36, on(USB)]] },
-  lcdS: { kind: 'split', set: 'screen', tail: 8, way: [[LCD + 0.44, pose(V(-300, TOP + 3, 38), neg(Z), Y)], [LCD + 0.7, pose(V(-238, TOP + 28, 14), dir(0.2, -0.35, -1), Y), V(-272, TOP + 62, 34)], [LCD + 0.88, pose(V(-231, TOP + 17, 4), dir(0.05, -0.3, -1), Y)]] },
-  lcdP: { kind: 'green', set: 'screen', tail: 9.4, way: [[LCD + 0.44, ready(-300, 12)], [LCD + 0.72, socket(SOCKET.out5, 10), V(-262, TOP + 56, 6)], [LCD + 0.88, socket(SOCKET.out5)]] },
+  lcd: { kind: 'lcd', set: 'screen', way: [[LCD, FACE_UP], [LCD + 0.26, FACE_DOWN, V(-408, TOP + 108, 48)], [DONE + 0.02, FACE_DOWN], [DONE + 0.42, FACE_UP, V(-424, TOP + 122, 66)]] },
+  whiteP: { kind: 'white', set: 'screen', tail: 9, rides: { on: 'lcd', from: LCD + 0.56, at: POWER_IN }, way: [[LCD + 0.2, small(-346, 24, Math.PI)], [LCD + 0.44, riding(FACE_DOWN, POWER_IN, 15), V(-376, TOP + 66, 26)], [LCD + 0.56, riding(FACE_DOWN, POWER_IN)]] },
+  lcdP: { kind: 'green', set: 'screen', tail: 9.4, way: [[LCD + 0.6, ready(-300, 10)], [LCD + 0.84, socket(SOCKET.out5, 10), V(-262, TOP + 52, 4)], [LCD + 0.96, socket(SOCKET.out5)]] },
 };
 export function poseAt({ way, rides }, T) {
   if (rides && T >= rides.from) return riding(poseAt(PLUGS[rides.on], T), rides.at); const turned = (q, n) => (n ? q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(Y, n * Math.PI * 2)) : q);
@@ -124,14 +124,13 @@ export const CABLES = {
   dc2m: { set: 'supply', color: INK, r: 1.0, a: from(DRIVER, 'minus', neg(X)), b: 'board2', pin: 0, when: [PLUGS_IN + 0.72, PLUGS_IN + 0.95], before: W([-262, TOP + 5, 104], [-274, TOP + 4, 66], [-250, TOP + 4, 38], [-222, TOP + 3, 24]), after: W([-262, TOP + 5, 104], [-272, TOP + 4, 62], [-246, TOP + 5, 28], [-224, TOP + 7, 2]) },
   dc2p: { set: 'supply', color: RED, r: 1.0, a: from(DRIVER, 'plus', neg(X)), b: 'board2', pin: 1, when: [PLUGS_IN + 0.72, PLUGS_IN + 0.95], before: W([-264, TOP + 5, 112], [-278, TOP + 4, 64], [-252, TOP + 4, 42], [-218, TOP + 3, 28]), after: W([-264, TOP + 5, 112], [-276, TOP + 4, 60], [-248, TOP + 5, 32], [-220, TOP + 7, 6]) },
   ...Object.fromEntries([INK, WHITE, '#7a5138', RED].map((color, i) => { const o = (i - 1.5) * 1.9; return ['cell' + i, { set: 'cell', color, r: 0.8, reach: 4, a: { at: HX.at.clone().add(HX.ends[i]), to: X }, b: 'cellP', pin: i, when: [CELL + 0.3, CELL + 0.8], before: W([-306, TOP + 7, -124 + o], [-290 + o, TOP + 7, -104], [-289 + o, TOP + 1.6, -20], [-283 + o, TOP + 1.6, 22]), after: W([-306, TOP + 7, -124 + o], [-290 + o, TOP + 7, -104], [-287 + o, TOP + 2, -34], [-270 + o, TOP + 7, -10]) }]; })),
-  lcd: { set: 'screen', color: '#23262a', r: 1.9, a: 'lcdS', b: 'usbP', when: [LCD + 0.02, LCD + 0.3], before: W([-304, TOP + 2.1, 62], [-336, TOP + 2.1, 40], [-338, TOP + 2.1, -30]), after: W([-304, TOP + 2.1, 62], [-338, TOP + 2.1, 40], [-352, TOP + 2.1, -30], [-384, TOP + 6, -62]), reachB: 10 },
-  lcd0: { set: 'screen', color: INK, r: 0.9, reach: 4, a: { plug: 'lcdS', at: V(-1, 7.4, 0), to: Y }, b: 'lcdP', pin: 0, when: [LCD, LCD + 1], before: [], after: [] },
-  lcd1: { set: 'screen', color: RED, r: 0.9, reach: 4, a: { plug: 'lcdS', at: V(1, 7.4, 0), to: Y }, b: 'lcdP', pin: 1, when: [LCD, LCD + 1], before: [], after: [] },
+  // the touchscreen's lead: red and black, side by side. last: where it runs once the screen lies on its back again
+  ...Object.fromEntries([['minus', INK, 0], ['plus', RED, 1]].map(([n, color, pin]) => { const o = pin ? 1.1 : -1.1; return ['lcd_' + n, { set: 'screen', color, r: 0.95, reach: 4.5, a: { plug: 'whiteP', at: WHITE_WIRES[n], to: neg(Y) }, b: 'lcdP', pin, when: [LCD + 0.2, LCD + 0.5], before: W([-326, TOP + 1.4, 26 + o], [-318, TOP + 1.4, 44 + o], [-303 + o, TOP + 1.4, 36]), after: W([-388, TOP + 39, 30 + o], [-362, TOP + 24, 32 + o], [-326, TOP + 3, 30 + o]), later: [DONE + 0.04, DONE + 0.42], last: W([-394, TOP + 2.2, 110 + o], [-354, TOP + 1.8, 84 + o], [-300, TOP + 1.8, 42 + o]) }]; })),
 };
 /** the points a wire runs through at a moment. plugs: where they are then */
 export function cableAt(c, T, plugs) {
   const end = (e, pin) => { if (e.plug) { const p = plugs[e.plug]; return { at: e.at.clone().applyQuaternion(p.q).add(p.at), to: e.to.clone().applyQuaternion(p.q) }; } if (typeof e !== 'string') return e; const p = plugs[e], back = V(0, -1, 0).applyQuaternion(p.q), o = pin === undefined ? V(0, -PLUGS[e].tail, 0) : greenWire(PLUGS[e].n ?? 2, pin); return { at: o.applyQuaternion(p.q).add(p.at), to: back }; }, a = end(c.a), b = end(c.b, c.pin), x = smooth((T - c.when[0]) / (c.when[1] - c.when[0])), before = c.before, after = [...c.after, ...(c.top ? [c.top] : []), ...(c.tail ?? [])], n = after.length;
   // before its moment it has fewer places to run past: the missing ones are put along its way, and spread out as it goes
-  const early = Array.from({ length: n }, (_, i) => { const t = n > 1 ? i / (n - 1) * (before.length - 1) : 0, j = Math.min(before.length - 1, Math.floor(t)), k = Math.min(before.length - 1, j + 1); return before[j].clone().lerp(before[k], t - j); }), outside = c.after.length, mid = early.map((p, i) => { const q = p.clone().lerp(after[i], x); if (c.top) q.y += Math.sin(Math.PI * x) * (i > outside ? 128 : i === outside ? 34 : 10); else if (c.b === 'link') q.y += Math.sin(Math.PI * x) * 120; return q; }), reach = c.reach ?? 9 * (c.r ? 0.9 : 1);
+  const early = Array.from({ length: n }, (_, i) => { const t = n > 1 ? i / (n - 1) * (before.length - 1) : 0, j = Math.min(before.length - 1, Math.floor(t)), k = Math.min(before.length - 1, j + 1); return before[j].clone().lerp(before[k], t - j); }), outside = c.after.length, mid = early.map((p, i) => { const q = p.clone().lerp(after[i], x); if (c.top) q.y += Math.sin(Math.PI * x) * (i > outside ? 128 : i === outside ? 34 : 10); else if (c.b === 'link') q.y += Math.sin(Math.PI * x) * 120; if (c.last) { const y = smooth((T - c.later[0]) / (c.later[1] - c.later[0])); q.lerp(c.last[i], y).y += Math.sin(Math.PI * y) * 60; } return q; }), reach = c.reach ?? 9 * (c.r ? 0.9 : 1);
   return [a.at, a.at.clone().addScaledVector(a.to, reach), ...mid, b.at.clone().addScaledVector(b.to, c.reachB ?? reach), b.at];
 }
