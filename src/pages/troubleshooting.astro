@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import { links } from '../data/site';
 
@@ -54,9 +55,7 @@ const groups = [
   />
 
   <div class="narrow">
-    <div class="notice notice-red">
-      <strong>Unplug the machine before you open it.</strong> Off at the switch isn't enough. Let it cool, and remember the boiler can hold pressure even when the page says 0.
-    </div>
+    <Note tone="live" lead="Unplug the machine before you open it.">Off at the switch isn't enough. Let it cool, and remember the boiler can hold pressure even when the page says 0.</Note>
     <nav class="card toc" aria-label="On this page">
       <ul>
         <li><a href="/beep-codes">Beeps and codes</a></li>

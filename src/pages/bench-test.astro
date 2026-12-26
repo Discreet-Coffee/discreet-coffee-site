@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { links } from '../data/site';
@@ -42,9 +43,7 @@ const first = [
   />
 
   <div class="narrow">
-    <div class="notice notice-red">
-      <strong>These lists are a starting point, not a safety certificate.</strong> Every build is different and yours may need more checks. If you aren't sure about anything on the mains side, have a qualified electrician look at it.
-    </div>
+    <Note tone="red" lead="These lists are a starting point, not a safety certificate.">Every build is different and yours may need more checks. If you aren't sure about anything on the mains side, have a qualified electrician look at it.</Note>
 
     <article class="prose">
       <h2 id="before-power">1. On the bench, before power</h2>
@@ -78,9 +77,7 @@ const first = [
 
       <h2>4. First start</h2>
       <ul class="checklist">{first.map((t) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
-      <div class="notice notice-red">
-        <strong>Switch off at the wall at once</strong> if you smell burning, the RCD trips, water reaches the electronics, or the temperature sails past the target and keeps climbing. Unplug it and let it cool before you look inside.
-      </div>
+      <Note tone="live" lead="Switch off at the wall at once if…">you smell burning, the RCD trips, water reaches the electronics, or the temperature sails past the target and keeps climbing. Unplug it and let it cool before you look inside.</Note>
 
       <h2>Next</h2>
       <p>No leaks, no errors and a steady temperature? Go on to the <a href="/first-boot">first boot guide</a>, which tests the pressure, the valve and the heater. Stuck? Try <a href="/troubleshooting">troubleshooting</a>, or ask on the <a href={links.discord} rel="noopener">Discord</a>.</p>

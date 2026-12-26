@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import ShotMisses from '../components/ShotMisses.astro';
@@ -15,9 +16,7 @@ import { links } from '../data/site';
   />
 
   <div class="narrow">
-    <div class="notice">
-      <strong>It is off until you switch it on.</strong> It needs the pressure release relay (version 2 board, or a <a href="/wiring#modify-version-1">modified version 1</a>), with <strong>3-way valve relay fitted</strong> switched on under Settings, Advanced.
-    </div>
+    <Note lead="It is off until you switch it on.">It needs the pressure release relay (version 2 board, or a <a href="/wiring#modify-version-1">modified version 1</a>), with <strong>3-way valve relay fitted</strong> switched on under Settings, Advanced.</Note>
 
     <article class="prose">
       <h2>How it works</h2>

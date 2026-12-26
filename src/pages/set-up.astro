@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { links } from '../data/site';
@@ -14,9 +15,7 @@ import { links } from '../data/site';
   />
 
   <div class="narrow">
-    <div class="notice">
-      <strong>Not tested yet?</strong> Do the <a href="/first-boot">first boot guide</a> first.
-    </div>
+    <Note lead="Not tested yet?">Do the <a href="/first-boot">first boot guide</a> first.</Note>
 
     <ol class="steps">
       <li>

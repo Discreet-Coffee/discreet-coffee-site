@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { links } from '../data/site';
@@ -75,12 +76,8 @@ const pcbTableV2 = [
 
 
   <div class="narrow">
-    <div class="notice notice-red">
-      <strong>Mains voltage.</strong> The heater, pump and solenoid run on mains, and the boiler is under pressure. Only wire it if you're confident working with both, and always unplug the machine first.
-    </div>
-    <div class="notice notice-red">
-      <strong>Keep the machine's own steam thermostat and thermal fuse connected.</strong> A solid state relay can fail switched on. If it does, nothing in the firmware can turn the heater off, and only those two stop the boiler overheating. Leave both in the heater's circuit and never bypass them.
-    </div>
+    <Note tone="live" lead="Mains voltage.">The heater, pump and solenoid run on mains, and the boiler is under pressure. Only wire it if you're confident working with both, and always unplug the machine first.</Note>
+    <Note tone="red" lead="Keep the machine's own steam thermostat and thermal fuse connected.">A solid state relay can fail switched on. If it does, nothing in the firmware can turn the heater off, and only those two stop the boiler overheating. Leave both in the heater's circuit and never bypass them.</Note>
 
     <article class="prose">
       <h2>Build video</h2>

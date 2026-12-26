@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
 import PageHead from '../components/PageHead.astro';
 import LivePicture from '../components/LivePicture.astro';
 import Next from '../components/Next.astro';
@@ -81,9 +82,7 @@ import tank from '../assets/touchscreen/tank.png';
 
       <h2 id="update">Updating</h2>
       <p>Update the machine, the files on its SD card and the touchscreen together. <strong>Please use USB this time</strong>, even if you usually update over Wi-Fi: it gives the chip more room for later versions. The <a href="/install#updates">update steps</a> are on the install page.</p>
-      <div class="notice">
-        <strong>Pressure release relay fitted?</strong> After updating, switch <strong>3-way valve relay fitted</strong> on (Settings, Advanced). It starts off, and until you switch it on, shots don't let the pressure go at the end.
-      </div>
+      <Note lead="Pressure release relay fitted?">After updating, switch <strong>3-way valve relay fitted</strong> on (Settings, Advanced). It starts off, and until you switch it on, shots don't let the pressure go at the end.</Note>
       <p>Building one for the first time? <a href="/why-discreet">Is it for you?</a> is the place to start, then the <a href="/hardware">parts list</a>.</p>
 
       <h2 id="next">Hear about the next one</h2>

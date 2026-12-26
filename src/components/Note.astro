@@ -1,0 +1,11 @@
+---
+// Something to know, or to watch out for. Never a box (Skorch, 26 December 2026: "everyone knows that that's what Claude uses"):
+// a line, the point in large letters, and the rest next to it. Several in a row: put them in <div class="notes">.
+// tone="live" is for what can hurt somebody. Its line is a wire with the power on: it switches on as it comes into view. "red" is for what can break something.
+interface Props { lead: string; tone?: 'live' | 'red' | 'green'; class?: string; [attribute: string]: unknown }
+const { lead, tone, class: more, ...rest } = Astro.props;
+---
+<div class:list={['note', tone && `note-${tone}`, more]} role="note" {...rest}><p class="note-lead">{lead}</p><div class="note-text"><slot /></div></div>
+<script>
+  const wires = document.querySelectorAll('.note-live'), eye = new IntersectionObserver((seen) => { for (const s of seen) if (s.isIntersecting) { s.target.classList.add('on'); eye.unobserve(s.target); } }, { rootMargin: '0px 0px -16% 0px' }); wires.forEach((w) => eye.observe(w));
+</script>
