@@ -18,7 +18,7 @@ export const groups = [
       { href: '/install', title: 'Install the firmware', text: 'One button for the ESP32 and one for the SD card, from your browser.' },
       { href: '/screen-install', title: 'Flash the touchscreen', text: 'The same for the optional 7 inch screen, with photos.' },
       { href: '/bench-test', title: 'Bench test and first start', text: 'Checklists for before and after you plug it in, and a page that listens to your ESP32.' },
-      { href: '/wire-it-in', title: 'Wire it in', text: 'The machine in 3D with its top off: which plugs come off, and what each one goes on.' },
+      { href: '/wire-it-in', title: 'Wire it in', text: 'The machine in 3D with its top off: which plugs come off, what each one goes on, and where the sensors go.' },
       { href: '/first-boot', title: 'First boot', text: 'Know your OPV, practise the install test, then let the machine test itself.' },
       { href: '/set-up', title: 'Set it up', text: 'The settings that make it fit your machine, in order, and a backup.' },
       { href: '/updates', title: 'Build videos', text: 'Watch it being fitted, and see how the project has grown.' },

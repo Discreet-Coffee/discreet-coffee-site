@@ -64,7 +64,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 17 | **Brew by weight** (`/brew-by-weight`): which way to weigh, and what weight offset does, to slide (`src/components/LastDrips.astro`, `simulator/art/drips.mjs`) | live 25 Dec |
 | 18 | The dial-in helper on the home page, the codes on two sheets of paper, every page checked on tablets and wide screens | live 25 Dec |
 | 19 | **Wire it into the machine** (`/wire-it-in`), asked for by Skorch on 26 Dec: his machine in 3D with its top off, and every plug on its way from where it was to where it goes | live 26 Dec, after he had looked at it ("it looks really good") |
-| 21 | Wire it in, the other sections, one at a time: the temperature sensor first | live 26 Dec |
+| 21 | Wire it in, the other sections: the temperature sensor, the tee and the pressure sensor, the relay, the scale and the touchscreen, with a row of chapters | live 26 Dec |
 | 20 | No more boxes: what to know and what to watch out for is large type and a line, on every page. For mains the line is a wire that switches on | live 26 Dec |
 
 ## Done, and how it is built
@@ -114,10 +114,11 @@ The order changed on 25 December, after walking through every page as three firs
   `page.ts` the page. A test lets it dial in 200 of the pretend bags by itself. The page says "about three in four by the third shot": the test holds it to 72 percent or more.
 - Sharing pictures: `node tests/og.mjs` (the words, a picture, and `--card` if all of the picture has to be seen). Every tool has its own in `public/og-*.jpg`.
 
-**The other sections** (stage 21, asked for on 26 Dec, one at a time, and he looks at each before the next one). Done: the temperature sensor (steps `sensor` and `forks`). To come, in this order unless he says otherwise:
-the pressure sensor (cut the hose from the pump to the boiler, a tee, another bit of hose, the sensor on it, its plug into the board), the touchscreen (on the bench, into 5 V out), the pressure release relay (one wire
-off the 3-way valve, through the relay, normally closed), the scale (on the bench, into its connector). The steps go by name (ORDER in `story.js`), so a new one is: a name there, a view in `scene.js`, the words in
-`src/data/wire.ts`, new stills, and its line in `tests/wire.spec.mjs`.
+**The other sections** (stage 21, all asked for on 26 Dec): the temperature sensor (`sensor`, `forks`), the tee and the pressure sensor (`tee`, `gauge`), the pressure release relay (`valve`), the plugs (`plugs`), the scale
+(`scale`) and the touchscreen (`screen`). The steps go by name (ORDER in `story.js`), so a new one is: a name there, a view in `scene.js`, the words in `src/data/wire.ts`, new stills, and its line in `tests/wire.spec.mjs`.
+From him: the hose from the pump to the boiler is cut, tee, another bit of hose, sensor; one wire off the 3-way valve through the relay, normally closed. Not from him, but drawn like his other leads because he has none for it:
+what is on the ends of the relay's leads (a prong on COM, a spade on NC, purple), and that the touchscreen's lead has a USB-C plug on it. The parts are drawn from the photos in the parts list; the cup is just a cup.
+Wires that lie still aren't worked out again (`way` in scene.js), or a phone couldn't keep up with 45 of them.
 
 **Notes** (stage 20). `src/components/Note.astro`, the styles under "Something to know" in global.css. Three weights: a hairline and black type; red type for what can break something; a glowing
 wire for what can hurt somebody (one a page, two at most, or it stops meaning anything). The wire is lit without scripts and when less movement is asked for. A few in a row go in `<div class="notes">`.

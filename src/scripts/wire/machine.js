@@ -66,6 +66,7 @@ const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), neg = (v) => v.clone().neg
 export const PRONG = {
   brew1: { at: V(-48, 243, 54.6), out: neg(X), flat: Y }, brew2: { at: V(-48, 243, 67.4), out: neg(X), flat: Y },                    // the brew thermostat, on the left of the boiler
   live: { at: V(-20, 255, -50), out: neg(Y), flat: neg(Z) }, neutral: { at: V(-5, 255, -50), out: neg(Y), flat: neg(Z) },              // the pump, on its back
+  valve: { at: V(-41, 226, 16), out: neg(X), flat: Y },                                                                                // the 3-way valve, behind the boiler
   power1: { at: V(-33.85, 309.5, 96), out: neg(Z), flat: Y }, power2: { at: V(-24.15, 309.5, 96), out: neg(Z), flat: Y },            // the top two of the on/off switch
 };
 export const BLADE = 9.5;                                                    // how long a prong is
@@ -100,10 +101,12 @@ function pump() {
   k.cyl(x, z, 8.6, 300, 316, DARK, 'satin'); rod(k, V(x - 6, 318, z), V(x + 24, 318, z + 3), 9.2, DARK, 'satin', 32); rod(k, V(x + 24, 318, z + 3), V(x + 33, 318, z + 4), 4.6, BRASS, 'metal'); rod(k, V(x + 6, 306, z), V(x + 17, 306, z + 5), 4.4, BRASS, 'metal');
   return k.done(g);
 }
-function pipes() {
-  const g = new THREE.Group(), k = new Kit(); hose(k, [[20, 318, -18], [48, 314, -22], [66, 282, -40], [68, 230, -58], [66, 192, -66]], 4.6, CLEAR, 'shiny'); hose(k, [[4, 306, -17], [30, 304, -4], [44, 276, 4], [38, 236, 12], [22, 208, 18], [14, 200, 20]], 4.7, '#e58d78', 'matt');
-  // the 3-way valve behind the boiler, and the hose from it to the pipe on the left
-  k.box(-42, 22, 191, 202, 11, 24, '#a9a392', 'metal').box(-41, -10, 204, 236, 1, 32, '#202327', 'satin').cyl(-25, 17, 5.4, 236, 243, STEEL, 'metal', 5.4, 6).cyl(-25, 17, 3.4, 243, 252, STEEL, 'metal'); hose(k, [[-25, 248, 17], [-27, 272, 12], [-44, 286, 8], [-64, 268, 12], [-71, 232, 24], [-71, 206, 36], [-70, 190, 42]], 4.4, CLEAR, 'shiny'); return k.done(g);
+/** the hose from the pump to the boiler, which gets cut (story.js): where it starts and ends, and which way it leaves there */
+export const RED_HOSE = { color: '#e58d78', r: 4.7, pump: { at: V(4, 306, -17), to: V(0.91, 0, 0.41) }, boiler: { at: V(14, 200, 20), to: V(0.62, 0.78, -0.1).normalize() } };
+/** the 3-way valve behind the boiler, with its two prongs */
+function valve() { const g = new THREE.Group(), k = new Kit(); k.box(-42, 22, 191, 202, 11, 24, '#a9a392', 'metal').box(-41, -10, 204, 236, 1, 32, '#202327', 'satin').cyl(-25, 17, 5.4, 236, 243, STEEL, 'metal', 5.4, 6).cyl(-25, 17, 3.4, 243, 252, STEEL, 'metal').cyl(14, 20, 5.6, 199, 204, STEEL, 'metal', 5.6, 6); prong(k, PRONG.valve); return k.done(g); }
+function pipes() {                                                           // the hose from the tank to the pump, and the one that lets the pressure out
+  const g = new THREE.Group(), k = new Kit(); hose(k, [[20, 318, -18], [48, 314, -22], [66, 282, -40], [68, 230, -58], [66, 192, -66]], 4.6, CLEAR, 'shiny'); hose(k, [[-25, 248, 17], [-27, 272, 12], [-44, 286, 8], [-64, 268, 12], [-71, 232, 24], [-71, 206, 36], [-70, 190, 42]], 4.4, CLEAR, 'shiny'); return k.done(g);
 }
 function switches() {
   const g = new THREE.Group(), k = new Kit(); [-29, 0, 29].forEach((x, i) => { k.box(x - 10.6, x + 10.6, 289, 317, 96, FRONT - 1, '#1c1f23', 'satin').box(x - 0.6, x + 0.6, 292, 316, 94.6, 96, '#2b2f34', 'satin'); for (const s of [-1, 1]) for (const y of [309.5, 299]) if (i || y < 305) prong(k, { at: V(x + s * 4.85, y, 96), out: neg(Z), flat: Y }); }); prong(k, PRONG.power1); prong(k, PRONG.power2); for (const [x, y] of [[-33.85, 299], [-24.15, 299], [-4.85, 309.5], [4.85, 309.5], [24.15, 309.5], [33.85, 309.5]]) cap(k, V(x, y, 96), neg(Z), Y); return k.done(g);
@@ -113,11 +116,11 @@ function loom() {                                                            // 
   const g = new THREE.Group(), k = new Kit(), C = ['#e9e9e4', '#8f949b', '#2a2c30', '#7a5138', '#e9e9e4', '#8f949b', '#c9762f'], ring = (i, r) => [r * Math.cos(i * 1.05), r * Math.sin(i * 1.05)];
   C.forEach((c, i) => { const [a, b] = i ? ring(i, 2.5) : [0, 0]; hose(k, [[-56 + a, 330 + b, 98], [-67 + a, 334 + b, 78], [-76 + a, LOOM.y + b, 50], [LOOM.x + a, LOOM.y + b, 12], [LOOM.x - 1 + a, LOOM.y - 7 + b, -10], [LOOM.x - 2 + a, LOOM.y - 34, -22 + b], [LOOM.x - 2 + a, 258, -25 + b], [LOOM.x - 2 + a, 194, -25 + b]], 1.35, c, 'satin', 56); }); for (const [p, d] of [[[-80.2, LOOM.y, 36], V(-0.26, 0, -1)], [[LOOM.x - 0.4, LOOM.y - 2, 0], V(0, 0.18, 1)], [[LOOM.x - 2, 276, -24.6], Y], [[-67, 334, 78], V(-0.36, 0, -1)]]) turned(k, [[4.0, -1.5], [4.7, -1.5], [4.7, 1.5], [4.0, 1.5]], V(...p), d, '#1b1d20', 'matt', 20);
   const L = (z, y = LOOM.y) => V(z > 14 ? LOOM.x + (z - 14) * 0.27 : LOOM.x, y, z); stays(k, V(-6.5, 296, 38), Y, X, '#2a2c30', [V(-10, 330, 36), V(-44, 335, 34), L(26)]); stays(k, V(6.5, 296, 38), Y, X, '#8f949b', [V(2, 334, 34), V(-40, 336, 28), L(18)]);
-  stays(k, V(-21, 294, 51), V(-1, 0.25, -0.15).normalize(), V(0.25, 1, 0).normalize(), '#8f949b', [V(-54, 306, 42), V(-74, 326, 38), L(32)]); stays(k, V(-21, 294, 71), V(-1, 0.25, 0.1).normalize(), V(0.25, 1, 0).normalize(), '#7a5138', [V(-52, 308, 74), V(-70, 328, 68), L(54)]); stays(k, V(-41, 226, 16), neg(X), Y, '#c9762f', [V(-76, 234, 4), V(LOOM.x + 1, 268, -12), V(LOOM.x, 296, -18)]); stays(k, V(-41, 214, 16), neg(X), Y, '#8f949b', [V(-78, 222, 0), V(LOOM.x - 1, 254, -16), V(LOOM.x - 1, 284, -22)]);
+  stays(k, V(-21, 294, 51), V(-1, 0.25, -0.15).normalize(), V(0.25, 1, 0).normalize(), '#8f949b', [V(-54, 306, 42), V(-74, 326, 38), L(32)]); stays(k, V(-21, 294, 71), V(-1, 0.25, 0.1).normalize(), V(0.25, 1, 0).normalize(), '#7a5138', [V(-52, 308, 74), V(-70, 328, 68), L(54)]); stays(k, V(-41, 214, 16), neg(X), Y, '#8f949b', [V(-78, 222, 0), V(LOOM.x - 1, 254, -16), V(LOOM.x - 1, 284, -22)]);
   // the wires of the switches, whose plugs are drawn with the switches: they stay when the loom fades
   for (const [x, y, c, way] of [[-4.85, 309.5, '#7a5138', [V(-14, 318, 66), V(-52, 334, 68), L(58)]], [4.85, 309.5, '#8f949b', [V(-4, 323, 64), V(-50, 334, 60), L(48)]], [24.15, 309.5, '#c9762f', [V(14, 325, 64), V(-44, 335, 56), L(44)]], [33.85, 309.5, '#2a2c30', [V(26, 328, 62), V(-38, 336, 50), L(38)]], [-33.85, 299, '#e9e9e4', [V(-44, 296, 68), V(-68, 300, 66), V(-74, 322, 62)]], [-24.15, 299, '#2a2c30', [V(-34, 291, 68), V(-66, 288, 60), V(-76, 320, 56)]]]) stays(k, V(x, y, 96), neg(Z), Y, c, way, true); return k.done(g);
 }
 
-/** the whole machine: { root, parts: { housing, edges, lid, below, boiler, pump, pipes, switches, loom } }, each of them fadeable. The brew thermostat comes out, so it is one of the plugs in story.js */
-export function coffeeMachine() { const root = new THREE.Group(), parts = {}; for (const [n, f] of Object.entries({ below, boiler, pump, pipes, switches, loom, edges, housing, lid })) { parts[n] = fadeable(f()); root.add(parts[n].group); } return { root, parts }; }
+/** the whole machine: { root, parts: { housing, edges, lid, below, boiler, pump, valve, pipes, switches, loom } }, each of them fadeable. The brew thermostat comes out, so it is one of the plugs in story.js */
+export function coffeeMachine() { const root = new THREE.Group(), parts = {}; for (const [n, f] of Object.entries({ below, boiler, pump, valve, pipes, switches, loom, edges, housing, lid })) { parts[n] = fadeable(f()); root.add(parts[n].group); } return { root, parts }; }
 export { THREE, Kit, print, sheet, outline, LOOM, X, Y, Z, neg };

@@ -12,7 +12,7 @@ import ssr from '../assets/wire/leads-ssr.jpg';
 import dimmer from '../assets/wire/leads-dimmer.jpg';
 import driver from '../assets/wire/leads-driver.jpg';
 ---
-<Base title="Wire it into the machine: SSR, pump dimmer and power, in 3D" description="See in 3D how Discreet is wired into a Gaggia Classic: which plugs come off the thermostat, the pump and the on/off switch, and what each one goes on." ogImage="/og-wire-it-in.jpg">
+<Base title="Wire it into the machine, step by step in 3D" description="See in 3D how Discreet goes into a Gaggia Classic: the heater, the pump, the temperature and pressure sensors, the relay, the scale and the touchscreen." ogImage="/og-wire-it-in.jpg">
   <PageHead title="Wire it into the machine" lede="Which plugs come off inside the machine, and what each one goes on. Go through it step by step, or drag to look round." />
   <section class="wrap" aria-label="Step by step"><WireIn /></section>
   <div class="narrow">
@@ -34,8 +34,9 @@ import driver from '../assets/wire/leads-driver.jpg';
     </div>
     <article class="prose">
       <div class="table-wrap"><table class="stack"><thead><tr><th>Lead</th><th>On its end</th><th>What it goes on</th></tr></thead><tbody>{leads.map(([a, b, c]) => <tr><td data-label="Lead"><strong>{a}</strong></td><td data-label="On its end">{b}</td><td data-label="What it goes on">{c}</td></tr>)}</tbody></table></div>
-      <p>The connectors are on the <a href="/hardware">parts list</a>. For the pressure release relay, the sensors and every pin of the board, see <a href="/wiring">Wiring</a>.</p>
+      <p>The connectors are on the <a href="/hardware">parts list</a>. For every pin of the board, see <a href="/wiring">Wiring</a>.</p>
       <h2 id="after">When it’s all in</h2>
+      <p><strong>Look for leaks</strong> at the tee and the clamps the first time the pump runs.</p>
       <p><strong>Leave the machine’s own steam switch off.</strong> It goes round the SSR and heats the boiler without Discreet. For steam, tap STEAM on the touchscreen or the web page.</p>
       <p>Go through the list <a href="/bench-test#before-mains">before you plug the machine in</a>, the earth connection first. If something doesn’t look like this in your machine, ask on the <a href={links.discord} rel="noopener">Discord</a> before you switch it on. A photo helps.</p>
     </article>
