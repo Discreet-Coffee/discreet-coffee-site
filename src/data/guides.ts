@@ -30,7 +30,6 @@ export const groups = [
     pages: [
       { href: '/user-guide', title: 'User guide', text: 'Every page and every feature. The pictures work: tap one.' },
       { href: '/dial-in', title: 'Dial in your own bag', text: 'Tell it how two shots went, and it works out your next grinder setting.' },
-      { href: '/todays-bag', title: 'Today\'s bag', text: 'A new pretend coffee every day, and five shots to find its grind.' },
       { href: '/read-your-shot', title: 'Read your shot', text: 'What the graph tells you. Drop a shot of your own, and it’s explained.' },
       { href: '/draw-a-profile', title: 'Draw a profile', text: 'Drag the line, see the shot it makes, and save it for your machine or share it.' },
       { href: '/pressure-profiles', title: 'Pressure profiles', text: 'How profiles work, the templates, and the file format.' },

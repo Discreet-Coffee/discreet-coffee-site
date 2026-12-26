@@ -49,7 +49,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 2 | **Plan your build** (`/plan`): pick what you want, get the parts, the price, the wiring and the steps, and try that build. **The board in 3D** on the wiring page | live 25 Dec |
 | 3 | **Install from our own page**: flash the ESP32 and the touchscreen, and write the SD card, with one button each (`/install`, `/screen-install`); the bench test page listens to the machine | live 25 Dec |
 | 4 | **Profile maker**: draw a pressure profile, run it on the pretend machine, save the file for the real one, share it by link (`/draw-a-profile`) | live 25 Dec |
-| 5 | **Today's bag** (`/todays-bag`): a daily dial-in game with a result to share | live 25 Dec |
+| 5 | Today's bag, a daily game about finding the grind | **taken off again on 26 Dec: Skorch asked.** Only put it back if he does (it's in commit 23c14b8). Its address goes to `/pull-a-shot` |
 | 6 | The guides use the live machine: `/pull-a-shot?practise=install`, `flush`, `water`, `steam`; `?break=tank` and so on from the codes page. A button for every code, and the beeps to hear | live 25 Dec |
 | 7 | Home page round the big idea, `llms.txt`, breadcrumbs, security rules (`scripts/security.mjs`), accessibility checked by axe on every page | live 25 Dec |
 | 8 | **Read one of yours** (`/read-your-shot`): drop a shot log from the machine's SD card, see it drawn and explained, compare a few, send a link (`src/scripts/shot/`); and draw a profile for the coffee in that very shot (`coffee.js`) | live 25 Dec |
@@ -84,9 +84,7 @@ The order changed on 25 December, after walking through every page as three firs
   `page.ts` the rest). The templates are the machine's own (a test compares them with its `app.js`). The machine's web page has no way to load a profile file: only the SD card
   or its API. Something for a later firmware.
 
-- **Today's bag**: `src/scripts/bag/` (`bag.js` makes the day's bag from its number, 1 = 25 December 2026: never change its lists or numbers, or everybody's bag of the day changes;
-  `pull.js` one shot; `page.ts` the game). A test wins every bag of the next 400 days. An idea that needs his Cloudflare login: how everybody did today, kept in a free database.
-- `src/components/MachinePicture.astro` and `src/scripts/sim/picture.js`: the machine's drawing, used by the simulator and the game.
+- `src/components/MachinePicture.astro` and `src/scripts/sim/picture.js`: the machine's drawing, used by the simulator.
 
 - **Practising**: `src/scripts/sim/practise.js`. The new install test runs from start to end on the pretend machine.
 - A page whose own script doesn't arrive loads itself again once (Base.astro): for a few seconds after a push, a new page can be there before its files are. So wait 20 seconds
@@ -112,7 +110,7 @@ The order changed on 25 December, after walking through every page as three firs
 - **The features page**: `src/components/AskForAShot.astro`, `src/scripts/ask.ts`; the shot that stands there at first is `src/data/asked.json` (`node simulator/art/asked.mjs` after a new firmware).
 
 - **Dial in your own bag**: `src/scripts/dial/dial.js` is the sum (two shots give how much a step does; half of a shot's time goes with its weight, checked on his sixteen logs),
-  `page.ts` the page. A test lets it dial in 200 of the pretend bags by itself. The page says "about three in four by the third shot": the test holds it to 72 percent or more.
+  `page.ts` the page. A test lets it dial in 200 pretend coffees by itself (`tests/coffees.mjs`). The page says "about three in four by the third shot": the test holds it to 72 percent or more.
 - Sharing pictures: `node tests/og.mjs` (the words, a picture, and `--card` if all of the picture has to be seen). Every tool has its own in `public/og-*.jpg`.
 
 **The install film** (stage 22). 2 minutes 10: the bare machine, the circuit board going together, the 13 steps of the wiring, the lid back on, and the touchscreen coming on. Made in the workspace
@@ -156,6 +154,5 @@ Everything that could be done without Skorch is done (25 December 2026, 21:20: 1
 - **A page about PID.** It needs real readings: ten minutes at 90 °C with two shots in between. The pretend boiler is a simple one, so it can't show how steady a real one is.
 - **People.** Photos and words of others who have built one, how long it took them, and a line about who makes it.
 - **The version 2 board**: a date instead of "a few weeks". Whether the site may say how many people are on the Discord.
-- **Cloudflare**: "how everybody did today" for Today's bag (free, but it needs a database made in his account).
 - **Google Search Console**: to see what people search for, and to send it the new pages.
 - For the firmware one day: a "load a profile file" button on the machine's own web page.

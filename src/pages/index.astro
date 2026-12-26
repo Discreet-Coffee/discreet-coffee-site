@@ -11,7 +11,6 @@ import InstallFilm from '../components/InstallFilm.astro';
 import profilePicture from '../assets/home/profile.svg?raw';
 import dialPicture from '../assets/home/dial.svg?raw';
 import boardPicture from '../assets/board/all.webp';
-import { bagOf, drawBag } from '../scripts/bag/bag.js';
 
 const poster = await getImage({ src: filmStart, width: 1280, format: 'webp' });
 
@@ -69,7 +68,6 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
     <p class="after-sim">Then <a href="/pull-a-shot#break">try to break it</a>: let the tank run dry, or cut the power in the middle of a shot.</p>
     <div class="more">
       <a href="/draw-a-profile"><span class="more-pic"><Fragment set:html={profilePicture} /></span><strong>Draw a pressure profile</strong><span>Drag the line. The real firmware pulls the shot as you go.</span></a>
-      <a href="/todays-bag"><span class="more-pic" data-bag><Fragment set:html={drawBag(bagOf(1))} /></span><strong>Today’s bag</strong><span>A new coffee every day. Five shots to find its grind.</span></a>
       <a href="/dial-in"><span class="more-pic"><Fragment set:html={dialPicture} /></span><strong>Dial in your own bag</strong><span>Two shots in, and it works out your next grinder setting.</span></a>
       <a href="/plan"><span class="more-pic"><img src={boardPicture.src} width={boardPicture.width} height={boardPicture.height} alt="" loading="lazy" /></span><strong>Plan your build</strong><span>Pick what it should do. Get the parts, the price and the wiring.</span></a>
     </div>
@@ -137,8 +135,6 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
 
 <script>
   import { Stage, verdict } from '../scripts/sim/stage.js';
-  import { bagOf, dayOf, drawBag } from '../scripts/bag/bag.js';
-  document.querySelector('[data-bag]')!.innerHTML = drawBag(bagOf(dayOf()));        // the bag of this very day
   // The live machine. A shot pulled here goes along to its own page, with its graph
   const root = document.querySelector<HTMLElement>('.sim')!, stage = new Stage(root);
   root.addEventListener('brew', () => root.classList.add('brewed'), { once: true });

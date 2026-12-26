@@ -22,13 +22,12 @@ Good to know:
 
 - [Pull a shot](${url('/pull-a-shot')}): the real firmware and touchscreen, running on a pretend machine. Change the grind, or cut the power in the middle of a shot.
 - [Draw a pressure profile](${url('/draw-a-profile')}): drag a line and see the shot it makes, run by the real firmware. Save it as a file or share it as a link.
-- [Today's bag](${url('/todays-bag')}): a daily puzzle. A new coffee every day, five shots to get 36 grams in 30 seconds.
 - [Plan your build](${url('/plan')}): pick what the machine should do and get the parts, the price, the wiring and the steps.
 - [Install](${url('/install')}): writes the firmware onto the ESP32 and the files onto the SD card, from Chrome or Edge.
 ${groups.map((g) => `
 ## ${g.title}
 
-${g.pages.filter((p) => !['/pull-a-shot', '/draw-a-profile', '/todays-bag', '/plan', '/install'].includes(p.href)).map((p) => `- [${p.title}](${url(p.href)}): ${p.text}`).join('\n')}`).join('\n')}
+${g.pages.filter((p) => !['/pull-a-shot', '/draw-a-profile', '/plan', '/install'].includes(p.href)).map((p) => `- [${p.title}](${url(p.href)}): ${p.text}`).join('\n')}`).join('\n')}
 
 ## Code
 
