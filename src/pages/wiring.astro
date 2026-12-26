@@ -11,6 +11,7 @@ import pcbV1Pins from '../assets/pcb_v1_back_pins.jpg';
 import thumbBuild from '../assets/updates/FmgrnBuETBQ.jpg';
 import diagram from '../../public/wiring-diagram.svg?raw';
 import BoardExplorer from '../components/BoardExplorer.astro';
+import wired from '../assets/wire/step-7.webp';
 
 // Every pin, from pins.h in Discreet_v2.0. Keep in step with the Hardware page's pin map.
 const pins = [
@@ -60,6 +61,11 @@ const pcbTableV2 = [
   />
 
   <section class="wrap" aria-label="The board"><BoardExplorer /><p class="muted small" style="margin:0.7rem 0 2.2rem">This is version 2 of the board. Version 1 has no load cell, pressure release or 5 V out connection. The rest is on the same pins.</p></section>
+
+  <section class="wrap wire-door">
+    <a href="/wire-it-in" tabindex="-1" aria-hidden="true"><Image src={wired} alt="" widths={[480, 900]} sizes="(max-width: 760px) 90vw, 560px" /></a>
+    <div><h2>Into the machine</h2><p>The heater, the pump and the board’s own power connect to plugs that are already in your machine. See in 3D which ones come off, and what each one goes on.</p><p><a class="btn btn-blue" href="/wire-it-in">Wire it in, step by step</a></p></div>
+  </section>
 
   <section class="wrap">
     <h2 style="margin-top:0">The whole machine</h2>
@@ -199,4 +205,9 @@ const pcbTableV2 = [
   </section>
   <Next />
 </Base>
+<style>
+  .wire-door { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: center; background: radial-gradient(80% 90% at 30% 40%, #fff 0%, #f3f5f8 50%, #dfe4eb 100%); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 2rem; margin-bottom: 2.4rem; } .wire-door img { display: block; width: 100%; height: auto; } .wire-door h2 { margin: 0 0 0.5rem; } .wire-door p { margin: 0 0 1rem; } .wire-door p:last-child { margin: 0; }
+  @media (max-width: 759px) { .wire-door { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 0.8rem 1.2rem 1.4rem; } }
+  @media print { .wire-door { display: none; } }
+</style>
 

@@ -1,0 +1,47 @@
+---
+// Wiring Discreet into the machine: which plug comes off where, and what it goes on. The live 3D drawing is WireIn.astro, its words are src/data/wire.ts.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import WireIn from '../components/WireIn.astro';
+import Next from '../components/Next.astro';
+import { leads } from '../data/wire';
+import { links } from '../data/site';
+import { Image } from 'astro:assets';
+import ssr from '../assets/wire/leads-ssr.jpg';
+import dimmer from '../assets/wire/leads-dimmer.jpg';
+import driver from '../assets/wire/leads-driver.jpg';
+---
+<Base title="Wire it into the machine: SSR, pump dimmer and power, in 3D" description="See in 3D how Discreet is wired into a Gaggia Classic: which plugs come off the thermostat, the pump and the on/off switch, and what each one goes on." ogImage="/og-wire-it-in.jpg">
+  <PageHead title="Wire it into the machine" lede="Which plugs come off inside the machine, and what each one goes on. Go through it step by step, or drag to look round." />
+  <section class="wrap" aria-label="Step by step"><WireIn /></section>
+  <div class="narrow">
+    <div class="notice notice-red" style="margin-top:1.8rem"><strong>Mains voltage.</strong> The heater, the pump and the switches run on mains, and the boiler is under pressure. Only do this if you’re confident working with both, and always unplug the machine first.</div>
+    <article class="prose">
+      <h2 id="before">Before you pull a plug off</h2>
+      <ul>
+        <li><strong>This is a Gaggia Classic,</strong> the machine Discreet was made on. Yours may have its parts in other places and wires in other colours. Take photos first, and follow each wire to where it goes.</li>
+        <li><strong>Find out which of the pump’s two wires is the live,</strong> before you take them off.</li>
+        <li><strong>Every metal end needs its own cover,</strong> so that nothing bare can touch the machine or another wire.</li>
+        <li><strong>The colours of our leads don’t matter.</strong> L, N and OUT are printed on the dimmer. Follow those.</li>
+      </ul>
+      <h2 id="leads">The leads you make</h2>
+      <p>Stills from the <a href="https://www.youtube.com/watch?v=FmgrnBuETBQ&t=454" rel="noopener">build video</a>, where you can see them being made and fitted.</p>
+    </article>
+    <div class="wl">
+      <figure><Image src={ssr} alt="An SSR with two orange leads on its mains side, each ending in a prong, and a red and black pair on the other side, ending in a green 2-pin plug." widths={[480, 760]} sizes="(max-width: 640px) 90vw, 370px" /><figcaption><strong>The SSR.</strong> Two prongs for the thermostat’s plugs, and a green plug for the board.</figcaption></figure>
+      <figure><Image src={dimmer} alt="The pump dimmer with three twisted leads. Yellow and light blue end in prongs. A second blue lead and the white one end in push-on spades." widths={[480, 760]} sizes="(max-width: 640px) 90vw, 370px" /><figcaption><strong>The dimmer.</strong> Yellow is L, white is OUT. The blue prong and the blue spade are joined: that’s N.</figcaption></figure>
+      <figure class="wide"><Image src={driver} alt="A white LED driver. Its two mains leads end in jumper plugs, metal spades with a prong of their own on the back. A green 2-pin plug with a red and black pair lies next to it." widths={[480, 760, 1000]} sizes="(max-width: 800px) 90vw, 760px" /><figcaption><strong>The LED driver.</strong> Two jumper plugs for the on/off switch. You can see the prong on the back of each.</figcaption></figure>
+    </div>
+    <article class="prose">
+      <div class="table-wrap"><table class="stack"><thead><tr><th>Lead</th><th>On its end</th><th>What it goes on</th></tr></thead><tbody>{leads.map(([a, b, c]) => <tr><td data-label="Lead"><strong>{a}</strong></td><td data-label="On its end">{b}</td><td data-label="What it goes on">{c}</td></tr>)}</tbody></table></div>
+      <p>The connectors are on the <a href="/hardware">parts list</a>. For the pressure release relay, the sensors and every pin of the board, see <a href="/wiring">Wiring</a>.</p>
+      <h2 id="after">When it’s all in</h2>
+      <p>Go through the list <a href="/bench-test#before-mains">before you plug the machine in</a>, the earth connection first. If something doesn’t look like this in your machine, ask on the <a href={links.discord} rel="noopener">Discord</a> before you switch it on. A photo helps.</p>
+    </article>
+  </div>
+  <Next />
+</Base>
+<style>
+  .wl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.2rem 0; } .wl figure { margin: 0; } .wl .wide { grid-column: 1 / -1; } .wl img { width: 100%; height: auto; border-radius: var(--radius-sm); display: block; } .wl figcaption { font-size: 0.95rem; color: var(--dim); margin-top: 0.5rem; } .wl figcaption strong { color: var(--ink); }
+  @media (max-width: 640px) { .wl { grid-template-columns: minmax(0, 1fr); } }
+</style>

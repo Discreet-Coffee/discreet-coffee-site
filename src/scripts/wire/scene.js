@@ -1,0 +1,135 @@
+// Wiring Discreet into the machine, as something to watch, turn round and take back. story.js says what goes where; this draws it.
+// While it moves it is drawn once a frame. As soon as it is still, many pictures with the light from everywhere are added up (as on the 3D board, ../board/board.js).
+import { coffeeMachine, fadeable, V, THREE, Kit } from './machine.js';
+import { mat, ssr, ledDriver, wholeBoard, machinePlug, female, male, piggyback, greenPlug, Cable, SSR, DRIVER, BOARD, LAMP as LIGHT, TOP } from './parts.js';
+import { PLUGS, CABLES, poseAt, cableAt, smooth } from './story.js';
+import { fine, SKIN } from '../board/shapes.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), D = Math.PI / 180, mix = (a, b, x) => a + (b - a) * x;
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+const LAMP = 0.36, SKY = 0.36, AMBIENT = 0.37, FROM = V(-0.62, 1, 0.12).normalize(), STILL = 36, MIDDLE = V(-100, 170, 0), GHOST = 0.7;
+
+// ---------------------------------------------------------------- for each step: what it is seen from, and what is in question (`show`: 0 is in full colour, the rest fades). `thin`: what would be in the way.
+// `at`, w, h: what has to be in the picture, millimetres
+export const VIEWS = [
+  { at: [-112, 196, 10], yaw: -47, pitch: 27, w: 590, h: 445 },
+  { at: [-112, 276, 60], yaw: -76, pitch: 35, w: 236, h: 222, show: { thermostat: 0, ssr: 0, heat: 0, boiler: 0.35 } },
+  { at: [-86, 276, -46], yaw: -130, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, live: 0 } },
+  { at: [-86, 276, -46], yaw: -130, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, out: 0, live: 0.35 } },
+  { at: [-86, 276, -46], yaw: -128, pitch: 29, w: 250, h: 214, show: { pump: 0, board: 0, neutral: 0, live: 0.45, out: 0.35 } },
+  { at: [-42, 318, 84], yaw: -160, pitch: 40, w: 116, h: 94, show: { switches: 0, driver: 0, power: 0 }, thin: { heat: 0.07, loom: 0.07, live: 0, out: 0, neutral: 0, pipes: 0.3, edges: 0.22 } },
+  { at: [-222, 242, 22], yaw: -36, pitch: 50, w: 226, h: 200, show: { board: 0, ssr: 0, driver: 0, signal: 0, supply: 0 } },
+  { at: [-114, 222, 6], yaw: -60, pitch: 33, w: 520, h: 392 },
+];
+const KEYS = ['below', 'boiler', 'thermostat', 'pump', 'pipes', 'switches', 'loom', 'board', 'ssr', 'driver', 'heat', 'live', 'out', 'neutral', 'power', 'signal', 'supply'];
+/** the names in the picture: at which steps, on what (a plug, or a place), and to which side of it */
+export const LABELS = [
+  { text: 'Boiler', at: [0, 262, 86], on: [0], small: false }, { text: 'Pump', at: [-14, 300, -46], on: [0, 2, 3, 4] }, { text: 'Brew thermostat', at: [-46, 243, 61], on: [0], small: false }, { text: 'Brew thermostat', at: [-44, 238, 61], on: [1], under: true }, { text: 'On/off switch', at: [-29, 316, 108], on: [0], small: false }, { text: 'On/off switch: the left one, from the front', at: [-29, 340, 117], on: [5] }, { text: 'jumper plug', plug: 'jump1', on: [5] },
+  { text: 'SSR', at: [-192, 256, 62], on: [0, 1, 6] }, { text: 'Pump dimmer', at: [-191, 256, -68], on: [0, 2, 3, 4] }, { text: 'LED driver', at: [-212, 234, 128], on: [0, 6], under: true }, { text: 'ESP32 board', at: [-248, 260, -80], on: [0, 6], small: false },
+  { text: 'live', plug: 'live', on: [2, 3] }, { text: 'L', plug: 'inL', on: [2] }, { text: 'OUT', plug: 'out', on: [3, 4] }, { text: 'neutral', plug: 'neutral', on: [4] }, { text: 'N', plug: 'inN', on: [4] },
+];
+
+/** everything that stands still in a group, in as few pieces as it goes: a phone draws it three times a frame */
+function melt(g) { g.updateMatrixWorld(true); const back = g.matrixWorld.clone().invert(), by = new Map(), skins = new Set(Object.values(SKIN)), old = []; g.traverse((m) => { if (m.isMesh && skins.has(m.material) && m.geometry.attributes.color) { const c = m.geometry.clone().applyMatrix4(back.clone().multiply(m.matrixWorld)); if (!by.has(m.material)) by.set(m.material, []); by.get(m.material).push(c); old.push(m); } }); for (const m of old) m.removeFromParent(); for (const [s, l] of by) { const m = new THREE.Mesh(mergeGeometries(l), s); m.castShadow = m.receiveShadow = true; g.add(m); } return g; }
+
+export class Wiring {
+  /** box: the element it fills, with a canvas in it. picture: what is printed on the board. onPick(key): somebody tapped something. onTime(T, step): it moved */
+  static async on(box, { art, onPick, onTime, time = 0 }) {
+    const i = new Image(); i.src = art; await i.decode(); const breathe = () => new Promise((r) => setTimeout(r)); fine.k = matchMedia('(max-width: 759px)').matches ? 0.36 : 0.52;
+    const machine = coffeeMachine(); await breathe(); const board = melt(await wholeBoard(i, breathe)), w = new Wiring(box, machine, board, { onPick, onTime, time }); await breathe(); w.#pose(); w.#shine(-1, 1); w.#look(0, 0); await w.gl.compileAsync?.(w.scene, w.camera); const first = new Promise((r) => { w.drew = r; }); w.count = 0; w.seen = true; w.wake(); await first; return w;
+  }
+  constructor(box, machine, board, { onPick, onTime, time }) {
+    this.box = box; this.canvas = box.querySelector('canvas'); this.small = matchMedia('(max-width: 759px)').matches; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; this.onPick = onPick; this.onTime = onTime;
+    const gl = this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: false, powerPreference: 'high-performance' }); gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.shadowMap.autoUpdate = false; gl.setClearColor(0, 0);
+    this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(26, 1, 60, 5200); this.T = this.to = time; this.round = this.tip = this.toRound = this.toTip = 0; this.flow = { on: 0, heat: 0, brew: 0 }; this.want = { on: false, heat: false, brew: false }; this.clock = 0; this.picked = null;
+    // the machine, the mat, the parts on it, and every plug and wire
+    this.machine = machine.parts; this.scene.add(machine.root, mat()); this.fades = {}; for (const k of ['below', 'boiler', 'thermostat', 'pump', 'pipes', 'switches', 'loom']) this.#own(k, [this.machine[k]]); const put = (k, g, at) => { if (at) g.position.copy(at); this.scene.add(g); this.#own(k, [fadeable(g)]); return g; }; this.board = put('board', board); this.ssr = put('ssr', ssr(), SSR.at); put('driver', ledDriver(), DRIVER.at);
+    const make = { machine: () => machinePlug(), male: (p) => male(p.color), female: (p) => female(p.color), jumper: (p) => piggyback(p.color), green: () => greenPlug() }, set = Object.fromEntries(Object.values(CABLES).filter((c) => typeof c.b === 'string').map((c) => [c.b, c.set])); this.plugs = {}; this.cables = {};
+    for (const [n, p] of Object.entries(PLUGS)) { const g = (this.plugs[n] = make[p.kind](p)); this.scene.add(g); this.#own(set[n], [fadeable(g)]); } for (const [n, c] of Object.entries(CABLES)) { const w = (this.cables[n] = new Cable(c.color, c.r)); w.geometry.boundingSphere = new THREE.Sphere(MIDDLE.clone(), 900); w.set = c.set; this.scene.add(w.mesh); this.#own(c.set, [w]); }
+    // lights that come on at the end: the SSR's lamp, the ESP32, and the boiler as it warms up
+    const glow = (r, color, at, to) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); m.position.copy(at); m.renderOrder = 6; to.add(m); return m; }; this.lamps = [glow(1.7, '#ff4433', LIGHT, this.ssr), glow(5, '#7a1210', LIGHT, this.ssr)]; this.led = [glow(1.0, '#ff5544', V(22.5 - 3, 15, -6), board), glow(3.4, '#6a1410', V(22.5 - 3, 15, -6), board)]; this.warm = new THREE.Mesh(new THREE.CylinderGeometry(33, 38, 92, 40, 1, true).translate(0, 240, 60), new THREE.MeshBasicMaterial({ color: '#ff7a2a', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.NormalBlending })); this.warm.renderOrder = 6; this.scene.add(this.warm);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ color: '#2a3644', opacity: 0.34, transparent: true, depthWrite: false })); floor.receiveShadow = true; floor.renderOrder = -1; this.scene.add(floor);
+    floor.material.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 onTable; void main() { onTable = (modelMatrix * vec4(position, 1.)).xz;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec2 onTable; void main() {').replace(/\}\s*$/, ' gl_FragColor.a *= 1. - smoothstep(130., 330., length(onTable - vec2(30., 40.))); }'); };        // the shadow fades out, so that it has no edge
+    this.labels = LABELS.map((l) => { const b = document.createElement('span'); b.className = 'wi-label'; b.textContent = l.text; b.setAttribute('aria-hidden', 'true'); box.append(b); return { ...l, b, v: V(0, 0, 0) }; });
+    this.#light(); this.#film(); this.#hands(); new ResizeObserver(() => this.#size()).observe(box); new IntersectionObserver(([x]) => { this.seen = x.isIntersecting; if (this.seen) this.wake(); }).observe(box); this.#size();
+  }
+  #own(k, list) { (this.fades[k] ??= []).push(...list); for (const x of list) { const o = x.group ?? x.mesh; o.userData.key = k; } }
+
+  // ---- what the page can ask of it
+  /** to a step (0 is the open machine); jump: without playing it */
+  go(step, jump = false) { this.to = clamp(step + 1, 0, 8); this.toRound = this.toTip = 0; if (jump || this.calm) this.T = this.to; this.played = this.T; this.wake(); }
+  /** to a moment: 1.5 is halfway through the first step */
+  scrub(T) { this.to = this.T = clamp(T, 0, 8); this.wake(); }
+  turn(round, tip) { this.toRound = clamp(round, -200, 200); if (tip !== undefined) this.toTip = clamp(tip, -40, 50); this.wake(); }
+  /** the switches at the end: { on, heat, brew } */
+  power(want) { this.want = { ...want }; this.wake(); }
+  pick(key) { this.picked = key; this.wake(); }
+  get step() { return clamp(Math.round(this.T) - 1, 0, 7); }
+  wake() { this.moved = performance.now(); if (!this.going && this.seen) { this.going = true; this.last = 0; requestAnimationFrame((t) => this.#tick(t)); } }
+
+  // ---- where everything is at this moment
+  #pose() {
+    const T = this.T, k = clamp(Math.floor(T), 0, 7), u = T - k, now = {}, open = smooth(T), h = this.machine; h.housing.see(mix(1, 0.1, open)); h.lid.see(1 - smooth((T - 0.45) / 0.5)); h.lid.group.position.y = 95 * smooth(T / 0.95);
+    for (const [n, p] of Object.entries(PLUGS)) { now[n] = poseAt(p, T); this.plugs[n].position.copy(now[n].at); this.plugs[n].quaternion.copy(now[n].q); } for (const [n, c] of Object.entries(CABLES)) this.cables[n].run(cableAt(c, T, now)); this.now = now;
+    const a = VIEWS[clamp(k - 1, 0, 7)], b = VIEWS[clamp(k, 0, 7)], x = k === 0 ? 1 : smooth(u / 0.3), ghost = (v, q) => (v.show ? v.show[q] ?? GHOST : 0), thin = (q) => mix(a.thin?.[q] ?? 1, b.thin?.[q] ?? 1, x); h.edges.see(smooth(open * 2) * thin('edges')); for (const q of KEYS) { const g = this.picked ? (q === this.picked ? 0 : GHOST) : mix(ghost(a, q), ghost(b, q), x); const o = thin(q); for (const f of this.fades[q]) { f.ghost = g; f.see(o); } }
+    const turn = (p, q) => mix(p, q, x); this.view = { at: V(...[0, 1, 2].map((i) => turn(a.at[i], b.at[i]))), yaw: turn(a.yaw, b.yaw), pitch: turn(a.pitch, b.pitch), w: turn(a.w, b.w), h: turn(a.h, b.h) };
+  }
+
+  // ---- light: one lamp and a whole sky
+  #light() { const s = this.scene, size = this.small ? 1024 : 2048; this.lamp = new THREE.DirectionalLight('#fff', 1); this.sky = new THREE.DirectionalLight('#fff', 1); s.add(new THREE.AmbientLight('#fff', AMBIENT * Math.PI)); for (const l of [this.lamp, this.sky]) { l.castShadow = true; l.shadow.mapSize.set(size, size); Object.assign(l.shadow.camera, { left: -330, right: 330, top: 330, bottom: -330, near: 100, far: 1700 }); l.shadow.bias = -0.0012; l.shadow.normalBias = 0.35; l.target.position.copy(MIDDLE); s.add(l, l.target); } }
+  #shine(i, n) {
+    const a = halton(i + 1, 5) * Math.PI * 2, r = i < 0 ? 0 : Math.sqrt(halton(i + 1, 7)) * 0.13, u = V(0, 1, 0).cross(FROM).normalize(), v = FROM.clone().cross(u), d = FROM.clone().addScaledVector(u, r * Math.cos(a)).addScaledVector(v, r * Math.sin(a)).normalize(); this.lamp.position.copy(d).multiplyScalar(900).add(MIDDLE); this.lamp.intensity = Math.PI * LAMP / FROM.y;
+    const s2 = i < 0 ? 0.05 : Math.min(0.955, halton(i + 1, 3)), s = Math.sqrt(s2), c = Math.sqrt(1 - s2), b = i < 0 ? 2.4 : ((i + 0.5) / n + halton(i + 1, 2) * 0.03) * Math.PI * 14; this.sky.position.set(s * Math.cos(b), c, s * Math.sin(b)).multiplyScalar(900).add(MIDDLE); this.sky.intensity = Math.PI * SKY / Math.max(c, 0.25) * (i < 0 ? 0.8 : 1); this.gl.shadowMap.needsUpdate = true;
+  }
+  // ---- pictures added up
+  #film() {
+    const o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }; this.live = new THREE.WebGLRenderTarget(4, 4, { ...o, samples: 4 }); this.one = new THREE.WebGLRenderTarget(4, 4, o); this.sum = new THREE.WebGLRenderTarget(4, 4, { ...o, depthBuffer: false });
+    const vertexShader = 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }', flat = { depthTest: false, depthWrite: false, vertexShader };
+    this.adder = new THREE.ShaderMaterial({ ...flat, uniforms: { a: { value: this.one.texture } }, fragmentShader: 'uniform sampler2D a; varying vec2 v; void main() { gl_FragColor = clamp(texture2D(a, v), 0., 1.); }', transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ConstantAlphaFactor, blendDst: THREE.OneMinusConstantAlphaFactor, blendSrcAlpha: THREE.ConstantAlphaFactor, blendDstAlpha: THREE.OneMinusConstantAlphaFactor });
+    this.shown = new THREE.ShaderMaterial({ ...flat, uniforms: { a: { value: this.live.texture }, b: { value: this.sum.texture }, x: { value: 0 } }, fragmentShader: 'uniform sampler2D a, b; uniform float x; varying vec2 v; void main() { gl_FragColor = clamp(mix(texture2D(a, v), texture2D(b, v), x), 0., 1.); }', blending: THREE.NoBlending }); this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.shown); this.quad.frustumCulled = false; this.flat = new THREE.Scene().add(this.quad); this.eye = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.count = 0;
+  }
+  #size() { const w = this.box.clientWidth, h = this.box.clientHeight; if (!w || !h) return; const r = this.slow ? 0.8 : Math.min(devicePixelRatio || 1, this.small ? 2 : 1.75); this.w = w; this.h = h; this.gl.setPixelRatio(1); this.W = Math.round(w * r); this.H = Math.round(h * r); this.gl.setSize(this.W, this.H, false); for (const t of [this.live, this.one, this.sum]) t.setSize(this.W, this.H); this.count = 0; this.wake(); }
+
+  // ---- hands on it
+  #hands() {
+    const c = this.canvas; let from = null; c.style.touchAction = 'pan-y'; c.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY, round: this.toRound, tip: this.toTip, moved: false, id: e.pointerId, touch: e.pointerType === 'touch' }; });
+    addEventListener('pointermove', (e) => { if (!from || e.pointerId !== from.id) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (!from.moved && Math.hypot(dx, dy) < 6) return; if (!from.moved) { from.moved = true; try { c.setPointerCapture(e.pointerId); } catch { /* gone already */ } c.style.cursor = 'grabbing'; } this.turn(from.round - dx * 0.34, from.touch ? undefined : from.tip + dy * 0.24); });
+    const up = (e) => { if (!from || e.pointerId !== from.id) return; const tap = !from.moved && e.type === 'pointerup'; from = null; c.style.cursor = 'grab'; if (tap) this.onPick?.(this.#hit(e)); }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    c.addEventListener('keydown', (e) => { const by = { ArrowLeft: [14, 0], ArrowRight: [-14, 0], ArrowUp: [0, 7], ArrowDown: [0, -7] }[e.key]; if (by) { e.preventDefault(); this.turn(this.toRound + by[0], this.toTip + by[1]); } });
+  }
+  /** what is under a finger: a wire counts from a few pixels away */
+  #hit(e) {
+    const r = this.canvas.getBoundingClientRect(), ray = (this.ray ??= new THREE.Raycaster()), list = Object.values(this.fades).flat().map((f) => f.group ?? f.mesh), wires = Object.values(this.cables).map((c) => c.mesh); this.#look(0, 0); const key = (o) => { while (o && !o.userData.key) o = o.parent; return o?.userData.key ?? null; }, cast = (dx, dy, what) => { ray.setFromCamera(new THREE.Vector2((e.clientX + dx - r.left) / r.width * 2 - 1, 1 - (e.clientY + dy - r.top) / r.height * 2), this.camera); return ray.intersectObjects(what, true)[0]; };
+    const at = cast(0, 0, list), near = at?.distance ?? 1e9; if (at && this.fades[key(at.object)]?.some((f) => f.mesh === at.object)) return key(at.object); for (const d of [5, 9]) for (let i = 0; i < 8; i++) { const w = cast(d * Math.cos(i * Math.PI / 4), d * Math.sin(i * Math.PI / 4), wires); if (w && w.distance < near + 6) return key(w.object); } return at ? key(at.object) : null;
+  }
+
+  // ---- time
+  #tick(t) {
+    if (!this.seen) { this.going = false; return; } const dt = this.last ? Math.min(60, t - this.last) : 16; if (this.last && !this.slow) { this.late = Math.max(0, (this.late || 0) + (t - this.last > 70 ? 1 : -0.5)); if (this.late > 9) { this.slow = true; this.#size(); } } this.last = t; let busy = false, shapes = false;
+    if (this.T !== this.to) { const far = Math.abs(this.to - this.T), way = this.to - (this.played ?? this.T), one = way > 0 && way <= 1.001, speed = one ? (this.to <= 1 ? 1 / 2300 : 1 / 5200) : Math.max(far, 0.7) / 700; this.T = far <= speed * dt ? this.to : this.T + Math.sign(this.to - this.T) * speed * dt; busy = shapes = true; }
+    if (this.T !== this.posed || this.picked !== this.pickedThen) { this.#pose(); this.posed = this.T; this.pickedThen = this.picked; busy = shapes = true; this.onTime?.(this.T, this.step); }
+    for (const [k, to] of [['round', this.toRound], ['tip', this.toTip]]) { const was = this[k]; this[k] = this.calm || Math.abs(to - was) < 0.02 ? to : was + (to - was) * (1 - Math.exp(-dt / 90)); if (this[k] !== was) busy = true; } let flows = false; for (const k of ['on', 'heat', 'brew']) { const to = this.want[k] ? 1 : 0, was = this.flow[k]; this.flow[k] = this.calm ? to : clamp(was + (to - was > 0 ? 1 : -1) * dt / 350, Math.min(was, to), Math.max(was, to)); if (this.flow[k] !== was) busy = true; if (this.flow[k] > 0 && !this.calm) flows = true; } if (flows || busy) this.#power(dt);
+    if (busy || flows) { this.count = 0; this.moved = t; this.#frame(shapes); } else if (this.count < (this.slow ? 12 : STILL)) { if (!this.count) { this.#cast(true); this.#frame(true); } for (let k = 0; k < (this.slow ? 1 : this.small ? 2 : 3) && this.count < STILL; k++) this.#add(); this.#show(smooth(clamp(this.count / 14))); } else { this.going = false; this.box.dataset.still = '1'; return; } this.box.dataset.still = ''; requestAnimationFrame((n) => this.#tick(n));
+  }
+  /** where the power goes: light running along the wires it is in */
+  #power(dt) {
+    const f = this.flow, C = this.cables, run = (n, x, speed) => { const u = C[n].u; u.flow.value = x; u.time.value = (u.time.value + dt / 1000 * speed) % 1000; }; this.clock += dt; const pulse = 0.62 + 0.38 * Math.sin(this.clock / 90); run('jump1', f.on, 1.5); run('jump2', f.on, -1.5); run('power1', f.on, 1.5); run('power2', f.on, -1.5); run('dc2p', f.on, 1); run('dc2m', f.on, -1);
+    const h = f.heat * f.on, b = f.brew * f.on; run('dc1p', h, 1); run('dc1m', h, -1); run('ssr1', h, 1.8); run('heat1', h, -1.8); run('ssr2', h, -1.8); run('heat2', h, 1.8); run('live', b, 1.8); run('inL', b, -1.8); run('out', b * pulse, 1.8); run('link', b, -1.8); run('inN', b * 0.6, 1.8); run('neutral', b, -1.8);
+    this.led[0].material.opacity = f.on; this.led[1].material.opacity = f.on * 0.55; this.lamps[0].material.opacity = h; this.lamps[1].material.opacity = h * 0.6; this.warm.material.opacity = h * (0.2 + 0.05 * Math.sin(this.clock / 420)); const s = b * 0.35; this.machine.pump.group.position.set(s * Math.sin(this.clock / 9), s * Math.sin(this.clock / 7), 0);
+  }
+  /** on a phone the board only throws its own shadows once everything is still */
+  #cast(on) { if (!this.small || this.casts === on) return; this.casts = on; this.board.traverse((m) => { if (m.isMesh) m.castShadow = on; }); }
+  #look(jx, jy) {
+    const c = this.camera, v = this.view, wide = this.w / this.h, tan = Math.tan(c.fov * D / 2), far = Math.max(v.h / 2 / tan, v.w / 2 / (tan * wide)) + 40, a = (v.yaw + this.round) * D, p = clamp(v.pitch + this.tip, 4, 84) * D; c.aspect = wide; c.position.set(v.at.x + far * Math.sin(a) * Math.cos(p), v.at.y + far * Math.sin(p), v.at.z + far * Math.cos(a) * Math.cos(p)); c.lookAt(v.at); c.setViewOffset(this.W, this.H, jx, jy, this.W, this.H); c.updateMatrixWorld();
+  }
+  #frame(shadows) { if (shadows && this.count === 0 && this.T !== this.to) this.#cast(false); this.#look(0, 0); this.#shine(-1, 1); this.gl.shadowMap.needsUpdate = shadows || !this.lit; this.lit = true; this.gl.setRenderTarget(this.live); this.gl.clear(); this.gl.render(this.scene, this.camera); this.#show(0); this.#words(); const d = this.drew; this.drew = null; d?.(); }
+  #add() { const i = this.count, g = this.gl; this.lit = false; this.#look(halton(i + 1, 2) - 0.5, halton(i + 1, 3) - 0.5); this.#shine((i * 25) % STILL, STILL); g.setRenderTarget(this.one); g.clear(); g.render(this.scene, this.camera); this.quad.material = this.adder; this.adder.blendAlpha = 1 / (i + 1); g.autoClear = false; g.setRenderTarget(this.sum); if (!i) g.clear(); g.render(this.flat, this.eye); g.autoClear = true; this.count++; }
+  #show(x) { this.quad.material = this.shown; this.shown.uniforms.x.value = x; this.gl.setRenderTarget(null); this.gl.render(this.flat, this.eye); }
+  #words() {
+    const T = this.T, here = Math.round(T) - 1, near = 1 - clamp((Math.abs(T - Math.round(T)) - 0.02) / 0.12), taken = []; for (const l of this.labels) {
+      const moving = l.plug && T > l.on[0] && T < l.on.at(-1) + 1.02, on = moving ? clamp((T - l.on[0]) / 0.06) : l.on.includes(here) && !(this.small && l.small === false) && T >= 0.9 ? near : 0; if (on < 0.01) { l.b.style.opacity = 0; continue; } if (l.plug) l.v.set(0, -8, 0).applyQuaternion(this.now[l.plug].q).add(this.now[l.plug].at); else l.v.set(...l.at); l.v.project(this.camera);
+      const w = l.b.offsetWidth, h = l.b.offsetHeight, x = clamp((l.v.x + 1) * this.w / 2 + (l.plug ? 12 : -w / 2), 4, Math.max(4, this.w - w - 4)); let y = clamp((1 - l.v.y) * this.h / 2 - (l.plug ? h / 2 : l.under ? -10 : h + 6), 4, this.h - h - 4); for (const [a, b, c, d] of taken) if (x < c && x + w > a && y < d && y + h > b) y = b - h - 3 > 4 ? b - h - 3 : d + 3; taken.push([x, y, x + w, y + h]); l.b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; l.b.style.opacity = on; }
+  }
+}
+export { THREE };

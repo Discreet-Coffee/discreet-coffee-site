@@ -1,0 +1,51 @@
+---
+// Wiring Discreet into the machine, live in 3D: src/scripts/wire/. Every step and its picture is here for browsers without scripts or 3D, for search engines and for paper.
+import { steps, switches, things } from '../data/wire';
+import { Image } from 'astro:assets';
+import poster from '../assets/wire/closed.webp';
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/wire/step-*.webp', { eager: true }), still = (i: number) => stills[`../assets/wire/step-${i}.webp`].default,  rich = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
+---
+<div class="wi">
+  <div class="wi-stage">
+    <div class="b3"><img src={poster.src} width={poster.width} height={poster.height} alt="" /><canvas tabindex="0" role="img" aria-label="The machine and the Discreet parts in 3D. The arrow keys turn it."></canvas></div>
+    <p class="wi-tap" aria-live="polite" hidden></p>
+    <label class="wi-line"><span>Go through it at your own speed</span><input type="range" min="1" max={steps.length} step="0.01" value="1" /></label>
+  </div>
+  <div class="wi-side">
+    <ol class="wi-steps" aria-live="polite">
+      {steps.map((s, i) => (
+        <li data-step={i}>
+          <p class="wi-count">{i === 0 ? 'First' : i === steps.length - 1 ? 'Done' : `Step ${i} of ${steps.length - 2}`}</p>
+          <h2>{s.title}</h2>
+          {s.text.map((t) => <p>{t}</p>)}
+          {s.note && <p class="wi-note">{s.note}</p>}
+          {i === steps.length - 1 && <div class="wi-switches" role="group" aria-label="Switches">{switches.map((k) => <button type="button" data-switch={k.key} aria-pressed="false"><i aria-hidden="true"></i>{k.label}</button>)}</div><p class="wi-says" aria-live="polite">{switches[0].off}</p><p class="wi-then">Before you plug in the real one, go through the <a href="/bench-test#before-mains">list of checks</a>.</p>}
+          <Image class="wi-still" src={still(i)} alt={s.picture} widths={[480, 900]} sizes="(max-width: 859px) 90vw, 480px" loading="lazy" />
+        </li>))}
+    </ol>
+    <div class="wi-move"><button type="button" class="btn" data-back disabled>&larr; Back</button><button type="button" class="btn btn-blue" data-next>Next &rarr;</button></div>
+  </div>
+</div>
+<script type="application/json" id="wi-words" set:html={JSON.stringify({ things: Object.fromEntries(Object.entries(things).map(([k, v]) => [k, rich(v)])), switches }).replace(/</g, '\\u003c')} />
+<script>
+  import { mountWiring } from '../scripts/wire/mount.js'; document.querySelectorAll<HTMLElement>('.wi').forEach(mountWiring);
+</script>
+<style is:global>
+  .wi { background: radial-gradient(80% 90% at 36% 40%, #fff 0%, #f3f5f8 50%, #dfe4eb 100%); border-radius: var(--radius); box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); overflow: hidden; overflow: clip; }
+  .wi-stage { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; } .wi-stage .b3 { min-height: clamp(420px, calc(100vh - 390px), 640px); }
+  .wi .b3 { position: relative; overflow: hidden; } .wi .b3 :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; } .wi .b3 img { object-fit: contain; transition: opacity 0.35s; } .wi .b3 canvas { opacity: 0; transition: opacity 0.35s; cursor: grab; } .wi .b3.live canvas { opacity: 1; } .wi .b3.live img { opacity: 0; } .wi .b3 canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .wi-label { position: absolute; left: 0; top: 0; font: 600 0.8rem/1.3 var(--font); color: var(--ink); background: rgba(255, 255, 255, 0.94); border-radius: 999px; padding: 0.22em 0.75em; white-space: nowrap; box-shadow: 0 1px 4px rgba(20, 30, 40, 0.22); pointer-events: none; opacity: 0; z-index: 1; }
+  .wi-line { display: block; padding: 0 1.6rem 1.2rem; } .wi-line span { display: block; font-size: 0.85rem; color: var(--dim); margin-bottom: 0.1rem; } .wi-line input { width: 100%; accent-color: var(--blue); height: 1.6rem; cursor: pointer; margin: 0; } .wi-line input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .wi-tap { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 4.6rem; margin: 0 auto; width: fit-content; max-width: 34rem; background: rgba(255, 255, 255, 0.96); border-radius: var(--radius-sm); box-shadow: 0 2px 14px rgba(20, 30, 40, 0.18); padding: 0.65rem 1rem; font-size: 0.97rem; z-index: 3; } .wi-tap[hidden] { display: none; }
+  .wi-side { background: #fff; padding: 1.7rem 1.7rem 1.5rem; display: grid; grid-template-rows: 1fr auto; gap: 1rem; } .wi-steps { list-style: none; margin: 0; padding: 0; } .wi-count { color: var(--blue-darker); font-weight: 650; font-size: 0.92rem; margin: 0 0 0.25rem; } .wi-steps h2 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 0.6rem; } .wi-steps li > p { margin: 0 0 0.75em; } .wi-steps .wi-count { margin-bottom: 0.25rem; }
+  .wi-steps .wi-note { border-left: 4px solid var(--amber); background: #fdf6e6; border-radius: 10px; padding: 0.6rem 0.85rem; font-size: 0.97rem; } .wi-move { display: flex; gap: 0.7rem; } .wi-move .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; } .wi-move .btn-blue { flex: 1; text-align: center; justify-content: center; } .wi-move [hidden] { display: none; } .wi-move .btn:disabled { opacity: 0.45; cursor: default; } .wi-move .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .wi-switches { display: grid; gap: 0.5rem; margin: 0 0 0.8rem; } .wi-switches button { display: flex; align-items: center; gap: 0.8rem; font: inherit; font-weight: 600; text-align: left; border: 0; border-radius: var(--radius-sm); background: var(--chip); color: var(--ink); padding: 0.6rem 0.9rem; cursor: pointer; min-height: 2.9rem; } .wi-switches i { flex: none; width: 2.7rem; height: 1.5rem; border-radius: 999px; background: #9aa4ae; position: relative; transition: background 0.15s; } .wi-switches i::after { content: ''; position: absolute; left: 3px; top: 3px; width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); border-radius: 50%; background: #fff; transition: transform 0.15s; } .wi-switches [aria-pressed='true'] i { background: var(--green); } .wi-switches [aria-pressed='true'] i::after { transform: translateX(1.2rem); } .wi-switches button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .wi-says { min-height: 6.4em; } .wi-still { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); background: linear-gradient(#fbfcfd, #e6eaf0); margin-top: 0.4rem; }
+  /* with scripts: one step at a time, from the first moment. Without them, or without 3D: every step with its picture */
+  .js .wi:not(.flat) .wi-still, .js .wi [data-step]:not(.now), html:not(.js) :is(.wi-stage, .wi-move, .wi-switches, .wi-says), .wi.flat .wi-stage { display: none; } .js .wi:not(.ready) [data-step='0'] { display: list-item; } html:not(.js) .wi, .wi.flat { grid-template-columns: minmax(0, 1fr); } html:not(.js) .wi li + li { margin-top: 2rem; } html:not(.js) .wi-side, .wi.flat .wi-side { max-width: 46rem; margin: 0 auto; }
+  @media (prefers-reduced-motion: reduce) { .wi .b3 * { transition: none; } }
+  @media (min-width: 860px) { .js .wi-steps { min-height: 24rem; } }
+  @media print { .wi { display: block; box-shadow: none; background: none; } .wi-stage, .wi-move, .wi-switches, .wi-says { display: none !important; } .wi-side { padding: 0; } .wi-steps { columns: 2; column-gap: 1.6rem; } .wi .wi-steps li[data-step] { display: block !important; break-inside: avoid; margin: 0 0 1.1rem; font-size: 9.5pt; } .wi-steps h2 { font-size: 11.5pt; } .wi .wi-steps .wi-still { display: block !important; max-width: 100%; } .wi-steps .wi-note { font-size: 9.5pt; } }
+  /* on a phone the picture stays in sight, and what is said goes under it */
+  @media (max-width: 859px) { .wi { grid-template-columns: minmax(0, 1fr); } .wi-stage { position: sticky; top: 68px; z-index: 3; background: linear-gradient(#fbfcfd, #eef1f5); box-shadow: 0 6px 14px rgba(20, 30, 40, 0.1); } .wi-stage .b3 { min-height: 0; height: min(84vw, 41vh); } .wi-label { font-size: 0.7rem; padding: 0.2em 0.6em; } .wi-line { padding: 0 1.1rem 0.45rem; } .wi-line span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .wi-tap { bottom: 2.6rem; left: 0.6rem; right: 0.6rem; font-size: 0.9rem; padding: 0.5rem 0.8rem; } .wi-side { padding: 1.1rem 1.1rem 1.2rem; gap: 0.8rem; } .wi-steps h2 { font-size: 1.25rem; } .wi-says { min-height: 0; } }
+</style>

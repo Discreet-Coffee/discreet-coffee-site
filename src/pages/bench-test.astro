@@ -73,7 +73,9 @@ const first = [
       <p>Don't leave it like this for long. With no heater connected the temperature can't rise, so after 5 minutes the machine reports <a href="/beep-codes#e7">E7</a> and locks the heater. That's the safety check doing its job, and restarting clears it.</p>
       <p>The pump, the heater, the brew switch and the pressure sensor can't be tested on the bench. Pressure only shows while the brew switch is on, and reads 0 the rest of the time. The brew switch is read through the mains side of the dimmer, so it only shows once the machine is wired.</p>
 
-      <h2>3. Before you plug the machine in</h2>
+      <p>All of that right? Then <a href="/wire-it-in">wire it into the machine</a>.</p>
+
+      <h2 id="before-mains">3. Before you plug the machine in</h2>
       <ul class="checklist">{before.map((t) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
 
       <h2>4. First start</h2>
