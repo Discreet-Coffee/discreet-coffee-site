@@ -1,7 +1,7 @@
 // What goes where, and when: the way Skorch does it (his words of 26 December 2026). Time T: 0 the machine as it is, 1 its top is off, and then one whole number for each step.
 // ORDER is the order of the steps. The same order: VIEWS in scene.js (what each is seen from) and steps in src/data/wire.ts (the words). To put one in between: add its name here, and one in each of those.
 import { V, PRONG, HOLE, RED_HOSE, LOOM, X, Y, Z, neg } from './machine.js';
-import { TOP, SSR, DRIVER, DIMMER, SOCKET, BACK_PRONG, greenWire, MAX, FORK, SPLIT, TEE, RELAY, HX, FACE_UP, FACE_DOWN, POWER as POWER_IN, WHITE_WIRES, RED, BLUE, YELLOW, ORANGE, WHITE, INK, GREEN } from './parts.js';
+import { TOP, SSR, DRIVER, DIMMER, SOCKET, BACK_PRONG, greenWire, MAX, FORK, SPLIT, TEE, RELAY, HX, FACE_UP, FACE_DOWN, POWER as POWER_IN, WHITE_WIRES, PLUNGER, RED, BLUE, YELLOW, ORANGE, WHITE, INK, GREEN } from './parts.js';
 import { THREE } from '../board/shapes.js';
 
 export const ORDER = ['open', 'heater', 'sensor', 'forks', 'live', 'out', 'neutral', 'tee', 'gauge', 'valve', 'power', 'plugs', 'scale', 'screen', 'done'], LAST = ORDER.length;
@@ -29,6 +29,8 @@ const ready = (x, z, a = 0) => pose(V(x, TOP + 3.9, z), dir(a, 0, -1), Y);
 const riding = (p, on, off = 0) => { const q = pose(on.at.clone().addScaledVector(on.to, -off), on.to, on.flat); return { at: q.at.applyQuaternion(p.q).add(p.at), q: p.q.clone().multiply(q.q) }; };
 // the thermocouple board out of its socket: straight up, and then turned over in front of you
 const maxIn = { at: MAX.at, q: MAX.q }, maxUp = { at: MAX.at.clone().addScaledVector(Y, 21), q: MAX.q }, maxOut = { at: V(-207, TOP + 45, -40), q: new THREE.Quaternion().setFromAxisAngle(X, 0.42).multiply(new THREE.Quaternion().setFromAxisAngle(Y, Math.PI / 2)) }, small = (x, z, a) => lies(x, z, a, TOP + 2.5);
+// the syringe: where it lies, and with its tip in the hole of the thermostat, or that far away from it
+const slant = dir(0.46, -0.66, 0.6), into = (off) => pose(HOLE.at.clone().add(V(-0.8, 0.5, -0.4)).addScaledVector(slant, -off), slant, X), onMat = pose(V(-226, TOP + 5.3, 197), X, Y), aloft = V(-110, 600, 130);        // high up: lower, it would fly past the camera
 // ---- the tee in the hose from the pump to the boiler: where it is cut, and which way the hose runs there
 const C = V(41, 257, 8), UP = dir(0.145, 0.97, -0.195), teeIn = pose(C, UP, dir(0.1, 0, -1)), LEG = Z.clone().applyQuaternion(teeIn.q), foot = C.clone().addScaledVector(LEG, TEE.leg), along = (d, n) => C.clone().addScaledVector(d, n);
 const whole = [pose(C, neg(UP), LEG), pose(C, UP, LEG)], apart = [pose(V(47, 287, -2), dir(0.06, -1, -0.12), LEG), pose(V(43, 228, 9), dir(0.35, 0.92, -0.12), LEG)], near = [pose(along(UP, TEE.half + 19), neg(UP), LEG), pose(along(UP, -TEE.half - 19), UP, LEG)], closed = [pose(along(UP, TEE.half), neg(UP), LEG), pose(along(UP, -TEE.half), UP, LEG)];
@@ -37,17 +39,22 @@ const slice = dir(0.12, 0, 1), blade = (off, side = 0) => pose(C.clone().addScal
 const hoseUp = { at: V(48, 277, -76), out: Y, flat: X }, legOn = (off = 0) => pose(foot.clone().addScaledVector(LEG, off), neg(LEG), UP);
 // where the plug of the 3-way valve meets the relay's lead
 const V1 = { at: V(-62, 300, -30), out: down, flat: X };
-/** kind, colour, how far behind its mouth its wire comes out, and its way: [time, pose, by way of, turns of a screw]. shows: you only see it from then on. rides: from then on it goes where another one goes */
+/** kind, colour, how far behind its mouth its wire comes out, and its way: [time, pose, by way of, turns of a screw]. shows: you only see it from then on. rides: from then on it goes where another one goes.
+    scale: how big it is at a moment */
 export const PLUGS = {
   heat1: { kind: 'machine', tail: 21.4, way: [[HEATER, on(PRONG.brew1)], [HEATER + 0.2, on(PRONG.brew1, 17)], [HEATER + 0.5, under(H1, 3)], [HEATER + 0.84, under(H1, 3)], [HEATER + 0.88, under(H1)]] },
   heat2: { kind: 'machine', tail: 21.4, way: [[HEATER + 0.05, on(PRONG.brew2)], [HEATER + 0.26, on(PRONG.brew2, 17)], [HEATER + 0.56, under(H2, 3)], [HEATER + 0.92, under(H2, 3)], [HEATER + 0.96, under(H2)]] },
   ssr1: { kind: 'male', color: RED, tail: 14.2, way: [[HEATER + 0.12, lies(-139, 20, -0.5)], [HEATER + 0.6, facing(H1, 24), over(-104, 40)], [HEATER + 0.7, facing(H1, 22)], [HEATER + 0.86, facing(H1)]] },
   ssr2: { kind: 'male', color: RED, tail: 14.2, way: [[HEATER + 0.18, lies(-139, 72, 0.4)], [HEATER + 0.68, facing(H2, 24), over(-104, 70)], [HEATER + 0.78, facing(H2, 22)], [HEATER + 0.94, facing(H2)]] },
-  thermostat: { kind: 'thermostat', set: 'thermostat', way: [[SENSOR, on(HOLE), null, 0], [SENSOR + 0.22, on(HOLE, 9), null, -2.5], [SENSOR + 0.5, pose(V(-182, TOP + 8.2, 82), dir(-1, 0, 0.2), Y), over(-112, 72), -2.5]] },
-  sensor: { kind: 'sensor', set: 'temp', tail: 9.4, way: [[SENSOR + 0.24, lies(-318, 98, 0.5, TOP + 3.7), null, 0], [SENSOR + 0.66, on(HOLE, 24), over(-150, 96), 0], [SENSOR + 0.74, on(HOLE, 8.2), null, 0], [SENSOR + 0.97, on(HOLE), null, 3]] },
-  split: { kind: 'split', set: 'temp', tail: 8, way: [[SENSOR + 0.2, small(-320, -44, -Math.PI / 2)], [SENSOR + 0.6, small(-203, 0, -1.68)], [FORKS + 0.3, small(-203, 0, -1.68)], [FORKS + 0.5, pose(V(-206, TOP + 30, 4), dir(0, 0.35, -1), Y)], [FORKS + 0.7, pose(V(-206, TOP + 30, 4), dir(0, 0.35, -1), Y)], [FORKS + 0.95, pose(V(-209, TOP + 7.6, -21), dir(-0.1, 0.12, -1), Y)]] },
-  forkR: { kind: 'fork', set: 'temp', color: RED, tail: 14, rides: { on: 'max', from: FORKS + 0.6, at: FORK.red }, way: [[SENSOR + 0.2, small(-314, -68, -1.45)], [SENSOR + 0.6, small(-198.5, -23, -1.45)], [FORKS + 0.36, small(-198.5, -23, -1.45)], [FORKS + 0.5, riding(maxOut, FORK.red, 13)], [FORKS + 0.6, riding(maxOut, FORK.red)]] },
-  forkB: { kind: 'fork', set: 'temp', color: BLUE, tail: 14, rides: { on: 'max', from: FORKS + 0.64, at: FORK.blue }, way: [[SENSOR + 0.2, small(-325, -68, -1.7)], [SENSOR + 0.6, small(-208.5, -23, -1.72)], [FORKS + 0.38, small(-208.5, -23, -1.72)], [FORKS + 0.54, riding(maxOut, FORK.blue, 13)], [FORKS + 0.64, riding(maxOut, FORK.blue)]] },
+  thermostat: { kind: 'thermostat', set: 'thermostat', way: [[SENSOR, on(HOLE), null, 0], [SENSOR + 0.14, on(HOLE, 9), null, -2.5], [SENSOR + 0.3, pose(V(-182, TOP + 8.2, 82), dir(-1, 0, 0.2), Y), over(-112, 72), -2.5]] },
+  // thermal paste in the hole. The syringe comes in from above, at a slant: straight in, it would have to go through the side of the machine
+  syringe: { kind: 'syringe', set: 'paste', way: [[SENSOR + 0.18, onMat], [SENSOR + 0.38, into(26), aloft], [SENSOR + 0.44, into(0.4)], [SENSOR + 0.55, into(1.6)], [SENSOR + 0.6, into(26)], [SENSOR + 0.78, onMat, aloft]] },
+  plunger: { kind: 'plunger', set: 'paste', rides: { on: 'syringe', from: 0, at: (T) => ({ ...PLUNGER, at: PLUNGER.at.clone().add(V(0, 7 * smooth((T - SENSOR - 0.45) / 0.1), 0)) }) }, way: [] },
+  paste: { kind: 'blob', set: 'paste', shows: SENSOR + 0.455, way: [[0, pose(HOLE.at, HOLE.out, Y)]], scale: (T) => { const s = Math.max(0.05, smooth((T - SENSOR - 0.45) / 0.1)), f = smooth((T - SENSOR - 0.9) / 0.08); return [s * (1 + 0.75 * f), s * (1 - 0.72 * f), s * (1 + 0.75 * f)]; } },
+  sensor: { kind: 'sensor', set: 'temp', tail: 9.4, way: [[SENSOR + 0.52, lies(-318, 98, 0.5, TOP + 3.7), null, 0], [SENSOR + 0.8, on(HOLE, 24), over(-150, 96), 0], [SENSOR + 0.86, on(HOLE, 8.2), null, 0], [SENSOR + 0.985, on(HOLE), null, 3]] },
+  split: { kind: 'split', set: 'temp', tail: 8, way: [[SENSOR + 0.5, small(-320, -44, -Math.PI / 2)], [SENSOR + 0.78, small(-203, 0, -1.68)], [FORKS + 0.3, small(-203, 0, -1.68)], [FORKS + 0.5, pose(V(-206, TOP + 30, 4), dir(0, 0.35, -1), Y)], [FORKS + 0.7, pose(V(-206, TOP + 30, 4), dir(0, 0.35, -1), Y)], [FORKS + 0.95, pose(V(-209, TOP + 7.6, -21), dir(-0.1, 0.12, -1), Y)]] },
+  forkR: { kind: 'fork', set: 'temp', color: RED, tail: 14, rides: { on: 'max', from: FORKS + 0.6, at: FORK.red }, way: [[SENSOR + 0.5, small(-314, -68, -1.45)], [SENSOR + 0.78, small(-198.5, -23, -1.45)], [FORKS + 0.36, small(-198.5, -23, -1.45)], [FORKS + 0.5, riding(maxOut, FORK.red, 13)], [FORKS + 0.6, riding(maxOut, FORK.red)]] },
+  forkB: { kind: 'fork', set: 'temp', color: BLUE, tail: 14, rides: { on: 'max', from: FORKS + 0.64, at: FORK.blue }, way: [[SENSOR + 0.5, small(-325, -68, -1.7)], [SENSOR + 0.78, small(-208.5, -23, -1.72)], [FORKS + 0.38, small(-208.5, -23, -1.72)], [FORKS + 0.54, riding(maxOut, FORK.blue, 13)], [FORKS + 0.64, riding(maxOut, FORK.blue)]] },
   max: { kind: 'max', set: 'max', way: [[FORKS, maxIn], [FORKS + 0.12, maxUp], [FORKS + 0.34, maxOut], [FORKS + 0.7, maxOut], [FORKS + 0.9, maxUp], [FORKS + 0.99, maxIn]] },
   live: { kind: 'machine', tail: 21.4, way: [[LIVE, on(PRONG.live)], [LIVE + 0.2, on(PRONG.live, 16)], [LIVE + 0.52, under(L, 3), V(-34, 226, -76)], [LIVE + 0.86, under(L, 3)], [LIVE + 0.9, under(L)]] },
   inL: { kind: 'male', color: YELLOW, tail: 14.2, way: [[LIVE + 0.1, lies(-142, -36, -0.1)], [LIVE + 0.64, facing(L, 24), over(-98, -58)], [LIVE + 0.72, facing(L, 22)], [LIVE + 0.88, facing(L)]] },
@@ -84,7 +91,7 @@ export const PLUGS = {
   lcdP: { kind: 'green', set: 'screen', tail: 9.4, way: [[LCD + 0.6, ready(-300, 10)], [LCD + 0.84, socket(SOCKET.out5, 10), V(-262, TOP + 52, 4)], [LCD + 0.96, socket(SOCKET.out5)]] },
 };
 export function poseAt({ way, rides }, T) {
-  if (rides && T >= rides.from) return riding(poseAt(PLUGS[rides.on], T), rides.at); const turned = (q, n) => (n ? q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(Y, n * Math.PI * 2)) : q);
+  if (rides && T >= rides.from) return riding(poseAt(PLUGS[rides.on], T), typeof rides.at === 'function' ? rides.at(T) : rides.at); const turned = (q, n) => (n ? q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(Y, n * Math.PI * 2)) : q);
   if (T <= way[0][0]) return way[0][1]; for (let i = 1; i < way.length; i++) if (T < way[i][0]) { const [a, A, , m = 0] = way[i - 1], [b, B, by, n = 0] = way[i], x = smooth((T - a) / (b - a)), at = V(0, 0, 0); if (by) { const c = by.clone().multiplyScalar(2).addScaledVector(A.at, -0.5).addScaledVector(B.at, -0.5), y = 1 - x; at.addScaledVector(A.at, y * y).addScaledVector(c, 2 * x * y).addScaledVector(B.at, x * x); } else at.lerpVectors(A.at, B.at, x); return { at, q: turned(A.q.clone().slerp(B.q, x), m + (n - m) * x) }; } const [, e, , n] = way.at(-1); return { at: e.at, q: turned(e.q, n) };
 }
 
@@ -95,7 +102,7 @@ export const CABLES = {
   heat2: { set: 'heat', color: '#33363b', r: 1.35, a: fixed(-75, LOOM.y - 2, 54, dir(0.2, -0.5, 1)), b: 'heat2', when: [HEATER + 0.15, HEATER + 0.6], before: W([-76, 300, 63], [-77, 254, 67]), after: W([-74, 298, 73], [-73, 266, 76]) },
   ssr1: { set: 'heat', color: ORANGE, a: from(SSR, 'ac1', X), b: 'ssr1', when: [HEATER + 0.12, HEATER + 0.62], before: W([-147, TOP + 9, 28], [-146, TOP + 4, 24]), after: W([-138, 268, 36], [-114, 334, 42]), top: V(-90, 357, 45) },
   ssr2: { set: 'heat', color: ORANGE, a: from(SSR, 'ac2', X), b: 'ssr2', when: [HEATER + 0.18, HEATER + 0.7], before: W([-147, TOP + 9, 64], [-146, TOP + 4, 69]), after: W([-138, 268, 62], [-112, 334, 68]), top: V(-88, 357, 72) },
-  temp: { set: 'temp', color: '#8d8474', r: 1.5, braid: 0.3, a: 'split', b: 'sensor', when: [SENSOR + 0.24, SENSOR + 0.68], before: W([-332, TOP + 1.7, -14], [-304, TOP + 1.7, 20], [-334, TOP + 1.7, 56], [-306, TOP + 1.7, 90]), after: W([-196, TOP + 2, 11], [-168, TOP + 2.4, 14], [-141, 262, 14], [-114, 334, 14]), top: V(-90, 357, 15), tail: W([-82, 322, 18], [-79, 280, 32], [-68, 250, 53]), reachB: 17 },
+  temp: { set: 'temp', color: '#8d8474', r: 1.5, braid: 0.3, a: 'split', b: 'sensor', when: [SENSOR + 0.52, SENSOR + 0.81], before: W([-332, TOP + 1.7, -14], [-304, TOP + 1.7, 20], [-334, TOP + 1.7, 56], [-306, TOP + 1.7, 90]), after: W([-196, TOP + 2, 11], [-168, TOP + 2.4, 14], [-141, 262, 14], [-114, 334, 14]), top: V(-90, 357, 15), tail: W([-82, 322, 18], [-79, 280, 32], [-68, 250, 53]), reachB: 17 },
   tempR: { set: 'temp', color: '#cdbdb2', r: 0.8, reach: 5, a: { plug: 'split', at: SPLIT.red, to: Y }, b: 'forkR', when: [SENSOR, FORKS], before: [], after: [] },
   tempB: { set: 'temp', color: '#b4bcc8', r: 0.8, reach: 5, a: { plug: 'split', at: SPLIT.blue, to: Y }, b: 'forkB', when: [SENSOR, FORKS], before: [], after: [] },
   live: { set: 'live', color: '#8f949b', r: 1.35, a: fixed(LOOM.x - 1, 300, -25, dir(0.2, -1, -0.4)), b: 'live', when: [LIVE + 0.1, LIVE + 0.55], before: W([-76, 244, -48], [-40, 222, -62]), after: W([-82, 262, -40], [-64, 248, -56]) },

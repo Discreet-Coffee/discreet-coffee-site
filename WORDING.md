@@ -215,7 +215,7 @@ The words in the old boxes are the same, except where the first ones now have to
 
 ## Wire it in: the temperature sensor (26 December 2026)
 
-146. **The sensor goes where the thermostat was.** "The brew thermostat has nothing left to do. Unscrew it from the side of the boiler. Screw the K-type sensor into the same hole. From now on it tells the board how hot the boiler is." Under it: "Keep the thermostat. It goes back in if you ever want the machine as it was."
+146. **The sensor goes where the thermostat was.** "The brew thermostat has nothing left to do. Unscrew it from the side of the boiler. Put a bit of thermal paste in the hole, and screw the K-type sensor in. From now on it tells the board how hot the boiler is. Keep the thermostat. It goes back in if you ever want the machine as it was." Under it: "The paste has to be rated for 200 °C or more. The boiler gets much hotter than a computer does."
 147. **Its two wires go on the thermocouple board.** "The thermocouple board (MAX6675) plugs in face down, so take it out first. Put the two forks under its screws, red to + and blue to −, and plug it back in." Under it: "Does the reading fall when it should rise? Then swap the two wires." (The last was on the site already, in the planner.)
 148. The first step now ends: "The braided wire is the temperature sensor." The Heater switch at the end: "the sensor tells the board how hot the boiler is, the board tells the SSR over the red and black pair, and the SSR switches the heater." Two lines in the table of leads.
 
@@ -232,3 +232,4 @@ The words in the old boxes are the same, except where the first ones now have to
 157. Under "When it's all in": "Look for leaks at the tee and the clamps the first time the pump runs." Eight more lines in the table of leads, and what the new parts say when you tap them (src/data/wire.ts).
 158. The row of chapters: Start, Heater, Temperature, Pump, Pressure, Relay, Power, Plugs, Scale, Touchscreen, Switch it on.
 159. The planner, at the touchscreen: "It only needs 5 V, in the socket marked POWER on its back (not the one with just − and +, that's for a battery)." The board, at 5 V out: "Spare 5 V for other parts, such as the touchscreen."
+160. When you tap the syringe: "Thermal paste. It carries the heat of the boiler to the sensor. It has to be rated for 200 °C or more."
