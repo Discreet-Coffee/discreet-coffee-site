@@ -12,7 +12,7 @@ It only reads the two firmware repositories (`Discreet_v2.0`, `Screen_Discreet`)
 | `screen/` | the touchscreen's stand-in board: a canvas of 1024 x 600, a finger, Wi-Fi that is always there. Its network task takes turns with the drawing (fibers) |
 | `phone/` | the one file added to the machine's own web page, which sends its questions to the page around it |
 | `art/` | photographs the 3D drawing of the machine (from the promo video) with every level of coffee: `node stills.cjs <three.js> <screen.png> <out> <ffmpeg>`, then copy the three `.webp` to `src/assets/sim/` and `art.json` to `src/data/sim-art.json` |
-| `tests/` | the machine with no browser: `shot.mjs` pulls one, `breaks.mjs` breaks it ten ways, `both.mjs` adds the touchscreen |
+| `tests/` | the machine with no browser: `shot.mjs` pulls one, `breaks.mjs` breaks it ten ways, `steam.mjs` steams (`vm_set("steam=1")` opens the steam valve), `both.mjs` adds the touchscreen |
 
 Build (about 3 minutes the first time, seconds after that), in WSL, with emsdk in `~/emsdk`:
 

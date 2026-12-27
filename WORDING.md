@@ -243,3 +243,13 @@ The words in the old boxes are the same, except where the first ones now have to
 163. Build videos, at the top: **Fitting Discreet, from start to finish.** "The whole job, drawn in 3D. The modules go into the circuit board, everything goes into a Gaggia Classic step by step, and the touchscreen comes on. This is Discreet 2.4.0 with touchscreen 1.5.0. The warm-up at the end is sped up."
 164. Wiring, at the old build video: "For version 2, there’s the whole job in two minutes, drawn in 3D."
 165. FAQ, "Is there a step-by-step build guide?" It said "Not for a particular machine", which wasn't true any more. Now: "For a Gaggia Classic you can go through the wiring step by step in 3D, or watch the whole job in two minutes. Every machine is different, so in another one use it for ideas. There are also guides for the parts, firmware, bench test and first boot."
+
+## Machine 2.4.6 and touchscreen 1.5.4 (27 December 2026)
+
+166. What's new, all of the top half: **Steaming that ends by itself**, **An easier question about the tank**, **Also**, **Updating**. What came with 2.4.0 is still there, under its own heading.
+167. User guide, **Steam**: written again, with a picture that steams when you tap it. "Open the steam valve straight away. If you wait, your machine's own steam thermostat can switch the heater off for a minute or so."
+168. User guide, **Water tank**: the new answers, NOT EMPTY YET (NEXT SHOT, IN 3 SHOTS, IN 5 SHOTS), IT'S EMPTY and I'VE REFILLED IT. "IT'S EMPTY means as low as you want it to go."
+169. The codes, under "Waiting for you": **Steaming finished** and **Steam is on**.
+170. The pretend machine has a steam valve: "Ready for steam. Open the steam valve." with **Open it**, then **Shut it**. Practising steam goes all the way through, to a boiler that is cool enough again.
+171. Touchscreen, a new place to go: **Steaming**. Features: "Steaming that ends by itself: it notices when you shut the steam valve, and goes back to brew."
+172. Install: the banner names 2.4.6, and "Coming from 2.2.1 or older? Use USB this time".

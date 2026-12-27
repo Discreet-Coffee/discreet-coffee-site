@@ -1,8 +1,8 @@
 {
- "machine": "/sim/f4a1d64330/machine.js",
- "screen": "/sim/47f70bf003/screen.js",
- "firmware": "V2.4.0",
- "touchscreen": "V1.5.0",
+ "machine": "/sim/736ea487bc/machine.js",
+ "screen": "/sim/38833022e7/screen.js",
+ "firmware": "V2.4.6",
+ "touchscreen": "V1.5.4",
  "profiles": {
   "Blooming Espresso.json": {
    "name": "Blooming Espresso",

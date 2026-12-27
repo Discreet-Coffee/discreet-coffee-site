@@ -29,6 +29,8 @@ export const headsUps = [
 // The pump waits for an answer, or a test wants something: 2 short beeps, no code.
 export const waiting = [
   { what: 'Maintenance', when: 'You started a shot in Maintenance (30 °C). Cancel it or carry on, on the screen or the web page.' },
-  { what: 'Water may be low', when: 'The machine counts little water left in the tank. Check it, then carry on or cancel, on the screen or the web page. Or turn the brew switch off and on again to carry on.' },
+  { what: 'Water may be low', when: 'The machine counts little water left in the tank. Look in the tank, then answer on the screen or the web page: not empty yet, it’s empty, or refilled. Or turn the brew switch off and on again to carry on.' },
+  { what: 'Steaming finished', when: 'You shut the steam valve, so it’s back in brew mode. Flush the boiler: it’s far too hot for coffee.' },
+  { what: 'Steam is on', when: 'You turned the brew switch on with steam on, and the pump stays off. Turn the switch off, then go back to brew first.' },
   { what: 'A test', when: 'It wants something from you: turn the brew switch off, or answer its question.' },
 ];

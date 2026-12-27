@@ -16,7 +16,7 @@ class Play {
   run(ms) { for (let t = 0; t < ms; t += 20) { this.m.run(20); this.s.skip(20); } }
   tap(text, n) { const at = this.s.find(text, n); if (!at) return; this.s.touch(...at, true); this.run(80); this.s.touch(...at, false); this.run(320); }
   brew(on) { if (on && this.m.grams > 1) this.m.set('cup=0'); this.m.set('switch=' + (on ? 1 : 0)); }
-  set(what) { this.m.set(what); } cut(x) { this.lost = x; } later(ms, f) { this.soon.push([this.m.time + ms, f]); } phase() { return this.m.get('/api/installtest').phase; }
+  set(what) { this.m.set(what); } cut(x) { this.lost = x; } later(ms, f) { this.soon.push([this.m.time + ms, f]); } phase() { return this.m.get('/api/installtest').phase; } steam() { return this.m.get('/api/status').steam.state; }
   tick(ms) { this.m.run(ms); this.s.run(ms); this.soon = this.soon.filter(([at, f]) => this.m.time < at || (f(), false)); }
 }
 

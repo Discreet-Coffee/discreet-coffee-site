@@ -1,5 +1,5 @@
 // Where each picture of the touchscreen in the guides comes alive: what the machine is like (o, world, memory), and what somebody did to get there (go).
-// t is a person at the machine (live.js): tap(words, which one), brew(on), run(ms) lets time pass, cut(true) the Wi-Fi drops. The rest is the real programs' own doing.
+// t is a person at the machine (live.js): tap(words, which one), brew(on), run(ms) lets time pass, cut(true) the Wi-Fi drops, steam() is how far steaming is. The rest is the real programs' own doing.
 const advanced = (t) => { t.tap('Settings'); t.tap('ADVANCED', 1); }, profile = (t, name) => { t.tap('Profiles'); t.run(400); t.tap(name); };
 export const SETTLE = 9000;                                                 // how long the touchscreen takes to say hello and put its messages away
 export const SCENES = {
@@ -11,6 +11,7 @@ export const SCENES = {
   editor: { say: 'Tap a step to change it, and watch the graph.', go(t) { profile(t, 'Blooming Espresso'); t.tap('EDIT'); } },
   step: { say: 'Change something, then tap DONE.', go(t) { profile(t, 'Blooming Espresso'); t.tap('EDIT'); t.tap('STEP 3'); } },
   maintenance: { say: 'The brew switch is on, and it asks first.', on: true, o: { settings: { profile: 'Maintenance' }, boiler: 30 }, go(t) { t.brew(true); t.run(6500); } },
+  steam: { say: 'Somebody is steaming milk. In a moment they shut the valve. Watch the blue line, and what the machine does by itself.', world: 'basket=none', go(t) { t.tap('STEAM'); for (let i = 0; i < 160 && t.steam() !== 'ready'; i++) t.run(500); t.run(1500); t.set('steam=1'); t.run(14000); t.later(9000, () => t.set('steam=0')); } },
   tank: { say: 'The brew switch is on, and it asks first.', on: true, o: { tank: 420, files: { 'tank.json': '{"countedG":1900,"rate":1,"offsetG":0,"table":0}' } }, go(t) { t.brew(true); t.run(8000); } },
   flush: { say: 'Now turn the brew switch on. The pump simply runs.', world: 'basket=none', go(t) { t.tap('FLUSH'); t.run(4500); } },
   settings: { go(t) { t.tap('Settings'); } },

@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { site, links } from '../data/site';
+import { site, links, versions } from '../data/site';
 import { costs } from '../data/parts';
 import filmStart from '../assets/film_poster.jpg';
 import phone from '../assets/phone_brew.png';
@@ -50,7 +50,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
           <a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a>
           <a class="btn" href="/why-discreet">Is it for you?</a>
         </div>
-        <p class="muted small" style="margin-top:1rem">New: <a href="/whats-new">Discreet 2.4.0 and touchscreen 1.5.0</a>, free on <a href={links.github} rel="noopener">GitHub</a></p>
+        <p class="muted small" style="margin-top:1rem">New: <a href="/whats-new">Discreet {versions.machine} and touchscreen {versions.screen}</a>, free on <a href={links.github} rel="noopener">GitHub</a></p>
       </div>
       <figure class="film">
         <video id="film" class="shot" width="1920" height="1080" poster={poster.src} muted loop playsinline controls tabindex="0" preload="none" aria-label="A one minute film of Discreet: the touchscreen on the machine, a shot with its temperature, pressure and weight, the pressure profiles, the phone page, dark mode, what is new in 2.4.0, the parts slotting into the circuit board, and the photo frame.">

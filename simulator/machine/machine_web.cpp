@@ -17,6 +17,7 @@
 #include <map>
 #include <sstream>
 
+#include "boiler.h"
 #include "Discreet_V2.0.ino"
 #include "faults.h"
 #include "load_cell.h"
@@ -44,7 +45,8 @@ struct World {
   bool   homeWifi = true;        // the home Wi-Fi "Home", password homepass1, is there
   // the machine
   double waterG = 2100;          // really in the tank
-  double boilerC = 22, wallC = 22;
+  double boilerC = 22, wallC = 22;   // the water, and the metal the thermocouple sits in
+  bool   steamValve = false;     // the steam valve is open
   double groupG = 0;             // water in the group and the coffee
   double bar = 0, closedBar = 1;
   double cupG = 0, throughG = 0;
@@ -97,13 +99,15 @@ static void physics(double dt) {                                        // secon
     w.groupG = 0;
     const double d = w.dripping * std::min(1.0, 2.2 * dt); w.dripping -= d; w.cupG += d;
     w.bar = std::max(0.0, w.bar - 40 * dt);
-    if (w.heater && w.closedBar < 12) w.closedBar += 0.05 * dt;         // the closed boiler: pressure rises as it heats
   }
-  w.boilerC += ((w.heater ? 1300.0 : 0.0) - 1.1 * (w.boilerC - w.roomC) - flow * 4.19 * (w.boilerC - w.roomC)) * dt / 1250.0;
-  w.wallC += (w.boilerC - w.wallC) * dt / 4.0;
+  static Boiler b; static bool made = false; static double behind = 0;
+  if (!made || w.boilerC != b.M - 8) { b.begin(w.wallC + 8, w.boilerC + 8); made = true; }      // at first, or set by hand
+  for (behind += dt; behind >= Boiler::STEP; behind -= Boiler::STEP) b.step(w.heater, w.steamValve, flow * 4.19 / 1600.0);
+  if (w.switchOn && !w.relay) { b.bar = std::min(12.0, w.bar); b.full = true; }                 // the group valve is open: the pump's pressure, or none
+  w.boilerC = b.M - 8; w.wallC = b.B - 8; w.closedBar = b.bar;
 
   // what the firmware's sensors say
-  ThermoFake::value() = w.thermo ? round((w.wallC + settings::active().tempOffsetC) * 4) / 4 : NAN;     // steps of 0.25, and the wall reads hotter than the water
+  ThermoFake::value() = w.thermo ? round((b.sensor() - 8 + settings::active().tempOffsetC) * 4) / 4 : NAN;     // steps of 0.25, a few seconds late, and the metal reads hotter than the water
   const double sensorBar = w.switchOn && !w.relay ? w.bar : (w.switchOn ? 0 : std::min(12.0, w.closedBar));
   analogValues()[pins::kPressureSensor] = w.sensorStuck >= 0 ? w.sensorStuck : std::max(0, std::min(4095, (int)(sensorBar / 12.0 * 4095 + (rand() % 9) - 4)));
   pinInputs()[pins::kDimmerSync] = w.switchOn ? ((fakeNow() % 10 != 9) ? 0 : 1) : 1;   // mains through the brew switch, seen by the dimmer
@@ -184,14 +188,16 @@ EMSCRIPTEN_KEEPALIVE void vm_set(const char* what) {
     else if (k == "sensor") w.sensorStuck = (int)v;
     else if (k == "knock") w.knockG = v;
     else if (k == "drip") w.dripG = v;
+    else if (k == "steam") w.steamValve = v != 0;
     else if (k == "wifi") w.homeWifi = v != 0;
   }
 }
-// 0 time, 1 brew switch, 2 pump power, 3 bar, 4 grams in the cup, 5 boiler, 6 heater, 7 relay, 8 tank, 9 buzzer, 10 error, 11 own Wi-Fi, 12 water used
+// 0 time, 1 brew switch, 2 pump power, 3 bar, 4 grams in the cup, 5 boiler, 6 heater, 7 relay, 8 tank, 9 buzzer, 10 error, 11 own Wi-Fi, 12 water used, 13 steam valve, 14 the pressure in the boiler
 EMSCRIPTEN_KEEPALIVE double vm_get(int what) {
   switch (what) {
     case 0: return fakeNow(); case 1: return w.switchOn; case 2: return w.power; case 3: return w.bar; case 4: return w.cupG; case 5: return w.boilerC; case 6: return w.heater; case 7: return w.relay;
     case 8: return w.waterG; case 9: return pinLevels()[pins::kBuzzer]; case 10: return (int)faults::current(); case 11: return wifiApOn(); case 12: return w.usedG;
+    case 13: return w.steamValve; case 14: return w.closedBar;
   }
   return -1;
 }

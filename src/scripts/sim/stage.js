@@ -44,7 +44,7 @@ export class Stage {
     })());
   }
   async #machineOn(o) {
-    const m = await Machine.on({ boiler: 88.5, ...o, settings: { ...this.setup?.settings, ...o.settings }, profiles: { ...this.setup?.profiles, ...o.profiles }, world: [`grind=${(grindOf(this.notch) * this.ease).toFixed(4)}&basket=${this.e.basket.value}`, this.setup?.world, o.world].filter(Boolean).join('&') }); m.hear = (on) => this.sound.beep(on); m.onShot = (s) => { s.notch = this.notch; s.profile = this.profileName; this.pulled.push(s); }; this.machine = m; window.discreet = { machine: m, stage: this }; this.pressed(m.brewing); this.state = null; this.first = 0; this.vented = false;
+    const m = await Machine.on({ boiler: 88.5, ...o, settings: { ...this.setup?.settings, ...o.settings }, profiles: { ...this.setup?.profiles, ...o.profiles }, world: [`grind=${(grindOf(this.notch) * this.ease).toFixed(4)}&basket=${this.e.basket.value}`, this.setup?.world, o.world].filter(Boolean).join('&') }); m.hear = (on) => this.sound.beep(on); m.onShot = (s) => { s.notch = this.notch; s.profile = this.profileName; this.pulled.push(s); }; this.machine = m; window.discreet = { machine: m, stage: this }; this.pressed(m.brewing); this.state = null; this.first = 0; this.vented = false; this.valve = false;
   }
   async #screenOn() { if (this.screen) return; this.screen = await Screen.on(this.e.big, (method, path, body) => this.machine ? this.machine.ask(method, path, body) : { code: 0, text: '' }, { ownWifi: () => this.machine?.ownWifi ?? 0 }); this.screen.listen(); }
   /** An empty glass, coffee in the basket, everything back as it was: a new machine, unless this one is only between shots */
@@ -64,18 +64,27 @@ export class Stage {
     this.picture.pour(m.grams, dt * this.speed, m.time);
     if (m.venting && !this.vented) this.sound.valve(); this.vented = m.venting;
   }
+  // The steam valve is the visitor's: nothing in the machine can turn it. The firmware finds out by itself, from the pressure in the boiler
+  #steam(m, s) {
+    const turn = (on) => () => { this.valve = on; m.set('steam=' + (on ? 1 : 0)); }, x = s.steam.state; if (s.steam.pumpHeld) return this.say('The pump stays off while steam is on: that water is far too hot for coffee. Turn the brew switch off.');
+    if (x === 'heating') this.say(`Heating for steam: ${s.temperatureC.toFixed(0)} °C of ${s.targetTempC}. It beeps when it’s ready.`); else if (x === 'ready') this.say('Ready for steam. Open the steam valve.', 'Open it', turn(true));
+    else if (x === 'steaming') { if (this.valve) this.say('Steaming: the pressure in the boiler has dropped. Shut the valve when the milk is hot.', 'Shut it', turn(false)); else this.say('Shut. The machine waits for the pressure to come back.'); }
+    else this.say(x === 'finished' ? 'Steaming finished, and it went back to brew by itself. Tap FLUSH on the screen: the boiler is far too hot for coffee.' : 'Nobody steamed for 10 minutes, so it went back to brew.');
+  }
   // what is going on, in a sentence
   #look(m) {
     const s = m.status(); if (!s) return; this.profileName = s.profile.name || 'Classic';
     if (s.shotState === 'idle' || m.brewing) for (const x of this.pulled.splice(0)) this.root.dispatchEvent(new CustomEvent('shot', { detail: x }));       // only once the firmware itself says it's over: before that, the next sentence would push the offer to see the shot away. (With the switch already on again, the last shot goes on the list at once.)
-    if (this.holding && s.shotState === 'idle') return; const was = this.state; this.state = s.shotState; this.now = s; for (const f of this.hooks) f(s, was); if (this.telling) return; const a = m.error || s.shotState === 'aborted' ? m.get('/api/alerts') : null, bad = a?.active.at(-1); if (bad) { this.say(`${bad.code}. ${bad.title}: ${lower(bad.advice)}`); return; }
+    if (this.holding && s.shotState === 'idle') return; const was = this.state; this.state = s.shotState; this.now = s; if (this.valve && !s.steaming) { this.valve = false; m.set('steam=0'); } for (const f of this.hooks) f(s, was); if (this.telling) return; const a = m.error || s.shotState === 'aborted' ? m.get('/api/alerts') : null, bad = a?.active.at(-1); if (bad) { this.say(`${bad.code}. ${bad.title}: ${lower(bad.advice)}`); return; }
     const shot = m.shot, g = s.weightG, t = shot ? shot.seconds : 0, aim = s.profile.name ? s.profile.targetBar : s.live.extractionPressureBar; if (shot && !shot.done && !shot.first && m.grams - shot.cup > 0.4) shot.first = t; const [q] = [t - (this.main ?? 0)]; if (was !== 'extraction' && this.state === 'extraction') this.main = t;
     const cup = m.grams; if (m.brewing && !m.power && this.state === 'idle' && !s.brewSwitchOn) this.say('The brew switch was already on as the machine started, so it waits. Turn it off, then on.');
     else if (s.flushMode) this.say('FLUSH MODE is on: the brew switch simply runs the pump. Tap STOP FLUSH MODE when you’re done.');
     else if (m.other === 'test') this.say('The machine is testing itself. Follow it on the screen.');
     else if (s.settings.pidOnly && m.brewing) this.say(cup < 1 ? 'The pump runs flat out, as it does on a standard machine.' : cup < 32 ? `${cup.toFixed(0)} grams in the glass. This build leaves the pump alone, so it won’t stop by itself.` : `${cup.toFixed(0)} grams. Turn the brew switch off.`);
     else if (s.scaleSource === 'none' && this.state === 'extraction' && cup > 30) this.say(`About ${cup.toFixed(0)} grams in the glass. This build has no scale, so turn the brew switch off yourself.`);
-    else if (s.maintenanceAsk || s.tank.ask) this.say('The pump is waiting. The machine has a question for you: answer it on the screen.');
+    else if (s.maintenanceAsk || (s.tank.ask && m.brewing)) this.say('The pump is waiting. The machine has a question for you: answer it on the screen.');
+    else if (s.tank.ask) this.say('The question about the tank stays on the screen until you answer it.');
+    else if (s.steam.state !== 'off') this.#steam(m, s);
     else switch (this.state) {
       case 'idle': this.say(shot?.done ? 'The last drips are falling.' : s.temperatureC < s.targetTempC - 1.6 && s.temperatureC < 88 ? `Heating: ${s.temperatureC.toFixed(0)} °C of ${s.targetTempC}.` : `It’s at ${s.temperatureC.toFixed(0)} °C and ready. Turn the brew switch on.`); break;
       case 'hold': this.say('The pump waits a second or two while the scale zeroes itself.'); break;

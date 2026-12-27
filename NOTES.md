@@ -66,6 +66,7 @@ The order changed on 25 December, after walking through every page as three firs
 | 19 | **Wire it into the machine** (`/wire-it-in`), asked for by Skorch on 26 Dec: his machine in 3D with its top off, and every plug on its way from where it was to where it goes | live 26 Dec, after he had looked at it ("it looks really good") |
 | 22 | The install film on the home page, on Wire it in and first on Build videos | live 26 Dec |
 | 21 | Wire it in, the other sections: the temperature sensor, the tee and the pressure sensor, the relay, the scale and the touchscreen, with a row of chapters | live 26 Dec |
+| 23 | Machine 2.4.6 and touchscreen 1.5.4 on the site: the pretend machine has a boiler that steams (`simulator/machine/boiler.h`, fitted to his own steaming) and a steam valve, a live picture of the steaming screen, practising steam from start to end | live 27 Dec |
 | 20 | No more boxes: what to know and what to watch out for is large type and a line, on every page. For mains the line is a wire that switches on | live 26 Dec |
 
 ## Done, and how it is built

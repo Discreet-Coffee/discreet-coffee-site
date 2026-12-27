@@ -8,18 +8,51 @@ import { links } from '../data/site';
 import brew from '../assets/touchscreen/brew.png';
 import install from '../assets/touchscreen/install.png';
 import tank from '../assets/touchscreen/tank.png';
+import steam from '../assets/touchscreen/steam.png';
 ---
 <Base
-  title="What's new in 2.4.0 and touchscreen 1.5.0"
-  description="The first major release of Discreet version 2 and its touchscreen: a new install test, a low water warning, simpler beeps, safety fixes, and how to update."
+  title="What's new in 2.4.6 and touchscreen 1.5.4"
+  description="New in Discreet 2.4.6 and touchscreen 1.5.4: steaming that ends by itself and an easier low water question. Also everything from 2.4.0, and how to update."
 >
   <PageHead
-    title="Discreet 2.4.0 and touchscreen 1.5.0"
-    lede="The first major release of version 2 and of the touchscreen. This is what has changed since the last downloads, 2.2.1 for the machine and 1.3.3 for the touchscreen, and how to update."
+    title="Discreet 2.4.6 and touchscreen 1.5.4"
+    lede="The machine notices when you've finished steaming, and its question about the water tank is easier to answer. Further down is everything that came with 2.4.0, for anyone still on 2.2.1."
   />
 
   <div class="narrow">
     <article class="prose">
+      <h2 id="steaming" style="margin-top:0">Steaming that ends by itself</h2>
+      <p>Tap <strong>STEAM</strong> and the touchscreen shows the temperature and the pressure in the boiler, with a graph of both. Open the steam valve as soon as it beeps.</p>
+      <LivePicture src={steam} alt="The steaming screen on the touchscreen: the temperature holds at 136 degrees while the blue pressure line, which had climbed to 12 bar, has dropped to just under 1." scene="steam" what="the steaming screen" />
+      <p class="after-img">The pressure drops when you open the valve and climbs again when you shut it. That's how Discreet knows you've finished: 2 short beeps, and it's back in brew mode. Purge the wand first if you like, because that doesn't count.</p>
+      <ul>
+        <li><strong>Then it asks you to flush.</strong> After steaming the boiler is far too hot for coffee. The flush screen shows how hot, and says when it's cool enough.</li>
+        <li><strong>The brew switch can't start a shot with steam on.</strong> It used to pull one with water at steam heat.</li>
+        <li><strong>Forgot about it?</strong> After 10 minutes with nobody steaming, it goes back to brew.</li>
+      </ul>
+      <p><a href="/user-guide#steam">How it works</a>, or <a href="/pull-a-shot?practise=steam">try it in your browser</a>.</p>
+
+      <h2 id="tank">An easier question about the tank</h2>
+      <p>When little water is left, the next shot waits and asks. It wanted to know whether a third or a half was left, and nobody can see that. These are the answers now:</p>
+      <ul>
+        <li><strong>NOT EMPTY YET.</strong> It makes the shot, and reminds you at the next one, in 3 or in 5.</li>
+        <li><strong>IT'S EMPTY.</strong> No shot, and it learns how fast your tank empties.</li>
+        <li><strong>I'VE REFILLED IT.</strong> For when you filled it and forgot to say so.</li>
+      </ul>
+      <LivePicture src={tank} alt="The low water question on the touchscreen. Not empty yet: next shot, in 3 shots or in 5 shots. Below that: it's empty, I've refilled it, and cancel shot." scene="tank" what="the low water question" />
+      <p class="after-img">The question stays on the screen until you answer it, even when you turn the brew switch off. <a href="/user-guide#tank">More about the tank</a>.</p>
+
+      <h2 id="also">Also</h2>
+      <ul>
+        <li><strong>A hand or a spoon on the scale</strong> in the middle of a shot no longer ends the shot early.</li>
+        <li><strong>After a shot</strong>, the temperature line on the touchscreen keeps moving while pressure and weight hold still, so you can watch the boiler recover.</li>
+      </ul>
+
+      <h2 id="update">Updating</h2>
+      <p>Update the machine, the files on its SD card and the touchscreen together. The <a href="/install#updates">update steps</a> are on the install page. Coming from 2.2.1? <strong>Please use USB this time</strong>, even if you usually update over Wi-Fi: it gives the chip more room for later versions.</p>
+      <Note lead="Coming from 2.2.1, with a pressure release relay?">After updating, switch <strong>3-way valve relay fitted</strong> on (Settings, Advanced). It starts off, and until you switch it on, shots don't let the pressure go at the end.</Note>
+
+      <h2 id="before">What came with 2.4.0 and touchscreen 1.5.0</h2>
       <p>Version 2 is a complete rewrite of the original Discreet firmware, with a touchscreen to go with it. Early versions of both have been on GitHub since 5 December 2026. If you've been waiting for one to build with, start here.</p>
       <LivePicture src={brew} alt="The touchscreen's Brew page during a shot, with pressure, brew weight and temperature gauges, a live graph and the shot timer." scene="brew" what="the Brew page during a shot" />
 
@@ -34,15 +67,14 @@ import tank from '../assets/touchscreen/tank.png';
         <li><strong>File uploads</strong> switch the heater off while they run. One that fails says why, and never leaves half a file behind.</li>
       </ul>
 
-      <h2 id="new">New features</h2>
+      <h2 id="new">New features in 2.4.0</h2>
 
       <h3>A test for new builds</h3>
       <p>The new install test takes a fresh build through its first run. It checks the pressure with cold water, one bar at a time from 3 to 10, clicks the 3-way valve if its relay is fitted, then heats to 40, 60, 80 and 90 °C. Every step gets its own result, and if one fails it says what to look at. The <a href="/first-boot">first boot guide</a> goes through it.</p>
       <LivePicture src={install} alt="The new install test on the touchscreen, part way through its pressures. 3 to 8 bar have passed, and the graph shows the pressure climbing and holding at every step." scene="install" what="the new install test" />
 
       <h3>A low water warning</h3>
-      <p>There's no sensor in the tank. The machine counts the water its pump moves, and when little is left it holds the next shot and asks you to check. Tap <strong>TANK REFILLED</strong> each time you fill up. The first warning may come early: tell it how much is really left and it learns how fast your tank empties. <a href="/user-guide#tank">How it works</a>.</p>
-      <LivePicture src={tank} alt="The low water question on the touchscreen, with Cancel shot and Continue with shot, and buttons to say how much water is really left." scene="tank" what="the low water question" />
+      <p>There's no sensor in the tank. The machine counts the water its pump moves, and when little is left it holds the next shot and asks you to check. Tap <strong>TANK REFILLED</strong> each time you fill up. <a href="/user-guide#tank">How it works</a>.</p>
 
       <h3>Beeps you don't have to count</h3>
       <p>Every code used to have its own number of beeps, up to twelve. There are three signals now: 2 long means something is wrong, 2 short means look at the screen, and 1 short is just to let you know. The touchscreen or your phone shows <a href="/beep-codes">what it is and what to do</a>.</p>
@@ -60,7 +92,7 @@ import tank from '../assets/touchscreen/tank.png';
         <li><strong>The reason for the last restart</strong>, at the bottom of the web page's Settings page.</li>
       </ul>
 
-      <h2 id="touchscreen">On the touchscreen, 1.5.0</h2>
+      <h2 id="touchscreen">On the touchscreen, in 1.5.0</h2>
       <ul>
         <li><strong>Four times the graphics memory.</strong> In testing, the screen ran out after several pages had been opened, and froze until it was unplugged.</li>
         <li><strong>A photo frame.</strong> Put JPEG photos on an SD card in the screen, and it shows them when the machine is off. Tap to get back to the coffee pages.</li>
@@ -80,19 +112,16 @@ import tank from '../assets/touchscreen/tank.png';
         <li><strong>In PID only mode</strong> the pump gets full power, so the brew switch works as on a standard machine.</li>
       </ul>
 
-      <h2 id="update">Updating</h2>
-      <p>Update the machine, the files on its SD card and the touchscreen together. <strong>Please use USB this time</strong>, even if you usually update over Wi-Fi: it gives the chip more room for later versions. The <a href="/install#updates">update steps</a> are on the install page.</p>
-      <Note lead="Pressure release relay fitted?">After updating, switch <strong>3-way valve relay fitted</strong> on (Settings, Advanced). It starts off, and until you switch it on, shots don't let the pressure go at the end.</Note>
       <p>Building one for the first time? <a href="/why-discreet">Is it for you?</a> is the place to start, then the <a href="/hardware">parts list</a>.</p>
 
       <h2 id="next">Hear about the next one</h2>
       <p>On GitHub, open the page of <a href={links.firmware} rel="noopener">the machine</a> and of <a href={links.screen} rel="noopener">the touchscreen</a>, press <strong>Watch</strong>, then <strong>Custom</strong>, and tick <strong>Releases</strong>. It emails you when there’s a new version. The <a href={links.discord} rel="noopener">Discord</a> hears first. Or put <a href="/feed.xml">this feed</a> in your feed reader.</p>
 
       <h2 id="licence">The licence has changed</h2>
-      <p>From this version Discreet is free for your own machine, but not for making money. You can use it, change it and share it. Selling it, selling machines or kits with it, or using it in a business needs permission. Earlier versions stay under GPL v3.</p>
+      <p>From 2.4.0 Discreet is free for your own machine, but not for making money. You can use it, change it and share it. Selling it, selling machines or kits with it, or using it in a business needs permission. Earlier versions stay under GPL v3.</p>
 
       <h2 id="downloads">Downloads</h2>
-      <p><a href={links.release} rel="noopener">Machine 2.4.0</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.0</a> are on GitHub, with every change listed in their changelogs.</p>
+      <p><a href={links.release} rel="noopener">Machine 2.4.6</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.4</a> are on GitHub, with every change listed in their changelogs.</p>
     </article>
   </div>
   <Next to={{ href: '/install', label: 'Install the firmware' }} />
