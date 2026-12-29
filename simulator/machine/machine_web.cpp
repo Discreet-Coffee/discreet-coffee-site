@@ -75,7 +75,7 @@ static double realFlow() { return openFlow(w.power - 3.75 * w.bar) * std::max(0.
 
 static void physics(double dt) {                                        // seconds
   w.heater = pinLevels()[pins::kHeaterSsr] == HIGH;
-  w.relay = pinLevels()[pins::kValveRelay] == LOW;                     // active low
+  w.relay = pinModes()[pins::kValveRelay] == OUTPUT && pinLevels()[pins::kValveRelay] == (settings::active().valveRelayHigh ? HIGH : LOW);   // its jumper is always where the setting says (V2.4.8). No signal yet: off
   w.power = DimHistory::last();
   double flow = 0;
   if (w.switchOn && !w.relay) {

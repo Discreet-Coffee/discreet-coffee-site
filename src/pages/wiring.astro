@@ -130,8 +130,10 @@ const pcbTableV2 = [
       <p>At the end of a shot the relay cuts the power to the machine's own 3-way solenoid, so it vents the pressure straight away.</p>
       <ul>
         <li>The relay sits in the 3-way solenoid's power wire, using <strong>COM</strong> and <strong>NC</strong> (normally closed). NO stays empty. The brew switch itself is not touched.</li>
-        <li>While the relay rests, NC is connected, so the solenoid works as normal. The firmware switches the relay on (GPIO 27 low) at the weight stop, NC opens, and the solenoid vents.</li>
-        <li>On a module with a High/Low jumper, put it on <strong>L</strong>. If you fit a module that switches on with a high, set <code>kValveRelayActiveLow</code> to <code>false</code> in <code>pins.h</code>.</li>
+        <li>While the relay rests, NC is connected, so the solenoid works as normal. The firmware switches the relay on at the weight stop, NC opens, and the solenoid vents.</li>
+        <li><strong>The High/Low jumper</strong> can be on L or H, as long as the machine knows. It expects <strong>L</strong> (GPIO 27 low switches the relay on).</li>
+        <li><strong>Does the relay come on as soon as the machine starts?</strong> Some 5 V modules do that on L. Switch off and put the jumper on <strong>H</strong>. Then open the web page and switch on <strong>Its jumper is on H</strong>, under <strong>3-way valve relay fitted</strong> (Settings, Advanced). It isn't on the touchscreen, and it needs version 2.4.9.</li>
+        <li><strong>The jumper and that switch must match.</strong> The wrong way round, the valve stays shut while you brew.</li>
         <li>Use a <strong>5 V</strong> relay module (the relay is marked 05VDC), with VCC and GND from the 5 V converter, not from the ESP32's 3.3 V pin. Never put a 3 V relay (marked 03VDC) on 5 V: its coil overheats.</li>
         <li>If the ESP32 restarts as the relay clicks, its supply is dipping. The usual suspect is a relay powered from the 3.3 V pin. Ask on the <a href={links.discord} rel="noopener">Discord</a>.</li>
       </ul>

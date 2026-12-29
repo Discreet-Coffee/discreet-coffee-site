@@ -253,3 +253,9 @@ The words in the old boxes are the same, except where the first ones now have to
 170. The pretend machine has a steam valve: "Ready for steam. Open the steam valve." with **Open it**, then **Shut it**. Practising steam goes all the way through, to a boiler that is cool enough again.
 171. Touchscreen, a new place to go: **Steaming**. Features: "Steaming that ends by itself: it notices when you shut the steam valve, and goes back to brew."
 172. Install: the banner names 2.4.6, and "Coming from 2.2.1 or older? Use USB this time".
+
+## Machine 2.4.9 and touchscreen 1.5.5 (29 December 2026)
+
+173. What's new, the top: **Current and default**, **A weight that stands still**, **The relay's jumper: L or H**, **Updating**. What came with 2.4.6 is under it.
+174. Wiring, the pressure release relay: the jumper can be on L or H, when to use H, and "The jumper and that switch must match."
+175. User guide and touchscreen page: CURRENT on Controls ("Current means for now: nothing on this page is saved"), DEFAULT on Settings.

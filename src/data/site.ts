@@ -12,7 +12,7 @@ export const site = {
 
 // The current release. When a new one comes out, change these two numbers and the banner text below:
 // the download links and the file names on the pages follow from them.
-export const versions = { machine: '2.4.6', screen: '1.5.4' };
+export const versions = { machine: '2.4.9', screen: '1.5.5' };
 
 const machineRepo = 'https://github.com/Discreet-Coffee/Discreet_v2.0';
 const screenRepo = 'https://github.com/Discreet-Coffee/Screen_Discreet';
@@ -39,7 +39,7 @@ export const links = {
 
 // Shown in a banner at the top of the Install page. Set to '' to hide it.
 export const status =
-  'New in 2.4.6: steaming that ends by itself, and an easier question about the water tank. Still on 2.2.1? Please update: it’s safer. If you find a problem, tell us on the Discord.';
+  'New in 2.4.9: a steadier weight on the screens, and clearer names for the brew settings. Still on 2.2.1? Please update: it’s safer. If you find a problem, tell us on the Discord.';
 
 // The top menu. An item with children shows them in a drop-down (and on its own page).
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };

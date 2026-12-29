@@ -63,16 +63,16 @@ const toc = [
       <LivePicture src={lost} alt="The Brew page during a shot with a bar at the top: Lost contact. The shot is still running and will stop by itself at 36 g." scene="lost" what="the Brew page when it loses the machine" />
 
       <h2 id="controls">Controls</h2>
-      <LivePicture src={controls} alt="The Controls page, with dials for brew temperature, pressure, pre-infusion time and pressure, bloom and brew weight." scene="controls" what="the Controls page" />
+      <LivePicture src={controls} alt="The Controls page, with dials for current brew temp, pressure, pre-infusion time and pressure, bloom and current brew weight." scene="controls" what="the Controls page" />
       <p class="after-img">The dials for <strong>Classic</strong>, the everyday shot. Change them and the next shot uses them:</p>
       <ul>
-        <li><strong>Brew temperature</strong></li>
+        <li><strong>Current brew temp</strong></li>
         <li><strong>Pressure</strong> for the main part of the shot</li>
         <li><strong>Pre-infusion</strong>: how long, and at what pressure. A gentle soak before the real pressure arrives.</li>
         <li><strong>Bloom</strong>: a pause with the pump off, so the water can soak in.</li>
-        <li><strong>Brew weight</strong> to stop at</li>
+        <li><strong>Current brew weight</strong> to stop at</li>
       </ul>
-      <p>Pressure, pre-infusion and bloom go back to their starting values when the machine is switched off (9 bar, 8 seconds at 3 bar, no bloom). If you want a recipe to stay, save it as a profile. With a profile in use, its settings are greyed out here and only the brew temperature can be nudged.</p>
+      <p><strong>Current</strong> means for now: nothing on this page is saved. The temperature and weight that the machine starts with are on the <a href="#settings">Settings</a> page. Pressure, pre-infusion and bloom go back to their starting values when the machine is switched off (9 bar, 8 seconds at 3 bar, no bloom). If you want a recipe to stay, save it as a profile. With a profile in use, its settings are greyed out here and only the brew temperature can be nudged.</p>
 
       <h2 id="profiles">Profiles</h2>
       <p>A profile is a saved recipe: a list of steps for the pump to follow, with its own temperature and stop weight.</p>
@@ -142,8 +142,8 @@ const toc = [
       <p>It's handy for rinsing the group, warming a cup, and backflushing with a blind basket if your machine has a 3-way valve. For backflushing and descaling, follow the instructions for your own machine and cleaning product. Discreet has no automatic descale program.</p>
 
       <h2 id="settings">Settings</h2>
-      <LivePicture src={settings} alt="The Settings page, with the saved brew temperature, steam temperature and brew weight, SAVE, and the ways into PID, Advanced and Wi-Fi." scene="settings" what="the Settings page" />
-      <p class="after-img">The values the machine starts with every time: <strong>brew temperature, steam temperature and brew weight</strong>. Nothing changes until you tap <strong>SAVE</strong>, then tap again to confirm. <strong>REVERT</strong> throws your changes away.</p>
+      <LivePicture src={settings} alt="The Settings page, with the default brew temp, steam temp and brew weight, SAVE, and the ways into PID, Advanced and Wi-Fi." scene="settings" what="the Settings page" />
+      <p class="after-img">The values the machine starts with every time: <strong>default brew temp, default steam temp and default brew weight</strong>. Nothing changes until you tap <strong>SAVE</strong>, then tap again to confirm. <strong>REVERT</strong> throws your changes away.</p>
       <p>From here you also reach PID, Advanced, Wi-Fi and the files on the card, and switch on <strong>dark mode</strong>. The firmware version is at the bottom of the page.</p>
 
       <h2 id="pid">PID</h2>
@@ -158,6 +158,7 @@ const toc = [
         <li><strong>Weight offset</strong>: grams allowed for the last drips.</li>
         <li><strong>Graph time</strong>: how many seconds the live graph shows, from 15 to 120.</li>
         <li><strong>3-way valve relay fitted</strong>: switch this on if you fitted the pressure release relay. With it off, the machine never uses the relay, and the OPV test and predicted weight stay off too.</li>
+        <li><strong>Its jumper is on H</strong>, on the web page only: for a relay module with its High/Low jumper on H. <a href="/wiring#relay">When you need it</a>.</li>
         <li><strong>Calibration</strong> for the load cell.</li>
         <li><strong>OPV</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have.</li>
         <li><strong>Tank size</strong>, in the same tile: for the <a href="#tank">low water warning</a>.</li>

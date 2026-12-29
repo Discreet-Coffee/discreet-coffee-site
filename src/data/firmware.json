@@ -1,20 +1,20 @@
 {
  "machine": {
-  "version": "2.4.6",
-  "file": "/firmware/Discreet_V2.4.6_full_flash_at_0x0.bin",
-  "size": 1356576,
-  "sha256": "369aa24fe85b083c26f05a0be9a61f1294d16b309201db49b3adbb32aec9c4ea"
+  "version": "2.4.9",
+  "file": "/firmware/Discreet_V2.4.9_full_flash_at_0x0.bin",
+  "size": 1358672,
+  "sha256": "a64f48eba305a43c403a319b6243a118cb9a36976222a072f511f2468c8f05c7"
  },
  "card": {
-  "version": "2.4.6",
-  "file": "/firmware/Discreet_V2.4.6_sdcard.zip",
-  "size": 69204,
-  "sha256": "96418a364fa27edf0f6a5d318bae46eb2774fe542bd1034cd280355de9073d67"
+  "version": "2.4.9",
+  "file": "/firmware/Discreet_V2.4.9_sdcard.zip",
+  "size": 69456,
+  "sha256": "f28625ce632509d598b4e6a6738bb5fd6a0e3cc463b91af22175cdf1a62e4ebf"
  },
  "screen": {
-  "version": "1.5.4",
-  "file": "/firmware/Screen_Discreet_V1.5.4_full_flash_at_0x0.bin",
+  "version": "1.5.5",
+  "file": "/firmware/Screen_Discreet_V1.5.5_full_flash_at_0x0.bin",
   "size": 1712128,
-  "sha256": "edaaedc302acd3d1a39cbfb58348a19219ed0a057b023ee98e1a33798c1ceee5"
+  "sha256": "f4d282528579f1bc2ae6bb1c6a6a059880c74ac1a1865eedd2528659b024d0e7"
  }
 }
