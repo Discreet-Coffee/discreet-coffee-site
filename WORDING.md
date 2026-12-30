@@ -266,5 +266,8 @@ The words in the old boxes are the same, except where the first ones now have to
 177. Brew by weight, a new part, **Tell it which one you have**. The same in Set it up, User guide, Predicted weight, Features, the FAQ, the planner and Troubleshooting: CHANGE on the weight dial. Predicted weight no longer takes over in the middle of a shot.
 178. Beep codes: **E11, The machine crashed**.
 179. FAQ, Features, User guide: they said the pump never starts by itself after a restart. Now: after a crash in the middle of a coffee it comes back on, and the brew switch stops it.
+
+## Leaks, the load cell and the phone menu (30 December 2026)
+
 180. Wire it in: "Look for leaks, but never with the top off and the plug in." Bench test: "To look inside, pull the plug out of the wall first, every time." First boot: "Unplug the machine before you open it to look."
-181. Wiring, board version 2: **Give the load cell 3.3 V.** Also in the planner, Wire it in and Troubleshooting.
+181. Wiring, board version 2: **Give the load cell 3.3 V.** Also in the planner, Wire it in and Troubleshooting. (176 to 179 come with machine 2.4.14.)
