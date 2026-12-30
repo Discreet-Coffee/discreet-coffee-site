@@ -199,7 +199,7 @@ const toc = [
         <li>The pump cuts when the pressure goes over its target.</li>
         <li>A shot stops if the pressure goes straight to 12 bar at the start, which usually means a blind basket was left in.</li>
         <li>A shot stops after 4 seconds with no pressure, or after 90 seconds in total.</li>
-        <li>The heater and pump switch off if the controller freezes.</li>
+        <li>The heater switches off if the controller freezes. The pump carries on, so your coffee does too, and the brew switch still stops it.</li>
         <li>After a power cut, an update or a restart, the pump waits until the brew switch has been turned off.</li>
         <li>One exception: if the controller crashes in the middle of a coffee, the pump comes back on so the coffee isn't lost. It won't stop by itself then, so turn the brew switch off when your cup is ready. The screen says so, with <a href="/beep-codes#e11">E11</a>.</li>
       </ul>

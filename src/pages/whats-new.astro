@@ -13,11 +13,11 @@ import tank from '../assets/touchscreen/tank.png';
 import steam from '../assets/touchscreen/steam.png';
 ---
 <Base
-  title="What's new in 2.4.14 and touchscreen 1.5.7"
-  description="New in Discreet 2.4.14 and touchscreen 1.5.7: choose what weighs your shots, more free memory and a faster scale. Also everything since 2.4.0, and how to update."
+  title="What's new in 2.4.15 and touchscreen 1.5.7"
+  description="New in Discreet 2.4.15 and touchscreen 1.5.7: choose what weighs your shots, more free memory and a faster scale. Also everything since 2.4.0, and how to update."
 >
   <PageHead
-    title="Discreet 2.4.14 and touchscreen 1.5.7"
+    title="Discreet 2.4.15 and touchscreen 1.5.7"
     lede="You choose what weighs your shots, and the machine has a lot more memory to work with. Further down is everything that came with 2.4.9, 2.4.6 and 2.4.0."
   />
 
@@ -38,6 +38,7 @@ import steam from '../assets/touchscreen/steam.png';
 
       <h2 id="crash">If the controller crashes in the middle of a coffee</h2>
       <p>The pump comes back on, so the coffee isn't lost. It won't stop by itself then: the screen says so, with <a href="/beep-codes#e11">E11</a>, and you turn the brew switch off when your cup is ready. After a power cut, an update or a restart the pump waits for you, as before.</p>
+      <p>If it only freezes for a moment, the pump carries on and just the heater goes off. When it recovers, the shot still stops at your weight.</p>
 
       <h2 id="signal">Wi-Fi in words</h2>
       <p>The bottom of the Settings page says how good the signal is, for the touchscreen and for the machine: excellent, strong, good, weak or poor.</p>
@@ -92,7 +93,7 @@ import steam from '../assets/touchscreen/steam.png';
       <p>These are the reasons not to stay on it:</p>
       <ul>
         <li><strong>The heater could stay on.</strong> If the temperature board's data wire failed, 2.2.1 could run the heater flat out for up to 5 minutes. It now switches off.</li>
-        <li><strong>A frozen controller.</strong> If the program stops responding for a second, the heater and pump go off until it carries on.</li>
+        <li><strong>A frozen controller.</strong> If the program stops responding for a second, the heater goes off until it carries on.</li>
         <li><strong>After a power cut</strong>, the pump waits until the brew switch has been turned off, so it can't start by itself.</li>
         <li><strong>Other websites</strong> could send the machine commands, such as turning steam on, if you had one open in your browser. They are refused now.</li>
         <li><strong>Your home Wi-Fi password</strong> is hidden from anyone who joins the machine's own network, and so are the settings files.</li>
@@ -153,7 +154,7 @@ import steam from '../assets/touchscreen/steam.png';
       <p>From 2.4.0 Discreet is free for your own machine, but not for making money. You can use it, change it and share it. Selling it, selling machines or kits with it, or using it in a business needs permission. Earlier versions stay under GPL v3.</p>
 
       <h2 id="downloads">Downloads</h2>
-      <p><a href={links.release} rel="noopener">Machine 2.4.14</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.7</a> are on GitHub, with every change listed in their changelogs.</p>
+      <p><a href={links.release} rel="noopener">Machine 2.4.15</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.7</a> are on GitHub, with every change listed in their changelogs.</p>
     </article>
   </div>
   <Next to={{ href: '/install', label: 'Install the firmware' }} />
