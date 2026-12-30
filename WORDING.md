@@ -259,3 +259,12 @@ The words in the old boxes are the same, except where the first ones now have to
 173. What's new, the top: **Current and default**, **A weight that stands still**, **The relay's jumper: L or H**, **Updating**. What came with 2.4.6 is under it.
 174. Wiring, the pressure release relay: the jumper can be on L or H, when to use H, and "The jumper and that switch must match."
 175. User guide and touchscreen page: CURRENT on Controls ("Current means for now: nothing on this page is saved"), DEFAULT on Settings.
+
+## Machine 2.4.14 and touchscreen 1.5.7 (30 December 2026, not live yet)
+
+176. What's new, the top: **Choose what weighs your shots**, **More memory free**, **A scale that answers faster**, **If the controller crashes in the middle of a coffee**, **Wi-Fi in words**.
+177. Brew by weight, a new part, **Tell it which one you have**. The same in Set it up, User guide, Predicted weight, Features, the FAQ, the planner and Troubleshooting: CHANGE on the weight dial. Predicted weight no longer takes over in the middle of a shot.
+178. Beep codes: **E11, The machine crashed**.
+179. FAQ, Features, User guide: they said the pump never starts by itself after a restart. Now: after a crash in the middle of a coffee it comes back on, and the brew switch stops it.
+180. Wire it in: "Look for leaks, but never with the top off and the plug in." Bench test: "To look inside, pull the plug out of the wall first, every time." First boot: "Unplug the machine before you open it to look."
+181. Wiring, board version 2: **Give the load cell 3.3 V.** Also in the planner, Wire it in and Troubleshooting.

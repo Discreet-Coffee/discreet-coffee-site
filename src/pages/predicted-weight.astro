@@ -16,7 +16,7 @@ import { links } from '../data/site';
   />
 
   <div class="narrow">
-    <Note lead="It is off until you switch it on.">It needs the pressure release relay (version 2 board, or a <a href="/wiring#modify-version-1">modified version 1</a>), with <strong>3-way valve relay fitted</strong> switched on under Settings, Advanced.</Note>
+    <Note lead="It is off until you choose it.">It needs the pressure release relay (version 2 board, or a <a href="/wiring#modify-version-1">modified version 1</a>), with <strong>3-way valve relay fitted</strong> switched on under Settings, Advanced.</Note>
 
     <article class="prose">
       <h2>How it works</h2>
@@ -34,24 +34,22 @@ import { links } from '../data/site';
         had predicted weight stopped each one at 36 g, this is what would have been in the cup. Eleven are within 5 g. Two,
         pulled on the same day, would have been about 11 and 12 g short. Two more shots, pulled later and never used to work out the numbers, would have been about 3 and 6 g over. It does as well at 25 g or 45 g.</p>
       <ShotMisses />
-      <p>A scale is still better, and always wins: with a Bluetooth scale connected, or the load cell fitted, the shot uses
-        the real weight.</p>
+      <p>A scale is still better, because it weighs what is really in the cup. If you have one, choose that instead.</p>
 
       <p><a href="/pull-a-shot?build=pressure,predicted,release">Pull a shot with no scale</a> on the pretend machine. The firmware works the weight out from the pump, and stops by itself.</p>
 
       <h2>Switch it on</h2>
       <ol>
-        <li>Go to <strong>Settings &gt; Advanced</strong>, on the touchscreen or the web page.</li>
-        <li>On the <strong>Predicted weight</strong> tile, switch on <strong>Use predicted weight</strong>. A warning
-          explains the risks.</li>
-        <li>Tap <strong>SAVE</strong>. The first time, <strong>Learning</strong> switches on with it.</li>
+        <li>On the Brew page, tap <strong>CHANGE</strong> on the weight dial, on the touchscreen or the web page.</li>
+        <li>Tap <strong>PREDICTED</strong>. A warning explains the risks.</li>
+        <li>The first time, <strong>Learning</strong> switches on with it. There is nothing to save.</li>
       </ol>
-      <p>The switch on the Brew page's weight tile turns all weighing off, predicted weight included.</p>
+      <p>To stop using it, tap <strong>CHANGE</strong> again and choose something else, or <strong>OFF</strong>.</p>
 
       <h2>Got a scale? Run the pump test first</h2>
       <p>With a Bluetooth scale or the load cell, Discreet can measure your own pump, so the prediction starts closer. Do it
         before the learning below: the learning builds on it. With kitchen scales only, skip this part.</p>
-      <p>Tap <strong>CALIBRATE</strong> on the Predicted weight tile, then:</p>
+      <p>Go to <strong>Settings &gt; Advanced</strong> and tap <strong>CALIBRATE</strong> on the Predicted weight tile, then:</p>
       <ol>
         <li>Take the portafilter out. Put an empty 1 litre jug on the scale, under the group.</li>
         <li>Tap <strong>START</strong>, then turn the brew switch on within 10 seconds and leave it on. It runs the pump at 12 powers for

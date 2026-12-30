@@ -84,7 +84,8 @@ a code { color: var(--blue-darker); }
     background: var(--chip); color: var(--ink); padding: 0.45rem 1rem; cursor: pointer;
   }
   .js .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 0.8rem; }
-  .js .site-nav.open { display: flex; }
+  /* the open menu lies over the page and scrolls by itself: the header stays at the top, so its lower half could not be reached */
+  .js .site-nav.open { display: flex; flex-wrap: nowrap; position: absolute; top: 100%; left: 0; right: 0; width: auto; padding: 0.3rem 1.25rem 0.8rem; background: var(--card); box-shadow: 0 1px 0 var(--rule), 0 12px 24px rgba(20, 30, 40, 0.14); max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; }
   .site-nav a { padding: 0.65rem 1rem; }
   /* In the phone menu the Wiki pages are always listed, indented under Wiki */
   .drop-arrow { display: none; }
@@ -94,6 +95,7 @@ a code { color: var(--blue-darker); }
   }
   .drop-menu::before { display: none; }
 }
+@media (max-width: 400px) { .js .site-nav.open { max-height: calc(100dvh - 118px); } }   /* the header can have two rows here */
 
 /* Buttons */
 .btn {

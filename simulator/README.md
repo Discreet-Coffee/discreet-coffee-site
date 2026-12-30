@@ -18,6 +18,8 @@ Build (about 3 minutes the first time, seconds after that), in WSL, with emsdk i
 
     wsl bash -l /mnt/c/.../GIT/discreet-coffee-site/simulator/build.sh [machine] [screen] [phone]
 
+After a firmware release put `CLEAN=1` in front of it: a changed header does not rebuild the files that use it, and a half-old build misbehaves in ways that look like faults in the firmware (30 December 2026: the valve never opened).
+
 Each build goes to `public/sim/<name made from its content>/`, so browsers can keep it for good; delete the old folder it names. **After a firmware or touchscreen release: build,
 run `tests/`, and look at a shot.** What the page promises about each accident is checked by `tests/journeys.spec.mjs`.
 

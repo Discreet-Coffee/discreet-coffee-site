@@ -21,12 +21,15 @@ const usd = (n: number) => `$${Math.round(n)}`;
         <table class="stack">
           <thead><tr><th>Way</th><th>What it costs</th><th>Good to know</th></tr></thead>
           <tbody>
-            <tr><td data-label="Way"><strong>A load cell</strong>, built in under the cup, with a small HX711 board</td><td data-label="What it costs">About {usd(costOf('cell'))}</td><td data-label="Good to know">It’s always there. Calibrate it once, with exactly 400 g. A version 1 board needs <a href="/wiring#modify-version-1">a few extra wires</a>. The mount for the drip tray is still being tested.</td></tr>
-            <tr><td data-label="Way"><strong>A Bluetooth scale</strong> on the drip tray</td><td data-label="What it costs">Nothing, if you have one that uses the KP2048B protocol</td><td data-label="Good to know">Switch it on and it connects by itself, with 1 short beep. While it’s connected, it’s the one that counts.</td></tr>
+            <tr><td data-label="Way"><strong>A load cell</strong>, built in under the cup, with a small HX711 board</td><td data-label="What it costs">About {usd(costOf('cell'))}</td><td data-label="Good to know">It’s always there, and Discreet finds it by itself. Calibrate it once, with exactly 400 g. A version 1 board needs <a href="/wiring#modify-version-1">a few extra wires</a>. The mount for the drip tray is still being tested.</td></tr>
+            <tr><td data-label="Way"><strong>A Bluetooth scale</strong> on the drip tray</td><td data-label="What it costs">Nothing, if you have one that uses the KP2048B protocol</td><td data-label="Good to know">Choose it once under CHANGE on the weight dial. After that it connects by itself when it’s on, with 1 short beep.</td></tr>
             <tr><td data-label="Way"><strong>No scale</strong>: <a href="/predicted-weight">predicted weight</a> works it out from the pump</td><td data-label="What it costs">Nothing, but it needs the pressure release relay (about {usd(costOf('relay'))})</td><td data-label="Good to know">Usually within about 5 g, once it has learnt from your first 5 shots.</td></tr>
           </tbody>
         </table>
       </div>
+
+      <h2 id="choose">Tell it which one you have</h2>
+      <p>Tap <strong>CHANGE</strong> on the weight dial of the Brew page and pick one: <strong>LOAD CELL</strong>, <strong>BLUETOOTH SCALE</strong>, <strong>PREDICTED</strong> or <strong>OFF</strong>. A new machine starts on OFF, and picks a load cell by itself if it finds one.</p>
 
       <h2 id="drips-head">The last drips</h2>
       <p>The pump stops, and a little more falls into the cup. <strong>Weight offset</strong> (Settings, Advanced) stops the pump that much sooner. Slide it, and watch the last seconds of the shot. It’s the real firmware, on a pretend machine.</p>
@@ -34,7 +37,7 @@ const usd = (n: number) => `$${Math.round(n)}`;
       <p>On your own machine: if your cups come out 2 grams heavy, add 2. A <a href="/read-your-shot">shot log</a> tells you how much came after the pump stopped.</p>
 
       <h2 id="knock">Knock the cup, and it says so</h2>
-      <p>If the weight does something coffee can’t do, the machine doesn’t trust it for the rest of that shot. You hear 2 short beeps, the weight dial says NO WEIGHT STOP, and you turn the brew switch off yourself. If predicted weight is on, it takes over instead. The next shot is back to normal. <a href="/pull-a-shot?break=cup">See it happen</a>.</p>
+      <p>If the weight does something coffee can’t do, the machine doesn’t trust it for the rest of that shot. You hear 2 short beeps, the weight dial says NO WEIGHT STOP, and you turn the brew switch off yourself. The next shot is back to normal. <a href="/pull-a-shot?break=cup">See it happen</a>.</p>
 
       <h2 id="need">What you need for it</h2>
       <p>To stop the pump, Discreet has to control it, so it goes with the pressure control. Add the pressure release relay and it lets the pressure go as well. Get the parts, the price and the wiring for:</p>

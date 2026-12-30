@@ -69,8 +69,8 @@ const wrong = [
       </details>
       <details open><summary><h3>Weight</h3></summary>
         <ul>
-          <li><strong>Brew by weight</strong> with a Bluetooth scale or an HX711 load cell. If a Bluetooth scale is connected, it is used first.</li>
-          <li><strong>Predicted weight</strong> for machines with no scale: the weight in the cup worked out from the pump, off until you switch it on, and it learns your machine from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
+          <li><strong>Brew by weight</strong> with a Bluetooth scale or an HX711 load cell. You choose which one on the Brew page.</li>
+          <li><strong>Predicted weight</strong> for machines with no scale: the weight in the cup worked out from the pump, off until you choose it, and it learns your machine from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
           <li><strong>A pressure release relay</strong> dumps the pressure when the target weight is reached. Or a profile can ramp the pressure down instead.</li>
           <li><strong>Scale checks before every shot.</strong> The scale is tared and checked for a steady zero before the pump starts. During the shot, a weight that climbs implausibly fast turns the weight stop off for that shot, so a knock doesn't end it early.</li>
           <li><strong>Load cell calibration from the screen</strong>: tare the empty scale, put exactly 400 g on (a mug of water), then calibrate.</li>
@@ -101,7 +101,7 @@ const wrong = [
           <li><strong>Heater-not-heating check</strong>: if the heater runs flat out for 5 minutes with under 5 °C rise, it locks off.</li>
           <li><strong>Pump cut on overpressure</strong>, and a <strong>90 second shot limit</strong>.</li>
           <li><strong>Heater and pump off during updates</strong>, and if the controller ever freezes.</li>
-          <li><strong>No surprise starts</strong>: after a restart or a power cut, the pump waits until the brew switch has been turned off.</li>
+          <li><strong>No surprise starts</strong>: after a power cut, an update or a restart, the pump waits until the brew switch has been turned off. Only if the controller crashes in the middle of a coffee does the pump come back on, so the coffee isn’t lost. The screen then tells you to stop it with the brew switch.</li>
           <li><strong>Beeps you can't mix up</strong>: 2 long, something is wrong. 2 short, look at the screen. 1 short, just so you know. The touchscreen or web page says what it is. <a href="/beep-codes">All the codes</a>.</li>
         </ul>
       </details>

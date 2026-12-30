@@ -6,6 +6,7 @@ export const SCENES = {
   brew: { say: 'A shot is running. It stops by itself at 36 grams.', on: true, go(t) { t.brew(true); t.run(15000); } },
   dark: { say: 'A shot is running, in dark mode. The switch for it is under Settings.', on: true, memory: { darkMode: 1 }, go(t) { t.brew(true); t.run(15000); } },
   lost: { say: 'The screen can’t hear the machine, and the shot carries on. Wait a moment, and it’s back.', on: true, go(t) { t.brew(true); t.run(11500); t.cut(true); t.run(7000); t.later(7000, () => t.cut(false)); } },
+  weigh: { say: 'Tap the one that weighs your shots.', go(t) { t.tap('CHANGE'); } },
   controls: { go(t) { t.tap('Controls'); } },
   profiles: { say: 'Tap another profile to see its graph.', go(t) { profile(t, 'Blooming Espresso'); t.tap('USE THIS'); t.run(3500); profile(t, 'Blooming Espresso'); } },
   editor: { say: 'Tap a step to change it, and watch the graph.', go(t) { profile(t, 'Blooming Espresso'); t.tap('EDIT'); } },

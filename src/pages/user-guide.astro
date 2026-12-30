@@ -57,7 +57,7 @@ const toc = [
         <li><strong>TARE</strong> zeroes the scale. The scale also zeroes itself before each shot.</li>
         <li><strong>FLUSH</strong> runs plain water through the group.</li>
         <li><strong>TANK REFILLED</strong>: tap it when you have filled the water tank. <a href="#tank">Why</a>.</li>
-        <li><strong>A switch on the weight tile</strong> turns all weighing off when you don't want it.</li>
+        <li><strong>CHANGE</strong> on the weight dial chooses what weighs your shots. <a href="#weight">How it works</a>.</li>
       </ul>
       <p>If the touchscreen loses the machine during a shot, a bar at the top says so. The shot carries on without the screen. The bar also tells you whether it will stop by itself at your weight, or needs switching off by hand. <a href="/troubleshooting#wifi">Why it happens</a>.</p>
       <LivePicture src={lost} alt="The Brew page during a shot with a bar at the top: Lost contact. The shot is still running and will stop by itself at 36 g." scene="lost" what="the Brew page when it loses the machine" />
@@ -99,12 +99,13 @@ const toc = [
       <h2 id="weight">Stopping on weight</h2>
       <p>Set a brew weight and the shot stops when the cup gets there. You need one of these:</p>
       <ul>
-        <li><strong>A Bluetooth scale</strong> that uses the KP2048B protocol. It connects by itself when it's on, with 1 short beep, and it's used first.</li>
+        <li><strong>A Bluetooth scale</strong> that uses the KP2048B protocol. It connects by itself when it's on, with 1 short beep.</li>
         <li><strong>A load cell</strong> built in under the cup.</li>
         <li><strong>Predicted weight</strong>, which needs no scale. It works out the weight from the pump and learns from your first 5 shots. <a href="/predicted-weight">How it works</a>.</li>
       </ul>
-      <p>With none of them, you stop the shot yourself. Put the cup on <strong>before</strong> you start, and keep still for a second while the scale zeroes. If the weight does something coffee can't do, such as jumping when you knock the cup, the machine ignores the scale for that shot instead of stopping early.</p>
-      <p><strong>Knocked or lifted the cup?</strong> You hear 2 short beeps and the weight dial says NO WEIGHT STOP. That shot won't stop by itself any more, so switch it off by hand. If predicted weight is on, it takes over instead. The next shot is back to normal.</p>
+      <p><strong>Choose which one</strong> with <strong>CHANGE</strong> on the weight dial of the Brew page. A new machine starts on <strong>OFF</strong>, and picks a load cell by itself if it finds one. After that only you change it.</p>
+      <p>On OFF, you stop the shot yourself. Put the cup on <strong>before</strong> you start, and keep still for a second while the scale zeroes. If the weight does something coffee can't do, such as jumping when you knock the cup, the machine ignores the scale for that shot instead of stopping early.</p>
+      <p><strong>Knocked or lifted the cup?</strong> You hear 2 short beeps and the weight dial says NO WEIGHT STOP. That shot won't stop by itself any more, so switch it off by hand. The next shot is back to normal.</p>
       <p><strong>Calibrate a load cell</strong> once: empty it and tap <strong>TARE</strong>, put exactly 400 g on it (a mug of water), wait 3 seconds, then tap <strong>CALIBRATE</strong>.</p>
       <p><strong>Weight offset</strong> stops the pump that many grams early, to allow for the last drips. If your cups come out heavy, raise it.</p>
 
@@ -162,7 +163,7 @@ const toc = [
         <li><strong>Calibration</strong> for the load cell.</li>
         <li><strong>OPV</strong>: checks the pressure sensor against your OPV, or finds out which OPV you have.</li>
         <li><strong>Tank size</strong>, in the same tile: for the <a href="#tank">low water warning</a>.</li>
-        <li><strong>Predicted weight</strong> and its learning.</li>
+        <li><strong>Predicted weight</strong>: its learning and its calibration. You choose it on the Brew page.</li>
         <li><strong>New install</strong>: the test for a newly built machine. The <a href="/first-boot">first boot guide</a> takes you through it.</li>
       </ul>
 
@@ -199,7 +200,8 @@ const toc = [
         <li>A shot stops if the pressure goes straight to 12 bar at the start, which usually means a blind basket was left in.</li>
         <li>A shot stops after 4 seconds with no pressure, or after 90 seconds in total.</li>
         <li>The heater and pump switch off if the controller freezes.</li>
-        <li>After a restart or a power cut, the pump waits until the brew switch has been turned off, so it never starts by itself.</li>
+        <li>After a power cut, an update or a restart, the pump waits until the brew switch has been turned off.</li>
+        <li>One exception: if the controller crashes in the middle of a coffee, the pump comes back on so the coffee isn't lost. It won't stop by itself then, so turn the brew switch off when your cup is ready. The screen says so, with <a href="/beep-codes#e11">E11</a>.</li>
       </ul>
       <p>These checks are there to help you. They don't replace the machine's own thermal fuse, thermostat and OPV, or keeping an eye on it.</p>
 

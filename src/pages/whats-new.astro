@@ -6,23 +6,47 @@ import LivePicture from '../components/LivePicture.astro';
 import Next from '../components/Next.astro';
 import { links } from '../data/site';
 import brew from '../assets/touchscreen/brew.png';
+import weigh from '../assets/touchscreen/weigh.png';
 import controls from '../assets/touchscreen/controls.png';
 import install from '../assets/touchscreen/install.png';
 import tank from '../assets/touchscreen/tank.png';
 import steam from '../assets/touchscreen/steam.png';
 ---
 <Base
-  title="What's new in 2.4.9 and touchscreen 1.5.5"
-  description="New in Discreet 2.4.9 and touchscreen 1.5.5: a steadier weight and clearer names for the brew settings. Also everything from 2.4.6 and 2.4.0, and how to update."
+  title="What's new in 2.4.14 and touchscreen 1.5.7"
+  description="New in Discreet 2.4.14 and touchscreen 1.5.7: choose what weighs your shots, more free memory and a faster scale. Also everything since 2.4.0, and how to update."
 >
   <PageHead
-    title="Discreet 2.4.9 and touchscreen 1.5.5"
-    lede="The weight on the screens stands still, and the brew settings say which ones are saved. Further down is everything that came with 2.4.6 and 2.4.0."
+    title="Discreet 2.4.14 and touchscreen 1.5.7"
+    lede="You choose what weighs your shots, and the machine has a lot more memory to work with. Further down is everything that came with 2.4.9, 2.4.6 and 2.4.0."
   />
 
   <div class="narrow">
     <article class="prose">
-      <h2 id="names" style="margin-top:0">Current and default</h2>
+      <h2 id="weigh" style="margin-top:0">Choose what weighs your shots</h2>
+      <p>The weight dial on the Brew page has a <strong>CHANGE</strong> button now. Tap it and pick one: <strong>LOAD CELL</strong>, <strong>BLUETOOTH SCALE</strong>, <strong>PREDICTED</strong> or <strong>OFF</strong>. It takes the place of the on/off switch on that dial, and of the predicted weight switch under Advanced.</p>
+      <LivePicture src={weigh} alt="The Weigh with card on the touchscreen, with four choices: load cell, Bluetooth scale, predicted and off. The Bluetooth scale is the one in use." scene="weigh" what="the choice" />
+      <Note lead="Using a Bluetooth scale? Choose it once after updating.">The machine only looks for a Bluetooth scale when you have chosen one. A load cell is found by itself, predicted weight stays on if you had it on, and weighing that was off stays off.</Note>
+      <p>If the scale stops working in the middle of a shot, the shot carries on with no weight stop, and you end it with the brew switch. Predicted weight no longer takes over.</p>
+
+      <h2 id="memory">More memory free</h2>
+      <p>With Bluetooth no longer searching all the time, the developer's machine has about 90 KB of memory free instead of 60. Running short of it can make a controller restart.</p>
+
+      <h2 id="scale">A scale that answers faster</h2>
+      <p>Put something on the load cell and the weight is right after about 1 second. It used to take 3. The machine sees the weight sooner during a shot too, so your cups may come out about half a gram lighter. If so, lower the <strong>weight offset</strong> a little.</p>
+      <p><strong>Does your weight jump about?</strong> On board version 2, <a href="/wiring#load-cell-3v3">give the load cell 3.3 V</a>. On the developer's machine that took it from several grams to 0.05.</p>
+
+      <h2 id="crash">If the controller crashes in the middle of a coffee</h2>
+      <p>The pump comes back on, so the coffee isn't lost. It won't stop by itself then: the screen says so, with <a href="/beep-codes#e11">E11</a>, and you turn the brew switch off when your cup is ready. After a power cut, an update or a restart the pump waits for you, as before.</p>
+
+      <h2 id="signal">Wi-Fi in words</h2>
+      <p>The bottom of the Settings page says how good the signal is, for the touchscreen and for the machine: excellent, strong, good, weak or poor.</p>
+
+      <h2 id="update">Updating</h2>
+      <p>Update the machine, the files on its SD card and the touchscreen together. The <a href="/install#updates">update steps</a> are on the install page. Coming from 2.2.1? <strong>Please use USB this time</strong>, even if you usually update over Wi-Fi: it gives the chip more room for later versions.</p>
+      <Note lead="Coming from 2.2.1, with a pressure release relay?">After updating, switch <strong>3-way valve relay fitted</strong> on (Settings, Advanced). It starts off, and until you switch it on, shots don't let the pressure go at the end.</Note>
+
+      <h2 id="names">From 2.4.9: current and default</h2>
       <p>Controls and Settings both said brew temp and brew weight. Now the names tell you which is which:</p>
       <ul>
         <li><strong>Controls: CURRENT</strong> brew temp and brew weight. What the machine uses now. They aren't saved.</li>
@@ -30,15 +54,8 @@ import steam from '../assets/touchscreen/steam.png';
       </ul>
       <LivePicture src={controls} alt="The Controls page on the touchscreen. The first dial says current brew temp, 90 degrees, and another says current brew weight, 36 grams." scene="controls" what="the Controls page" />
 
-      <h2 id="weight">A weight that stands still</h2>
-      <p>On a noisy load cell the number on the screens jumped about. It now settles about half a second after you put something on, and climbs evenly during a shot. When the shot stops hasn't changed: only the number you see has.</p>
-
-      <h2 id="relay">The relay's jumper: L or H</h2>
+            <h2 id="relay">From 2.4.9: the relay's jumper, L or H</h2>
       <p>Some 5 V relay modules switch on by themselves when the machine starts, with their jumper on L. You can put it on H now, and tell the machine with a switch on its web page. <a href="/wiring#relay">How to set it</a>. If your relay works, change nothing.</p>
-
-      <h2 id="update">Updating</h2>
-      <p>Update the machine, the files on its SD card and the touchscreen together. The <a href="/install#updates">update steps</a> are on the install page. Coming from 2.2.1? <strong>Please use USB this time</strong>, even if you usually update over Wi-Fi: it gives the chip more room for later versions.</p>
-      <Note lead="Coming from 2.2.1, with a pressure release relay?">After updating, switch <strong>3-way valve relay fitted</strong> on (Settings, Advanced). It starts off, and until you switch it on, shots don't let the pressure go at the end.</Note>
 
       <h2 id="steaming">From 2.4.6: steaming that ends by itself</h2>
       <p>Tap <strong>STEAM</strong> and the touchscreen shows the temperature and the pressure in the boiler, with a graph of both. Open the steam valve as soon as it beeps.</p>
@@ -136,7 +153,7 @@ import steam from '../assets/touchscreen/steam.png';
       <p>From 2.4.0 Discreet is free for your own machine, but not for making money. You can use it, change it and share it. Selling it, selling machines or kits with it, or using it in a business needs permission. Earlier versions stay under GPL v3.</p>
 
       <h2 id="downloads">Downloads</h2>
-      <p><a href={links.release} rel="noopener">Machine 2.4.9</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.5</a> are on GitHub, with every change listed in their changelogs.</p>
+      <p><a href={links.release} rel="noopener">Machine 2.4.14</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.7</a> are on GitHub, with every change listed in their changelogs.</p>
     </article>
   </div>
   <Next to={{ href: '/install', label: 'Install the firmware' }} />
