@@ -259,3 +259,8 @@ The words in the old boxes are the same, except where the first ones now have to
 173. What's new, the top: **Current and default**, **A weight that stands still**, **The relay's jumper: L or H**, **Updating**. What came with 2.4.6 is under it.
 174. Wiring, the pressure release relay: the jumper can be on L or H, when to use H, and "The jumper and that switch must match."
 175. User guide and touchscreen page: CURRENT on Controls ("Current means for now: nothing on this page is saved"), DEFAULT on Settings.
+
+## Leaks, the load cell and the phone menu (30 December 2026)
+
+180. Wire it in: "Look for leaks, but never with the top off and the plug in." Bench test: "To look inside, pull the plug out of the wall first, every time." First boot: "Unplug the machine before you open it to look."
+181. Wiring, board version 2: **Give the load cell 3.3 V.** Also in the planner, Wire it in and Troubleshooting. (176 to 179 come with machine 2.4.14.)

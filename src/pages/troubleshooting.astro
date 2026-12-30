@@ -37,7 +37,7 @@ const groups = [
     { q: 'The shot doesn\'t stop at my weight', a: ['Check the scale shows a live weight before you start, and that the brew weight isn\'t 0. Heard 2 short beeps and saw H3? The machine saw a weight it didn\'t believe, usually because the cup was knocked or slid. That shot won\'t stop by itself, so switch it off by hand. The next one starts fresh.'] },
     { q: 'It always stops a few grams heavy or light', a: ['Change the <strong>weight offset</strong>. Raise it if the cup is too heavy, and lower it if it\'s too light.'] },
     { q: 'My Bluetooth scale won\'t connect', a: ['It has to be a scale that uses the KP2048B protocol. Switch it on near the machine, and close any phone app that is connected to it.'] },
-    { q: 'The load cell reads nonsense', a: ['Check that nothing rubs against it and that its wiring is sound, then <a href="/user-guide#weight">calibrate it</a>.'] },
+    { q: 'The load cell reads nonsense', a: ['Check that nothing rubs against it and that its wiring is sound, then <a href="/user-guide#weight">calibrate it</a>.', 'Does the weight jump about with nothing on it? On board version 2, <a href="/wiring#load-cell-3v3">give the HX711 3.3 V instead of 5 V</a>.'] },
   ] },
   { title: 'Updates', id: 'updates', items: [
     { q: 'A Wi-Fi update failed', a: ['The old firmware keeps running, so nothing is lost. Try again with the machine close to the router, and check you used the <code>_app.bin</code> file. Or <a href="/install#updates">update by USB</a> instead.'] },

@@ -39,7 +39,7 @@ export const steps: Step[] = [
     note: '**+ and − have to be the right way round,** even though this side is low voltage.' },
   { chapter: 'Scale', for: 'brewing by weight', title: 'The scale plugs in', picture: 'A cup of coffee on the scale, a load cell between two plates. Four thin wires go from it to the small HX711 board, and four from there to the first connection of the Discreet board.',
     text: ['The load cell’s four wires go to its own little board, the HX711. From there four go to the load cell connection: GND, DT, SCK and VCC.', 'It belongs under your cup. The mount for the drip tray is still being tested.'],
-    note: '**Version 1 of the board has no connection for the scale or the relay.** [You can add them](/wiring#modify-version-1).' },
+    note: '**VCC works best on 3.3 V.** The board’s own connection gives it 5 V, and then the weight can jump about. [Where to put it instead](/wiring#load-cell-3v3). Version 1 of the board has no connection for the scale or the relay: [you can add them](/wiring#modify-version-1).' },
   { chapter: 'Touchscreen', for: 'the touchscreen', title: 'The touchscreen gets its 5 V', picture: 'The touchscreen lies on its face, with its circuit board up. A red and black lead goes from the socket marked POWER to the 5 V out connection of the Discreet board.',
     text: ['Turn the touchscreen over. The white 2-pin plug goes into the socket marked POWER: red to 5V, black to GND.', 'The other end goes into 5 V out on the board: red to +, black to −. That’s all it needs. It talks to the machine over Wi-Fi.', 'No 5 V out on your board (version 1)? Then give it a 5 V supply of its own.'],
     note: '**Not the socket with only − and +.** That one is for a battery, and 5 V doesn’t belong in it.' },
