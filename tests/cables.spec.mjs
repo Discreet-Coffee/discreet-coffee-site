@@ -5,7 +5,7 @@ const title = (page) => page.locator('.mc [data-step].now h2'), press = (page, n
 test.describe('make the cables', () => {
   test.describe.configure({ timeout: 120000 });
   test('the steps go forward and back', async ({ page }) => {
-    await page.goto('/make-the-cables'); await expect(title(page)).toHaveText('What goes on the bench'); await expect(page.locator('.mc [data-back]')).toBeDisabled(); for (let i = 0; i < 11; i++) await press(page, 'next'); await expect(title(page)).toHaveText('That’s the lot'); await expect(page.locator('.mc [data-next]')).toBeHidden(); await press(page, 'back'); await expect(title(page)).toHaveText('The thin pair from the SSR to the board');
+    await page.goto('/make-the-cables'); await expect(title(page)).toHaveText('What goes on the bench'); await expect(page.locator('.mc [data-back]')).toBeDisabled(); for (let i = 1; i <= 11; i++) await expect(async () => { if (!(await page.locator(`.mc [data-step="${i}"].now`).count())) await press(page, 'next'); await expect(page.locator(`.mc [data-step="${i}"].now`)).toHaveCount(1, { timeout: 500 }); }).toPass({ timeout: 20000 }); /* the page may still be scrolling to the drawing, and a press then misses the button */ await expect(title(page)).toHaveText('That’s the lot'); await expect(page.locator('.mc [data-next]')).toBeHidden(); await press(page, 'back'); await expect(title(page)).toHaveText('The thin pair from the SSR to the board');
     await page.locator('.wi-jump').getByRole('button', { name: 'Dimmer', exact: true }).click(); await expect(title(page)).toHaveText('Solder three wires to the dimmer');
   });
   test('the drawing follows, and every connector ends up on its wire', async ({ page }) => {
