@@ -279,3 +279,4 @@ The words in the old boxes are the same, except where the first ones now have to
 184. Not from him, for him to check: 18 AWG on the dimmer and the relay as well, 7 mm of bare wire, a blue prong for the two neutral wires, and what is on the relay's two ends.
 185. Wire it in and Bench test point to it.
 186. The tool is now **crimping pliers**, like the ones in Skorch's photo (31 December 2026): they cut, strip and crimp, so there is no separate wire stripper. Not from him, for him to check: strip in the hole marked 1.0, a red sleeve in the rounded slot marked 1.5, a blue one in 2.5, and the jumper plugs, which have no sleeve, in the jagged slots in the nose.
+187. The SSR's thin red and black pair is now screwed onto the SSR, and its step comes straight after the mains cables: "The thin pair on its other side" (Skorch, 31 December 2026: "so you can see it all as one").
