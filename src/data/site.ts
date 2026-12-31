@@ -73,6 +73,7 @@ export const nav: NavItem[] = [
       { href: '/install', label: 'Install the firmware' },
       { href: '/screen-install', label: 'Flash the touchscreen' },
       { href: '/bench-test', label: 'Bench test' },
+      { href: '/make-the-cables', label: 'Make the cables' },
       { href: '/wire-it-in', label: 'Wire it in' },
       { href: '/first-boot', label: 'First boot' },
       { href: '/set-up', label: 'Set it up' },

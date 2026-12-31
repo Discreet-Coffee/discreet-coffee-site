@@ -271,3 +271,10 @@ The words in the old boxes are the same, except where the first ones now have to
 
 180. Wire it in: "Look for leaks, but never with the top off and the plug in." Bench test: "To look inside, pull the plug out of the wall first, every time." First boot: "Unplug the machine before you open it to look."
 181. Wiring, board version 2: **Give the load cell 3.3 V.** Also in the planner, Wire it in and Troubleshooting. (176 to 179 come with machine 2.4.15.)
+
+## Make the cables (31 December 2026)
+
+182. A new page, **Make the cables** (Build, between Bench test and Wire it in): which cables you make yourself, step by step in 3D. All its words are in `src/data/cables.ts` and `src/pages/make-the-cables.astro`.
+183. From Skorch: the SSR's two cables, a fork on one end and a prong on the other, **18 AWG**; the dimmer's; the LED driver's jumper plugs.
+184. Not from him, for him to check: 18 AWG on the dimmer and the relay as well, 7 mm of bare wire, a blue prong for the two neutral wires, and what is on the relay's two ends.
+185. Wire it in and Bench test point to it.

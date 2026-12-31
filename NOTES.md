@@ -138,6 +138,10 @@ moves in somebody else's step. The still pictures (for no scripts, no 3D and pap
 The machine's own wires have the colours of Gaggia's drawing, but the page doesn't say which one is the live, or how to find out: it can be either, and
 Skorch wants no advice on it (26 December). That the steam switch goes round the brew thermostat, and so round the SSR, is the same in all three of Gaggia's drawings.
 
+**Make the cables** (31 December). `src/data/cables.ts` is the words, `src/scripts/cables/` the drawing: `tools.js` the crimper, stripper, iron and so on, `scene.js` who does what when (T: 0 is the
+bench, then a whole number for each step), `mount.js` the page's side. The connectors and the SSR come from `src/scripts/wire/parts.js`. The still pictures `src/assets/cables/step-*.webp` are
+taken from the live drawing at 900 x 640: take them again after a change to it. `src/styles/steps.css` is shared with Wire it in. Test: `tests/cables.spec.mjs`.
+
 ## His answers and decisions
 
 - 25 Dec: yes to "Pull a shot" with an unchanged copy of the firmware ("carry on with everything, just only change website code").

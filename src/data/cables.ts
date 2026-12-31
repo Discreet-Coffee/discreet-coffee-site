@@ -1,0 +1,59 @@
+// "Make the cables" (src/pages/make-the-cables.astro): what is said at each step, and the lists. What moves is src/scripts/cables/scene.js: keep the two in the same order.
+// From Skorch, 31 December 2026: the SSR's two cables (a fork, a prong, 18 AWG), the dimmer's, and the LED driver's jumper plugs. What is on every end comes from his photos (src/assets/wire/leads-*.jpg).
+// The relay's two are drawn like his others: he hasn't said what is on them.
+import type { Step } from './wire';
+export const steps: Step[] = [
+  { chapter: 'Tools', title: 'What goes on the bench', picture: 'A green cutting mat with coils of wire, a wire stripper, a crimper, a soldering iron, a screwdriver and heat-shrink. Behind them lie the connectors: forks, prongs, push-on spades, jumper plugs and a green plug.',
+    text: ['Most of the job is unplugging and plugging. But the SSR, the dimmer and the LED driver don’t come with the right ends, so you make those cables first.', 'Do it at a table, with nothing plugged in.'],
+    note: '**Prong or spade?** A prong is the flat blade (male). A push-on spade is the sleeve that slides over it (female). Both are 6.3 mm.' },
+  { chapter: 'SSR', title: 'Cut two wires and strip the ends', picture: 'A wire stripper pulls the end of the insulation off an orange wire. About 7 mm of bare copper is left.',
+    text: ['Take **18 AWG** silicone wire. These two carry the heater’s current, so don’t go thinner.', 'Cut two the same length, long enough to reach from the SSR to the brew thermostat. Take about 7 mm of insulation off each end, and twist the strands together.'],
+    note: '**Measure in your own machine first.** Lay a bit of string where the wire will run, and add a few centimetres.' },
+  { chapter: 'SSR', title: 'Crimp a fork on one end', picture: 'A red fork sits on the bare end of the orange wire, and the jaws of a crimper close on its red sleeve.',
+    text: ['Push the bare wire into a fork until the insulation touches the metal. Squeeze the coloured sleeve in the crimper, in the slot with the same colour.', 'The fork goes under the SSR’s screw.'],
+    note: '**The colour is the size.** Red takes one 18 AWG wire. Blue is for thicker wire, or two wires together.' },
+  { chapter: 'SSR', title: 'Crimp a prong on the other', picture: 'A red sleeve with a flat metal prong is crimped on the other end of the orange wire.',
+    text: ['The other end gets a male spade: the prong. The plug that comes off the brew thermostat slides onto it.', 'Now hold the connector and pull hard on the wire.'],
+    note: '**If it moves, cut it off and do it again.** A loose crimp gets hot.' },
+  { chapter: 'SSR', title: 'Make the second, then screw both on', picture: 'Two orange cables, each with its fork under a screw on the mains side of the SSR and a prong on its other end.',
+    text: ['Make another one just like it. Then slide both forks under the two screws on the SSR’s mains side, marked 1 and 2, and tighten them.', 'It doesn’t matter which cable goes on which.'] },
+  { chapter: 'Dimmer', for: 'the pressure control', title: 'Solder three wires to the dimmer', picture: 'The dimmer lies on its face. A blue, a yellow and a white wire are soldered to the pads marked N, L and OUT, and a soldering iron touches the last one.',
+    text: ['The dimmer is the triac. It has three pads at its mains end: **N**, **L** and **OUT**. Solder a wire to each one.', 'We use blue for N, yellow for L and white for OUT. Any colours will do, as long as you know which is which. The same 18 AWG wire is fine here.'],
+    note: '**No stray strands between the pads.** All three carry mains. If yours has screw terminals, use those instead.' },
+  { chapter: 'Dimmer', for: 'the pressure control', title: 'L gets a prong, OUT gets a spade', picture: 'The yellow wire ends in a flat prong, and the white wire ends in a red push-on spade.',
+    text: ['Crimp a prong on **L**. A plug from the pump goes onto it later.', 'Crimp a push-on spade on **OUT**. That one goes onto the pump itself.'] },
+  { chapter: 'Dimmer', for: 'the pressure control', title: 'N gets two blue wires', picture: 'Two blue wires go into the same blue-sleeved prong. One comes from the dimmer. The other is short and ends in a blue push-on spade.',
+    text: ['Cut a short extra piece of the same wire and crimp a push-on spade on one end.', 'Twist its other end together with the dimmer’s **N** wire, and crimp both into one prong with a **blue** sleeve.', 'That way the pump and the dimmer share the neutral.'],
+    note: '**Pull on both wires,** one at a time. It’s easy to catch only one of them.' },
+  { chapter: 'LED driver', title: 'Two jumper plugs on the LED driver', picture: 'The two white mains wires of the LED driver end in metal jumper plugs with a prong of their own on the back. Red and blue heat-shrink covers the crimps.',
+    text: ['The LED driver has its own wires. Strip the two on its mains side.', 'Slide a piece of heat-shrink over each wire first. Then crimp on a jumper plug (a piggyback spade), push the heat-shrink over the crimp, and warm it until it’s tight.'],
+    note: '**Heat-shrink goes on before the plug.** Afterwards it won’t fit over it.' },
+  { chapter: 'Relay', for: 'the pressure release', title: 'Two more for the relay', picture: 'Two purple wires go into the relay’s COM and NC terminals. The one from COM ends in a prong, the one from NC in a push-on spade.',
+    text: ['Only if you’re fitting the relay for the 3-way valve.', 'Strip both ends of two wires. One goes in the relay’s **COM** terminal and gets a prong. The other goes in **NC** and gets a push-on spade.', 'NO stays empty.'] },
+  { chapter: 'Low voltage', title: 'The thin pair from the SSR to the board', picture: 'A thin red and a thin black wire. Each has a fork on one end, and the other ends go into a green 2-pin plug, held by its two screws.',
+    text: ['This side is low voltage, so 22 AWG is fine. Use red and black.', 'Crimp a fork on one end of each: red goes on the SSR’s +, black on its −. Put the other ends in a green 2-pin plug and tighten its screws.', 'The LED driver’s red and black wires get a green 2-pin plug too.'],
+    note: '**Check + and − against the board** before you tighten the green plug.' },
+  { chapter: 'All of them', title: 'That’s the lot', picture: 'All the cables on the mat: two on the SSR, four ends on the dimmer, two on the LED driver, two on the relay, and the thin red and black pair with its green plug.',
+    text: ['Before any of it goes near the machine, pull on every connector once more.', 'Then use a multimeter: every cable should beep from one end to the other.'],
+    note: 'Next, [wire it into the machine](/wire-it-in).' },
+];
+/** what you make: [cable, how many and which wire, one end, the other end] */
+export const cables = [
+  ['SSR to the thermostat’s plugs', 'Two, 18 AWG', 'Fork, red', 'Prong, red'],
+  ['SSR to the board', 'One red and one black, 22 AWG', 'Fork on each', 'Both in one green 2-pin plug'],
+  ['LED driver, mains side', 'Its own two wires', 'Already fixed', 'Jumper plug and heat-shrink'],
+  ['Dimmer, L', 'One, 18 AWG', 'Soldered', 'Prong, red'],
+  ['Dimmer, OUT', 'One, 18 AWG', 'Soldered', 'Push-on spade, red'],
+  ['Dimmer, N', 'One, 18 AWG', 'Soldered', 'Prong, blue, shared with the next one'],
+  ['Neutral to the pump', 'One, short, 18 AWG', 'In the same blue prong', 'Push-on spade'],
+  ['Relay, COM', 'One, 18 AWG', 'Bare, in the screw terminal', 'Prong, red'],
+  ['Relay, NC', 'One, 18 AWG', 'Bare, in the screw terminal', 'Push-on spade, red'],
+];
+export const tools = [
+  ['Crimper', 'For insulated connectors, with slots marked red and blue. Ordinary pliers don’t hold.'],
+  ['Wire stripper', 'One with a hole for 18 and 22 AWG.'],
+  ['Soldering iron and solder', 'For the dimmer’s three wires.'],
+  ['Screwdrivers', 'A cross-head for the SSR, and a small flat one for the green plugs and the relay.'],
+  ['Heat-shrink', 'And something to warm it with. A hot air gun is best.'],
+  ['Multimeter', 'To check every cable before it goes in.'],
+];

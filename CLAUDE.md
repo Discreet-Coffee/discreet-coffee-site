@@ -42,6 +42,7 @@ Read `NOTES.md` first: the goal, the plan, what is done and what Skorch has deci
   (it compares them with GitHub's fingerprints), build the simulator again, run the tests.** They write to a pretend ESP32 (`tests/fake-esp32.mjs`), byte for byte.
 - `src/pages/plan.astro`, `src/scripts/plan.ts`, `src/scripts/build.ts`: the planner. `src/scripts/board/`, `src/data/board.ts`: the 3D board.
 - `src/pages/wire-it-in.astro`, `src/scripts/wire/`, `src/data/wire.ts`: wiring it into the machine, in 3D. It shows mains wiring: any change to what goes where needs Skorch’s yes.
+- `src/pages/make-the-cables.astro`, `src/data/cables.ts`, `src/scripts/cables/`: the cables builders make themselves, in 3D. Mains too: the same rule.
 - `functions/{p,s,x,b}/`, `src/edge/`: links to a profile, a shot or a plan that show their own words and picture in a chat (Cloudflare Pages Functions, like the contact form).
 - `src/scripts/shot/`: reads a shot log (Read your shot), and the coffee in it.
 - `tests/` (README.md there): every page and every journey, in Chrome, Safari's engine and Firefox. Run them before every push.
