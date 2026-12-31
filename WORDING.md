@@ -260,7 +260,7 @@ The words in the old boxes are the same, except where the first ones now have to
 174. Wiring, the pressure release relay: the jumper can be on L or H, when to use H, and "The jumper and that switch must match."
 175. User guide and touchscreen page: CURRENT on Controls ("Current means for now: nothing on this page is saved"), DEFAULT on Settings.
 
-## Machine 2.4.15 and touchscreen 1.5.7 (30 December 2026, not live yet)
+## Machine 2.4.15 and touchscreen 1.5.7 (live 31 December 2026)
 
 176. What's new, the top: **Choose what weighs your shots**, **More memory free**, **A scale that answers faster**, **If the controller crashes in the middle of a coffee**, **Wi-Fi in words**.
 177. Brew by weight, a new part, **Tell it which one you have**. The same in Set it up, User guide, Predicted weight, Features, the FAQ, the planner and Troubleshooting: CHANGE on the weight dial. Predicted weight no longer takes over in the middle of a shot.
