@@ -137,8 +137,9 @@ export const DIMMER = { n: spot(-31.6, 7.9, deep(78.31) - 5), l: spot(-31.6, 7.9
 export const MAX = { at: spot(-2.85, 11.8, deep(59.33)), q: new THREE.Quaternion().setFromAxisAngle(Y, BOARD.turn).multiply(new THREE.Quaternion().setFromAxisAngle(X, -Math.PI)) };
 export const FORK = { red: { at: V(-9.6, 7.05, 3.5), to: X, flat: Y }, blue: { at: V(-9.6, 7.05, -3.5), to: X, flat: Y } };
 /** { board, max }: everything that stays, and the thermocouple board, which comes out for its two wires */
-export async function wholeBoard(picture, breathe) {
-  const g = new THREE.Group(), feet = new Kit(); g.add(mainBoard(picture)); let card, sd, max; for (const p of await build(breathe)) { if (p.name === 'card') { card = p; continue; } if (p.name === 'max') { max = p.g; continue; } if (p.turn) p.g.setRotationFromAxisAngle(p.turn === 'x' ? X : Z, -Math.PI); p.g.position.copy(p.at); if (p.name === 'sd') sd = p; g.add(p.g); } card.g.position.set(0, 1.7, -15.4); sd.g.add(card.g); for (const x of [-36, 36]) for (const z of [-39, 39]) feet.cyl(x, z, 3, -5, -1.6, '#e8e8e4', 'satin'); feet.done(g); g.position.copy(BOARD.at); g.rotation.y = BOARD.turn; return { board: g, max };
+/** without: modules that are left off. connectors: which of the green ones it has, by their place in PLUGS (all of them if it isn't given) */
+export async function wholeBoard(picture, breathe, { without = [], connectors } = {}) {
+  const g = new THREE.Group(), feet = new Kit(); g.add(mainBoard(picture, without.includes('dimmer') ? ['triac'] : [])); let card, sd, max, n = 0; for (const p of await build(breathe)) { if (without.includes(p.name) || (p.name === 'plug' && connectors && !connectors.includes(n++))) continue; if (p.name === 'card') { card = p; continue; } if (p.name === 'max') { max = p.g; continue; } if (p.turn) p.g.setRotationFromAxisAngle(p.turn === 'x' ? X : Z, -Math.PI); p.g.position.copy(p.at); if (p.name === 'sd') sd = p; g.add(p.g); } card.g.position.set(0, 1.7, -15.4); sd.g.add(card.g); for (const x of [-36, 36]) for (const z of [-39, 39]) feet.cyl(x, z, 3, -5, -1.6, '#e8e8e4', 'satin'); feet.done(g); g.position.copy(BOARD.at); g.rotation.y = BOARD.turn; return { board: g, max };
 }
 
 // ---------------------------------------------------------------- a wire that can move ----

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Simulator from '../components/Simulator.astro';
 import { links } from '../data/site';
+import { costs } from '../data/parts';
 import sim from '../data/sim.json';
 const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pull a shot', url: 'https://discreetcoffee.co.uk/pull-a-shot', applicationCategory: 'SimulationApplication', operatingSystem: 'Any, in a web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'An espresso machine simulator that runs the real Discreet firmware and touchscreen in your browser.' };
 const BREAKS = [
@@ -38,7 +39,7 @@ const BREAKS = [
       <p>Nothing you do here leaves your browser. Reload the page and it’s a new machine.</p>
       <p class="muted small">Inside it, besides Discreet’s own code: LVGL, ArduinoJson and the Arduino PID library. <a href="/sim/LICENSES.txt">Their licences</a>.</p>
       <h2>Want one in your kitchen?</h2>
-      <p>You build it yourself, into a machine you already own. The parts come to about $56 for temperature control only, or about $154 for everything on this page, before postage. The code is free.</p>
+      <p>You build it yourself, into a machine you already own. The parts come to about ${Math.round(costs.temperature)} for <a href="/pid-only">temperature control only</a>, or about ${Math.round(costs.everything)} for everything on this page, before postage. The code is free.</p>
       <div class="btn-row"><a class="btn btn-blue" href="/why-discreet">Is it for you?</a><a class="btn" href="/hardware">The parts</a><a class="btn btn-green" href={links.discord} rel="noopener">Join the Discord</a></div>
     </section>
   </div>

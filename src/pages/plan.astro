@@ -38,7 +38,7 @@ const photo: Record<string, any> = { 'LED driver, mains to 12 V': part('LED driv
         <noscript><p class="plan-tip">This page needs JavaScript to count. Below is everything for a full build, about {usd(costs.everything)}.</p></noscript>
       </div>
       <form class="plan-pick" autocomplete="off">
-        <div class="pick on"><span class="tick" aria-hidden="true"></span><div><strong>Hold the temperature steady</strong><p>For brewing and for steam. Every build starts with this.</p></div><b>{usd(costs.temperature)}</b></div>
+        <div class="pick on"><span class="tick" aria-hidden="true"></span><div><strong>Hold the temperature steady</strong><p>For brewing and for steam. Every build starts with this. Only want this? <a href="/pid-only">PID only, step by step</a>.</p></div><b>{usd(costs.temperature)}</b></div>
         <label class="pick"><input type="checkbox" name="pump" /><span class="tick" aria-hidden="true"></span><div><strong>Control the pressure</strong><p>A gentle soak, then 9 bar, or any shape you like in up to 20 steps.</p></div><b>+{usd(costOf('pump'))}</b></label>
         <label class="pick"><input type="checkbox" name="weight" /><span class="tick" aria-hidden="true"></span><div><strong>Stop at your weight</strong><p>The pump stops by itself when the cup is as full as you asked for.</p></div><b data-weight-cost>+{usd(costOf('cell'))}</b></label>
         <fieldset class="pick-how" data-if="weight"><legend class="sr">How it weighs the cup</legend>

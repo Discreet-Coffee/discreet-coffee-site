@@ -7,6 +7,8 @@ import { crimper, SLOT, iron, driver, heater, tube, coil, dimmer, solder, PADS, 
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, mix = (a, b, x) => a + (b - a) * x, D = Math.PI / 180;
 export const ORDER = ['tools', 'strip', 'fork', 'prong', 'ssr', 'signal', 'solder', 'dimmer', 'neutral', 'driver', 'relay', 'done'], LAST = ORDER.length - 1;
+/** a smaller build: which steps, what isn't there, and where the last one is seen from */
+const BUILDS = { pid: { steps: ['tools', 'strip', 'fork', 'prong', 'ssr', 'signal', 'driver', 'done'], parts: ['dimmer', 'relay'], wires: ['n', 'l', 'out', 'link', 'com', 'nc'], notNamed: ['Dimmer', 'Relay', 'Push-on spade'], done: { at: [-92, 2, 14], yaw: 0, pitch: 56, w: 300, h: 244 } } };
 const [, STRIP, FORK, PRONG, FIT, SIGNAL, SOLDER, DIM, NEUTRAL, DRIVE, RELAY, DONE] = ORDER.map((_, i) => i);
 const VIEW = {
   tools: { at: [-6, 4, 18], yaw: 0, pitch: 58, w: 400, h: 262 }, strip: { at: [-84, 50, -70], yaw: -42, pitch: 26, w: 104, h: 80 }, fork: { at: [-84, 50, -70], yaw: -42, pitch: 28, w: 96, h: 74 }, prong: { at: [0, 50, -70], yaw: 40, pitch: 28, w: 100, h: 76 },
@@ -57,8 +59,9 @@ const LABELS = [
 ];
 
 export class Bench {
-  static async on(box, { onTime, time = 0 }) { fine.k = matchMedia('(max-width: 759px)').matches ? 0.6 : 1; await new Promise((r) => setTimeout(r)); const b = new Bench(box, { onTime, time }); await b.gl.compileAsync?.(b.scene, b.camera); const first = new Promise((r) => { b.drew = r; }); b.seen = b.fresh = true; b.wake(); /* it may have drawn already, while the shaders were made: once more, or this waits for ever */ await first; return b; }
-  constructor(box, { onTime, time }) {
+  static async on(box, { onTime, time = 0, build }) { fine.k = matchMedia('(max-width: 759px)').matches ? 0.6 : 1; await new Promise((r) => setTimeout(r)); const b = new Bench(box, { onTime, time, build: BUILDS[build] }); await b.gl.compileAsync?.(b.scene, b.camera); const first = new Promise((r) => { b.drew = r; }); b.seen = b.fresh = true; b.wake(); /* it may have drawn already, while the shaders were made: once more, or this waits for ever */ await first; return b; }
+  constructor(box, { onTime, time, build }) {
+    this.at2 = (build?.steps ?? ORDER).map((n) => ORDER.indexOf(n)); this.steps = this.at2.length - 1; this.views = (build?.steps ?? ORDER).map((n) => build?.[n] ?? VIEW[n]);
     this.box = box; this.canvas = box.querySelector('canvas'); this.onTime = onTime; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; this.small = matchMedia('(max-width: 759px)').matches; this.T = this.to = time; this.round = this.tip = this.toRound = this.toTip = 0;
     const gl = this.gl = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.setClearColor(0, 0);
     const s = this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(26, 1, 20, 3000); s.add(new THREE.AmbientLight('#fff', 0.6 * Math.PI)); const lamp = this.lamp = new THREE.DirectionalLight('#fff', 0.5 * Math.PI); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -0.0008; lamp.shadow.normalBias = 0.25; lamp.shadow.radius = 5; s.add(lamp, lamp.target); const side = new THREE.DirectionalLight('#fff', 0.16 * Math.PI); side.position.set(0.6, 0.5, 1); s.add(side);
@@ -71,23 +74,27 @@ export class Bench {
     this.wires = Object.fromEntries(Object.entries(WIRES).map(([n, w]) => { const r = w.r ?? (w.only ? 1.0 : 1.35), c = new Cable(w.color, r); c.geometry.boundingSphere = new THREE.Sphere(V(0, 0, 0), 600); s.add(c.mesh); return [n, { ...w, cable: c, tips: ['a', 'b'].map((k, i) => ({ k, bare: stick(r * 0.62, BARE, '#c98a54', '#6a5a48'), slug: stick(r, BARE, w.color, '#3c3c3c'), when: w.strip[i] })), fold: w.folds && stick(r * 0.62, BARE, '#c98a54', '#6a5a48') }]; }));
     const make = { fork, male, female, jumper: piggyback }; this.ends = Object.fromEntries(Object.entries(ENDS).map(([n, e]) => [n, { ...e, g: add(make[e.kind](e.color)) }]));
     this.green = add(greenPlug(2), GX, 12, -70); this.green.quaternion.copy(turnTo(V(-1, 0, 0), Y)); this.shrink = [['d1', RED], ['d2', BLUE]].map(([w, c]) => ({ w, g: add(tube(c, 1, 15)) }));
+    // what a smaller build doesn't have
+    if (build) { for (const n of build.parts) this.parts[n][0].removeFromParent(); for (const b of this.blobs) b.removeFromParent(); for (const n of build.wires) { const w = this.wires[n]; w.cable.mesh.removeFromParent(); for (const t of w.tips) { t.bare.removeFromParent(); t.slug.removeFromParent(); } if (w.fold) w.fold.removeFromParent(); } for (const e of Object.values(this.ends)) if (build.wires.includes(e.wire)) e.g.removeFromParent(); }
     // the tools, and the bench as it is at the start
     this.tool = { crimp: add(crimper()), iron: add(iron()), screw: add(driver()), heat: add(heater()) };
     const lie = (g, x, z, a, y = 4) => { g.position.set(x, y, z); g.quaternion.copy(turnTo(V(Math.sin(a), 0, -Math.cos(a)), Y)); this.start.add(g); }; this.start = new THREE.Group(); s.add(this.start); const cr = crimper(); cr.userData.bite(0.75); lie(cr, -87, -12, -0.47, 6.2); lie(iron(), 56, -14, 0.05, 7); lie(driver(), 104, -14, 0.04, 8);
-    this.start.add(Object.assign(coil(ORANGE), {})).children.at(-1).position.set(-150, 0, -34); const c2 = coil(BLUE, 20); c2.position.set(-150, 0, 40); const c3 = coil(YELLOW, 20); c3.position.set(-150, 0, 100); this.start.add(c2, c3); for (const [c, z] of [[RED, 8], [BLUE, 18], ['#26292d', 28]]) { const t = tube(c, 2.6, 26); t.position.set(138, 3, z); t.rotation.z = -Math.PI / 2; this.start.add(t); }
-    [[() => fork(RED), -76], [() => male(RED), -30], [() => female(RED), 24], [() => piggyback(RED), 80]].forEach(([f, x]) => { for (const o of [0, 16]) lie(f(), x + o, -58 + o * 0.12, 0, 4); }); lie(greenPlug(2), 142, -58, 0, 4.2);
-    this.labels = LABELS.map((l) => { const b = document.createElement('span'); b.className = 'wi-label'; b.textContent = l.t; b.setAttribute('aria-hidden', 'true'); box.append(b); return { ...l, b }; });
+    this.start.add(Object.assign(coil(ORANGE), {})).children.at(-1).position.set(-150, 0, -34); const c2 = coil(build ? RED : BLUE, 20); c2.position.set(-150, 0, 40); const c3 = coil(build ? INK : YELLOW, 20); c3.position.set(-150, 0, 100); this.start.add(c2, c3); for (const [c, z] of [[RED, 8], [BLUE, 18], ['#26292d', 28]]) { const t = tube(c, 2.6, 26); t.position.set(138, 3, z); t.rotation.z = -Math.PI / 2; this.start.add(t); }
+    [[() => fork(RED), -76], [() => male(RED), -30], [() => female(RED), 24], [() => piggyback(RED), 80]].forEach(([f, x]) => { if (build && x === 24) return; /* a push-on spade: nothing in the small build needs one */ for (const o of [0, 16]) lie(f(), x + o, -58 + o * 0.12, 0, 4); }); lie(greenPlug(2), 142, -58, 0, 4.2);
+    this.labels = LABELS.filter((l) => !build?.notNamed.includes(l.t)).map((l) => { const b = document.createElement('span'); b.className = 'wi-label'; b.textContent = l.t; b.setAttribute('aria-hidden', 'true'); box.append(b); return { ...l, b }; });
     this.#hands(); new ResizeObserver(() => this.#size()).observe(box); new IntersectionObserver(([x]) => { this.seen = x.isIntersecting; if (this.seen) this.wake(); }).observe(box); this.#size();
   }
   // ---- what the page can ask of it
-  go(n, jump = false) { this.to = clamp(n, 0, LAST); this.toRound = this.toTip = 0; if (jump || this.calm) this.T = this.to; this.wake(); }
-  scrub(T) { this.to = this.T = clamp(T, 0, LAST); this.wake(); }
+  go(n, jump = false) { this.to = clamp(n, 0, this.steps); this.toRound = this.toTip = 0; if (jump || this.calm) this.T = this.to; this.wake(); }
+  scrub(T) { this.to = this.T = clamp(T, 0, this.steps); this.wake(); }
   turn(a, b) { this.toRound = clamp(a, -200, 200); if (b !== undefined) this.toTip = clamp(b, -36, 40); this.wake(); }
   wake() { if (!this.going && this.seen) { this.going = true; this.last = 0; requestAnimationFrame((t) => this.#tick(t)); } }
 
+  /** the moment in the whole story (its steps are numbers in ORDER) */
+  #story(T) { const k = clamp(Math.ceil(T - 1e-6), 0, this.steps); return this.at2[k] - (k - T); }
   // ---- where everything is at this moment
   #pose() {
-    const T = this.T, bump = (at, wide) => clamp(1 - Math.abs(T - at) / wide), at = {}; this.start.visible = T < 0.42; this.start.position.y = 90 * smooth(T / 0.42) ** 2;
+    const T = this.#story(this.T), bump = (at, wide) => clamp(1 - Math.abs(T - at) / wide), at = {}; this.start.visible = T < 0.42; this.start.position.y = 90 * smooth(T / 0.42) ** 2;
     for (const [g, from] of Object.values(this.parts)) { const x = smooth((T - from + 0.12) / 0.2); g.visible = T > 0.42 && x > 0; g.position.y = 70 * (1 - x); }
     // wires. While it is pulled to see if it holds, the wire gives a little
     const tug = Math.sin(clamp((T - (PRONG - 0.24)) / 0.2) * Math.PI * 4) * (T < PRONG ? 1 : 0);
@@ -111,7 +118,7 @@ export class Bench {
     { const jobs = [[FIT - 0.3, V(SX + 23.6, 17, Z1)], [FIT - 0.12, V(SX + 23.6, 17, Z2)], [SIGNAL - 0.57, V(SX - 23.6, 17, Z1)], [SIGNAL - 0.45, V(SX - 23.6, 17, Z2)], [SIGNAL - 0.28, V(GX + 4.6, 15.8, -71.27)], [SIGNAL - 0.19, V(GX + 4.6, 15.8, -68.73)]]; this.tool.screw.visible = false; for (const [w, p] of jobs) { const n = bump(w, 0.07); if (n > 0) { spot(this.tool.screw, clamp(n * 2.4), p, V(0.12, -1, 0.14).normalize(), 40); this.tool.screw.rotateY((T - w) * 60); } } }
     { const n = bump(DRIVE - 0.16, 0.13); spot(this.tool.heat, clamp(n * 2), V(-84, H + 6, 74 + 26 * smooth((T - DRIVE + 0.28) / 0.2)), V(0.1, -0.5, 1).normalize(), 60); if (n > 0) this.tool.heat.position.addScaledVector(V(0.1, -0.5, 1).normalize(), -16); }
     this.green.visible = T > SIGNAL - 0.8; this.green.position.y = at.minus.b.p.y; this.at = at;
-    const k = clamp(Math.ceil(T - 1e-6), 0, LAST), a = VIEW[ORDER[Math.max(0, k - 1)]], b = VIEW[ORDER[k]], x = k === 0 ? 1 : smooth((T - (k - 1)) / (k === 1 ? 0.55 : 0.24)), q = (p) => mix(a[p], b[p], x); this.view = { at: V(...[0, 1, 2].map((i) => mix(a.at[i], b.at[i], x))), yaw: q('yaw'), pitch: q('pitch'), w: q('w'), h: q('h') }; { const x = smooth((T - SIGNAL + 0.86) / 0.2) * smooth((SIGNAL - T) / 0.12), v = this.view; if (x > 0) { v.at.lerp(V(-152, 12, -70), x); v.w = mix(v.w, 124, x); v.h = mix(v.h, 88, x); } /* close to the little screws */ } { const x = smooth((T - NEUTRAL + 0.94) / 0.1) * smooth((NEUTRAL - 0.3 - T) / 0.16), v = this.view; if (x > 0) { v.at.lerp(V(-30, H, 8), x); v.pitch = mix(v.pitch, 24, x); v.w = mix(v.w, 62, x); v.h = mix(v.h, 46, x); } /* and to the fold */ } if (look) { const v = this.view, m = (a, b) => mix(a, b, look.x); v.at.lerp(look.p.clone().add(V(0, 4, 14)), look.x); v.yaw = m(v.yaw, look.side * 56); v.pitch = m(v.pitch, 22); v.w = m(v.w, 190); v.h = m(v.h, 134); }
+    const t = this.T, k = clamp(Math.ceil(t - 1e-6), 0, this.steps), a = this.views[Math.max(0, k - 1)], b = this.views[k], x = k === 0 ? 1 : smooth((t - (k - 1)) / (k === 1 ? 0.55 : 0.24)), q = (p) => mix(a[p], b[p], x); this.view = { at: V(...[0, 1, 2].map((i) => mix(a.at[i], b.at[i], x))), yaw: q('yaw'), pitch: q('pitch'), w: q('w'), h: q('h') }; { const x = smooth((T - SIGNAL + 0.86) / 0.2) * smooth((SIGNAL - T) / 0.12), v = this.view; if (x > 0) { v.at.lerp(V(-152, 12, -70), x); v.w = mix(v.w, 124, x); v.h = mix(v.h, 88, x); } /* close to the little screws */ } { const x = smooth((T - NEUTRAL + 0.94) / 0.1) * smooth((NEUTRAL - 0.3 - T) / 0.16), v = this.view; if (x > 0) { v.at.lerp(V(-30, H, 8), x); v.pitch = mix(v.pitch, 24, x); v.w = mix(v.w, 62, x); v.h = mix(v.h, 46, x); } /* and to the fold */ } if (look) { const v = this.view, m = (a, b) => mix(a, b, look.x); v.at.lerp(look.p.clone().add(V(0, 4, 14)), look.x); v.yaw = m(v.yaw, look.side * 56); v.pitch = m(v.pitch, 22); v.w = m(v.w, 190); v.h = m(v.h, 134); }
     // the lamp lights what you look at, so that its shadow stays sharp enough
     const R = Math.max(this.view.w, this.view.h) * 0.85, c = this.lamp.shadow.camera; Object.assign(c, { left: -R, right: R, top: R, bottom: -R, near: 50, far: 900 }); c.updateProjectionMatrix(); this.lamp.target.position.copy(this.view.at); this.lamp.position.copy(this.view.at).add(V(-150, 330, 60));
   }
@@ -131,7 +138,7 @@ export class Bench {
   }
   #words() {
     const T = this.T, here = Math.round(T), near = 1 - clamp((Math.abs(T - here) - 0.02) / 0.06), taken = []; for (const l of this.labels) {
-      const on = l.on.includes(here) ? near : 0; if (on < 0.01) { l.b.style.opacity = 0; continue; } let p; if (l.at) p = V(...l.at); else if (l.end) p = this.ends[l.end].g.position.clone(); else { const e = this.at[l.wire][l.side]; p = e.p.clone().addScaledVector(e.d, 4); } p.y += l.at ? 0 : 6; p.project(this.camera);
+      const on = l.on.includes(this.at2[here]) ? near : 0; if (on < 0.01) { l.b.style.opacity = 0; continue; } let p; if (l.at) p = V(...l.at); else if (l.end) p = this.ends[l.end].g.position.clone(); else { const e = this.at[l.wire][l.side]; p = e.p.clone().addScaledVector(e.d, 4); } p.y += l.at ? 0 : 6; p.project(this.camera);
       const w = l.b.offsetWidth, h = l.b.offsetHeight, x = clamp((p.x + 1) * this.w / 2 - w / 2, 4, Math.max(4, this.w - w - 4)); let y = clamp((1 - p.y) * this.h / 2 - h - 6, 4, this.h - h - 4); for (const [a, b, e, f] of taken) if (x < e && x + w > a && y < f && y + h > b) y = l.up ? b - h - 3 : f + 3; taken.push([x, y, x + w, y + h]); l.b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; l.b.style.opacity = on;
     }
   }

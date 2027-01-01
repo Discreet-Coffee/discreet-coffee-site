@@ -1,0 +1,96 @@
+---
+// Only the temperature control, from the bare board to first start: for people who don't want the pressure control, or the price of the touchscreen. Asked for by Skorch, 1 January 2027.
+// The live drawings are the full build's with the other parts taken out. The words that differ are in src/data/pid.ts, the parts and the price in src/data/parts.ts (need: 'base').
+import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
+import PageHead from '../components/PageHead.astro';
+import SolderBoard from '../components/SolderBoard.astro';
+import MakeCables from '../components/MakeCables.astro';
+import WireIn from '../components/WireIn.astro';
+import Next from '../components/Next.astro';
+import { partGroups, costs } from '../data/parts';
+import { leads, tools } from '../data/pid';
+import { links } from '../data/site';
+const count = partGroups.flatMap((g) => g.parts).filter((p) => p.need === 'base').length, usd = Math.round(costs.temperature);
+---
+<Base title="PID only build for a Gaggia Classic, step by step" description="Add a PID to a Gaggia Classic with an ESP32, and nothing else: no triac, pressure sensor or touchscreen. The parts, the price, and every step in 3D." ogImage="/og-pid-only.jpg">
+  <PageHead title="PID only build" lede={`Just a steady temperature, for about $${usd} in parts. No triac, no pressure sensor and no touchscreen. Your phone is the screen.`} />
+  <div class="narrow">
+    <article class="prose">
+      <p>A sensor on the boiler replaces the brew thermostat, and Discreet switches the heater through an SSR. The pump, the brew switch and the 3-way valve keep working as they always have.</p>
+      <ol class="po-list">
+        <li><a href="#parts">Get the parts</a></li><li><a href="#board">Solder the board</a></li><li><a href="#firmware">Put the firmware on, and switch on PID only</a></li><li><a href="#cables">Make the cables</a></li><li><a href="#wire">Wire it into the machine</a></li><li><a href="#start">Switch it on</a></li>
+      </ol>
+    </article>
+    <Note tone="live" lead="Mains voltage.">The heater and the switches run on mains, and the boiler is under pressure. Only do this if you’re confident working with both, and always unplug the machine first.</Note>
+    <article class="prose">
+      <h2 id="parts">1. Get the parts</h2>
+      <p>{count} things to buy, about <strong>${usd}</strong> before postage. It’s the same board as the full build, so you can add the rest later. Version 1 and version 2 of the board both work for this.</p>
+      <p><a class="btn btn-blue" href="/hardware#pid-only">See the PID only parts list &rarr;</a></p>
+      <h2 id="board">2. Solder the board</h2>
+      <p>This is what goes on for PID only, and what stays empty. Drag the board to turn it round.</p>
+    </article>
+  </div>
+  <section class="wrap po-3d" aria-label="Solder the board, step by step"><SolderBoard /></section>
+  <div class="narrow">
+    <article class="prose">
+      <p>Want to see where every pin goes? That’s on the <a href="/wiring">wiring page</a>.</p>
+      <h2 id="firmware">3. Put the firmware on, and switch on PID only</h2>
+      <p>Do this at the table, on USB power, with nothing else connected but the temperature sensor.</p>
+      <ol>
+        <li>Go through the <a href="/bench-test#before-power">checks before power</a>.</li>
+        <li><a href="/install">Install the firmware</a> and fill the SD card, from your browser.</li>
+        <li>On your phone, join the Wi-Fi network <strong>Discreet Coffee</strong> (password <strong>discreetcoffee</strong>) and open <code>192.168.4.1</code>.</li>
+        <li>Open <strong>Settings, PID</strong>, switch <strong>PID ONLY</strong> on and save it. Do it now, before it goes in the machine.</li>
+        <li>Hold the tip of the sensor in your fingers. The temperature should climb. If it falls, swap the sensor’s two wires.</li>
+        <li>Then unplug it. With no heater connected it reports <a href="/beep-codes#e7">E7</a> after 5 minutes. Restarting clears that.</li>
+      </ol>
+    </article>
+    <Note lead="It may beep twice and show H9.">Discreet reads the brew switch through the triac, and you don’t have one. So at start-up it may say the brew switch is on. In a PID only build you can ignore that one. It doesn’t affect the heater.</Note>
+    <article class="prose">
+      <h2 id="cables">4. Make the cables</h2>
+      <p>Two cables go from the SSR to the old thermostat’s plugs, and a thin pair goes from the SSR to the board. The lengths in the animation aren’t real: measure in your own machine, and make every cable long enough to reach.</p>
+    </article>
+  </div>
+  <section class="wrap po-3d" aria-label="Make the cables, step by step"><MakeCables build="pid" under /></section>
+  <div class="narrow">
+    <article class="prose">
+      <h3>Every cable, and what’s on its ends</h3>
+      <div class="table-wrap"><table class="stack"><thead><tr><th>Cable</th><th>Wire</th><th>One end</th><th>The other end</th></tr></thead><tbody>{leads.map(([a, b, c, d]) => <tr><td data-label="Cable"><strong>{a}</strong></td><td data-label="Wire">{b}</td><td data-label="One end">{c}</td><td data-label="The other end">{d}</td></tr>)}</tbody></table></div>
+      <h3>The tools</h3>
+      <div class="table-wrap"><table class="stack"><thead><tr><th>Tool</th><th>What for</th></tr></thead><tbody>{tools.map(([a, b]) => <tr><td data-label="Tool"><strong>{a}</strong></td><td data-label="What for">{b}</td></tr>)}</tbody></table></div>
+      <h2 id="wire">5. Wire it into the machine</h2>
+      <p>The thermostat comes out, the sensor goes in, and four of the machine’s own plugs move. This is a Gaggia Classic. Yours may have its parts in other places and wires in other colours, so take photos first. Unsure about a wire? Ask on the <a href={links.discord} rel="noopener">Discord</a> or do your own research.</p>
+    </article>
+  </div>
+  <section class="wrap po-3d" aria-label="Wire it in, step by step"><WireIn build="pid" under /></section>
+  <div class="narrow">
+    <article class="prose">
+      <h2 id="start">6. Switch it on</h2>
+      <ol>
+        <li>Go through the list <a href="/bench-test#before-mains">before you plug the machine in</a>, the earth connection first. Skip what’s about hoses: you haven’t touched any.</li>
+        <li><strong>Leave the machine’s own steam switch off.</strong> It goes round the SSR and heats the boiler without Discreet.</li>
+        <li>Plug in, switch on, and turn the brew switch on until water runs from the group. Now the boiler is full. Turn it off again.</li>
+        <li>A new machine starts in <strong>Maintenance</strong>, and only heats to 30 °C. Watch it get there and stop.</li>
+        <li>All good? On your phone open <strong>Profiles</strong>, tap <strong>Classic</strong>, then <strong>USE THIS</strong>. It heats up to brewing temperature.</li>
+      </ol>
+      <p>Skip the new install test and the OPV test: both need the triac.</p>
+    </article>
+    <Note tone="live" lead="Switch off at the wall at once if…">you smell burning, the RCD trips, water reaches the electronics, or the temperature sails past the target and keeps climbing. Unplug it and let it cool before you look inside.</Note>
+    <article class="prose">
+      <h2 id="use">Using it</h2>
+      <ul>
+        <li><strong>Coffee:</strong> the brew switch starts the pump and stops it, as on a standard machine. Discreet doesn’t time the shot or stop it for you.</li>
+        <li><strong>Steam:</strong> tap <strong>STEAM</strong> on your phone. When you’ve finished, tap <strong>BREW</strong>. Without a pressure sensor it can’t tell that by itself, but it goes back to brewing temperature after 10 minutes.</li>
+        <li><strong>Temperature:</strong> change it under Settings. The <a href="/user-guide">user guide</a> has the rest.</li>
+      </ul>
+      <h2 id="later">Adding the rest later</h2>
+      <p>The triac plugs into its empty place on the board, and the pressure sensor goes in a tee in the hose. Then switch PID only off. <a href="/plan#pressure">Plan it</a> to see what that adds, and what it costs.</p>
+      <p>Stuck? Ask on the <a href={links.discord} rel="noopener">Discord</a>. A photo helps.</p>
+    </article>
+  </div>
+  <Next to={{ href: '/user-guide', label: 'User guide' }} />
+</Base>
+<style>
+  .po-3d { margin-block: 1.4rem; } .po-list { font-size: 1.15rem; line-height: 1.7; }
+</style>

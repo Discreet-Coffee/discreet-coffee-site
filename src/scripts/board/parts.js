@@ -34,11 +34,12 @@ function artwork(pen, picture) {                                             // 
   const say = (s, x, y, h = 1.12, turn = 0) => pen.strokes(s, x, y, h, { turn, t: 0.17 }); say('ESP_VIN', 48.7, 39.9, 1.12, -90); say('Temp', 50.74, 52.0); say('12vIn', 57.14, 52.0); say('J5vOut', 78.4, 52.0); say('Traic', 50.74, 72.3); say('2N2222', 67.6, 85.5, 1.12, -90); say('1k', 73.05, 78.05, 1.12, -90); pour(54.4, 83.6, 57.8, 85.7); say('Buz', 56.0, 84.75);
 }
 
-export function mainBoard(picture) {
+/** without: sockets that are left off (names in SOCKETS) */
+export function mainBoard(picture, without = []) {
   const g = new THREE.Group(), s = outline({ w: BW, d: BH }), kit = new Kit(); kit.box(-BW / 2, BW / 2, -1.6, 0, -BH / 2, BH / 2, '#4a3524'); kit.done(g);
   g.add(sheet(s, BW, BH, print(BW, BH, 40, (p) => artwork(p, picture)), 0.01, null, '#101410'));
   const hole = (n) => print(P, P * n, 60, (p) => { p.fill('#312f33'); for (let i = 0; i < n; i++) { const c = [P / 2, P * (i + 0.5)]; p.rect(c[0] - 0.74, c[1] - 0.74, c[0] + 0.74, c[1] + 0.74, '#1d1c1f').rect(c[0] - 0.42, c[1] - 0.42, c[0] + 0.42, c[1] + 0.42, '#070708').rect(c[0] - 0.1, c[1] - 0.16, c[0] + 0.16, c[1] + 0.2, '#94773c'); } });
-  const k2 = new Kit(); for (const l of Object.values(SOCKETS)) { const n = l.length, a = at(...l[0]), b = at(...l[n - 1]), flat = Math.abs(b.x - a.x) > 1, mid = a.clone().add(b).multiplyScalar(0.5); k2.block(mid.x, mid.z, flat ? P * n : P, flat ? P : P * n, 0, 8.5, '#2b2a2d', 'matt'); const t = sheet(outline({ w: P, d: P * n }), P, P * n, hole(n), 0, null, '#1a1a1a'); if (flat) t.rotation.y = -Math.PI / 2; t.position.set(mid.x, 8.515, mid.z); g.add(t); }
+  const k2 = new Kit(); for (const [name, l] of Object.entries(SOCKETS)) { if (without.includes(name)) continue; const n = l.length, a = at(...l[0]), b = at(...l[n - 1]), flat = Math.abs(b.x - a.x) > 1, mid = a.clone().add(b).multiplyScalar(0.5); k2.block(mid.x, mid.z, flat ? P * n : P, flat ? P : P * n, 0, 8.5, '#2b2a2d', 'matt'); const t = sheet(outline({ w: P, d: P * n }), P, P * n, hole(n), 0, null, '#1a1a1a'); if (flat) t.rotation.y = -Math.PI / 2; t.position.set(mid.x, 8.515, mid.z); g.add(t); }
   k2.done(g); return g;
 }
 

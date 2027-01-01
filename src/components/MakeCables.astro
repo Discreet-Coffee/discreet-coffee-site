@@ -1,11 +1,15 @@
 ---
 // Making the cables, live in 3D: src/scripts/cables/. Every step and its picture is here for browsers without scripts or 3D, for search engines and for paper.
-import { steps } from '../data/cables';
+import { steps as all } from '../data/cables';
+import { cableSteps } from '../data/pid';
 import { Image } from 'astro:assets';
 import '../styles/steps.css';
-const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/cables/step-*.webp', { eager: true }), still = (i: number) => stills[`../assets/cables/step-${i}.webp`]?.default, rich = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
+/** build, under: as in WireIn.astro */
+interface Props { build?: 'pid'; under?: boolean }
+const { build, under } = Astro.props, steps = build ? cableSteps : all, H = under ? 'h3' : 'h2';
+const stills = import.meta.glob<{ default: ImageMetadata }>(['../assets/cables/step-*.webp', '../assets/pid/cables-step-*.webp'], { eager: true }), still = (i: number) => stills[build ? `../assets/pid/cables-step-${i}.webp` : `../assets/cables/step-${i}.webp`]?.default, rich = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 ---
-<div class="wi mc">
+<div class="wi mc" data-build={build}>
   <div class="wi-stage">
     <div class="b3">{still(0) && <img src={still(0).src} width={still(0).width} height={still(0).height} alt="" />}<canvas tabindex="0" role="img" aria-label="The cables being made, in 3D. The arrow keys turn it."></canvas></div>
     <label class="wi-line"><span>Go through it at your own speed</span><input type="range" min="0" max={steps.length - 1} step="0.01" value="0" /></label>
@@ -15,7 +19,7 @@ const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/cables/st
       {steps.map((s, i) => (
         <li data-step={i}>
           <p class="wi-count">{i === 0 ? 'First' : i === steps.length - 1 ? 'Done' : `Step ${i} of ${steps.length - 2}`}{s.for && <span>, for {s.for}</span>}</p>
-          <h2>{s.title}</h2>
+          <H>{s.title}</H>
           {s.text.map((t) => <p set:html={rich(t)} />)}
           {s.note && <p class="wi-note" set:html={rich(s.note)} />}
           {still(i) && <Image class="wi-still" src={still(i)} alt={s.picture} widths={[480, 900]} sizes="(max-width: 859px) 90vw, 480px" loading="lazy" />}

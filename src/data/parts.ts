@@ -106,7 +106,7 @@ export const partGroups: PartGroup[] = [
       { name: 'Female pin headers, 2.54 mm', need: 'base', detail: '1 x 4, 1 x 5, 1 x 6, 1 x 7 and 1 x 15 pin, packs of 10', qty: '1 of each', priceUsd: 5.0, photo: femaleHeaders },
       { name: 'Male pin header strip, 2.54 mm', need: 'base', priceUsd: 1.0, photo: maleHeaders },
       { name: 'Plug-in screw terminals, 5.08 mm, 2 pin', need: 'base', detail: '5 pairs. The shop photo may not show the right pin orientation.', qty: '1', priceUsd: 2.27, photo: terminal2 },
-      { name: 'Plug-in screw terminals, 5.08 mm, 3 pin', need: 'base', detail: '5 pairs. The shop photo may not show the right pin orientation.', qty: '1', priceUsd: 2.81, photo: terminal3 },
+      { name: 'Plug-in screw terminals, 5.08 mm, 3 pin', need: 'pump', detail: '5 pairs. The shop photo may not show the right pin orientation.', qty: '1', priceUsd: 2.81, photo: terminal3 },
       { name: 'Piggyback female spade connectors', need: 'base', detail: 'Pack of 20', priceUsd: 0.86, photo: piggyback },
       { name: 'Fork crimp terminals', need: 'base', detail: 'SV1.25-4S, pack of 50', qty: '1', priceUsd: 1.16, photo: forkTerminals },
       { name: '6.3 mm spade terminals, male and female', need: 'base', detail: '25 pairs', qty: '1', priceUsd: 1.25, photo: spadeTerminals },

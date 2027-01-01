@@ -13,6 +13,7 @@ export const groups = [
     id: 'build', title: 'Build', intro: 'In this order. How it fits inside your machine is up to you.',
     pages: [
       { href: '/plan', title: 'Plan your build', text: 'Pick what it should do, and get the parts, the price, the wiring and the steps for exactly that.' },
+      { href: '/pid-only', title: 'PID only build', text: 'Just the steady temperature: no triac, no pressure sensor, no touchscreen. From the bare board to first start, on one page.' },
       { href: '/hardware', title: 'Parts list', text: 'Every part, with pictures and guide prices, and the Discreet PCB.' },
       { href: '/wiring', title: 'Wiring', text: 'The board in 3D: tap a part to see its wires. A diagram, every pin, and how to add the relay and load cell to version 1.' },
       { href: '/install', title: 'Install the firmware', text: 'One button for the ESP32 and one for the SD card, from your browser.' },

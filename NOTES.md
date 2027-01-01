@@ -142,6 +142,10 @@ Skorch wants no advice on it (26 December). That the steam switch goes round the
 bench, then a whole number for each step), `mount.js` the page's side. The connectors and the SSR come from `src/scripts/wire/parts.js`. The still pictures `src/assets/cables/step-*.webp` are
 taken from the live drawing at 900 x 640: take them again after a change to it. `src/styles/steps.css` is shared with Wire it in. Test: `tests/cables.spec.mjs`.
 
+**PID only** (1 January 2027). `src/pages/pid-only.astro`, its words in `src/data/pid.ts`. The live drawings are the full ones with the other parts taken out: `BUILDS` in `src/scripts/wire/story.js` and in
+`src/scripts/cables/scene.js` say which steps and what isn't there, and `<WireIn build="pid" />` asks for it. The board is `SolderBoard.astro`. After a change to a drawing take the stills again: `node tests/pid-stills.mjs`
+(from `tests/`), 900 x 640 WebP in `src/assets/pid/`. Which parts: `need: 'base'` in `parts.ts`. Test: `tests/pid.spec.mjs`.
+
 ## His answers and decisions
 
 - 25 Dec: yes to "Pull a shot" with an unchanged copy of the firmware ("carry on with everything, just only change website code").

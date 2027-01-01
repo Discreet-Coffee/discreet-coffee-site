@@ -1,0 +1,42 @@
+---
+// Soldering the board for PID only, step by step next to the live 3D board (src/scripts/board). The words, and what is on it at each step, are in src/data/pid.ts.
+import { boardSteps as steps } from '../data/pid';
+import { Image } from 'astro:assets';
+import '../styles/steps.css';
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/pid/board-*.webp', { eager: true }), still = (n: string) => stills[`../assets/pid/board-${n}.webp`]?.default, rich = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>'), first = still(steps[0].file);
+---
+<div class="wi sb">
+  <div class="wi-stage">
+    <div class="b3">{first && <img src={first.src} width={first.width} height={first.height} alt="" />}<canvas tabindex="0" role="img" aria-label="The Discreet board in 3D, as far as it is soldered. The arrow keys turn it."></canvas></div>
+  </div>
+  <div class="wi-side">
+    <ol class="wi-steps" aria-live="polite">
+      {steps.map((s, i) => (
+        <li data-step={i} data-on={s.on.join(' ')}>
+          <p class="wi-count">Step {i + 1} of {steps.length}</p>
+          <h3>{s.title}</h3>
+          {s.text.map((t) => <p set:html={rich(t)} />)}
+          {s.note && <p class="wi-note" set:html={rich(s.note)} />}
+          {still(s.file) && <Image class="wi-still" src={still(s.file)} alt={s.picture} widths={[480, 900]} sizes="(max-width: 859px) 90vw, 480px" loading="lazy" />}
+        </li>))}
+    </ol>
+    <div class="wi-move"><button type="button" class="btn" data-back disabled>&larr; Back</button><button type="button" class="btn btn-blue" data-next>Next &rarr;</button></div>
+    <div class="wi-jump" role="group" aria-label="Go to">{steps.map((s, i) => <button type="button" data-to={i}>{s.chapter}</button>)}</div>
+  </div>
+</div>
+<script>
+  import { mountBoard } from '../scripts/board/mount.js';
+  document.querySelectorAll<HTMLElement>('.sb').forEach((root) => {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!, box = $('.b3'), back = $<HTMLButtonElement>('[data-back]'), next = $('[data-next]'), items = [...root.querySelectorAll<HTMLElement>('[data-step]')], jumps = [...root.querySelectorAll<HTMLElement>('[data-to]')], last = items.length - 1; let step = 0, board: any = null;
+    const parts = () => items[step].dataset.on!.split(' ').filter(Boolean);
+    const show = (n: number) => { step = Math.max(0, Math.min(last, n)); items.forEach((li, i) => li.classList.toggle('now', i === step)); jumps.forEach((b, i) => (i === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'))); back.disabled = step === 0; next.hidden = step === last; board?.only(parts()); };
+    const start = mountBoard(box, { labelled: true, without: ['triac'], view: { round: -24, tip: 40 }, ready: (b: any) => { board = b; b.only(parts()); } });
+    const go = (n: number) => { start(); show(n); const phone = matchMedia('(max-width: 859px)').matches; requestAnimationFrame(() => { const under = $('.wi-stage').getBoundingClientRect().bottom, text = items[step].getBoundingClientRect().top; if (phone && text < under + 6) scrollBy({ top: text - under - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); };
+    jumps.forEach((b, i) => b.addEventListener('click', () => go(i))); next.addEventListener('click', () => go(step + 1)); back.addEventListener('click', () => { go(step - 1); if (back.disabled) next.focus(); }); root.classList.add('ready'); show(0);
+    new MutationObserver(() => { if (box.classList.contains('flat')) root.classList.add('flat'); }).observe(box, { attributes: true, attributeFilter: ['class'] });        // no 3D here: the pictures instead
+  });
+</script>
+<style is:global>
+  .sb .b3-label { position: absolute; left: 0; top: 0; font: 600 0.8rem/1.3 var(--font); color: var(--ink); background: rgba(255, 255, 255, 0.94); border: 0; border-radius: 999px; padding: 0.22em 0.75em; white-space: nowrap; box-shadow: 0 1px 4px rgba(20, 30, 40, 0.22); cursor: pointer; z-index: 1; } .sb .b3-label.on { background: var(--blue); color: #fff; z-index: 2; }
+  @media (min-width: 860px) { .sb .wi-stage .b3 { min-height: 520px; } }
+</style>

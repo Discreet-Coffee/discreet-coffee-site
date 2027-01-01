@@ -5,10 +5,11 @@ import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { Image } from 'astro:assets';
 import { links } from '../data/site';
-import { partGroups, totalUsd } from '../data/parts';
+import { partGroups, totalUsd, costs } from '../data/parts';
 import esp32Pins from '../assets/parts/esp32_pins.jpg';
 import pcbPhoto from '../assets/pcb.jpg';
 
+const pidCount = partGroups.flatMap((g) => g.parts).filter((p) => p.need === 'base').length;
 const gpio = [
   ['SD card CS / MOSI / MISO / SCK', '32 / 25 / 26 / 33'],
   ['Heater SSR', '13'],
@@ -29,31 +30,39 @@ const gpio = [
     lede="Every part for a full build, and where each one connects. Discreet is a framework, so leave out what you don't need and swap what doesn't suit your machine."
   />
 
-  <div class="narrow">
+  <div class="narrow parts-for" data-build="full">
     <article class="prose">
-      <h2>Parts list</h2>
+      <h2 id="parts">Parts list</h2>
+      <div class="which" id="pid-only" role="group" aria-label="Which build"><button type="button" data-for="full" aria-pressed="true"><strong>Full Discreet</strong><span>About ${Math.round(totalUsd)}</span></button><button type="button" data-for="pid" aria-pressed="false"><strong>PID only</strong><span>About ${Math.round(costs.temperature)}</span></button></div>
+      <div class="only-pid">
+        <p>Just the steady temperature, for brewing and for steam. {pidCount} things to buy, about <strong>${Math.round(costs.temperature)}</strong> in total. Prices are a guide, in US dollars, before postage.</p>
+        <p>No triac, no pressure sensor, no plumbing and no touchscreen: your phone shows the same pages for free. You can add any of them later.</p>
+        <p><a class="btn btn-blue" href="/pid-only">How to build it, step by step &rarr;</a></p>
+      </div>
+      <div class="only-full">
       <p>Everything for one complete build: the controller, the touchscreen, the plumbing and the wiring. Prices are a guide, in US dollars, before postage. About <strong>${Math.round(totalUsd)}</strong> in total.</p>
       <p>The sizes come from the Gaggia Classic Pro it was developed on. Measure your own machine before you order hoses and fittings. Not building all of it? <a href="/plan">Plan your build</a> and get the list for only the pieces you want.</p>
       <p>The load cell mount for the drip tray is still being tested. It will be shown in a future <a href="/updates">build video</a>.</p>
+      </div>
     </article>
 
     <Note tone="live" lead="Mains voltage.">An espresso machine runs on mains power and has a boiler under pressure. Only wire one up if you're confident working with both, and always unplug the machine first. The machine's own thermal fuse and steam thermostat should stay in place.</Note>
 
     <div class="notes">
-      <Note tone="red" lead="The pressure sensor's output must be 3.3 V.">Get the 0 to 1.2 MPa (12 bar) one with a <strong>0 to 3.3 V output</strong>. Sellers offer the same sensor with other outputs (0.5 to 4.5 V, 0 to 5 V, 1 to 5 V), so pick the 3.3 V option when you order. Any other output gives wrong pressure readings, and more than 3.3 V can damage the ESP32.</Note>
-      <Note lead="A version 2 PCB is on the way.">It's ready in a few weeks. The current version 1 PCB has <strong>no connections for the load cell or the pressure release solenoid (relay)</strong>, so to use either of those on a version 1 board you'll need to <a href="/wiring#modify-version-1">modify it</a>.</Note>
-      <Note lead="Check every listing before you buy.">Products change all the time, and the same name can come with different threads, voltages or pin layouts. Check the threads in particular: the pressure sensor and the hose barb fitting it screws into must match.</Note>
+      <Note tone="red" class="only-full" lead="The pressure sensor's output must be 3.3 V.">Get the 0 to 1.2 MPa (12 bar) one with a <strong>0 to 3.3 V output</strong>. Sellers offer the same sensor with other outputs (0.5 to 4.5 V, 0 to 5 V, 1 to 5 V), so pick the 3.3 V option when you order. Any other output gives wrong pressure readings, and more than 3.3 V can damage the ESP32.</Note>
+      <Note class="only-full" lead="A version 2 PCB is on the way.">It's ready in a few weeks. The current version 1 PCB has <strong>no connections for the load cell or the pressure release solenoid (relay)</strong>, so to use either of those on a version 1 board you'll need to <a href="/wiring#modify-version-1">modify it</a>.</Note>
+      <Note lead="Check every listing before you buy.">Products change all the time, and the same name can come with different threads, voltages or pin layouts. <span class="only-full">Check the threads in particular: the pressure sensor and the hose barb fitting it screws into must match.</span></Note>
     </div>
 
     {partGroups.map((g) => (
-      <section class="parts-group">
+      <section class:list={['parts-group', !g.parts.some((p) => p.need === 'base') && 'only-full']}>
         <h3>{g.title}</h3>
         <div class="table-wrap">
           <table class="parts">
             <thead><tr><th><span class="sr">Picture</span></th><th>Part</th><th>Qty</th><th class="num">Price</th></tr></thead>
             <tbody>
               {g.parts.map((p) => (
-                <tr>
+                <tr class={p.need === 'base' ? undefined : 'only-full'}>
                   <td class="photo"><Image src={p.photo} alt="" width={64} height={64} densities={[1, 2]} /></td>
                   <td><strong>{p.name}</strong>{p.must && <span class="detail must">{p.must}</span>}{p.detail && <span class="detail">{p.detail}</span>}</td>
                   <td class="qty">{p.qty ?? ''}</td>
@@ -65,7 +74,8 @@ const gpio = [
         </div>
       </section>
     ))}
-    <p class="parts-total">Total, guide price: <strong>${totalUsd.toFixed(2)}</strong></p>
+    <p class="parts-total only-full">Total, guide price: <strong>${totalUsd.toFixed(2)}</strong></p>
+    <p class="parts-total only-pid">PID only, guide price: <strong>${costs.temperature.toFixed(2)}</strong>. Now <a href="/pid-only">build it</a>.</p>
 
     <article class="prose">
       <h2>The Discreet PCB</h2>
@@ -117,3 +127,14 @@ const gpio = [
   </div>
   <Next />
 </Base>
+<script>
+  // Full or PID only. A link to /hardware#pid-only opens it that way
+  const list = document.querySelector<HTMLElement>('.parts-for')!, keys = [...list.querySelectorAll<HTMLButtonElement>('.which button')];
+  const show = (to: string) => { list.dataset.build = to; for (const k of keys) k.setAttribute('aria-pressed', String(k.dataset.for === to)); };
+  const asked = () => { if (location.hash === '#pid-only') show('pid'); }; asked(); addEventListener('hashchange', asked);
+  for (const k of keys) k.addEventListener('click', () => { show(k.dataset.for!); history.replaceState(null, '', k.dataset.for === 'pid' ? '#pid-only' : location.pathname); });
+</script>
+<style is:global>
+  .parts-for[data-build='full'] .only-pid, .parts-for[data-build='pid'] .only-full { display: none; }
+  .which { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 0 1.6rem; margin: 0 0 1.4rem; } .which button { font: inherit; text-align: left; color: var(--dim); background: none; border: 0; border-bottom: 3px solid var(--line); padding: 0.5rem 0 0.7rem; cursor: pointer; min-width: 0; overflow-wrap: anywhere; } .which strong { display: block; font-size: clamp(1.2rem, 4.6vw, 1.6rem); line-height: 1.2; } .which button:hover { border-color: var(--dim); } .which [aria-pressed='true'] { color: var(--ink); border-color: var(--blue); } .which button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; } html:not(.js) .which { display: none; }
+</style>

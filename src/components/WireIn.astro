@@ -1,12 +1,16 @@
 ---
 // Wiring Discreet into the machine, live in 3D: src/scripts/wire/. Every step and its picture is here for browsers without scripts or 3D, for search engines and for paper.
-import { steps, switches, things } from '../data/wire';
+import * as full from '../data/wire';
+import { wire as pid } from '../data/pid';
 import { Image } from 'astro:assets';
 import '../styles/steps.css';
-import poster from '../assets/wire/closed.webp';
-const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/wire/step-*.webp', { eager: true }), still = (i: number) => stills[`../assets/wire/step-${i}.webp`].default,  rich = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
+import closed from '../assets/wire/closed.webp';
+/** build: a smaller one, with fewer steps (BUILDS in src/scripts/wire/story.js). under: the headings of the steps are one level down, on a page where the whole thing has a heading */
+interface Props { build?: 'pid'; under?: boolean }
+const { build, under } = Astro.props, { steps, switches, things } = build ? pid : full, H = under ? 'h3' : 'h2';
+const stills = import.meta.glob<{ default: ImageMetadata }>(['../assets/wire/step-*.webp', '../assets/pid/wire-step-*.webp'], { eager: true }), still = (i: number) => stills[build ? `../assets/pid/wire-step-${i}.webp` : `../assets/wire/step-${i}.webp`]?.default, poster = build ? still(0) ?? closed : closed,  rich = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 ---
-<div class="wi">
+<div class="wi ww" data-build={build}>
   <div class="wi-stage">
     <div class="b3"><img src={poster.src} width={poster.width} height={poster.height} alt="" /><canvas tabindex="0" role="img" aria-label="The machine and the Discreet parts in 3D. The arrow keys turn it."></canvas></div>
     <p class="wi-tap" aria-live="polite" hidden></p>
@@ -17,18 +21,18 @@ const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/wire/step
       {steps.map((s, i) => (
         <li data-step={i}>
           <p class="wi-count">{i === 0 ? 'First' : i === steps.length - 1 ? 'Done' : `Step ${i} of ${steps.length - 2}`}{s.for && <span>, for {s.for}</span>}</p>
-          <h2>{s.title}</h2>
+          <H>{s.title}</H>
           {s.text.map((t) => <p set:html={rich(t)} />)}
           {s.note && <p class="wi-note" set:html={rich(s.note)} />}
           {i === steps.length - 1 && <div class="wi-switches" role="group" aria-label="Switches">{switches.map((k) => <button type="button" data-switch={k.key} aria-pressed="false"><i aria-hidden="true"></i>{k.label}</button>)}</div><p class="wi-says" aria-live="polite">{switches[0].off}</p><p class="wi-then">Before you plug in the real one, go through the <a href="/bench-test#before-mains">list of checks</a>.</p>}
-          <Image class="wi-still" src={still(i)} alt={s.picture} widths={[480, 900]} sizes="(max-width: 859px) 90vw, 480px" loading="lazy" />
+          {still(i) && <Image class="wi-still" src={still(i)} alt={s.picture} widths={[480, 900]} sizes="(max-width: 859px) 90vw, 480px" loading="lazy" />}
         </li>))}
     </ol>
     <div class="wi-move"><button type="button" class="btn" data-back disabled>&larr; Back</button><button type="button" class="btn btn-blue" data-next>Next &rarr;</button></div>
     <div class="wi-jump" role="group" aria-label="Go to">{steps.map((s, i) => (i === 0 || steps[i - 1].chapter !== s.chapter) && <button type="button" data-to={i}>{s.chapter}</button>)}</div>
   </div>
 </div>
-<script type="application/json" id="wi-words" set:html={JSON.stringify({ things: Object.fromEntries(Object.entries(things).map(([k, v]) => [k, rich(v)])), switches }).replace(/</g, '\\u003c')} />
+<script type="application/json" class="wi-words" set:html={JSON.stringify({ things: Object.fromEntries(Object.entries(things).map(([k, v]) => [k, rich(v)])), switches }).replace(/</g, '\\u003c')} />
 <script>
-  import { mountWiring } from '../scripts/wire/mount.js'; document.querySelectorAll<HTMLElement>('.wi').forEach(mountWiring);
+  import { mountWiring } from '../scripts/wire/mount.js'; document.querySelectorAll<HTMLElement>('.ww').forEach(mountWiring);
 </script>

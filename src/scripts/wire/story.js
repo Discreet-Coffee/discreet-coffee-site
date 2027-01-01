@@ -90,6 +90,16 @@ export const PLUGS = {
   whiteP: { kind: 'white', set: 'screen', tail: 9, rides: { on: 'lcd', from: LCD + 0.56, at: POWER_IN }, way: [[LCD + 0.2, small(-346, 24, Math.PI)], [LCD + 0.44, riding(FACE_DOWN, POWER_IN, 15), V(-376, TOP + 66, 26)], [LCD + 0.56, riding(FACE_DOWN, POWER_IN)]] },
   lcdP: { kind: 'green', set: 'screen', tail: 9.4, way: [[LCD + 0.6, ready(-300, 10)], [LCD + 0.84, socket(SOCKET.out5, 10), V(-262, TOP + 52, 4)], [LCD + 0.96, socket(SOCKET.out5)]] },
 };
+// ---------------------------------------------------------------- a smaller build: only some of the steps, and only what those need ----
+/** steps: which, in their order. starts: how much of a step is skipped, when the first part of it is about something that isn't there. still: the machine's own things, that stay as they were. Every other plug
+    and wire that isn't in `moves` isn't there at all, and neither are the `groups`. board: what its board doesn't have (parts.js) */
+export const BUILDS = {
+  pid: {
+    steps: ['open', 'heater', 'sensor', 'forks', 'power', 'plugs', 'done'], starts: { plugs: 0.46 }, groups: ['relay', 'cell', 'screen'], board: { without: ['dimmer'], connectors: [3, 5] },
+    moves: ['heat1', 'heat2', 'ssr1', 'ssr2', 'thermostat', 'syringe', 'plunger', 'paste', 'sensor', 'split', 'forkR', 'forkB', 'max', 'temp', 'tempR', 'tempB', 'power1', 'power2', 'jump1', 'jump2', 'board1', 'board2', 'dc1m', 'dc1p', 'dc2m', 'dc2p'], still: ['live', 'neutral', 'valveP', 'valveM', 'cutA', 'cutB', 'hose1', 'hose2'],
+    views: { open: { at: [-138, 205, 10], yaw: -45, pitch: 30, w: 560, h: 470 }, done: { at: [-138, 212, 14], yaw: -54, pitch: 34, w: 540, h: 440 } }, labels: { board1: '1', board2: '2' }, notNamed: ['Pump dimmer', 'Touchscreen', 'Scale', '3-way valve', 'Relay'],
+  },
+};
 export function poseAt({ way, rides }, T) {
   if (rides && T >= rides.from) return riding(poseAt(PLUGS[rides.on], T), typeof rides.at === 'function' ? rides.at(T) : rides.at); const turned = (q, n) => (n ? q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(Y, n * Math.PI * 2)) : q);
   if (T <= way[0][0]) return way[0][1]; for (let i = 1; i < way.length; i++) if (T < way[i][0]) { const [a, A, , m = 0] = way[i - 1], [b, B, by, n = 0] = way[i], x = smooth((T - a) / (b - a)), at = V(0, 0, 0); if (by) { const c = by.clone().multiplyScalar(2).addScaledVector(A.at, -0.5).addScaledVector(B.at, -0.5), y = 1 - x; at.addScaledVector(A.at, y * y).addScaledVector(c, 2 * x * y).addScaledVector(B.at, x * x); } else at.lerpVectors(A.at, B.at, x); return { at, q: turned(A.q.clone().slerp(B.q, x), m + (n - m) * x) }; } const [, e, , n] = way.at(-1); return { at: e.at, q: turned(e.q, n) };

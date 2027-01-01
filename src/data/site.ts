@@ -68,6 +68,7 @@ export const nav: NavItem[] = [
     href: '/wiki#build', label: 'Build',
     children: [
       { href: '/plan', label: 'Plan your build' },
+      { href: '/pid-only', label: 'PID only build' },
       { href: '/hardware', label: 'Parts list' },
       { href: '/wiring', label: 'Wiring' },
       { href: '/install', label: 'Install the firmware' },
