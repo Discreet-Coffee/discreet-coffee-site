@@ -45,9 +45,6 @@ const count = partGroups.flatMap((g) => g.parts).filter((p) => p.need === 'base'
         <li>Hold the tip of the sensor in your fingers. The temperature should climb. If it falls, swap the sensor’s two wires.</li>
         <li>Then unplug it. With no heater connected it reports <a href="/beep-codes#e7">E7</a> after 5 minutes. Restarting clears that.</li>
       </ol>
-    </article>
-    <Note lead="It may beep twice and show H9.">Discreet reads the brew switch through the triac, and you don’t have one. So at start-up it may say the brew switch is on. In a PID only build you can ignore that one. It doesn’t affect the heater.</Note>
-    <article class="prose">
       <h2 id="cables">4. Make the cables</h2>
       <p>Two cables go from the SSR to the old thermostat’s plugs, and a thin pair goes from the SSR to the board. The lengths in the animation aren’t real: measure in your own machine, and make every cable long enough to reach.</p>
     </article>

@@ -24,7 +24,7 @@ export const headsUps = [
   { code: 'H6', what: 'Settings reset to defaults', does: 'There is no readable settings file on the card.', fix: 'Copy your config.json back onto the card, or enter your settings again.' },
   { code: 'H7', what: 'Memory low', does: 'The machine is running short of memory. It carries on as normal; this is an early warning.', fix: 'Screenshot the bottom of the Settings page and send it to the developer.' },
   { code: 'H8', what: 'Running its own Wi-Fi', does: 'It could not join your Wi-Fi at start-up, or lost it for 10 s, so it started its own network, Discreet Coffee (password discreetcoffee). Everything still works: the touchscreen joins it, and a phone on it opens 192.168.4.1. It tries your Wi-Fi every minute and asks before switching back.', fix: 'Check the router, and the Wi-Fi name and password (touchscreen: Settings, WI-FI, MACHINE WI-FI).' },
-  { code: 'H9', what: 'Brew switch was on at start-up', does: 'After a power cut, an update or a restart the pump waits, so it can\'t start by itself.', fix: 'Turn the brew switch off, then on when you are ready.' },
+  { code: 'H9', what: 'Brew switch was on at start-up', does: 'After a power cut, an update or a restart the pump waits, so it can\'t start by itself. Not given in PID only mode.', fix: 'Turn the brew switch off, then on when you are ready.' },
 ];
 
 // The pump waits for an answer, or a test wants something: 2 short beeps, no code.

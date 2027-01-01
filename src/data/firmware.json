@@ -1,13 +1,13 @@
 {
  "machine": {
-  "version": "2.4.15",
-  "file": "/firmware/Discreet_V2.4.15_full_flash_at_0x0.bin",
-  "size": 1357136,
-  "sha256": "9a664348ae9d1cf59ef678d1f8b1a6367a1cb7951a830dc9cce82b56119caea4"
+  "version": "2.4.16",
+  "file": "/firmware/Discreet_V2.4.16_full_flash_at_0x0.bin",
+  "size": 1357152,
+  "sha256": "8360e39a701092a5723d6469c2d62025dec57771fd4455a7920ba7433937c054"
  },
  "card": {
-  "version": "2.4.15",
-  "file": "/firmware/Discreet_V2.4.15_sdcard.zip",
+  "version": "2.4.16",
+  "file": "/firmware/Discreet_V2.4.16_sdcard.zip",
   "size": 69358,
   "sha256": "e2cbc7834ee6e0c19bc6d9ef13ebb875f47d16f069e8b968b8e15955494c7bf1"
  },

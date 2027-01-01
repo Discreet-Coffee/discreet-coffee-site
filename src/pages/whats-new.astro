@@ -13,17 +13,19 @@ import tank from '../assets/touchscreen/tank.png';
 import steam from '../assets/touchscreen/steam.png';
 ---
 <Base
-  title="What's new in 2.4.15 and touchscreen 1.5.7"
-  description="New in Discreet 2.4.15 and touchscreen 1.5.7: choose what weighs your shots, more free memory and a faster scale. Also everything since 2.4.0, and how to update."
+  title="What's new in 2.4.16 and touchscreen 1.5.7"
+  description="New in Discreet 2.4.16 and touchscreen 1.5.7: choose what weighs your shots, more free memory and a faster scale. Also everything since 2.4.0, and how to update."
 >
   <PageHead
-    title="Discreet 2.4.15 and touchscreen 1.5.7"
+    title="Discreet 2.4.16 and touchscreen 1.5.7"
     lede="You choose what weighs your shots, and the machine has a lot more memory to work with. Further down is everything that came with 2.4.9, 2.4.6 and 2.4.0."
   />
 
   <div class="narrow">
     <article class="prose">
-      <h2 id="weigh" style="margin-top:0">Choose what weighs your shots</h2>
+      <p><strong>New in 2.4.16, for <a href="/pid-only">PID only builds</a>:</strong> no more false warning at start-up that the brew switch is on (<a href="/beep-codes#h9">H9</a>). Nothing else changed, so with 2.4.15 and no PID only there’s no need to update. The rest of this page came with 2.4.15 and before.</p>
+
+      <h2 id="weigh">Choose what weighs your shots</h2>
       <p>The weight dial on the Brew page has a <strong>CHANGE</strong> button now. Tap it and pick one: <strong>LOAD CELL</strong>, <strong>BLUETOOTH SCALE</strong>, <strong>PREDICTED</strong> or <strong>OFF</strong>. It takes the place of the on/off switch on that dial, and of the predicted weight switch under Advanced.</p>
       <LivePicture src={weigh} alt="The Weigh with card on the touchscreen, with four choices: load cell, Bluetooth scale, predicted and off. The Bluetooth scale is the one in use." scene="weigh" what="the choice" />
       <Note lead="Using a Bluetooth scale? Choose it once after updating.">The machine only looks for a Bluetooth scale when you have chosen one. A load cell is found by itself, predicted weight stays on if you had it on, and weighing that was off stays off.</Note>
@@ -154,7 +156,7 @@ import steam from '../assets/touchscreen/steam.png';
       <p>From 2.4.0 Discreet is free for your own machine, but not for making money. You can use it, change it and share it. Selling it, selling machines or kits with it, or using it in a business needs permission. Earlier versions stay under GPL v3.</p>
 
       <h2 id="downloads">Downloads</h2>
-      <p><a href={links.release} rel="noopener">Machine 2.4.15</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.7</a> are on GitHub, with every change listed in their changelogs.</p>
+      <p><a href={links.release} rel="noopener">Machine 2.4.16</a> and <a href={links.screenRelease} rel="noopener">touchscreen 1.5.7</a> are on GitHub, with every change listed in their changelogs.</p>
     </article>
   </div>
   <Next to={{ href: '/install', label: 'Install the firmware' }} />
